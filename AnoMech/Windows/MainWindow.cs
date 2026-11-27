@@ -275,9 +275,7 @@ public unsafe class MainWindow : Window, IDisposable
 
     public override void PreDraw()
     {
-        autoCollapseButton.IconColor = Plugin.Config.AutoCollapseWhileRunning
-            ? StyleColor(ImGuiCol.Text)
-            : StyleColor(ImGuiCol.TextDisabled);
+        // API13's TitleBarButton has no IconColor, so the toggle state is not tinted.
 
         var uiScale = ImGuiHelpers.GlobalScale;
         var minimumHeight = 80f;

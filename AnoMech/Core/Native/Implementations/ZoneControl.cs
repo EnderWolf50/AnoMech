@@ -56,7 +56,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
     // effect packet has to carry a counter above everything the client already processed, or it
     // reads as stale. Opcodes are this client build's.
     public uint MaxActionEffectCounter { get; private set; }
-    private const ushort ActionEffect1Opcode = 0x0371;
+    private const ushort ActionEffect1Opcode = 0x0371; // global 7.5 values; TC differs, but only MaxActionEffectCounter (unread) uses them
     private const ushort ActionEffect8Opcode = 0x03C8;
 
     // ── State ─────────────────────────────────────────────────────────────────
@@ -272,7 +272,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         var mgr = WeatherManager.Instance();
         if (mgr == null) return;
         var slot = mgr->Weathers[ServerWeatherSlot];
-        originalWeather = (slot.CurrentWeatherId, slot.IsCurrentWeatherForced);
+        originalWeather = (slot.CurrentWeatherId, *((bool*)&slot + 0x14)); // IsCurrentWeatherForced; unnamed in the API13 CS snapshot (ServerWeather is 0x18 in both)
     }
 
     private static void ReceiveWeatherChange(byte weatherId, bool forced, float transition)
@@ -346,7 +346,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         if (mgr != null && mgr->WeatherIndex < mgr->Weathers.Length)
         {
             var sw = mgr->Weathers[mgr->WeatherIndex];
-            slotInfo = $"slot[{mgr->WeatherIndex}] Current={sw.CurrentWeatherId} Next={sw.NextWeatherId} ForcedCurrent={sw.IsCurrentWeatherForced} ForcedNext={sw.IsNextWeatherForced}";
+            slotInfo = $"slot[{mgr->WeatherIndex}] Current={sw.CurrentWeatherId} Next={sw.NextWeatherId} ForcedCurrent={*((bool*)&sw + 0x14)} ForcedNext={*((bool*)&sw + 0x15)}";
         }
         // EnvScene._weatherIds (32 bytes): the zone's own per-EnvSpace weather table, a local
         // position-resolved source of the silent ActiveWeather reassert.
@@ -363,7 +363,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         // against the zone's layout; logged with the position so a revert can be tied to it.
         var envSpacePtr = (nint)(env != null ? env->EnvSpace : null);
         var envLocationPtr = (nint)(env != null && env->EnvSpace != null ? env->EnvSpace->EnvLocation : null);
-        var locationCount = env != null && env->EnvScene != null ? env->EnvScene->LocationCount : 0u;
+        var locationCount = env != null && env->EnvScene != null ? *(uint*)((byte*)env->EnvScene + 0x888) : 0u;
         var playerPos = Plugin.ObjectTable.LocalPlayer?.Position;
         var posInfo = playerPos is { } p ? $"{p.X:F2},{p.Y:F2},{p.Z:F2}" : "n/a";
         AnoMech.Core.DiagnosticLog.Info(
@@ -490,7 +490,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         {
             if (Plugin.ObjectTable.LocalPlayer != null)
             {
-                PacketDispatcher.HandleActorControlPacket(Plugin.ObjectTable.LocalPlayer.EntityId, 54, 1, 0, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
+                PacketDispatcherCompat.HandleActorControlPacket(Plugin.ObjectTable.LocalPlayer.EntityId, 54, 1, 0, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
             }
         }
         catch (Exception e)
@@ -603,6 +603,11 @@ public sealed unsafe partial class ZoneControl : IZoneControl
 
     private void LoadZoneInternal(uint territory, bool unloading, Vector3 playerPos, float? rotation = null)
     {
+        if (GameMainPointers.LoadZone is null)
+        {
+            Plugin.Log.Error("[ZoneControl] GameMain.LoadZone did not resolve on this client — aborting zone load before it mutates state.");
+            return;
+        }
         completedLoad = 0;
         var eventFramework = EventFramework.Instance();
         var gm = GameMain.Instance();
@@ -671,7 +676,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         TerritoryResidentPointers.RequestTerritory(TerritoryResidentPointers.Preloader, territory);
 
         Plugin.Log.Information("[ZoneControl] Step 5: LoadZone (native)");
-        GameMainPointers.LoadZone(gm, territory, 0, 0, 1);
+        GameMainPointers.LoadZone(gm, territory, 0, 0, 1, 1);
 
         Plugin.Log.Information("[ZoneControl] Step 6: SetupTerritoryType");
         eventFramework->SetTerritoryTypeId((ushort)territory);
@@ -692,7 +697,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
     private const uint InstanceContentDirectorBase = 0x80030000;
 
     private static void SendDirectorControl(uint category, uint directorId, uint contentId = 0)
-        => PacketDispatcher.HandleActorControlPacket(Plugin.ObjectTable.LocalPlayer!.EntityId, category, directorId, contentId, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
+        => PacketDispatcherCompat.HandleActorControlPacket(Plugin.ObjectTable.LocalPlayer!.EntityId, category, directorId, contentId, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
 
     private void SetLocalPlayerPosition(Vector3 position, float? rotation = null)
     {

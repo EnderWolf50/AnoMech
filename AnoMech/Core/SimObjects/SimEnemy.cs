@@ -121,14 +121,17 @@ public sealed class SimEnemy : SimNpc
 
     // Live via GameObject::GetName() so engine-driven renames propagate (the Name[] buffer is
     // never refreshed for doppels). Falls back to the spawn-time name mid-despawn.
+    private string displayName = "";
+
     public string DisplayName
     {
         get
         {
-            if (Proxy is not { Exists: true } chara) return field;
+            if (Proxy is not { Exists: true } chara) return displayName;
             var name = chara.Name;
-            return string.IsNullOrEmpty(name) ? field : name;
+            return string.IsNullOrEmpty(name) ? displayName : name;
         }
+        private set => displayName = value;
     }
 
     public EnemyListMode EnemyListMode { get; }

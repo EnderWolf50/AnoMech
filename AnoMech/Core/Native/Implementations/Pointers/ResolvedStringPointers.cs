@@ -14,11 +14,11 @@ internal unsafe class ResolvedStringPointers
 {
     // data -> [u32 valueLength][0x30-byte key][value]; tail-calls LayoutWorld::AddRsvString,
     // so Dalamud's RsvResolver hook sees it too.
-    [Signature("44 8B 09 4C 8D 41 34", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("44 8B 09 4C 8D 41 34", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static ReceiveDelegate? RsvReceive { get; private set; }
 
     // data -> the fixed 0x48-byte record.
-    [Signature("48 8B 11 4C 8D 41 08", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 8B 11 4C 8D 41 08", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static ReceiveDelegate? RsfReceive { get; private set; }
 
     public delegate byte ReceiveDelegate(byte* data);

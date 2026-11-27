@@ -5,6 +5,7 @@ namespace AnoMech.Tests;
 
 // The result marks come from an invisible helper aimed at the player, as retail's do: one the
 // player casts on itself ends the client's own cast bar mid-cast and leaves Casting on.
+[Ignore("TC API13 port: built on a Dancing Mad scenario, which is unlisted on the 7.3 client")]
 public class ScenarioSessionTests
 {
     private const string MarkHelperBNpcBase = "6358";

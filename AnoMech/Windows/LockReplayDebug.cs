@@ -76,7 +76,7 @@ internal sealed unsafe class LockReplayDebug
 
     private delegate void HandleEffectResultPacketDelegate(uint entityId, EffectResultPacket* packet, byte replay);
 
-    [Signature("48 8B C4 44 88 40 18 89 48 08 53 55 57 48 81 EC 80 00 00 00 83 3D ?? ?? ?? ?? 03 41 0F B6 D8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 8B C4 44 88 40 18 89 48 08 53 55 57 48 81 EC 80 00 00 00 83 3D ?? ?? ?? ?? 03 41 0F B6 D8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     private HandleEffectResultPacketDelegate handleEffectResult = null!;
 
     private readonly List<(DateTime Due, string Label, Action Send)> queue = [];
@@ -242,7 +242,7 @@ internal sealed unsafe class LockReplayDebug
             BallistaEntityId = NoTarget,
             RotationInt = 0x7FFF,
             SpellId = (ushort)DivineJudgment,
-            ActionType = (byte)ActionType.Action,
+            ActionType = ActionType.Action,
             NumTargets = 1,
         };
         var targetEffects = stackalloc ActionEffectHandler.TargetEffects[1];
@@ -328,7 +328,7 @@ internal sealed unsafe class LockReplayDebug
     {
         var player = LocalPlayer();
         if (player == null) return;
-        PacketDispatcher.HandleActorControlPacket(((GameObject*)player)->EntityId, category, arg1, arg2, arg3, arg4, 0, 0, 0, 0, NoTarget, false);
+        PacketDispatcherCompat.HandleActorControlPacket(((GameObject*)player)->EntityId, category, arg1, arg2, arg3, arg4, 0, 0, 0, 0, NoTarget, false);
     }
 
     private void SendPlayerStateFlags()

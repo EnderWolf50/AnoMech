@@ -39,7 +39,7 @@ internal static unsafe class EventObjectHelper
         if (packet->EntityId == 0)
             packet->EntityId = DefaultEntityIdBase + packet->ObjectIndex;
 
-        PacketDispatcher.HandleSpawnObjectPacket(0, packet);
+        PacketDispatcherCompat.HandleSpawnObjectPacket(0, packet);
         slot = packet->ObjectIndex;
         eventObject = EventObjectManagerPointers.GetEventObjectByIndex(manager, (uint)slot);
         return eventObject != null;

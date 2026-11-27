@@ -137,11 +137,11 @@ internal sealed unsafe class Bgm : IBgm
     private static float MusicVolume()
     {
         var manager = SoundManager.Instance();
-        if (manager == null || manager->Disabled || manager->IsSndMaster) return 0f;
+        if (manager == null || manager->Disabled || *((bool*)manager + 0x24B)) return 0f;
         var master = manager->MasterVolume * manager->ActiveVolume;
         try
         {
-            return manager->GetEffectiveVolume(SoundBus.Music) * master;
+            return manager->GetEffectiveVolume(1) /* SoundBus.Music */ * master;
         }
         catch (InvalidOperationException e)
         {

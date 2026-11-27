@@ -1,3 +1,4 @@
+using AnoMech.Core.Compat;
 using System;
 using AnoMech.Core.Native.Implementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -66,7 +67,7 @@ internal sealed unsafe class BlackMageStateHandler : IUserActionHandler
             case Manafont:
                 SetStance(g, 3);
                 g->UmbralHearts = 3;
-                g->ParadoxActive = true;
+                GaugeCompat.SetParadoxActive(g, true);
                 break;
 
             // Blizzard I: neutral/fire -> Umbral Ice I, already-ice -> +1 stack (cap -3).
@@ -100,7 +101,7 @@ internal sealed unsafe class BlackMageStateHandler : IUserActionHandler
 
             case Paradox:
                 Refresh(g);
-                g->ParadoxActive = false;
+                GaugeCompat.SetParadoxActive(g, false);
                 break;
         }
     }
@@ -125,9 +126,9 @@ internal sealed unsafe class BlackMageStateHandler : IUserActionHandler
             g->EnochianTimer = 0;
             g->ElementStance = 0;
             g->UmbralHearts = 0;
-            g->EnochianActive = false;
-            g->ParadoxActive = false;
-            g->AstralSoulStacks = 0;
+            GaugeCompat.SetEnochianActive(g, false);
+            GaugeCompat.SetParadoxActive(g, false);
+            GaugeCompat.SetAstralSoulStacks(g, 0);
         }
     }
 
@@ -135,7 +136,7 @@ internal sealed unsafe class BlackMageStateHandler : IUserActionHandler
     private static void SetStance(BlackMageGauge* g, sbyte stance)
     {
         g->ElementStance = stance;
-        g->EnochianActive = true;
+        GaugeCompat.SetEnochianActive(g, true);
         g->EnochianTimer = 15000;
     }
 
@@ -146,7 +147,7 @@ internal sealed unsafe class BlackMageStateHandler : IUserActionHandler
         => g->UmbralHearts = (byte)Math.Max(g->UmbralHearts - n, 0);
 
     private static void SetAstralSoul(BlackMageGauge* g, int stacks)
-        => g->AstralSoulStacks = Math.Clamp(stacks, 0, 6);
+        => GaugeCompat.SetAstralSoulStacks(g, Math.Clamp(stacks, 0, 6));
 
     private static void AddAstralSoul(BlackMageGauge* g, int delta)
         => SetAstralSoul(g, g->AstralSoulStacks + delta);
@@ -160,6 +161,6 @@ internal sealed unsafe class BlackMageStateHandler : IUserActionHandler
     private static void TryArmParadox(BlackMageGauge* g)
     {
         if (g->ElementStance == -3 && g->UmbralHearts == 3)
-            g->ParadoxActive = true;
+            GaugeCompat.SetParadoxActive(g, true);
     }
 }

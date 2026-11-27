@@ -101,7 +101,7 @@ public sealed unsafe class LocalPlayerInputHooks : ILocalPlayerInput
     }
 
     private delegate void RMIWalkDelegate(void* self, float* sumLeft, float* sumForward, float* sumTurnLeft, byte* haveBackwardOrStrafe, byte* a6, byte bAdditiveUnk);
-    [Signature("E8 ?? ?? ?? ?? 80 7B 3E 00 48 8D 3D")]
+    [Signature("E8 ?? ?? ?? ?? 80 7B 3E 00 48 8D 3D", Fallibility = Fallibility.Fallible)]
     private Hook<RMIWalkDelegate> rmiWalkHook = null!;
 
     private readonly Hook<ActionManager.Delegates.Update> updateHook;
@@ -135,7 +135,7 @@ public sealed unsafe class LocalPlayerInputHooks : ILocalPlayerInput
         actionStatusHook = hook.HookFromAddress<ActionManager.Delegates.GetActionStatus>(
             ActionManager.Addresses.GetActionStatus.Value, ActionStatusDetour);
 
-        rmiWalkHook.Enable();
+        rmiWalkHook?.Enable(); // null when its signature misses (TC API13 port: all signatures are Fallible)
         updateHook.Enable();
         useActionHook.Enable();
         useActionLocationHook.Enable();

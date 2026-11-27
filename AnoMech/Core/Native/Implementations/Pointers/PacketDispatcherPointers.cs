@@ -289,85 +289,87 @@ public struct WeatherChangePacket
 
 internal unsafe class PacketDispatcherPointers
 {
-    [Signature("40 53 57 48 81 EC ?? ?? ?? ?? 48 8B FA 8B", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("40 53 57 48 81 EC ?? ?? ?? ?? 48 8B FA 8B", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleActorCastPacketDelegate HandleActorCastPacket { get; private set; } = null!;
 
-    [Signature("40 53 48 83 EC 20 48 8B DA 48 8D 0D ?? ?? ?? ?? 0F", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("40 53 48 83 EC 20 48 8B DA 48 8D 0D ?? ?? ?? ?? 0F", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleDespawnObjectPacketDelegate HandleDespawnObjectPacket { get; private set; } = null!;
 
-    [Signature("48 89 5C 24 ?? 57 48 83 EC 40 0F B6 1A", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 57 48 83 EC 40 0F B6 1A", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleDespawnCharacterPacketDelegate HandleDespawnCharacterPacket { get; private set; } = null!;
 
     // Technically the real HandleUpdateClassInfoPacket is a wrapper to this sig... but this is still close to other HandleX methods, so it fits here
-    [Signature("48 89 5C 24 ?? 57 48 83 EC 20 48 8B DA 48 8D 0D ?? ?? ?? ?? 33", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 57 48 83 EC 20 48 8B DA 48 8D 0D ?? ?? ?? ?? 33", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleUpdateClassInfoPacketDelegate HandleUpdateClassInfoPacket { get; private set; } = null!;
 
-    [Signature("48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 33 FF 48 8B F2 8B DF E8 ?? ?? ?? ?? 85 C0 74 ?? 90 8B CB", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 33 FF 48 8B F2 8B DF E8 ?? ?? ?? ?? 85 C0 74 ?? 90 8B CB", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandlePlayerStatsPacketDelegate HandlePlayerStatsPacket { get; private set; } = null!;
 
-    [Signature("48 89 74 24 ?? 57 48 83 EC ?? 0F B6 02 33 F6 89 05 ?? ?? ?? ?? 48 8B FA 40 38 32", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 74 24 ?? 57 48 83 EC ?? 0F B6 02 33 F6 89 05 ?? ?? ?? ?? 48 8B FA 40 38 32", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleUpdateHaterPacketDelegate HandleUpdateHaterPacket { get; private set; } = null!;
 
     // replay 0 is what the live packet dispatcher passes.
-    [Signature("48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 83 3D ?? ?? ?? ?? 03 41 0F B6 F0 48 8B DA 8B F9 74 ?? 48 81 C2 68 01 00 00", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 83 3D ?? ?? ?? ?? 03 41 0F B6 F0 48 8B DA 8B F9 74 ?? 48 81 C2 68 01 00 00", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleStatusEffectListDoublePacketDelegate HandleStatusEffectListDoublePacket { get; private set; } = null!;
 
     // replay 0 is what the live packet dispatcher passes.
-    [Signature("40 53 41 54 41 55 48 83 EC 40 83 3D ?? ?? ?? ?? 03 45 0F B6 E0 48 8B DA", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("40 53 41 54 41 55 48 83 EC 40 83 3D ?? ?? ?? ?? 03 45 0F B6 E0 48 8B DA", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleEffectResultBasicPacketDelegate HandleEffectResultBasicPacket { get; private set; } = null!;
 
-    [Signature("48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 41 0F B6 D8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 41 0F B6 D8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleUpdatePartyPacketDelegate HandleUpdatePartyPacket { get; private set; } = null!;
 
     // A 12-byte thunk shared in shape by many handlers; the pattern runs on into
     // HandleActorMovePacket, which the compiler places right after it, to stay unique.
-    [Signature("4C 8B C2 8B D1 48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 57 48 83 EC 20 4C 63 05", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("4C 8B C2 8B D1 48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 57 48 83 EC 20 4C 63 05", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleActorSetPosPacketDelegate HandleActorSetPosPacket { get; private set; } = null!;
 
     // Queues the packet; the client applies it to the actor's move controller on a later frame.
-    [Signature("48 89 5C 24 08 57 48 83 EC 20 4C 63 05 ?? ?? ?? ?? 48 8B DA 33 D2 8B F9 41 8D 40 01", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 08 57 48 83 EC 20 4C 63 05 ?? ?? ?? ?? 48 8B DA 33 D2 8B F9 41 8D 40 01", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleActorMovePacketDelegate HandleActorMovePacket { get; private set; } = null!;
 
     // Queued like ActorMove, then handed to the character's move controller at +0x4C0.
-    [Signature("48 89 6C 24 18 56 48 83 EC 20 4C 63 0D ?? ?? ?? ?? 48 8B F2 44 8B 1D ?? ?? ?? ?? 33 D2 44 8B 05 ?? ?? ?? ?? 8B E9 41 8D", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 6C 24 18 56 48 83 EC 20 4C 63 0D ?? ?? ?? ?? 48 8B F2 44 8B 1D ?? ?? ?? ?? 33 D2 44 8B 05 ?? ?? ?? ?? 8B E9 41 8D", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleNpcKnockbackPacketDelegate HandleNpcKnockbackPacket { get; private set; } = null!;
 
     // The handler body behind the dispatcher's thunk, which only loads MarkingController.Instance().
     // Unlike PlacePreset it has no territory check.
-    [Signature("0F B6 02 4C 8B D9 F3 0F 10 15 ?? ?? ?? ?? 24 01", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("0F B6 02 4C 8B D9 F3 0F 10 15 ?? ?? ?? ?? 24 01", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleFieldMarkerPresetPacketDelegate HandleFieldMarkerPresetPacket { get; private set; } = null!;
 
     // The handler body behind the dispatcher's thunk, which only loads EventFramework.Instance().
-    [Signature("48 89 5C 24 ?? 57 48 83 EC 20 48 8B F9 48 8B DA 48 8B 89 58 01 00 00 48 85 C9", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 57 48 83 EC 20 48 8B F9 48 8B DA 48 8B 89 58 01 00 00 48 85 C9", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleMapEffectPacketDelegate HandleMapEffectPacket { get; private set; } = null!;
 
+    // TC API13 port: two struct offsets in the body differ on 7.3 (0x2D8/0xC90 there, 0x338/0xCE8
+    // here), so they are wildcarded.
     // Also a body behind a thunk. The game has two byte-identical bodies, one per snapshot
     // opcode; the pattern matches both and either does the same.
-    [Signature("48 89 5C 24 ?? 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 89 58 01 00 00 48 85 C9 0F 84 ?? ?? ?? ?? 48 8B 01 FF 50 18 84 C0 0F 84 ?? ?? ?? ?? 4C 8B 9B 58 01 00 00 8B 07 49 8B 8B D8 02 00 00 39 01 0F 85 ?? ?? ?? ?? 49 8B 83 90 0C 00 00 48 85 C0 0F 84 ?? ?? ?? ?? 0F B6 57 04 45 32 D2", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 89 58 01 00 00 48 85 C9 0F 84 ?? ?? ?? ?? 48 8B 01 FF 50 18 84 C0 0F 84 ?? ?? ?? ?? 4C 8B 9B 58 01 00 00 8B 07 49 8B 8B ?? ?? 00 00 39 01 0F 85 ?? ?? ?? ?? 49 8B 83 ?? ?? 00 00 48 85 C0 0F 84 ?? ?? ?? ?? 0F B6 57 04 45 32 D2", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleMapEffectSnapshotPacketDelegate HandleMapEffectSnapshotPacket { get; private set; } = null!;
 
     // A packet for another job than ClassJobId rebuilds the gauge for that job instead.
-    [Signature("4C 8B 01 4D 85 C0 74 ?? 0F B6 02 38 41 58 75 ?? 49 8B 00 49 8B C8 48 FF 60 18", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("4C 8B 01 4D 85 C0 74 ?? 0F B6 02 38 41 58 75 ?? 49 8B 00 49 8B C8 48 FF 60 18", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleActorGaugePacketDelegate HandleActorGaugePacket { get; private set; } = null!;
 
     // 16 B, u16 TerritoryType at +4; sent at zone-in and ~3.2s after every wipe. Another territory
     // than the one loaded makes the client load it. What it resets in place is UNVERIFIED. The live
     // dispatcher passes 1.
-    [Signature("44 0F B6 C2 48 8B D1 48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("44 0F B6 C2 48 8B D1 48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleTerritoryInitPacketDelegate HandleTerritoryInitPacket { get; private set; } = null!;
 
     public delegate void HandleTerritoryInitPacketDelegate(byte* packet, byte flag);
 
     // The handler body behind the dispatcher's thunk; it ignores the WeatherManager the thunk
     // passes and loads its own.
-    [Signature("44 0F B6 4A 01 48 8D 0D ?? ?? ?? ?? F3 0F 10 52 04 41 80 E1 01", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("44 0F B6 4A 01 48 8D 0D ?? ?? ?? ?? F3 0F 10 52 04 41 80 E1 01", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleWeatherChangePacketDelegate HandleWeatherChangePacket { get; private set; } = null!;
 
     public delegate void HandleWeatherChangePacketDelegate(WeatherManager* manager, WeatherChangePacket* packet);
 
     // The dispatcher handles the director-vars packet {u32 director id, u8 sequence, u8 unknown,
     // u8 data[12]} inline and calls this with its fields; replay playback calls it the same way.
-    [Signature("48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 49 8B D9 41 0F B6 F8 0F B6 F2 8B E9 E8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 49 8B D9 41 0F B6 F8 0F B6 F2 8B E9 E8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleDirectorVarsPacketDelegate HandleDirectorVarsPacket { get; private set; } = null!;
 
     public const int DirectorVarsDataLength = 12;
@@ -377,7 +379,9 @@ internal unsafe class PacketDispatcherPointers
     // Where the BattleTalk packet lands: shows the line in the BattleTalk box and plays its voice.
     // speakerKind is the speaker's ObjectKind, which picks the sheet speakerNameId is read from
     // (BattleNpc: BNpcName). Nullable so a patch that moves it costs the lines, not the plugin.
-    [Signature("40 53 55 56 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 00 00 00 F7 05 ?? ?? ?? ?? FD FF FF FF", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    // TC API13 port: unresolved on the 7.3 binary (no candidate starts with the F7 05 flag test), so
+    // BattleTalk lines are skipped there.
+    [Signature("40 53 55 56 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 00 00 00 F7 05 ?? ?? ?? ?? FD FF FF FF", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleBattleTalkPacketDelegate? HandleBattleTalkPacket { get; private set; }
 
     public delegate void HandleBattleTalkPacketDelegate(
@@ -386,7 +390,7 @@ internal unsafe class PacketDispatcherPointers
 
     public const string HandleUpdateRecastTimesPacketSignature = "48 89 5C 24 08 57 48 83 EC 20 48 8B DA 33 FF 90 F3 0F 10 9B 40 01 00 00";
 
-    [Signature(HandleUpdateRecastTimesPacketSignature, UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature(HandleUpdateRecastTimesPacketSignature, UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleUpdateRecastTimesPacketDelegate HandleUpdateRecastTimesPacket { get; private set; } = null!;
 
     // The server addresses it to the local player.
@@ -396,7 +400,7 @@ internal unsafe class PacketDispatcherPointers
     // is the n-th Condition row with IsNetworked, in row order; every networked condition is
     // written, so a packet must carry all of them. The Duty Recorder never writes it, so replays
     // don't contain it.
-    [Signature("48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 20 4C 8B FA 4C 8B E1 E8 ?? ?? ?? ?? 48 8B C8 48 8B D8 E8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 20 4C 8B FA 4C 8B E1 E8 ?? ?? ?? ?? 48 8B C8 48 8B D8 E8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandlePlayerStateFlagsPacketDelegate HandlePlayerStateFlagsPacket { get; private set; } = null!;
 
     public const int PlayerStateFlagsLength = 16;
@@ -406,11 +410,11 @@ internal unsafe class PacketDispatcherPointers
     // A forced-move controller on the client drives the local player; these are never in a
     // replay. Follow only turns the player to face the target, done once facing it; retail sends
     // end + follow about every 0.1s to a Confused player.
-    [Signature("44 0F B6 41 04 8B 11 48 8D 0D ?? ?? ?? ?? E9", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("44 0F B6 41 04 8B 11 48 8D 0D ?? ?? ?? ?? E9", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleForcedFollowPacketDelegate HandleForcedFollowPacket { get; private set; } = null!;
 
     // Unique only together with the next function, which the compiler places after it.
-    [Signature("48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B 15 ?? ?? ?? ?? 48 85 D2 74 0C 48 8D 0D", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B 15 ?? ?? ?? ?? 48 85 D2 74 0C 48 8D 0D", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleForcedFollowEndPacketDelegate HandleForcedFollowEndPacket { get; private set; } = null!;
 
     public delegate void HandleForcedFollowPacketDelegate(ForcedFollowPacket* packet);
@@ -420,14 +424,14 @@ internal unsafe class PacketDispatcherPointers
 
     // The same controller's approach mode: the client walks its own player to the entity until
     // within Range. UNVERIFIED that retail uses it for Confused.
-    [Signature("0F B6 01 44 8B 41 04 48 8D 0D ?? ?? ?? ?? 66 0F 6E C8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("0F B6 01 44 8B 41 04 48 8D 0D ?? ?? ?? ?? 66 0F 6E C8", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleForcedApproachPacketDelegate HandleForcedApproachPacket { get; private set; } = null!;
 
     public delegate void HandleForcedApproachPacketDelegate(ForcedApproachPacket* packet);
 
     // Hard stop: ends the controller's mode and halts the local player where they stand. Takes no
     // payload; the handler loads the player itself.
-    [Signature("48 8B 15 ?? ?? ?? ?? 48 85 D2 74 0C 48 8D 0D ?? ?? ?? ?? E9", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 8B 15 ?? ?? ?? ?? 48 85 D2 74 0C 48 8D 0D ?? ?? ?? ?? E9", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
     public static HandleForcedStopPacketDelegate HandleForcedStopPacket { get; private set; } = null!;
 
     public delegate void HandleForcedStopPacketDelegate(nint unused);

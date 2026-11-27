@@ -654,7 +654,7 @@ internal sealed unsafe class DebugMenu
             Plugin.Log.Warning($"Lockon: target '{target.Name}' is not a tracked sim character");
             return;
         }
-        var iconName = Plugin.DataManager.GetExcelSheet<Lumina.Excel.Sheets.Lockon>().GetRowOrDefault(lockonId)?.IconName.ExtractText();
+        var iconName = Plugin.DataManager.GetExcelSheet<Lumina.Excel.Sheets.Lockon>().GetRowOrDefault(lockonId)?.Unknown0.ExtractText(); // IconName; unnamed in the API13 Lumina sheet
         if (string.IsNullOrEmpty(iconName))
         {
             Plugin.Log.Warning($"Lockon: no IconName for LockonId {lockonId}");
@@ -868,7 +868,7 @@ internal sealed unsafe class DebugMenu
         Plugin.Framework.RunOnTick(() =>
         {
             Plugin.Log.Info("[TerritoryInit] ActorControlSelf 0xC8");
-            FFXIVClientStructs.FFXIV.Client.Network.PacketDispatcher.HandleActorControlPacket(
+            FFXIVClientStructs.FFXIV.Client.Network.PacketDispatcherCompat.HandleActorControlPacket(
                 entityId, 0xC8, 0, 0, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
         }, TimeSpan.FromMilliseconds(500));
     }
@@ -965,13 +965,13 @@ internal sealed unsafe class DebugMenu
         Plugin.Log.Info($"  Mode={ch->Mode} ({(byte)ch->Mode}) ModeParam=0x{ch->ModeParam:X2} ({ch->ModeParam})");
         Plugin.Log.Info($"  TransformationId={ch->TransformationId} StatusLoopVfxId={ch->StatusLoopVfxId} Battalion={ch->Battalion} ShieldValue={ch->ShieldValue}");
         Plugin.Log.Info($"  ModelContainer: ModelCharaId={ch->ModelContainer.ModelCharaId} ModelSkeletonId={ch->ModelContainer.ModelSkeletonId} ModelCharaId_2={ch->ModelContainer.ModelCharaId_2} ModelSkeletonId_2={ch->ModelContainer.ModelSkeletonId_2}");
-        Plugin.Log.Info($"  ModelContainer: ModelScaleId=0x{ch->ModelContainer.ModelScaleId:X2} ModeAttributeFlags=0x{ch->ModelContainer.ModeAttributeFlags:X2} UnscaledRadius={ch->ModelContainer.UnscaledRadius:F2}");
-        Plugin.Log.Info($"  WeaponFlags=0x{ch->LifeSkillContainer.WeaponFlags:X2} ActorControlFlags=0x{ch->ActorControlFlags:X2}");
+        Plugin.Log.Info($"  ModelContainer: ModelScaleId=0x{*((byte*)&ch->ModelContainer + 0x21):X2} ModeAttributeFlags=0x{*((byte*)&ch->ModelContainer + 0x22):X2} UnscaledRadius={ch->ModelContainer.UnscaledRadius:F2}");
+        Plugin.Log.Info($"  WeaponFlags=0x{ch->WeaponFlags:X2} ActorControlFlags=0x{ch->ActorControlFlags:X2}");
         Plugin.Log.Info($"  Timeline.ModelState=0x{ch->Timeline.ModelState:X2} AnimationState=[0x{ch->Timeline.AnimationState[0]:X2},0x{ch->Timeline.AnimationState[1]:X2}]");
         for (int s = 0; s < 3; s++)
         {
             ref var w = ref ch->DrawData.WeaponData[s];
-            Plugin.Log.Info($"  DrawData.Weapon[{s}]: Id={w.ModelId.Id} Type={w.ModelId.Type} Variant={w.ModelId.Variant} Stain=({w.ModelId.Stain0},{w.ModelId.Stain1}) State=0x{w.State:X2} Flags1=0x{w.Flags1:X4} Flags2=0x{w.Flags2:X2} DrawObject*=0x{(nint)w.DrawData.DrawObject:X}");
+            Plugin.Log.Info($"  DrawData.Weapon[{s}]: Id={w.ModelId.Id} Type={w.ModelId.Type} Variant={w.ModelId.Variant} Stain=({w.ModelId.Stain0},{w.ModelId.Stain1}) State=0x{w.State:X2} Flags1=0x{w.Flags1:X4} Flags2=0x{w.Flags2:X2} DrawObject*=0x{(nint)w.DrawObject:X}");
         }
         Plugin.Log.Info($"  DrawData.Flags1=0x{ch->DrawData.Flags1:X2} Flags2=0x{ch->DrawData.Flags2:X2}");
     }
@@ -1016,7 +1016,7 @@ internal sealed unsafe class DebugMenu
             var dz = pos.Z - origin.Z;
             var dist = MathF.Sqrt(dx * dx + dz * dz);
             var inst = (FFXIVClientStructs.FFXIV.Client.LayoutEngine.ILayoutInstance*)sg;
-            rows.Add((dist, $"  dist={dist,7:F2} pos=({pos.X,8:F2},{pos.Y,7:F2},{pos.Z,8:F2}) active={inst->IsActive,-5} key=0x{inst->Id.InstanceKey:X8} sub=0x{inst->SubId:X8}  '{path}'"));
+            rows.Add((dist, $"  dist={dist,7:F2} pos=({pos.X,8:F2},{pos.Y,7:F2},{pos.Z,8:F2}) active={AnoMech.Core.Native.Implementations.Interop.LayoutInstanceDiagnostics.IsActive(inst),-5} key=0x{inst->Id.InstanceKey:X8} sub=0x{inst->SubId:X8}  '{path}'"));
         });
         rows.Sort((a, b) => a.Dist.CompareTo(b.Dist));
         Plugin.Log.Info($"=== SharedGroups in active layout: {total} ===");
