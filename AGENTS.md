@@ -1,3 +1,15 @@
+# AnoMech Taiwan API 13 branch
+
+`api13` keeps anomek/AnoMech v0.5.2.0, backported to Dalamud API 13 for the Taiwan client (game 7.3): upstream has been on `Dalamud.NET.Sdk/15.0.0` since its first commit, so it has no API 13 revision. The changes are in `docs/TW_API13_CHANGES.md`. Read that record before changing this branch.
+
+## Invariants
+
+- Every `[Signature]` and every `PacketDispatcherCompat` lookup stays fallible: a pattern missing on the 7.3 binary costs its feature, never the plugin load. `SignatureReport` logs each one at startup.
+- Dancing Mad (Umad) scenarios stay compiled but unlisted in `ScenarioCatalog`: the multiplayer protocol names their types, and the 7.3 client has none of their data.
+- Below this section is upstream's own guide, kept as upstream wrote it; where it names `net10.0`, SDK 15 or C# 14 features, this branch uses `net9.0`, SDK 13 and C# 13.
+
+---
+
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this

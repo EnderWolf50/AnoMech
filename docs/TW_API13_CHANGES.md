@@ -1,0 +1,64 @@
+# AnoMech Taiwan API 13 maintenance
+
+## Lineage
+
+- Upstream: <https://github.com/anomek/AnoMech> (remote `upstream`, default branch `master`). The fork is remote `origin`.
+- Base: `edfe74f0d4ae069a4f0e045ab50cee7ac64b60bb`, tag `v0.5.2.0` ("Bump AnoMech to v0.5.2.0", 2026-11-28).
+- Evidence: upstream has no Dalamud API 13 revision. Its first commit (`1632aea`, 2026-05-01, the SamplePlugin template) already declares `Dalamud.NET.Sdk/15.0.0`, and every later `AnoMech/AnoMech.csproj` does too, on `net10.0`. This branch is therefore a backport of a current upstream release, not a pin.
+- Reference: remote `reference`, <https://github.com/GMO517/AnoMech-tc> branch `master`, a GitHub fork of upstream. Its merge base with upstream is `32fa92a55da61b14c4127d2252881593a849ebc7` ("Provoke and tank swap support", 2026-11-27); its port commit `29ad50717b5091224e7e755f04a4b4e46e099224` is taken here unchanged. Between that merge base and the base above, upstream only adds `5c6023d` ("Run auto-restart always with new seed") and the version bump, and the port commit applied to the base without conflict. The reference's later commits (Traditional Chinese interface, rename to AnoMech-tc, README notice) are not taken.
+- Other Taiwan API 13 ports seen and not used: `Knucklesssss/AnoMech-TW` (older base, 0.4.4.0), `sobad2010/AsuMech` and `YS6720/AnoMechTC` (not GitHub forks of upstream, own numbering).
+- Submodules: none.
+
+## Changes
+
+- Port commit from the reference (`2115546`, cherry-picked with `-x` from `29ad507`, author YanShou Su). Its message lists each item; in short:
+  - `AnoMech/AnoMech.csproj`, `AnoMech.Relay/AnoMech.Relay.csproj`, `AnoMech.Relay.Host/AnoMech.Relay.Host.csproj`, `tests/*/*.csproj`: `Dalamud.NET.Sdk/13.0.0` and `net9.0`; the test project leaves out `Scenarios/Umad/**`.
+  - `AnoMech/AnoMech.json`: drops `MinimumDalamudVersion` 15.0.3.5 and the `umad`, `dmu`, `kefka` tags. `AnoMech/packages.lock.json` regenerated for SDK 13.
+  - `AnoMech/Core/Compat/`: `SpawnPackets.cs` and `PacketDispatcherCompat.cs` supply the spawn packet structs and the `HandleActorControlPacket` / `HandleSpawn*Packet` calls the Taiwan ClientStructs lacks, resolved by signature and a no-op when unresolved; `SignatureReport.cs` logs every signature's result at startup; `ShuffleExtensions.cs` adds the .NET 10 `Shuffle`; `GaugeCompat.cs` writes the Black Mage and Summoner gauge bits the older structs lack.
+  - `AnoMech/Plugin.cs`: back to `IDalamudPlugin` (API 13 has no `IAsyncDalamudPlugin`), `ushort` territory and duty events, leaves the instance and restores on the framework thread when unloading.
+  - `AnoMech/Core/Native/Implementations/Pointers/*.cs`: every `[Signature]` fallible; `GameMainPointers.LoadZone` uses a 7.3 signature with six parameters; `GetEventObjectByIndex` uses a pattern unique on 7.3; two struct offsets in `HandleMapEffectSnapshotPacket` wildcarded; `HandleBattleTalkPacket` left unresolved on 7.3.
+  - `AnoMech/Core/Native/Implementations/*.cs` and `Interop/*.cs`: raw offsets for fields the older ClientStructs lacks; `ZoneControl.cs` calls the six-parameter `LoadZone`, skips when it is unresolved, and reads and writes the weather force flag by offset; `LayoutInstanceDiagnostics` keeps only `IsActive`.
+  - `AnoMech/Core/SimObjects/ISimPartyMember.cs`, `SimEnemy.cs`, the tests' `TestRelay`: C# 14 `extension` blocks and `field` rewritten for C# 13.
+  - `AnoMech/Core/UserActions/Jobs/*StateHandler.cs`: Black Mage and Summoner gauges through `GaugeCompat`.
+  - `AnoMech/Scenarios/ScenarioCatalog.cs`: the nine Dancing Mad (Umad) scenarios unlisted, since that ultimate is 7.51 content with no sheet rows, actions or VFX on the 7.3 client. Their code stays for the multiplayer protocol. This removes them from the menu, the only player-visible feature change.
+  - `AnoMech/Windows/*.cs`: debug windows rewritten for the older structs; `IconColor` settings removed.
+  - `tests/AnoMech.Tests/**`: Umad tests marked `Ignore`.
+- `AnoMech/Windows/ActorControlDebug.cs` (`98e4cc6`): `Enumerable.Reverse(args)` instead of `args.Reverse()`, which binds to the void `MemoryExtensions.Reverse(Span<T>)` on this toolchain and broke the Debug build (and so the test project). The window is `#if DEBUG`, so Release was unaffected.
+- `AGENTS.md`: Taiwan section prepended above upstream's own guide. `docs/TW_API13_CHANGES.md`: this record.
+
+## Build and package
+
+`$DALAMUD_HOME` (machine-local environment variable) points at the Taiwan Dalamud API 13 injector directory. The commands pass it explicitly as `DalamudLibPath`.
+
+Build command, run from the repository root:
+
+```bash
+dotnet restore AnoMech/AnoMech.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+dotnet build AnoMech/AnoMech.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+```
+
+Last verified build: 2026-12-01, commit `98e4cc6` (the docs commit on top changes no source):
+
+- `DalamudApiLevel`: 13.
+- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.1 at patch 1).
+- Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
+- Tests: `AnoMech.Tests` 1237 passed, 51 skipped (the Umad tests), 0 failed.
+- Signature scan (`scripts/sigscan.py` in the home repo, Taiwan `ffxiv_dx11.exe`): 44 patterns, 43 found. Missing: `HandleBattleTalkPacket` (`AnoMech/Core/Native/Implementations/Pointers/PacketDispatcherPointers.cs`), fallible and nullable, so BattleTalk lines are skipped. `HandleMapEffectSnapshotPacket` matches twice, as upstream expects (two identical bodies).
+
+## Runtime verification
+
+Confirmed in game: none.
+
+Pending in the Taiwan client:
+
+- Load and unload AnoMech; the startup `SignatureReport` in the Dalamud log lists only `HandleBattleTalkPacket` as missing.
+- In an inn, start a scenario of each ultimate (UCoB, UwU, TEA, DSR, TOP, FRU): the zone loads, the party and boss spawn, casts, VFX, tethers and the HUD show, and resetting or leaving restores the inn.
+- Black Mage and Summoner gauges while playing those jobs in a scenario.
+- Weather changes during a scenario (the force flag is written by offset).
+- Multiplayer with another AnoMech client, if used.
+- Dancing Mad is absent from the scenario list.
+
+## Rebase policy
+
+Upstream stays on API 15, so no upstream revision is API 13. To move to a newer upstream release, branch from its tag, cherry-pick the port commit and the later local commits, rebuild against the Taiwan Dalamud, rerun the tests and `scripts/sigscan.py`, and fix what the newer upstream adds on top of the API 15 surface (new ClientStructs members, C# 14 syntax, new signatures). A newer reference port of the same upstream release can replace the cherry-picked port commit. Set `twPatch` back to 1 when the upstream version changes.
