@@ -388,7 +388,7 @@ ddc8ff745a	AnoMech.Relay/Server/RelayServer.cs	1101	log	-	{0} KB/s ({1:P0} of ca
 7505e44214	AnoMech.Relay/Server/RelayServer.cs	1106	log	-	#{0} {1}msg/{2}KB peak {3}/s,{4}KB/s			
 26d72f1000	AnoMech.Relay/Server/RelayServer.cs	1151	log	-	[Relay] Send to #{0} timed out after {1:F0}s -- aborting that connection.			
 ac31fccedc	AnoMech/AnoMech.json	4	hardcoded	P0	Another FFXIV mechanics simulator. Go to an inn and start practice.		另一個 FFXIV 機制模擬器。前往旅店並開始練習。	
-7dcfaa46a6	AnoMech/AnoMech.json	5	hardcoded	P0	Spawns fake party members and bosses client-side so you can practice raid mechanics without a full party.	Party Members=小隊隊員#Addon:960:0;Party Members=小隊#Addon:3992:0;Party Members=隊員介紹#Addon:14946:0;Party Members=允許小隊成員入場#Addon:15345:0	在本機端生成假的小隊隊員與頭目，讓你不需完整小隊也能練習大型任務的機制。	
+7dcfaa46a6	AnoMech/AnoMech.json	5	hardcoded	P0	Spawns fake party members and bosses client-side so you can practice raid mechanics without a full party.	Party Members=小隊隊員#Addon:960:0;Party Members=小隊#Addon:3992:0;Party Members=隊員介紹#Addon:14946:0;Party Members=允許小隊成員入場#Addon:15345:0	在本機端生成模擬的小隊隊員與頭目，讓你不用湊齊小隊也能練習大型任務的機制。	
 248abe2328	AnoMech/Configuration.cs	20	preserve	-				
 ba18ad6644	AnoMech/Configuration.cs	25	preserve	-				
 c3afb35447	AnoMech/Configuration.cs	32	preserve	-				
@@ -526,7 +526,7 @@ c04c5f19cd	AnoMech/Core/Game/Game.cs	237	translate	P0	[AnoMech] {0} died: {1}		[
 d44cdec86a	AnoMech/Core/Game/Game.cs	269	translate	P1	You		你	
 2d1fc8123c	AnoMech/Core/Game/Game.cs	272	translate	P1	Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	角色	
 c8968d5a38	AnoMech/Core/Game/Game.cs	288	translate	P1	the scenario threw {0} while loading		情境載入時發生 {0}	
-4758a1c2b2	AnoMech/Core/Game/InstanceSession.cs	52	translate	P1	no local player		沒有本機玩家	
+4758a1c2b2	AnoMech/Core/Game/InstanceSession.cs	52	translate	P1	no local player		找不到本機玩家角色	
 6867c330bb	AnoMech/Core/Game/InstanceSession.cs	61	translate	P1	the zone was not entered (see the log)	zone=區域#glossary	未能進入區域（請見日誌）	
 7174995f25	AnoMech/Core/Game/Motion/Navigator.cs	108	log	-	[Navigator] RetargetIntercept self-cancelled: tether={0} 			
 c3eeb374c6	AnoMech/Core/Game/Motion/Navigator.cs	108	log	-	null			
@@ -571,7 +571,7 @@ ee2cfb510d	AnoMech/Core/Game/ScdOgg.cs	98	preserve	-	OggS
 aba41205a3	AnoMech/Core/Game/ScenarioSession.cs	111	translate	P1	not in {0}		不在{0}	
 506cdf9578	AnoMech/Core/Game/ScenarioSession.cs	121	log	-	ScenarioSession: {0} settings conflict -- {1}			
 1dd375375d	AnoMech/Core/Game/ScenarioSession.cs	122	translate	P1	impossible scenario settings		情境設定無法成立	
-04c37b091f	AnoMech/Core/Game/ScenarioSession.cs	126	translate	P1	no local player		沒有本機玩家	
+04c37b091f	AnoMech/Core/Game/ScenarioSession.cs	126	translate	P1	no local player		找不到本機玩家角色	
 ec6c3aeccf	AnoMech/Core/Game/ScenarioSession.cs	131	translate	P1	{0} does not support Solo mode	Solo=單人#Addon:175:0;Solo=1人用#Addon:10806:0;Solo=單人專用#Addon:102255:0	{0}不支援單人模式	
 1c2ae46c7d	AnoMech/Core/Game/ScenarioSession.cs	132	translate	P1	a strat needs a full party		攻略需要完整的小隊	
 dae7e6271f	AnoMech/Core/Game/ScenarioSession.cs	152	log	-	Game: {0} seed {1}			
@@ -828,7 +828,7 @@ f0252c87d9	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	260	translat
 08efbaf5da	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	263	translate	P1	seated, dozing or in an emote		坐著、打盹或正在做情感動作	
 2160e32d75	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	264	translate	P1	a fashion accessory is out	Fashion Accessory=時尚配件#Addon:13675:0	已拿出時尚配件	
 f36dce6b83	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	265	translate	P1	Reaper's Threshold is up (the Hell's Ingress/Egress portal); start once it has ended	!Reaper=奪魂者#ClassJob:39:0;Hell's Ingress=地獄入境#Action:24401:0;Threshold=回退預備#Status:2595:0	回退預備狀態中（地獄入境/地獄出境的傳送門）；請待其結束後再開始	
-615528529f	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	267	translate	P1	the debug send hold		除錯用的封包發送保留	settling subject; wrapped at use: Core/Native/Implementations/ZoneControl.Guard.cs Settling
+615528529f	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	267	translate	P1	the debug send hold		除錯用的封包暫停傳送	settling subject; wrapped at use: Core/Native/Implementations/ZoneControl.Guard.cs Settling
 562ffbe952	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	268	translate	P1	the last action		上一個動作	settling subject; wrapped at use: Core/Native/Implementations/ZoneControl.Guard.cs Settling
 5bf7f861f7	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	285	log	-	[ZoneGuard] Asked the server to end status {0} so the start need not wait it out.			
 9c5e566afe	AnoMech/Core/Native/Implementations/ZoneControl.Guard.cs	292	translate	P1	{0} is still settling		{0}仍在穩定中	
@@ -1080,13 +1080,13 @@ b9ff4d3fc6	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	323	log	-	[Multipl
 08bfd5b31b	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	333	translate	P0	{0} couldn't start: {1}		{0}無法開始：{1}	
 1ad629301c	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	334	log	-	[Multiplayer] {0} -- ending the run for everyone.			
 bc2f6af517	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	382	log	-	[Multiplayer] Host {0} left -- session ending for the whole group.			
-cfe31dc53a	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	386	translate	P1	{0} left -- session ended.		{0}已離開——房間已結束。	
+cfe31dc53a	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	386	translate	P1	{0} left -- session ended.		{0}已離開，房間已關閉。	
 f409e297ad	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	397	log	-	[Multiplayer] Holding a leave from {0} -- they registered {1}ms ago, so it may have crossed their rejoin.			
 64b7a3752d	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	406	log	-	[Multiplayer] {0} from the session by the host.			
 c336ff4170	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	406	log	-	Banned			
 8899e662f4	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	406	log	-	Removed			
-9126dfa019	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	410	translate	P1	You were banned from the session by the host.		你已被主持人從房間中封鎖。	
-034a73e2d8	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	411	translate	P1	You were removed from the session by the host.		你已被主持人移出房間。	
+9126dfa019	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	410	translate	P1	You were banned from the session by the host.		房主已禁止你加入此房間。	
+034a73e2d8	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	411	translate	P1	You were removed from the session by the host.		你已被房主移出房間。	
 210149b4cd	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	416	log	-	[Multiplayer] {0} requested a reset.			
 0d4018ea84	AnoMech/Multiplayer/MultiplayerManager.Dispatch.cs	421	log	-	[Multiplayer] {0} requested to leave the instance.			
 f9a9bc3509	AnoMech/Multiplayer/MultiplayerManager.HostSnapshot.cs	132	log	-	[Multiplayer] {0} ({1}) hasn't reported in over {2}s -- likely disconnected.			
@@ -1099,7 +1099,7 @@ d8781aef09	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	73	log	-	[Mult
 c2eeb736f7	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	85	log	-	[Multiplayer] SelfPose from {0} but they hold no claimed role -- dropping.			
 f951cd6a2f	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	92	log	-	[Multiplayer] SelfPose from {0} ({1}) but that slot isn't a SimNetworkPuppet -- dropping.			
 a3744b8689	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	107	log	-	[Multiplayer] Host is entering the run, but I never claimed a role -- ignoring.			
-e6b669255b	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	112	translate	P0	the host chose a scenario this build doesn't have		主持人選擇了此版本沒有的情境	
+e6b669255b	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	112	translate	P0	the host chose a scenario this build doesn't have		房主選擇了此版本沒有的情境	
 32468d0069	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	125	log	-	[Multiplayer] Peer entering '{0}' as {1}.			
 072b8ff09e	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	181	log	-	[Multiplayer] Peer is in the zone with the party seated -- telling the host.			
 c29f54b7b1	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	216	log	-	[Multiplayer] Peer's run is up -- applying the host's packets and sending SelfPose.			
@@ -1119,7 +1119,7 @@ b338437ac5	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	330	log	-	[Mul
 067c10cd25	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	330	log	-	none			
 6f4c7c2ee2	AnoMech/Multiplayer/MultiplayerManager.PeerSnapshot.cs	341	log	-	[Multiplayer] EndMessage received while our zone entry is queued -- acting on it once it completes.			
 997af3b1e8	AnoMech/Multiplayer/MultiplayerManager.Stream.cs	68	log	-	[Multiplayer] The host no longer has the messages this client missed -- going on from #{0}.			
-c4cfb5c690	AnoMech/Multiplayer/MultiplayerManager.Stream.cs	69	translate	P0	Lost the host's messages after a connection drop.		連線中斷後遺失了主持人的訊息。	
+c4cfb5c690	AnoMech/Multiplayer/MultiplayerManager.Stream.cs	69	translate	P0	Lost the host's messages after a connection drop.		連線中斷後遺失了房主的訊息。	
 4e415744e2	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	36	log	-	[Multiplayer] Run ended (ReturnedToInn={0}) -- broadcasting EndMessage.			
 021059725a	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	98	log	-	[Multiplayer] {0} stayed silent after their held leave -- removing them.			
 d90356b543	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	130	preserve	-	, 			
@@ -1132,9 +1132,9 @@ ecffcd909f	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	162	log	-	[Multiplayer
 cf3914e25f	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	205	preserve	-	, 			
 b2c86f6eda	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	207	translate	P1	no response		沒有回應	
 6e03ccf89b	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	217	log	-	[Multiplayer] No host responded within {0}s of joining session {1} -- session not found.			
-5ba2796ddc	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	218	translate	P1	Reached the server, but no host answered in session {0}. Check the code, or ask the host whether their session is still up.		已連上伺服器，但房間 {0} 沒有主持人回應。請檢查代碼，或詢問主持人房間是否仍在運作。	
+5ba2796ddc	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	218	translate	P1	Reached the server, but no host answered in session {0}. Check the code, or ask the host whether their session is still up.		已連上伺服器，但房間 {0} 沒有房主回應。請檢查代碼，或詢問房主房間是否仍在運作。	
 e627a3a325	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	229	log	-	[Multiplayer] Lost contact with the host (no message in {0:F1}s, threshold {1}s) -- leaving.			
-04713124d2	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	232	translate	P1	Lost contact with the host.		與主持人失去聯繫。	
+04713124d2	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	232	translate	P1	Lost contact with the host.		與房主失去聯繫。	
 aebb5074c8	AnoMech/Multiplayer/MultiplayerManager.Tick.cs	286	log	-	[Multiplayer] Peer's zone was unloaded out from under the run (IsInInstance went false) -- stopping locally.			
 098e1cfba2	AnoMech/Multiplayer/MultiplayerManager.cs	213	preserve	-				
 a505fde9c5	AnoMech/Multiplayer/MultiplayerManager.cs	214	translate	P1	Player	Player=玩家#Addon:973:0	玩家	
@@ -1143,7 +1143,7 @@ e54fcfed8a	AnoMech/Multiplayer/MultiplayerManager.cs	235	log	-	[Multiplayer] Hos
 c044e8633e	AnoMech/Multiplayer/MultiplayerManager.cs	314	log	-	[Multiplayer] Relay assigned session code {0}.			
 a521ed9535	AnoMech/Multiplayer/MultiplayerManager.cs	345	log	-	[Multiplayer] Joining session {0} at {1} as {2} ({3}), build {4}.			
 3a14501866	AnoMech/Multiplayer/MultiplayerManager.cs	359	log	-	[Multiplayer] Connected to relay, socket ready -- sending Hello.			
-a88111551d	AnoMech/Multiplayer/MultiplayerManager.cs	377	translate	P1	Reached the server, but the host of session {0} didn't answer within {1} seconds. Check the code, or ask the host whether their session is still up.		已連上伺服器，但房間 {0} 的主持人在 {1} 秒內沒有回應。請檢查代碼，或詢問主持人房間是否仍在運作。	
+a88111551d	AnoMech/Multiplayer/MultiplayerManager.cs	377	translate	P1	Reached the server, but the host of session {0} didn't answer within {1} seconds. Check the code, or ask the host whether their session is still up.		已連上伺服器，但房間 {0} 的房主在 {1} 秒內沒有回應。請檢查代碼，或詢問房主房間是否仍在運作。	
 926867239e	AnoMech/Multiplayer/MultiplayerManager.cs	378	preserve	-	 ({0})			
 aace11894d	AnoMech/Multiplayer/MultiplayerManager.cs	378	preserve	-				
 7c974a3423	AnoMech/Multiplayer/MultiplayerManager.cs	379	translate	P1	Couldn't reach the server at {0} within {1} seconds{2}. Check the address, and that the server is running and reachable.		無法在 {1} 秒內連上位於 {0} 的伺服器{2}。請檢查位址，並確認伺服器正在運作且可連線。	
@@ -1157,14 +1157,14 @@ e8da406f1f	AnoMech/Multiplayer/MultiplayerManager.cs	506	log	-	[Multiplayer] Rec
 989c2dea41	AnoMech/Multiplayer/MultiplayerManager.cs	506	log	-	failed			word inside a log message
 72f81f800c	AnoMech/Multiplayer/MultiplayerManager.cs	513	log	-	[Multiplayer] Giving up on session {0} -- relay says: {1}.			
 2f1723c7ba	AnoMech/Multiplayer/MultiplayerManager.cs	523	parser	-	banned from room			
-7369e74e66	AnoMech/Multiplayer/MultiplayerManager.cs	524	translate	P1	You were banned from the session by the host.		你已被主持人從房間中封鎖。	
+7369e74e66	AnoMech/Multiplayer/MultiplayerManager.cs	524	translate	P1	You were banned from the session by the host.		房主已禁止你加入此房間。	
 2b7485d118	AnoMech/Multiplayer/MultiplayerManager.cs	528	parser	-	session not found			
-3c976b2b97	AnoMech/Multiplayer/MultiplayerManager.cs	528	translate	P1	There's no session {0} on this server. Check the code, or ask the host for a new one.		此伺服器上沒有房間 {0}。請檢查代碼，或請主持人提供新的代碼。	
+3c976b2b97	AnoMech/Multiplayer/MultiplayerManager.cs	528	translate	P1	There's no session {0} on this server. Check the code, or ask the host for a new one.		此伺服器上沒有房間 {0}。請檢查代碼，或請房主提供新的代碼。	
 0a51991829	AnoMech/Multiplayer/MultiplayerManager.cs	529	parser	-	session full			
 dbbd0538d8	AnoMech/Multiplayer/MultiplayerManager.cs	529	translate	P1	Session {0} is full.		房間 {0} 已滿。	
-14c885e373	AnoMech/Multiplayer/MultiplayerManager.cs	530	translate	P1	The server refused to join session {0} ({1}).		伺服器拒絕加入房間 {0}（{1}）。	
+14c885e373	AnoMech/Multiplayer/MultiplayerManager.cs	530	translate	P1	The server refused to join session {0} ({1}).		伺服器拒絕讓你加入房間 {0}（{1}）。	
 729cf4ef93	AnoMech/Multiplayer/MultiplayerManager.cs	533	translate	P1	The relay lost this session ({0}) -- start a new one.		中繼伺服器遺失了此房間（{0}）——請重新建立一個。	
-746049ebfd	AnoMech/Multiplayer/MultiplayerManager.cs	534	translate	P1	The relay lost this session ({0}) -- ask the host to start a new one.		中繼伺服器遺失了此房間（{0}）——請主持人重新建立一個。	
+746049ebfd	AnoMech/Multiplayer/MultiplayerManager.cs	534	translate	P1	The relay lost this session ({0}) -- ask the host to start a new one.		中繼伺服器遺失了此房間（{0}）——請房主重新建立一個。	
 f4434005f8	AnoMech/Multiplayer/MultiplayerManager.cs	558	log	-	[Multiplayer] Reconnected to session {0}.			
 728fb6e93c	AnoMech/Multiplayer/MultiplayerManager.cs	568	external-schema	-	unban			relay moderation command
 0e81369112	AnoMech/Multiplayer/MultiplayerManager.cs	617	log	-	[Multiplayer] Rejected role claim: {0} wanted {1}, already held by {2}.			
@@ -1192,7 +1192,7 @@ b20d904951	AnoMech/Multiplayer/MultiplayerManager.cs	835	log	-	[Multiplayer] Hos
 aef2f4dccf	AnoMech/Multiplayer/MultiplayerManager.cs	881	translate	P0	[AnoMech] Run ended -- {0}		[AnoMech] 本輪結束——{0}	
 5da85d799a	AnoMech/Multiplayer/MultiplayerManager.cs	887	log	-	[Multiplayer] Refusing the host's start: {0}.			
 fff0cc1798	AnoMech/Multiplayer/MultiplayerManager.cs	889	translate	P1	you couldn't start: {0}		你無法開始：{0}	
-2914c4d5cd	AnoMech/Multiplayer/MultiplayerManager.cs	904	translate	P1	queued as a tank role but not on a tank job		已排入防護職業的位置，但目前不是防護職業	
+2914c4d5cd	AnoMech/Multiplayer/MultiplayerManager.cs	904	translate	P1	queued as a tank role but not on a tank job		你已選擇防護職能的位置，但目前使用的職業不是防護職業	
 722e5d31ac	AnoMech/Multiplayer/MultiplayerManager.cs	917	log	-	[Multiplayer] Cannot start: not connected to the relay.			
 65d8c4fb17	AnoMech/Multiplayer/MultiplayerManager.cs	922	log	-	[Multiplayer] Cannot start: host has not claimed a role.			
 637717b904	AnoMech/Multiplayer/MultiplayerManager.cs	927	log	-	[Multiplayer] Cannot start: no multiplayer-supported scenario is selected in the main window.			
@@ -1447,7 +1447,7 @@ d67fc37e8e	AnoMech/Plugin.cs	323	preserve	-	reset
 ef879ef4f6	AnoMech/Plugin.cs	326	preserve	-	leave			
 ff08580ac9	AnoMech/RunController.cs	32	translate	P1	No scenario selected.		尚未選擇情境。	
 08d0235982	AnoMech/RunController.cs	33	translate	P1	{0} does not support Solo mode.	Solo=單人#Addon:175:0;Solo=1人用#Addon:10806:0;Solo=單人專用#Addon:102255:0	{0}不支援單人模式。	
-9914f017de	AnoMech/RunController.cs	37	translate	P1	In a multiplayer session -- only the host's Start button runs it.		目前在多人房間中——只有主持人的「開始」按鈕能執行。	
+9914f017de	AnoMech/RunController.cs	37	translate	P1	In a multiplayer session -- only the host's Start button runs it.		目前在多人房間中——只有房主的「開始」按鈕能執行。	
 6bd50b3049	AnoMech/RunController.cs	38	translate	P1	Waiting for {0} to settle before starting...		開始前正在等待{0}穩定...	
 f699917716	AnoMech/RunController.cs	41	translate	P1	Cannot start: {0}.		無法開始：{0}。	
 12b067a91f	AnoMech/RunController.cs	42	translate	P1	No strat available for this region yet.		此區域尚無可用的攻略。	
@@ -1458,15 +1458,15 @@ f699917716	AnoMech/RunController.cs	41	translate	P1	Cannot start: {0}.		無法�
 2e1c0586f1	AnoMech/Scenarios/Dsr/DsrActions.cs	80	translate	P0	a tower went unsoaked	tower=塔#bossmod-jargon	有塔沒人踩	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 f424fdba48	AnoMech/Scenarios/Dsr/DsrActions.cs	95	translate	P0	inside Gnashing Wheel; get out	Gnashing Wheel=銳牙大迴旋#Action:26389:0	在銳牙大迴旋內；要移到外面	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 91ef5d1663	AnoMech/Scenarios/Dsr/DsrActions.cs	104	translate	P0	outside Lashing Wheel; get in	Lashing Wheel=邪尾大迴旋#Action:26390:0	在邪尾大迴旋外；要進到內側	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
-48f7ba7583	AnoMech/Scenarios/Dsr/DsrActions.cs	112	translate	P0	in a Geirskogul line; each is aimed at whoever is closest to its clone when it starts	Geirskogul=武神槍#Action:3555:0	在武神槍的範圍內；每一道都會瞄準開始時離其分身最近的人	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
+48f7ba7583	AnoMech/Scenarios/Dsr/DsrActions.cs	112	translate	P0	in a Geirskogul line; each is aimed at whoever is closest to its clone when it starts	Geirskogul=武神槍#Action:3555:0	站在武神槍的直線攻擊範圍內。每道武神槍都會瞄準開始時離施放它的分身最近的人	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 e474b5b7f9	AnoMech/Scenarios/Dsr/DsrActions.cs	121	translate	P0	in front of Nidhogg for Drachenlance	Drachenlance=騰龍槍#Action:6069:0;Nidhogg=尼德霍格#BNpcName:3458:0	騰龍槍時站在尼德霍格前方	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 82f5ec9d40	AnoMech/Scenarios/Dsr/DsrActions.cs	130	translate	P0	Soul Tether is a tank buster on whoever holds the tether; one tank can't take both	Soul Tether=追魂砲#Action:6067:0;tether=連線#bossmod-jargon	追魂砲是對持有連線者的死刑；一名坦克無法同時承受兩者	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 0dd849d31d	AnoMech/Scenarios/Dsr/DsrZone.cs	14	preserve	-	P3			
 bd0575ef8c	AnoMech/Scenarios/Dsr/DsrZone.cs	15	translate	P0	Went past the arena's edge.		越過了場地邊緣。	wrapped at use: Core/Map/SimArenaBoundary.cs:34
 1e361ec500	AnoMech/Scenarios/Dsr/DsrZone.cs	17	translate	P1	Dragonsong's Reprise	Dragonsong's Reprise=絕 龍詩戰爭#ContentFinderCondition:788:43	絕 龍詩戰爭	wrapped at use: AnoMech/Windows/MainWindow.cs (zone Name)
 a691649a03	AnoMech/Scenarios/Dsr/DsrZone.cs	22	preserve	-	NAUR			community strat name; waymark layout
-3a2dd8ff63	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggAi.cs	20	translate	P1	Westhogg (NAUR): stack N; circle S, up E, down W, face west; towers H1-M1 NW, MT-R1 NE, OT-R2 SW, H2-M2 SE	West=西#Addon:12296:0;stack=分攤#bossmod-jargon;tower=塔#bossmod-jargon	Westhogg (NAUR)：分攤 北；圈 南，上 東，下 西，面向西；塔 H1-M1 西北，MT-R1 東北，OT-R2 西南，H2-M2 東南	wrapped at use: strat Name, MainWindow.cs
-291073810c	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggAi.cs	21	translate	P1	Easthogg (LPDU): stack N; circle S, up W, down E, face east; towers H1-M1 NW, MT-R1 NE, OT-R2 SW, H2-M2 SE	East=東#Addon:12294:0;stack=分攤#bossmod-jargon;tower=塔#bossmod-jargon	Easthogg (LPDU)：分攤 北；圈 南，上 西，下 東，面向東；塔 H1-M1 西北，MT-R1 東北，OT-R2 西南，H2-M2 東南	wrapped at use: strat Name, MainWindow.cs
+3a2dd8ff63	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggAi.cs	20	translate	P1	Westhogg (NAUR): stack N; circle S, up E, down W, face west; towers H1-M1 NW, MT-R1 NE, OT-R2 SW, H2-M2 SE	West=西#Addon:12296:0;!stack=分攤#bossmod-jargon;tower=塔#bossmod-jargon	Westhogg (NAUR)：北側集合，圓圈去南、上箭頭去東、下箭頭去西，面向西。塔位為 H1-M1 西北、MT-R1 東北、OT-R2 西南、H2-M2 東南	wrapped at use: strat Name, MainWindow.cs
+291073810c	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggAi.cs	21	translate	P1	Easthogg (LPDU): stack N; circle S, up W, down E, face east; towers H1-M1 NW, MT-R1 NE, OT-R2 SW, H2-M2 SE	East=東#Addon:12294:0;!stack=分攤#bossmod-jargon;tower=塔#bossmod-jargon	Easthogg (LPDU)：北側集合，圓圈去南、上箭頭去西、下箭頭去東，面向東。塔位為 H1-M1 西北、MT-R1 東北、OT-R2 西南、H2-M2 東南	wrapped at use: strat Name, MainWindow.cs
 908ef0e0db	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggScenario.cs	22	translate	P1	Nidhogg	Nidhogg=尼德霍格#BNpcName:3458:0	尼德霍格	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
 d8ed27e80f	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	18	translate	P1	Auto		自動	
 dedf52a372	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	23	internal-id	-	##dsrp3nidhogg			
@@ -1486,7 +1486,7 @@ a6047d0a13	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	29	tran
 e8721fd9fc	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	30	internal-id	-	wheel2			DrawChoices id
 04ae07439c	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	30	translate	P1	Out first		先外	
 2cfffca040	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	30	translate	P1	In first		先內	
-17b401510b	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	31	translate	P1	Tower counts:	tower=塔#bossmod-jargon	塔人數：	
+17b401510b	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	31	translate	P1	Tower counts:	tower=塔#bossmod-jargon	各塔所需人數：	
 dcbc2b6018	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	32	internal-id	-	towers			DrawChoices id
 6305003fdc	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	32	preserve	-	2-2-2-2			
 9e775f9a3a	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	32	preserve	-	1-1-2-4			
@@ -1512,7 +1512,7 @@ bd4ece9d5c	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	60	pres
 e23c34eda7	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	60	preserve	-	3			
 ad8079c96e	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	61	translate	P1	jump:		跳躍：	
 e48c6122a2	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	62	internal-id	-	jump			DrawChoices id
-95c6c94f0c	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	62	translate	P1	High Jump	High Jump=高跳#Action:6062:0	高跳	
+95c6c94f0c	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	62	translate	P1	High Jump	High Jump=高跳#Action:6062:0	黑暗高跳	
 31011bfb6f	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	62	translate	P1	Up arrow		上箭頭	
 eee1d04d58	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	62	translate	P1	Down arrow		下箭頭	
 5c760b1dc6	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	91	translate	P1	Auto		自動	
@@ -1522,10 +1522,10 @@ eee1d04d58	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggSettingsWindow.cs	62	tran
 c1befb8abb	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggStateOverrides.cs	32	translate	P1	no Dive from Grace roll gives every pick its number and jump.	Dive from Grace=墮天龍炎衝#Action:26381:0	沒有任何墮天龍炎衝的結果能讓每個人都拿到指定的編號與跳躍。	
 b2eaf41c22	AnoMech/Scenarios/Dsr/P3Nidhogg/DsrP3NidhoggStateOverrides.cs	33	translate	P1	the forced arrows can't give every pick its number and jump.		指定的箭頭無法讓每個人都拿到指定的編號與跳躍。	
 46ad5e3502	AnoMech/Scenarios/Fru/FruActions.cs	22	translate	P0	a fifth Lightsteeped stack exploded	!stack=分攤#bossmod-jargon;Lightsteeped=過量光#Status:2257:0	第五層過量光爆炸了	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
-afcef795c8	AnoMech/Scenarios/Fru/FruActions.cs	179	translate	P0	an Everlasting Light chain broke	Everlasting Light=無盡光#Weather:118:1	無盡光的鎖鏈斷了	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
+afcef795c8	AnoMech/Scenarios/Fru/FruActions.cs	179	translate	P0	an Everlasting Light chain broke	Everlasting Light=無盡光#Weather:118:1	無盡光之鎖斷了	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 c6f6b30fb4	AnoMech/Scenarios/Fru/FruActions.cs	187	translate	P0	a tower went unsoaked	tower=塔#bossmod-jargon	有塔沒人踩	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 aeac685420	AnoMech/Scenarios/Fru/FruActions.cs	443	translate	P0	a dragon head kept a catch		有龍頭留著接到的東西	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
-eee7857398	AnoMech/Scenarios/Fru/FruActions.cs	593	translate	P0	tower soaked by fewer than two	tower=塔#bossmod-jargon	塔被少於兩人踩	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
+eee7857398	AnoMech/Scenarios/Fru/FruActions.cs	593	translate	P0	tower soaked by fewer than two	tower=塔#bossmod-jargon	踩塔的人數不足兩人	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 32e96715ea	AnoMech/Scenarios/Fru/FruJpWaymarks.cs	11	preserve	-	JP · Mana			community strat name
 261772205f	AnoMech/Scenarios/Fru/FruZone.cs	13	preserve	-	P2			
 57505941a5	AnoMech/Scenarios/Fru/FruZone.cs	15	preserve	-	P3			
@@ -1628,11 +1628,11 @@ bf051a0d10	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	6
 9da2e8deb3	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativityScenario.cs	18	translate	P1	Ultimate Relativity	Ultimate Relativity=時間壓縮・絕#Action:40266:0	時間壓縮・絕	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
 55fbf52a6b	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	11	translate	P1	Auto		自動	
 dfe4593481	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	12	internal-id	-	##frup3relativity			
-46ad557910	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	16	translate	P1	Dark Blizzard:	Dark Blizzard=暗暴雪#Action:4337:0	暗暴雪：	
+46ad557910	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	16	translate	P1	Dark Blizzard:	Dark Blizzard III=黑暗大暴雪#Action:40279:0	黑暗大暴雪：	
 1a90be42c6	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	17	translate	P1	Auto		自動	
 285c6104ed	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	19	translate	P1	Long DPS	!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	長 DPS	
 dcb84fbdf7	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	21	translate	P1	Short support		短坦補	
-f20441b63a	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeAi.cs	18	translate	P1	NA priority / 7-1 Akh Morn (MT solo)	Akh Morn=死亡輪迴#Action:3010:0	NA 優先 / 7-1 死亡輪迴（MT 單人）	wrapped at use: strat Name, MainWindow.cs
+f20441b63a	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeAi.cs	18	translate	P1	NA priority / 7-1 Akh Morn (MT solo)	Akh Morn=死亡輪迴#Action:3010:0	NA 優先 / 7-1 死亡輪迴（MT 單吃）	wrapped at use: strat Name, MainWindow.cs
 2ce81ea81c	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeAi.cs	19	preserve	-	NA			region tag
 e7e177c8db	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeJpAi.cs	16	preserve	-	JP · Mana			community strat name
 1d33010908	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeJpAi.cs	17	preserve	-	JP			region tag
@@ -1640,10 +1640,10 @@ d29f4aec9b	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeScenario.
 96efdbacbd	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeScenario.cs	305	translate	P0	{0} hit the Fragment of Fate	fragment of fate=未來的碎片#BNpcName:13559:0	{0}擊中了未來的碎片	
 b70fc4e683	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeScenario.cs	327	translate	P0	not cleansed		未被解除	
 aaf939cd1c	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	10	translate	P1	Random		隨機	
-b1cc48192e	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	11	translate	P1	Red + Ice	Ice=冰#Addon:248:0	紅 + 冰	
-7e1a0c20aa	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	12	translate	P1	Red + Aero		紅 + 勁風	
-f0d0304f37	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	13	translate	P1	Blue + Darkness		藍 + 黑暗	
-d62d9b4662	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	14	translate	P1	Blue + Ice / Water / Eruption	Ice=冰#Addon:248:0;Water=水#Addon:244:0;Water=環境#Addon:6798:0;Eruption=噴發#Action:455:0	藍 + 冰 / 水 / 噴發	
+b1cc48192e	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	11	translate	P1	Red + Ice	!Ice=冰#Addon:248:0;Dark Blizzard III=黑暗大暴雪#Action:40279:0	紅 + 黑暗大暴雪	
+7e1a0c20aa	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	12	translate	P1	Red + Aero	Dark Aero III=黑暗大勁風#Action:40280:0	紅 + 黑暗大勁風	
+f0d0304f37	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	13	translate	P1	Blue + Darkness	Unholy Darkness=黑暗神聖#Action:40277:0	藍 + 黑暗神聖	
+d62d9b4662	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	14	translate	P1	Blue + Ice / Water / Eruption	!Ice=冰#Addon:248:0;!Water=水#Addon:244:0;!Water=環境#Addon:6798:0;!Eruption=噴發#Action:455:0;Dark Blizzard III=黑暗大暴雪#Action:40279:0;Dark Water III=黑暗大水花#Action:40270:0;Dark Eruption=暗炎噴發#Action:40274:0	藍 + 黑暗大暴雪 / 黑暗大水花 / 暗炎噴發	
 ab95845f6f	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	23	translate	P1	Auto		自動	
 d3970a8258	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	24	internal-id	-	##frup4crystallize			
 c8fa43e5cb	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	27	translate	P1	Your debuffs:	debuff=減益#bossmod-jargon	你的減益：	
@@ -1683,7 +1683,7 @@ f3344f0371	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.
 561a10da53	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.cs	7	translate	P1	W		西	
 85238a6301	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.cs	13	translate	P1	Auto		自動	
 bac7992663	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.cs	14	internal-id	-	##frup5fulgentblade			
-c591e0a986	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.cs	32	translate	P1	Starting pocket:		起始位置：	
+c591e0a986	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.cs	32	translate	P1	Starting pocket:		起始安全區：	
 d20c3b9458	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.cs	33	translate	P1	Auto		自動	
 8fcc62192e	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.cs	37	preserve	-	{0}			
 d08e796d0a	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeSettingsWindow.cs	44	translate	P1	Mirrored:	Mirrored=反轉#Addon:15031:0	反轉：	
@@ -1720,7 +1720,7 @@ ad1ff6c28c	AnoMech/Scenarios/ScenarioSettingsSummary.cs	50	translate	P1	Yes		是
 d048ef66d7	AnoMech/Scenarios/ScenarioSettingsSummary.cs	54	preserve	-	0x{0:X}			
 0dde391e95	AnoMech/Scenarios/ScenarioSettingsSummary.cs	67	parser	-	JumpKind			
 86e8c8fd0f	AnoMech/Scenarios/ScenarioSettingsSummary.cs	67	parser	-	High			
-70e0a9e973	AnoMech/Scenarios/ScenarioSettingsSummary.cs	67	translate	P1	High Jump	High Jump=高跳#Action:6062:0	高跳	
+70e0a9e973	AnoMech/Scenarios/ScenarioSettingsSummary.cs	67	translate	P1	High Jump	High Jump=高跳#Action:6062:0	黑暗高跳	
 611a88197f	AnoMech/Scenarios/ScenarioSettingsSummary.cs	68	parser	-	JumpKind			
 a22d071613	AnoMech/Scenarios/ScenarioSettingsSummary.cs	68	parser	-	Forward			
 d4cb444f45	AnoMech/Scenarios/ScenarioSettingsSummary.cs	68	translate	P1	Up arrow		上箭頭	
@@ -1765,10 +1765,10 @@ a413c3370c	AnoMech/Scenarios/ScenarioSettingsSummary.cs	81	parser	-	PlayerTether
 23a5dd6116	AnoMech/Scenarios/ScenarioSettingsSummary.cs	81	translate	P1	Far outer		遠・外側	
 37599d66a6	AnoMech/Scenarios/ScenarioSettingsSummary.cs	82	parser	-	HelloWorldOption			
 c0b39616f1	AnoMech/Scenarios/ScenarioSettingsSummary.cs	82	parser	-	Near			
-f40918b22d	AnoMech/Scenarios/ScenarioSettingsSummary.cs	82	translate	P1	Near		近	
+f40918b22d	AnoMech/Scenarios/ScenarioSettingsSummary.cs	82	translate	P1	Near		近	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
 18a91b4318	AnoMech/Scenarios/ScenarioSettingsSummary.cs	83	parser	-	HelloWorldOption			
 d3cfc473d0	AnoMech/Scenarios/ScenarioSettingsSummary.cs	83	parser	-	Far			
-e3dec1d221	AnoMech/Scenarios/ScenarioSettingsSummary.cs	83	translate	P1	Far		遠	
+e3dec1d221	AnoMech/Scenarios/ScenarioSettingsSummary.cs	83	translate	P1	Far		遠	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
 b0133ecee6	AnoMech/Scenarios/ScenarioSettingsSummary.cs	84	parser	-	HelloWorldOption			
 784cb9a2d9	AnoMech/Scenarios/ScenarioSettingsSummary.cs	84	parser	-	No			
 90681ccad5	AnoMech/Scenarios/ScenarioSettingsSummary.cs	84	translate	P1	No		否	
@@ -1786,10 +1786,10 @@ bb1ab99f80	AnoMech/Scenarios/ScenarioSettingsSummary.cs	88	parser	-	HelloWorldOr
 ead17dc276	AnoMech/Scenarios/ScenarioSettingsSummary.cs	88	translate	P1	None		無	
 9b4743f0ec	AnoMech/Scenarios/ScenarioSettingsSummary.cs	89	parser	-	HelloWorldTypeOption			
 2e439f4f20	AnoMech/Scenarios/ScenarioSettingsSummary.cs	89	parser	-	Near			
-00f9461b8a	AnoMech/Scenarios/ScenarioSettingsSummary.cs	89	translate	P1	Near		近	
+00f9461b8a	AnoMech/Scenarios/ScenarioSettingsSummary.cs	89	translate	P1	Near		近	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
 f0aadbe040	AnoMech/Scenarios/ScenarioSettingsSummary.cs	90	parser	-	HelloWorldTypeOption			
 93c794e972	AnoMech/Scenarios/ScenarioSettingsSummary.cs	90	parser	-	Far			
-737053a79d	AnoMech/Scenarios/ScenarioSettingsSummary.cs	90	translate	P1	Far		遠	
+737053a79d	AnoMech/Scenarios/ScenarioSettingsSummary.cs	90	translate	P1	Far		遠	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
 b4fd6d39eb	AnoMech/Scenarios/ScenarioSettingsSync.cs	28	log	-	[ScenarioSettingsSync] Could not serialize {0}: {1}			
 a523c57152	AnoMech/Scenarios/ScenarioSettingsSync.cs	44	log	-	[ScenarioSettingsSync] Could not read {0} settings from the host: {1}			
 e6a1041ffb	AnoMech/Scenarios/ScenarioSettingsSync.cs	58	log	-	[ScenarioSettingsSync] {0}.{1} arrived as '{2}', which this build has no such value for -- keeping ours.			
@@ -1818,12 +1818,12 @@ dfb379563c	AnoMech/Scenarios/SettingsGrid.cs	22	preserve	-	H1
 5640bb0538	AnoMech/Scenarios/SettingsGrid.cs	22	preserve	-	R1			
 57b9faa17f	AnoMech/Scenarios/SettingsGrid.cs	22	preserve	-	R2			
 7cad2ff4a0	AnoMech/Scenarios/SettingsGrid.cs	44	translate	P1	Fight		戰鬥	
-1d9aa49f9a	AnoMech/Scenarios/SettingsGrid.cs	44	translate	P1	Every setting in this scenario is one roll the whole sim shares.		此情境的每項設定都是整個模擬共用的同一個隨機結果。	
+1d9aa49f9a	AnoMech/Scenarios/SettingsGrid.cs	44	translate	P1	Every setting in this scenario is one roll the whole sim shares.		此情境的每項設定都各自隨機決定一次，結果由整場模擬共用。	
 4d072a74e1	AnoMech/Scenarios/SettingsGrid.cs	55	translate	P1	Editing:		編輯中：	
 89cfb60860	AnoMech/Scenarios/SettingsGrid.cs	61	translate	P1	you		你	
 b01397c8f7	AnoMech/Scenarios/SettingsGrid.cs	62	translate	P1	bot		機器人	
 ca19350a1c	AnoMech/Scenarios/SettingsGrid.cs	63	preserve	-	{0} — {1}			
-12ca0fae52	AnoMech/Scenarios/SettingsGrid.cs	70	translate	P1	Which seat the rows below are for. Each seat keeps its own settings; everyone left on Random gets the fight's usual roll.		下方各列是針對哪個座位。每個座位各自保留設定；其餘維持隨機的人會得到戰鬥原本的隨機結果。	
+12ca0fae52	AnoMech/Scenarios/SettingsGrid.cs	70	translate	P1	Which seat the rows below are for. Each seat keeps its own settings; everyone left on Random gets the fight's usual roll.		選擇要編輯下方設定的座位。每個座位會保留各自的設定。維持隨機的玩家會依戰鬥的原有規則隨機分配。	
 b0989a4f42	AnoMech/Scenarios/SettingsGrid.cs	89	translate	P1	Can't happen: {0}		不可能發生：{0}	
 c155e48029	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCutAi.cs	13	preserve	-	1256			
 d76dcaf0fb	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCutScenario.cs	19	translate	P1	Limit Cut	Limit Cut=限制器減檔#Action:6784:0	限制器減檔	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
@@ -1896,7 +1896,7 @@ abf8af2650	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	16	tr
 c33179cbad	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	16	translate	P1	No		否	
 a0c4c6fe87	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	22	translate	P1	Auto		自動	
 3a58a190b2	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	33	internal-id	-	##teap3			
-59e44c1dc9	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	34	translate	P1	Wormhole Brute Justice:	Brute Justice=殘暴正義號#BNpcName:4708:0;Wormhole=蟲洞#Action:7322:0	蟲洞殘暴正義號：	
+59e44c1dc9	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	34	translate	P1	Wormhole Brute Justice:	Brute Justice=殘暴正義號#BNpcName:4708:0;Wormhole=蟲洞#Action:7322:0	蟲洞時的殘暴正義號位置：	
 b65e9a114a	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	37	internal-id	-				
 bc069d9584	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	40	translate	P1	Wormholes:		蟲洞：	
 9caa4b5c45	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	43	internal-id	-				
@@ -1918,7 +1918,7 @@ cb273dfc8a	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeStateOverrides.cs	28	tr
 99544bcff2	AnoMech/Scenarios/Tea/TeaZone.cs	14	preserve	-	I1			
 eec182d923	AnoMech/Scenarios/Tea/TeaZone.cs	17	preserve	-	P3			
 a3ba857be6	AnoMech/Scenarios/Tea/TeaZone.cs	23	translate	P1	The Epic of Alexander	The Epic of Alexander=絕 亞歷山大殲滅戰#ContentFinderCondition:694:43	絕 亞歷山大殲滅戰	wrapped at use: zone Name
-5a531aa202	AnoMech/Scenarios/Tea/TeaZone.cs	30	translate	P1	PF Trines		PF 三角	wrapped at use: waymark layout name, MainWindow.cs
+5a531aa202	AnoMech/Scenarios/Tea/TeaZone.cs	30	translate	P1	PF Trines		PF Trines	wrapped at use: waymark layout name, MainWindow.cs
 1dd497d613	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	10	preserve	-	NA pf			community strat name
 ca3182172d	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	150	log	-	Stack adjustments positions {0} {1}			
 214006db32	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	158	log	-	Stack adjustments partners {0} {1}			
@@ -1999,8 +1999,8 @@ e67daae1b1	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	147	transla
 d553dac4d3	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	160	translate	P1	No		否	
 8f9b080f59	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	166	translate	P1	Hello World:	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	Hello, World：	
 46c94fca95	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	167	translate	P1	Auto		自動	
-26c9eb1f94	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	169	translate	P1	Near		近	
-5ab419c1b4	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	171	translate	P1	Far		遠	
+26c9eb1f94	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	169	translate	P1	Near		近	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
+5ab419c1b4	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	171	translate	P1	Far		遠	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
 3b01c42de9	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	173	translate	P1	No		否	
 c82aea8f86	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	179	translate	P1	Beyond Defence:	Beyond Defence=盾連擊S#Action:31527:0	盾連擊S：	
 ba57f89bb9	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	180	translate	P1	Auto		自動	
@@ -2009,8 +2009,8 @@ ba57f89bb9	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaSettingsWindow.cs	180	transla
 ba3c6783e7	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaState.cs	155	log	-	[TopP5Delta] {0}'s tether band is already full; leaving them where the roll put them.			
 5790b9c2a5	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	57	translate	P1	the monitor	monitor=小電視#bossmod-jargon	小電視	
 ebb0caa1c8	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	58	translate	P1	the monitor	monitor=小電視#bossmod-jargon	小電視	
-28e0224121	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	59	translate	P1	the Near tether	tether=連線#bossmod-jargon	近連線	
-92dc673fc8	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	60	translate	P1	the Far tether	tether=連線#bossmod-jargon	遠連線	
+28e0224121	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	59	translate	P1	the Near tether	tether=連線#bossmod-jargon	Hello World：近端的連線	
+92dc673fc8	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	60	translate	P1	the Far tether	tether=連線#bossmod-jargon	Hello World：遠端的連線	
 ff68b0a1c1	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	61	translate	P1	Hello World	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	Hello, World	
 7cc8833cf2	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	62	translate	P1	Beyond Defence	Beyond Defence=盾連擊S#Action:31527:0	盾連擊S	
 2f7a7432f2	AnoMech/Scenarios/Top/P5Delta/TopP5DeltaStateOverrides.cs	71	translate	P1	{0} asked for a far tether and for a job only a close player can take.	tether=連線#bossmod-jargon	{0}要求遠連線，同時又要求只有近連線的玩家才能擔任的職務。	
@@ -2048,7 +2048,7 @@ b5ac2368e6	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	50	translat
 ac47f28534	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	51	internal-id	-	##p5omegaplayers			
 62ab7ab9f4	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	53	internal-id	-	##omegaseat			
 5684684fe5	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	57	translate	P1	Hello World set:	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	已指定 Hello, World：	
-fcf3fe3199	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	58	translate	P1	Extra dynamis set:		已指定額外潛能量：	
+fcf3fe3199	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	58	translate	P1	Extra dynamis set:		已指定額外的潛能量高漲層數：	
 17a46ab3c9	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	98	translate	P1	Auto		自動	
 b2bbcac316	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	100	preserve	-	{0}			
 109b80eaf5	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	102	preserve	-	{0}			
@@ -2063,7 +2063,7 @@ ce647ad98e	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	124	transla
 7e808bcd7d	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	129	translate	P1	Beetle spawn:		甲蟲出現位置：	
 d881600569	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	130	translate	P1	Auto		自動	
 b1e4a680a2	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	134	preserve	-	{0}			
-93c983fe38	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	141	translate	P1	extra dynamis stack:	!stack=分攤#bossmod-jargon	額外潛能量層數：	
+93c983fe38	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	141	translate	P1	extra dynamis stack:	!stack=分攤#bossmod-jargon	額外一層潛能量高漲：	
 f678c9c0a4	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	142	translate	P1	Auto		自動	
 33335930c8	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	144	translate	P1	No		否	
 24f618a86f	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	146	translate	P1	Yes		是	
@@ -2075,8 +2075,8 @@ cabaf140b3	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	157	transla
 dfc42e5945	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	161	translate	P1	None		無	
 8cf8c71ec9	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	167	translate	P1	Hello World type:	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	Hello, World 類型：	
 2eba004414	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	168	translate	P1	Auto		自動	
-afb58bbd4d	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	170	translate	P1	Near		近	
-2c99099337	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	172	translate	P1	Far		遠	
+afb58bbd4d	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	170	translate	P1	Near		近	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
+2c99099337	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	172	translate	P1	Far		遠	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
 75af910608	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	179	preserve	-	 ({0})			
 4e05468170	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	179	preserve	-				
 68928b5afa	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	180	translate	P1	Force take monitor{0}	monitor=小電視#bossmod-jargon	強制承擔小電視{0}	
@@ -2084,8 +2084,8 @@ afb58bbd4d	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaSettingsWindow.cs	170	transla
 4fb0b20526	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaStateOverrides.cs	84	translate	P1	a Hello World tether	!World=伺服器#glossary;tether=連線#bossmod-jargon;Hello World=Hello, World#Action:13166:0	Hello, World 連線	
 4bf19d4012	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaStateOverrides.cs	85	translate	P1	Hello World	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	Hello, World	
 8263d36902	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaStateOverrides.cs	87	translate	P1	{0} can't all get the Hello World order and type they asked for.	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	{0}無法全部取得所要求的 Hello, World 順序與類型。	
-337c8eeea6	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaStateOverrides.cs	89	translate	P1	an extra dynamis stack	!stack=分攤#bossmod-jargon	額外的潛能量層	
-6f7c63ec74	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaStateOverrides.cs	90	translate	P1	an extra dynamis stack	!stack=分攤#bossmod-jargon	額外的潛能量層	
+337c8eeea6	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaStateOverrides.cs	89	translate	P1	an extra dynamis stack	!stack=分攤#bossmod-jargon	額外一層潛能量高漲	
+6f7c63ec74	AnoMech/Scenarios/Top/P5Omega/TopP5OmegaStateOverrides.cs	90	translate	P1	an extra dynamis stack	!stack=分攤#bossmod-jargon	額外一層潛能量高漲	
 04b3ea8b36	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaAi.cs	18	translate	P1	Standard		標準	wrapped at use: strat Name, MainWindow.cs
 98a4a456c9	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaScenario.cs	18	translate	P1	Sigma	Sigma=西格瑪#Action:32788:0	西格瑪	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
 db69238643	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	18	translate	P1	Auto		自動	
@@ -2094,7 +2094,7 @@ e75aab9130	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	23	internal
 0feda226b4	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	47	internal-id	-	##p5sigmaplayers			
 9db72fea16	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	49	internal-id	-	##sigmaseat			
 04818d5a6d	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	52	translate	P1	Hello World set:	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	已指定 Hello, World：	
-7422df8e2f	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	53	translate	P1	Dynamis set:		已指定潛能量：	
+7422df8e2f	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	53	translate	P1	Dynamis set:		已指定潛能量高漲：	
 ff371469b4	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	87	preserve	-	New north (A — sigma resolve):			#if DEBUG
 a572d7c1b3	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	88	preserve	-	Auto			#if DEBUG
 7d8c8f4ed9	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	92	preserve	-	{0}			
@@ -2102,7 +2102,7 @@ a572d7c1b3	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	88	preserve
 be1aa6c082	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	101	translate	P1	Auto		自動	
 e367cffba0	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	103	translate	P1	Mid		中	
 00cfdc108b	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	105	translate	P1	Far		遠	
-f8c854b4b8	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	111	translate	P1	Tower-north flip:	North=北#Addon:12297:0;tower=塔#bossmod-jargon	塔北翻轉：	
+f8c854b4b8	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	111	translate	P1	Tower-north flip:	North=北#Addon:12297:0;tower=塔#bossmod-jargon	反轉塔位的基準北方：	
 1cc2b342bf	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	112	translate	P1	Auto		自動	
 d483342fcf	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	114	translate	P1	Yes		是	
 47acf77346	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	116	translate	P1	No		否	
@@ -2119,18 +2119,18 @@ cd9c0fdacd	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	138	transla
 a68a1dfe25	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	151	translate	P1	Staff		杖	
 47702b9db6	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	157	translate	P1	Hello World:	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	Hello, World：	
 d9a19a8c9b	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	158	translate	P1	Auto		自動	
-99305faae3	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	160	translate	P1	Near		近	
-049e4b41f4	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	162	translate	P1	Far		遠	
+99305faae3	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	160	translate	P1	Near		近	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
+049e4b41f4	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	162	translate	P1	Far		遠	shares the catalog key with the TOP P2 Near/Far option, so kept 近/遠
 308040ebb0	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	164	translate	P1	None		無	
-04c2cea22f	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	170	translate	P1	start with Dynamis:		以潛能量開始：	
+04c2cea22f	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	170	translate	P1	start with Dynamis:		開場獲得潛能量高漲：	
 661dbf7469	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	171	translate	P1	Auto		自動	
 9d59f48743	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	173	translate	P1	Yes		是	
 a68cd27d01	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaSettingsWindow.cs	175	translate	P1	No		否	
-4724556f13	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	57	translate	P1	the Near tether	tether=連線#bossmod-jargon	近連線	
-cceeaa3968	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	58	translate	P1	the Far tether	tether=連線#bossmod-jargon	遠連線	
+4724556f13	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	57	translate	P1	the Near tether	tether=連線#bossmod-jargon	Hello World：近端的連線	
+cceeaa3968	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	58	translate	P1	the Far tether	tether=連線#bossmod-jargon	Hello World：遠端的連線	
 75e011be91	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	59	translate	P1	Hello World	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	Hello, World	
-83cfd3c68b	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	60	translate	P1	to start with Dynamis		以潛能量開始	
-6caa58319d	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	61	translate	P1	Dynamis		潛能量	
+83cfd3c68b	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	60	translate	P1	to start with Dynamis		開場獲得潛能量高漲	
+6caa58319d	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaStateOverrides.cs	61	translate	P1	Dynamis		潛能量高漲	
 a0a81d8dbf	AnoMech/Scenarios/Top/P5Sigma/TopP5SigmaTuuflessAi.cs	22	preserve	-	Tuufless (Elemental)			community strat name
 6a4e45c223	AnoMech/Scenarios/Top/P6WaveCannon2/TopP6WaveCannon2Ai.cs	12	translate	P1	Standard		標準	wrapped at use: strat Name, MainWindow.cs
 0ac0af647c	AnoMech/Scenarios/Top/P6WaveCannon2/TopP6WaveCannon2Scenario.cs	18	translate	P1	Exasquares/WC2	exasquare=地火#bossmod-jargon	地火/波動砲 2	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
@@ -2140,7 +2140,7 @@ b4a6b15f0c	AnoMech/Scenarios/Top/P6WaveCannon2/TopP6WaveCannon2SettingsWindow.cs
 a66d6043cd	AnoMech/Scenarios/Top/P6WaveCannon2/TopP6WaveCannon2SettingsWindow.cs	32	translate	P1	Auto		自動	
 89a41f9dcd	AnoMech/Scenarios/Top/P6WaveCannon2/TopP6WaveCannon2SettingsWindow.cs	34	translate	P1	In		內	
 e1a5d96b4f	AnoMech/Scenarios/Top/P6WaveCannon2/TopP6WaveCannon2SettingsWindow.cs	36	translate	P1	Out		外	
-9924e46b30	AnoMech/Scenarios/Top/TopActions.cs	162	translate	P0	tower unfilled	tower=塔#bossmod-jargon	塔未填滿	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
+9924e46b30	AnoMech/Scenarios/Top/TopActions.cs	162	translate	P0	tower unfilled	tower=塔#bossmod-jargon	踩塔人數不足	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 55f3c78c5d	AnoMech/Scenarios/Top/TopActions.cs	259	translate	P0	Failed Hello World mechanic	!World=伺服器#glossary;Hello World=Hello, World#Action:13166:0	Hello, World 機制失敗	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 c9de3102d1	AnoMech/Scenarios/Top/TopConstants.cs	39	log	-	No EnemyAction for omega attack {0}			
 d5160624cb	AnoMech/Scenarios/Top/TopRealPackets.cs	11	preserve	-				
@@ -2187,7 +2187,7 @@ f6065383e0	AnoMech/Scenarios/Ucob/P5Exaflares/UcobP5ExaflaresSettingsWindow.cs	1
 a99a7e6874	AnoMech/Scenarios/Ucob/P5Exaflares/UcobP5ExaflaresSettingsWindow.cs	22	preserve	-	{0}			
 645019cbd9	AnoMech/Scenarios/Ucob/UcobZone.cs	12	preserve	-	P5			
 77533d1792	AnoMech/Scenarios/Ucob/UcobZone.cs	26	translate	P1	The Unending Coil of Bahamut	The Unending Coil of Bahamut=絕 巴哈姆特殲滅戰#ContentFinderCondition:280:43	絕 巴哈姆特殲滅戰	wrapped at use: zone Name
-847bdbe67c	AnoMech/Scenarios/Ucob/UcobZone.cs	31	translate	P1	Aether Markers		乙太標記	wrapped at use: waymark layout name, MainWindow.cs
+847bdbe67c	AnoMech/Scenarios/Ucob/UcobZone.cs	31	translate	P1	Aether Markers		Aether 場地標記	wrapped at use: waymark layout name, MainWindow.cs
 6eb8e265e8	AnoMech/Scenarios/Umad/P1TeleTrouncing/UmadP1TeleTrouncingAi.cs	18	preserve	-	Tele-trouncing			Umad scenarios are unlisted on the 7.3 client
 39d16dc213	AnoMech/Scenarios/Umad/P1TeleTrouncing/UmadP1TeleTrouncingScenario.cs	28	preserve	-	Tele-trouncing			Umad scenarios are unlisted on the 7.3 client
 ba2d96fcb7	AnoMech/Scenarios/Umad/P1TeleTrouncing/UmadP1TeleTrouncingScenario.cs	167	preserve	-	[UmadP1TeleTrouncing] Statue props: EventId=0x{0:X}.			Umad scenarios are unlisted on the 7.3 client
@@ -4422,8 +4422,8 @@ b266717b85	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsAi.cs	14	preserve	-
 5711282da3	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsScenario.cs	21	translate	P1	Titan Gaols	Titan=泰坦#BNpcName:1801:0	泰坦花崗岩牢獄	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
 20408a65fe	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsScenario.cs	44	translate	P0	Fell off the shrunken floor		從縮小的地板掉落	wrapped at use: Core/Map/SimArenaBoundary.cs:34
 68144a2c76	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsScenario.cs	178	translate	P0	Titan wasn't awakened	Titan=泰坦#BNpcName:1801:0	泰坦沒有覺醒	
-2a6de4af08	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsScenario.cs	321	translate	P0	Died to Sludge (stepped into a broken gaol's puddle)	puddle=圈#bossmod-jargon	死於污泥（踩到破碎牢獄的圈）	
-a41122fd94	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsSettingsWindow.cs	12	translate	P1	Always one of the three first gaols		固定是前三個牢獄之一	
+2a6de4af08	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsScenario.cs	321	translate	P0	Died to Sludge (stepped into a broken gaol's puddle)	puddle=圈#bossmod-jargon	死於污泥（踩到花崗石牢破裂後留下的圈）	
+a41122fd94	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsSettingsWindow.cs	12	translate	P1	Always one of the three first gaols		固定被關進第一批的三座花崗石牢之一	
 604f771369	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsSettingsWindow.cs	14	translate	P1	The main tank is never gaoled, so this does nothing when you play main tank.		主坦不會被關進牢獄，所以你擔任主坦時此設定沒有作用。	
 436e3b1962	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsSettingsWindow.cs	16	translate	P1	Titan jumps to:	Titan=泰坦#BNpcName:1801:0	泰坦跳向：	
 82a03d164f	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsSettingsWindow.cs	18	translate	P1	Auto		自動	
@@ -4431,14 +4431,14 @@ c87c4f4617	AnoMech/Scenarios/Uwu/P3TitanGaols/UwuP3TitanGaolsSettingsWindow.cs	2
 5611da173c	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationAi.cs	13	preserve	-	NAUR			community strat name
 599f4dd9cd	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationScenario.cs	17	translate	P1	Ultimate Annihilation	Ultimate Annihilation=爆擊之究極幻想#Action:11596:0	爆擊之究極幻想	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
 1ecf245f87	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationScenario.cs	152	translate	P0	Every Thermal Low was cleansed	Thermal Low=低氣壓#Status:379:0	所有低氣壓都被解除了	
-bb0563c469	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationScenario.cs	159	translate	P0	An orb went off with {0} in it; it needs {1}		有顆球在裡面有 {0} 人時爆開；它需要 {1} 人	
+bb0563c469	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationScenario.cs	159	translate	P0	An orb went off with {0} in it; it needs {1}		球爆開時範圍內有 {0} 人，實際需要 {1} 人。	
 ecdbcd6479	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	11	translate	P1	Auto		自動	
 28d616ce2a	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	16	internal-id	-	##ultimateannihilation			
 accc8b6c84	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	28	translate	P1	Ifrit:	Ifrit=伊弗利特#BNpcName:1185:0	伊弗利特：	
 9b71927b5e	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	29	translate	P1	Random		隨機	
 006117a2f7	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	31	translate	P1	South-east	South=南#Addon:12295:0;East=東#Addon:12294:0	東南	
 15f900a5da	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	33	translate	P1	South-west	South=南#Addon:12295:0;West=西#Addon:12296:0	西南	
-7bcf62b7f2	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	39	translate	P1	Searing Wind (Healer Only):	Searing Wind=熱風#Action:1530:0;Searing Wind=灼熱#Status:376:0;Healer=治療職業#Addon:1083:0;Healer=治療#Addon:4913:0	熱風（僅限治療）：	
+7bcf62b7f2	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	39	translate	P1	Searing Wind (Healer Only):	Searing Wind=熱風#Action:1530:0;Searing Wind=灼熱#Status:376:0;Healer=治療職業#Addon:1083:0;Healer=治療#Addon:4913:0	灼熱（僅限治療職業）：	
 f9f04c247a	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	40	translate	P1	Random		隨機	
 de51662bfa	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	42	translate	P1	Me		我	
 d09b9242f1	AnoMech/Scenarios/Uwu/UltimateAnnihilation/UltimateAnnihilationSettingsWindow.cs	48	translate	P1	Flaming Crush (DPS Only):	Flaming Crush=烈焰碎擊#Action:800:0;!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	烈焰碎擊（僅限 DPS）：	
@@ -4474,7 +4474,7 @@ c452fa2ef0	AnoMech/Scenarios/Uwu/UltimateSuppression/UltimateSuppressionSettings
 a1c5f08951	AnoMech/Scenarios/Uwu/UltimateSuppression/UltimateSuppressionSettingsWindow.cs	29	translate	P1	Light Pillar	Light Pillar=光柱#Action:4901:0;Light Pillar=光明柱#Action:16070:0	光柱	
 199bb8f5f8	AnoMech/Scenarios/Uwu/UltimateSuppression/UltimateSuppressionSettingsWindow.cs	31	translate	P1	Mistral Song	Mistral Song=寒風之歌#Action:660:0	寒風之歌	
 1e304bd209	AnoMech/Scenarios/Uwu/UltimateSuppression/UltimateSuppressionSettingsWindow.cs	33	translate	P1	Eruption	Eruption=噴發#Action:455:0	噴發	
-fa4b2b789e	AnoMech/Scenarios/Uwu/UltimateSuppression/UltimateSuppressionSettingsWindow.cs	35	translate	P1	Gaol		牢獄	
+fa4b2b789e	AnoMech/Scenarios/Uwu/UltimateSuppression/UltimateSuppressionSettingsWindow.cs	35	translate	P1	Gaol		花崗岩牢獄	
 bda63092c0	AnoMech/Scenarios/Uwu/UwuActions.cs	276	translate	P0	Awaken		覺醒	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 3d4c26a89e	AnoMech/Scenarios/Uwu/UwuZone.cs	15	preserve	-	P3			
 dc2de31a9c	AnoMech/Scenarios/Uwu/UwuZone.cs	16	preserve	-				
@@ -4658,8 +4658,8 @@ fe304546c1	AnoMech/Windows/ConfigWindow.cs	19	translate	P0	AnoMech Settings		Ano
 f06558a9d1	AnoMech/Windows/ConfigWindow.cs	39	translate	P1	Open Sim Menu when entering Inn	inn=旅店#PlaceName:1248:0	進入旅店時開啟模擬選單	
 fdfc423bb3	AnoMech/Windows/ConfigWindow.cs	46	translate	P1	Suppress scenario BGM	BGM=背景音樂#Addon:4048:0	關閉情境的背景音樂	
 c1168f28f6	AnoMech/Windows/ConfigWindow.cs	53	translate	P1	Show mechanic success/failure marks		顯示機制成功/失敗標記	
-8d99981516	AnoMech/Windows/ConfigWindow.cs	60	translate	P1	Resolve your own actions	resolve=結算#bossmod-jargon	結算你自己的動作	
-a964e74e39	AnoMech/Windows/ConfigWindow.cs	72	translate	P1	Slidecast window (s)		滑步詠唱時間窗（秒）	
+8d99981516	AnoMech/Windows/ConfigWindow.cs	60	translate	P1	Resolve your own actions	resolve=結算#bossmod-jargon	結算你使用的技能	
+a964e74e39	AnoMech/Windows/ConfigWindow.cs	72	translate	P1	Slidecast window (s)		可滑步詠唱的時間（秒）	
 3288bfbfad	AnoMech/Windows/ConfigWindow.cs	72	preserve	-	%.2f			
 88d8e67331	AnoMech/Windows/ConfigWindow.cs	79	translate	P1	Require tank mitigation		要求坦克減傷	
 02d4a4fa25	AnoMech/Windows/ConfigWindow.cs	85	translate	P1	Some tankbusters (depending on scenario support) will check your mitigation.	tankbuster=死刑#bossmod-jargon	部分死刑（依情境支援而定）會檢查你的減傷。	
@@ -4674,7 +4674,7 @@ eb14caf6b6	AnoMech/Windows/ConfigWindow.cs	121	preserve	-	Safe mode off — serv
 e7a709fcc2	AnoMech/Windows/ConfigWindow.cs	123	preserve	-	the sim zone this way. You still can't send anything to the server 			#if DEBUG
 7272f01017	AnoMech/Windows/ConfigWindow.cs	124	preserve	-	while in the instance.			#if DEBUG
 eb7d4beaf3	AnoMech/Windows/ConfigWindow.cs	130	translate	P1	Multiplayer server		多人伺服器	
-5b62fa9c6c	AnoMech/Windows/ConfigWindow.cs	132	translate	P1	Changes apply the next time you host or join.		變更會在下次主持或加入時生效。	
+5b62fa9c6c	AnoMech/Windows/ConfigWindow.cs	132	translate	P1	Changes apply the next time you host or join.		變更會在下次建立或加入房間時生效。	
 e25479def9	AnoMech/Windows/ConfigWindow.cs	144	translate	P1	Default server		預設伺服器	
 4a087062c3	AnoMech/Windows/ConfigWindow.cs	159	translate	P1	Custom server		自訂伺服器	
 3d28a5ef9c	AnoMech/Windows/ConfigWindow.cs	168	internal-id	-				
@@ -4687,11 +4687,11 @@ e25479def9	AnoMech/Windows/ConfigWindow.cs	144	translate	P1	Default server		預�
 0851c496cc	AnoMech/Windows/ConfigWindow.cs	202	translate	P1	Locations:		地點：	
 d4fb324556	AnoMech/Windows/ConfigWindow.cs	203	preserve	-	{0}{1}			
 dd1ba7e9c4	AnoMech/Windows/ConfigWindow.cs	209	translate	P1	Closest (automatic)		最近（自動）	
-05037817b1	AnoMech/Windows/ConfigWindow.cs	212	translate	P1	Host on		主持於	
+05037817b1	AnoMech/Windows/ConfigWindow.cs	212	translate	P1	Host on		開房位置	
 e9f00a0264	AnoMech/Windows/ConfigWindow.cs	215	internal-id	-				
 3fd51bd5b2	AnoMech/Windows/ConfigWindow.cs	217	preserve	-				
 fa01d7b5e6	AnoMech/Windows/ConfigWindow.cs	219	preserve	-	{0}{1}			
-3abba72473	AnoMech/Windows/ConfigWindow.cs	224	translate	P1	Where sessions you host run. Players who join are connected there automatically.		你所主持的房間執行的位置。加入的玩家會自動連線到該處。	
+3abba72473	AnoMech/Windows/ConfigWindow.cs	224	translate	P1	Where sessions you host run. Players who join are connected there automatically.		你建立的房間執行的位置。加入的玩家會自動連線到該處。	
 122425a37d	AnoMech/Windows/ConfigWindow.cs	243	internal-id	-				
 43bd517aeb	AnoMech/Windows/ConfigWindow.cs	243	translate	P1	Server password		伺服器密碼	
 1942bcb5fe	AnoMech/Windows/DamageDebugWindow.cs	69	preserve	-	Damage Debug			whole file is #if DEBUG, absent from the Release build
@@ -5039,7 +5039,7 @@ cfbfd7f7d6	AnoMech/Windows/MainWindow.cs	143	translate	P1	On		開
 26f31fd770	AnoMech/Windows/MainWindow.cs	154	translate	P1	Settings		設定	
 1e7439f92b	AnoMech/Windows/MainWindow.cs	337	translate	P1	Scenarios		情境	
 4c8d319026	AnoMech/Windows/MainWindow.cs	359	preserve	-	{0}			
-b26628e13f	AnoMech/Windows/MainWindow.cs	395	translate	P1	The host picks the scenario.		由主持人選擇情境。	
+b26628e13f	AnoMech/Windows/MainWindow.cs	395	translate	P1	The host picks the scenario.		由房主選擇情境。	
 f0b023723c	AnoMech/Windows/MainWindow.cs	395	translate	P1	This scenario doesn't support multiplayer.		此情境不支援多人。	
 ddd6a93e00	AnoMech/Windows/MainWindow.cs	450	translate	P1	Disabled in a multiplayer session.		多人房間中停用。	
 729ed56940	AnoMech/Windows/MainWindow.cs	468	translate	P1	Select a scenario		請選擇情境	
@@ -5093,7 +5093,7 @@ ffc48e1797	AnoMech/Windows/MainWindow.cs	929	internal-id	-
 428ff5b977	AnoMech/Windows/MainWindow.cs	942	internal-id	-				
 89219bd81a	AnoMech/Windows/MainWindow.cs	962	translate	P1	Strategy:		攻略：	
 3a1277fe22	AnoMech/Windows/MainWindow.cs	964	internal-id	-				
-ce194f9990	AnoMech/Windows/MainWindow.cs	968	translate	P1	Only the host's selection is used in multiplayer.		多人模式中只採用主持人的選擇。	
+ce194f9990	AnoMech/Windows/MainWindow.cs	968	translate	P1	Only the host's selection is used in multiplayer.		多人模式中只採用房主的選擇。	
 51aa225b7a	AnoMech/Windows/MainWindow.cs	974	translate	P1	Region:	Region=區域#Addon:870:0	區域：	
 784336fd9a	AnoMech/Windows/MainWindow.cs	981	internal-id	-	region{0}			
 4d30253312	AnoMech/Windows/MainWindow.cs	993	translate	P1	Strategy:		攻略：	
@@ -5106,8 +5106,8 @@ e576cddaa6	AnoMech/Windows/MainWindow.cs	1029	translate	P1	Scenarios only run in
 bd0254a8f3	AnoMech/Windows/MultiplayerUi.cs	53	translate	P1	‹ Back		‹ 返回	
 ea014c2bb1	AnoMech/Windows/MultiplayerUi.cs	55	translate	P1	Multiplayer		多人	
 53f5495c4f	AnoMech/Windows/MultiplayerUi.cs	60	translate	P1	Run embedded server		執行內嵌伺服器	
-c70a3b43dd	AnoMech/Windows/MultiplayerUi.cs	66	translate	P1	Run the server on this PC and host a session on it.	!PC=其他玩家#Addon:13145:0	在這台電腦上執行伺服器，並在其上主持房間。	
-ec69599df2	AnoMech/Windows/MultiplayerUi.cs	78	translate	P1	Host		主持	
+c70a3b43dd	AnoMech/Windows/MultiplayerUi.cs	66	translate	P1	Run the server on this PC and host a session on it.	!PC=其他玩家#Addon:13145:0	在這台電腦上執行伺服器，並在其上建立房間。	
+ec69599df2	AnoMech/Windows/MultiplayerUi.cs	78	translate	P1	Host		建立房間	
 9b3a64fa63	AnoMech/Windows/MultiplayerUi.cs	79	translate	P1	Join		加入	
 d6e4e89143	AnoMech/Windows/MultiplayerUi.cs	96	translate	P1	Type the session code first.		請先輸入房間代碼。	
 3919587383	AnoMech/Windows/MultiplayerUi.cs	98	translate	P1	A session code is {0} characters.		房間代碼為 {0} 個字元。	
@@ -5128,7 +5128,7 @@ f4580fc994	AnoMech/Windows/MultiplayerUi.cs	168	translate	P1	No address set		未
 61487c0e28	AnoMech/Windows/MultiplayerUi.cs	188	translate	P1	{0}{1} (picked in Settings)		{0}{1}（於設定中選擇）	
 574d86ffc2	AnoMech/Windows/MultiplayerUi.cs	189	translate	P1	Closest: {0}{1}		最近：{0}{1}	
 66db38858d	AnoMech/Windows/MultiplayerUi.cs	190	translate	P1	Finding the closest server...		正在尋找最近的伺服器...	
-1840ef0696	AnoMech/Windows/MultiplayerUi.cs	193	translate	P1	Sessions you host run on this server. Players who join are connected to it automatically.\n		你所主持的房間會在此伺服器上執行。加入的玩家會自動連線到它。\n	
+1840ef0696	AnoMech/Windows/MultiplayerUi.cs	193	translate	P1	Sessions you host run on this server. Players who join are connected to it automatically.\n		你建立的房間會在此伺服器上執行。加入的玩家會自動連線到它。\n	
 8d15bb180e	AnoMech/Windows/MultiplayerUi.cs	194	translate	P1	Pick a different server in Settings.		請在設定中選擇其他伺服器。	
 1fd9008799	AnoMech/Windows/MultiplayerUi.cs	197	preserve	-	 · {0:F0} ms			ping format
 18f44af6ea	AnoMech/Windows/MultiplayerUi.cs	197	preserve	-				
@@ -5145,11 +5145,11 @@ c8adbab35c	AnoMech/Windows/MultiplayerUi.cs	224	parser	-	ws
 38f944f780	AnoMech/Windows/MultiplayerUi.cs	239	translate	P1	Starting session...		正在建立房間...	
 68f6f1dfbe	AnoMech/Windows/MultiplayerUi.cs	239	translate	P1	Joining {0}: {1}		正在加入 {0}：{1}	
 e3b78b6f49	AnoMech/Windows/MultiplayerUi.cs	241	translate	P1	Cancel		取消	
-6d740c9055	AnoMech/Windows/MultiplayerUi.cs	247	translate	P1	Hosting		主持中	
+6d740c9055	AnoMech/Windows/MultiplayerUi.cs	247	translate	P1	Hosting		開房中	
 199379558f	AnoMech/Windows/MultiplayerUi.cs	251	translate	P1	Copy		複製	
 e3a3335031	AnoMech/Windows/MultiplayerUi.cs	254	translate	P1	Copy the session code. Others join with it and your server's address.	Others=NPC#Addon:2945:0;Others=其他#Addon:3146:0;Others=他人#Addon:7691:0;Others=其他玩家#Addon:12369:0	複製房間代碼。其他人可用它與你的伺服器位址加入。	
 a3af6ec29a	AnoMech/Windows/MultiplayerUi.cs	255	translate	P1	Copy the session code. Anyone on the default server can join with it.		複製房間代碼。預設伺服器上的任何人都可用它加入。	
-2a692015cb	AnoMech/Windows/MultiplayerUi.cs	259	translate	P1	Joined {0} · host {1}	Joined=加入#Addon:2573:0	已加入 {0} · 主持人 {1}	
+2a692015cb	AnoMech/Windows/MultiplayerUi.cs	259	translate	P1	Joined {0} · host {1}	Joined=加入#Addon:2573:0	已加入 {0} · 房主 {1}	
 b5eb890464	AnoMech/Windows/MultiplayerUi.cs	263	translate	P1	Party {0}/8	Party=組隊#Addon:176:0;Party=小隊#Addon:310:0	小隊 {0}/8	
 c114946cf3	AnoMech/Windows/MultiplayerUi.cs	268	translate	P1	Server :{0}		伺服器 :{0}	
 af30aec881	AnoMech/Windows/MultiplayerUi.cs	270	translate	P1	Running the server on this PC (port {0}). It stops when you leave.	!PC=其他玩家#Addon:13145:0	正在這台電腦上執行伺服器（連接埠 {0}）。離開時會停止。	
@@ -5157,7 +5157,7 @@ af30aec881	AnoMech/Windows/MultiplayerUi.cs	270	translate	P1	Running the server 
 208d79c03a	AnoMech/Windows/MultiplayerUi.cs	279	translate	P1	End the session for everyone and go back to solo play.		為所有人結束此房間，並回到單人模式。	
 de744b96e9	AnoMech/Windows/MultiplayerUi.cs	280	translate	P1	Leave the session and go back to solo play. Mid-fight this ends the run for everyone.		離開房間並回到單人模式。戰鬥中這會為所有人結束本輪。	
 b6be1f2cfa	AnoMech/Windows/MultiplayerUi.cs	286	translate	P1	can't reach the server, retrying		無法連上伺服器，正在重試	
-8895f9f57d	AnoMech/Windows/MultiplayerUi.cs	287	translate	P1	waiting for the host to answer		等待主持人回應	
+8895f9f57d	AnoMech/Windows/MultiplayerUi.cs	287	translate	P1	waiting for the host to answer		等待房主回應	
 8be685d74a	AnoMech/Windows/MultiplayerUi.cs	288	translate	P1	connecting to the server		正在連上伺服器	
 bcf0c9a828	AnoMech/Windows/MultiplayerUi.cs	289	preserve	-	{0}... ({1:F0}/{2:F0}s)			
 edb86ce7ea	AnoMech/Windows/MultiplayerUi.cs	303	translate	P1	Connected to the server in {0}		已連上位於 {0} 的伺服器	
@@ -5171,7 +5171,7 @@ d4c63be060	AnoMech/Windows/MultiplayerUi.cs	307	translate	P1	\nThis server doesn
 6c9c8bfeec	AnoMech/Windows/MultiplayerUi.cs	322	translate	P1	Not connected to the server.		未連上伺服器。	
 4475ebbc37	AnoMech/Windows/MultiplayerUi.cs	324	translate	P1	\nLast error: {0}		\n上次錯誤：{0}	
 a7e999da03	AnoMech/Windows/MultiplayerUi.cs	326	preserve	-	●			
-ccc230ab07	AnoMech/Windows/MultiplayerUi.cs	344	translate	P1	Waiting for host		等待主持人	
+ccc230ab07	AnoMech/Windows/MultiplayerUi.cs	344	translate	P1	Waiting for host		等待房主	
 985fdb9d47	AnoMech/Windows/MultiplayerUi.cs	352	preserve	-	{0}			
 6dc2ad1088	AnoMech/Windows/MultiplayerUi.cs	352	translate	P1	Waiting to start...		等待開始...	
 e1ef9c0a1a	AnoMech/Windows/MultiplayerUi.cs	352	translate	P1	Start		開始	
@@ -5179,8 +5179,8 @@ e1ef9c0a1a	AnoMech/Windows/MultiplayerUi.cs	352	translate	P1	Start		開始
 cb613f48d2	AnoMech/Windows/MultiplayerUi.cs	373	translate	P1	⚠ Reconnecting to the server... (attempt {0})		⚠ 正在重新連上伺服器...（第 {0} 次嘗試）	
 6c0b3fb5ea	AnoMech/Windows/MultiplayerUi.cs	374	translate	P1	⚠ Not connected to the server.		⚠ 未連上伺服器。	
 7d2f671dc5	AnoMech/Windows/MultiplayerUi.cs	375	translate	P1	Last error: {0}		上次錯誤：{0}	
-7dd360a155	AnoMech/Windows/MultiplayerUi.cs	382	translate	P1	⚠ Different AnoMech build than the host -- update before taking a seat.		⚠ AnoMech 版本與主持人不同——請先更新再入座。	
-de44d9610b	AnoMech/Windows/MultiplayerUi.cs	384	translate	P1	Yours: {0} ({1})\nHost: {2} ({3})		你的：{0}（{1}）\n主持人：{2}（{3}）	
+7dd360a155	AnoMech/Windows/MultiplayerUi.cs	382	translate	P1	⚠ Different AnoMech build than the host -- update before taking a seat.		⚠ AnoMech 版本與房主不同——請先更新再入座。	
+de44d9610b	AnoMech/Windows/MultiplayerUi.cs	384	translate	P1	Yours: {0} ({1})\nHost: {2} ({3})		你的：{0}（{1}）\n房主：{2}（{3}）	
 1119a68123	AnoMech/Windows/MultiplayerUi.cs	384	preserve	-	?			
 f0430e1060	AnoMech/Windows/MultiplayerUi.cs	384	preserve	-	?			
 6c516fd534	AnoMech/Windows/MultiplayerUi.cs	390	translate	P1	Checking everyone's ready...		正在確認所有人是否準備好...	
@@ -5192,13 +5192,13 @@ db53201bf7	AnoMech/Windows/MultiplayerUi.cs	415	translate	P1	⚠ You can't start
 77e863fc67	AnoMech/Windows/MultiplayerUi.cs	420	translate	P1	Not connected to the server.		未連上伺服器。	
 0decf0a3af	AnoMech/Windows/MultiplayerUi.cs	422	translate	P1	Select a multiplayer-supported scenario.		請選擇支援多人的情境。	
 a59be19ff8	AnoMech/Windows/MultiplayerUi.cs	423	translate	P1	No strat available for the selected scenario/region.		所選的情境/區域沒有可用的攻略。	
-e43b3807c6	AnoMech/Windows/MultiplayerUi.cs	426	translate	P1	The fight can't produce these settings together:\n{0}		戰鬥無法同時產生這些設定：\n{0}	
+e43b3807c6	AnoMech/Windows/MultiplayerUi.cs	426	translate	P1	The fight can't produce these settings together:\n{0}		戰鬥中不可能同時出現這些條件：\n{0}	
 b1152c856b	AnoMech/Windows/MultiplayerUi.cs	426	preserve	-	\n			
 5930ec3de3	AnoMech/Windows/MultiplayerUi.cs	428	translate	P1	A player is on a different plugin build -- everyone needs to match.	plugin=插件#glossary	有玩家的插件版本不同——所有人必須一致。	
 b12dfd735d	AnoMech/Windows/MultiplayerUi.cs	429	translate	P1	Take a seat in the Party panel first.	Party=組隊#Addon:176:0;Party=小隊#Addon:310:0	請先在小隊面板中入座。	
 b286771787	AnoMech/Windows/MultiplayerUi.cs	433	translate	P1	{0} hasn't taken a seat.		{0}尚未入座。	
-ad73246ffc	AnoMech/Windows/MultiplayerUi.cs	446	translate	P1	Set by the host -- everything random.		由主持人設定——全部隨機。	
-6986ffac18	AnoMech/Windows/MultiplayerUi.cs	446	translate	P1	Set by the host:		由主持人設定：	
+ad73246ffc	AnoMech/Windows/MultiplayerUi.cs	446	translate	P1	Set by the host -- everything random.		由房主設定——全部隨機。	
+6986ffac18	AnoMech/Windows/MultiplayerUi.cs	446	translate	P1	Set by the host:		由房主設定：	
 72d50746e3	AnoMech/Windows/MultiplayerUi.cs	452	translate	P1	This scenario doesn't support multiplayer.		此情境不支援多人。	
 1ead268713	AnoMech/Windows/MultiplayerUi.cs	466	translate	P1	Mechanics		機制	
 b2b8d3aaa9	AnoMech/Windows/MultiplayerUi.cs	474	translate	P1	Assign specific mechanics to players		指定機制給玩家	
@@ -5245,7 +5245,7 @@ aeaebf2082	AnoMech/Windows/PartyPanelWindow.cs	18	internal-id	-	##mpconfirm
 4b1ae8ba68	AnoMech/Windows/PartyPanelWindow.cs	29	internal-id	-				
 f541218def	AnoMech/Windows/PartyPanelWindow.cs	75	translate	P1	Party	Party=組隊#Addon:176:0;Party=小隊#Addon:310:0	小隊	
 cff352c28e	AnoMech/Windows/PartyPanelWindow.cs	85	translate	P1	Debug AI bot		除錯 AI 機器人	
-adf267711e	AnoMech/Windows/PartyPanelWindow.cs	89	translate	P1	Testing aid -- your seat is driven locally by the same AI a bot in that seat would use. Entirely client-side. Locked once the fight starts.		測試輔助——你的座位會由本機以該座位機器人會使用的同一套 AI 操作。完全在本機端執行。戰鬥開始後即鎖定。	
+adf267711e	AnoMech/Windows/PartyPanelWindow.cs	89	translate	P1	Testing aid -- your seat is driven locally by the same AI a bot in that seat would use. Entirely client-side. Locked once the fight starts.		測試輔助。你所選座位的角色由本機操控，使用該座位的機器人 AI。完全在本機端執行，戰鬥開始後即鎖定。	
 577072a93d	AnoMech/Windows/PartyPanelWindow.cs	99	internal-id	-				
 c951f5df76	AnoMech/Windows/PartyPanelWindow.cs	100	preserve	-	role			column id; no header row is drawn
 d32c4675b7	AnoMech/Windows/PartyPanelWindow.cs	101	preserve	-	name			column id; no header row is drawn
@@ -5254,10 +5254,10 @@ b947a1279f	AnoMech/Windows/PartyPanelWindow.cs	114	translate	P1	bot		機器人
 6a5bc7c1b3	AnoMech/Windows/PartyPanelWindow.cs	115	translate	P1	{0} (you)		{0}（你）	
 5fc1c458f9	AnoMech/Windows/PartyPanelWindow.cs	122	translate	P1	Release		離座	
 17984e1b5d	AnoMech/Windows/PartyPanelWindow.cs	128	translate	P1	Take		入座	
-5d728e9f69	AnoMech/Windows/PartyPanelWindow.cs	148	translate	P1	No seat yet		尚無座位	
-d166641fd7	AnoMech/Windows/PartyPanelWindow.cs	169	translate	P1	Banned ({0})		已封鎖（{0}）	
-501adae1ad	AnoMech/Windows/PartyPanelWindow.cs	177	translate	P1	Unban		解除封鎖	
-c898753dfb	AnoMech/Windows/PartyPanelWindow.cs	192	translate	P1	 (host)		 (主持人)	
+5d728e9f69	AnoMech/Windows/PartyPanelWindow.cs	148	translate	P1	No seat yet		尚未入座	
+d166641fd7	AnoMech/Windows/PartyPanelWindow.cs	169	translate	P1	Banned ({0})		已禁止加入（{0}）	
+501adae1ad	AnoMech/Windows/PartyPanelWindow.cs	177	translate	P1	Unban		解除禁止	
+c898753dfb	AnoMech/Windows/PartyPanelWindow.cs	192	translate	P1	 (host)		 (房主)	
 3fa0cb0b7b	AnoMech/Windows/PartyPanelWindow.cs	192	preserve	-				
 3ee98078a4	AnoMech/Windows/PartyPanelWindow.cs	193	preserve	-	{0} ⚠			
 a9887ea62e	AnoMech/Windows/PartyPanelWindow.cs	199	translate	P1	Different plugin build than yours -- everyone needs to match before starting.\nYours: {0} ({1})\nTheirs: {2} ({3})	plugin=插件#glossary	插件版本與你的不同——開始前所有人必須一致。\n你的：{0}（{1}）\n對方的：{2}（{3}）	
@@ -5273,17 +5273,17 @@ db2ebe21ba	AnoMech/Windows/PartyPanelWindow.cs	225	preserve	-	 ({0})
 e7adcf56c4	AnoMech/Windows/PartyPanelWindow.cs	226	preserve	-				
 b5499ccc0e	AnoMech/Windows/PartyPanelWindow.cs	230	translate	P1	Unseat		移出座位	
 85c5a4c42c	AnoMech/Windows/PartyPanelWindow.cs	233	translate	P1	Kick...		踢出...	
-7a84f93130	AnoMech/Windows/PartyPanelWindow.cs	234	translate	P1	Ban...		封鎖...	
-2a8378ca07	AnoMech/Windows/PartyPanelWindow.cs	259	translate	P1	Ban {0}?		封鎖{0}？	
+7a84f93130	AnoMech/Windows/PartyPanelWindow.cs	234	translate	P1	Ban...		禁止加入...	
+2a8378ca07	AnoMech/Windows/PartyPanelWindow.cs	259	translate	P1	Ban {0}?		禁止{0}加入？	
 517c6b8cbe	AnoMech/Windows/PartyPanelWindow.cs	259	translate	P1	Kick {0}?		踢出{0}？	
-5ea4868401	AnoMech/Windows/PartyPanelWindow.cs	261	translate	P1	They stay out of this session until you unban them.		在你解除封鎖之前，對方無法進入此房間。	
+5ea4868401	AnoMech/Windows/PartyPanelWindow.cs	261	translate	P1	They stay out of this session until you unban them.		在你解除禁止之前，對方無法進入此房間。	
 d93ec466c7	AnoMech/Windows/PartyPanelWindow.cs	262	translate	P1	They can come back with the session code. Mid-fight it ends the run.		對方可以憑房間代碼回來。戰鬥中這會結束本輪。	
-d1ad5b50ff	AnoMech/Windows/PartyPanelWindow.cs	264	translate	P1	Ban them		封鎖對方	
+d1ad5b50ff	AnoMech/Windows/PartyPanelWindow.cs	264	translate	P1	Ban them		禁止加入	
 6041b67d32	AnoMech/Windows/PartyPanelWindow.cs	264	translate	P1	Kick them		踢出對方	
 141a971054	AnoMech/Windows/PartyPanelWindow.cs	273	translate	P1	Cancel		取消	
 fa1b67513c	AnoMech/Windows/PartyPanelWindow.cs	284	preserve	-	●			
-a8dd4b4ecd	AnoMech/Windows/PartyPanelWindow.cs	287	translate	P1	No message from the host in {0:F0}s -- likely disconnected.		已有 {0:F0} 秒沒收到主持人的訊息——可能已中斷連線。	
-32eee25759	AnoMech/Windows/PartyPanelWindow.cs	288	translate	P1	Host -- last message {0:F0}s ago.		主持人——上次訊息在 {0:F0} 秒前。	
+a8dd4b4ecd	AnoMech/Windows/PartyPanelWindow.cs	287	translate	P1	No message from the host in {0:F0}s -- likely disconnected.		已有 {0:F0} 秒沒收到房主的訊息——可能已中斷連線。	
+32eee25759	AnoMech/Windows/PartyPanelWindow.cs	288	translate	P1	Host -- last message {0:F0}s ago.		房主——上次訊息在 {0:F0} 秒前。	
 5cf99a9736	AnoMech/Windows/PartyPanelWindow.cs	299	translate	P1	No message received in a while -- likely disconnected.		已有一段時間沒收到訊息——可能已中斷連線。	
 994191ee04	AnoMech/Windows/PartyPanelWindow.cs	304	translate	P1	Connected -- waiting for a status update...		已連線——等待狀態更新...	
 4e870fabd3	AnoMech/Windows/PartyPanelWindow.cs	309	translate	P1	Connected -- measuring ping...	ping=Ping#glossary	已連線——正在測量 Ping...	

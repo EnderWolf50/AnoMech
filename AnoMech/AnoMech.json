@@ -2,7 +2,7 @@
     "Author": "Anomek",
     "Name": "AnoMech",
     "Punchline": "另一個 FFXIV 機制模擬器。前往旅店並開始練習。",
-    "Description": "在本機端生成假的小隊隊員與頭目，讓你不需完整小隊也能練習大型任務的機制。",
+    "Description": "在本機端生成模擬的小隊隊員與頭目，讓你不用湊齊小隊也能練習大型任務的機制。",
     "RepoUrl": "https://github.com/anomek/AnoMech",
     "IconUrl": "https://raw.githubusercontent.com/anomek/AnoMech/master/images/icon.png",
     "Tags": [
