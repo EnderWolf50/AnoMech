@@ -167,7 +167,7 @@ internal sealed unsafe class ActorControlDebug
         }
 
         var entityId = actor->EntityId;
-        var label = $"AC 0x{category:X}({string.Join(", ", args.Reverse().SkipWhile(v => v == 0).Reverse().Select(v => $"0x{v:X}"))}) on {Name(actor)} 0x{entityId:X}";
+        var label = $"AC 0x{category:X}({string.Join(", ", Enumerable.Reverse(args).SkipWhile(v => v == 0).Reverse().Select(v => $"0x{v:X}"))}) on {Name(actor)} 0x{entityId:X}";
         var before = Snapshot(entityId)!;
         try
         {
