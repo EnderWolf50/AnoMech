@@ -90,8 +90,8 @@ public sealed class Game : IDisposable
     public void PrepareRun(RunScenarioParams p, Action<string?>? resolved = null)
         => Deferred(() =>
         {
-            if (instance is null || instance.Zone != p.Scenario.Phase.Zone) return $"not in {p.Scenario.Phase.Zone.Name}";
-            if (zoneLoad is not null) return $"{p.Scenario.Phase.Zone.Name} is still loading";
+            if (instance is null || instance.Zone != p.Scenario.Phase.Zone) return Loc.F("not in {0}", Loc.T(p.Scenario.Phase.Zone.Name));
+            if (zoneLoad is not null) return Loc.F("{0} is still loading", Loc.T(p.Scenario.Phase.Zone.Name));
             PrepareRunNow(p);
             return null;
         }, resolved);
@@ -132,7 +132,7 @@ public sealed class Game : IDisposable
         if (instance is not null)
         {
             Plugin.Log.Warning($"Game: refusing to enter {zone.Name} -- already in {instance.Zone.Name}.");
-            return $"already in {instance.Zone.Name}";
+            return Loc.F("already in {0}", Loc.T(instance.Zone.Name));
         }
         instance = InstanceSession.Enter(World, zone, mode, out var refusal);
         if (refusal is not null) Plugin.Log.Warning($"InstanceSession: not entering {zone.Name} -- {refusal}.");
@@ -145,9 +145,9 @@ public sealed class Game : IDisposable
         if (instance is null)
         {
             Plugin.Log.Warning($"Game: refusing to start {p.Scenario.Name} -- not in a zone.");
-            return "not in a zone";
+            return Loc.T("not in a zone");
         }
-        if (zoneLoad is not null) return $"{instance.Zone.Name} is still loading";
+        if (zoneLoad is not null) return Loc.F("{0} is still loading", Loc.T(instance.Zone.Name));
         if (ScenarioSession.Create(World, instance, p, out var refusal) is not { } next) return refusal;
 
         EndRun();
@@ -180,7 +180,7 @@ public sealed class Game : IDisposable
         if (zoneLoad is { } load)
         {
             zoneLoad = null;
-            load.Resolved?.Invoke("left the zone before it finished loading");
+            load.Resolved?.Invoke(Loc.T("left the zone before it finished loading"));
         }
     }
 
@@ -202,7 +202,7 @@ public sealed class Game : IDisposable
         zoneLoad = null;
         Plugin.Log.Warning($"Game: {instance.Zone.Name} didn't finish loading within {ZoneLoadTimeoutSeconds:F0}s; leaving.");
         LeaveNow();
-        load.Resolved?.Invoke("the zone didn't finish loading");
+        load.Resolved?.Invoke(Loc.T("the zone didn't finish loading"));
     }
     
     public void Tick(float deltaSeconds)
@@ -217,7 +217,7 @@ public sealed class Game : IDisposable
         instance?.Tick(deltaSeconds);
         TickZoneLoad(deltaSeconds);
         if (instance?.CatchFall() == true && run is not null)
-            World.Party.Player?.Die(SimCharacterDeathExtensions.Environment, "Fell off the arena");
+            World.Party.Player?.Die(SimCharacterDeathExtensions.Environment, Loc.T("Fell off the arena"));
         if (Paused) return;
         Events.Tick(deltaSeconds * EventTimeScale);
         World.Tick(deltaSeconds * EventTimeScale);
@@ -234,7 +234,7 @@ public sealed class Game : IDisposable
 
         DiagnosticLog.Warn(
             $"[Game] Kill: {target.Role} died at ({(target as IPositioned)?.Position.X:F1},{(target as IPositioned)?.Position.Z:F1}) -- {cause}");
-        Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = $"[AnoMech] {DescribeName(target)} died: {cause}" });
+        Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = Loc.F("[AnoMech] {0} died: {1}", DescribeName(target), cause) });
         run?.OnDeathReported(DescribeName(target), cause);
 
         if (GodMode)
@@ -266,10 +266,10 @@ public sealed class Game : IDisposable
 
     private static string DescribeName(ISimPartyMember target) => target switch
     {
-        SimPlayer => "You",
+        SimPlayer => Loc.T("You"),
         SimPartyNpc pm => pm.DisplayName,
         SimNetworkPuppet pm => pm.DisplayName,
-        _ => "Character",
+        _ => Loc.T("Character"),
     };
     
     // `resolved` runs in the same deferred callback, with why it was refused, or null once done;
@@ -285,7 +285,7 @@ public sealed class Game : IDisposable
             }
             catch (Exception e)
             {
-                resolved?.Invoke($"the scenario threw {e.GetType().Name} while loading");
+                resolved?.Invoke(Loc.F("the scenario threw {0} while loading", e.GetType().Name));
                 throw;
             }
             resolved?.Invoke(refusal);

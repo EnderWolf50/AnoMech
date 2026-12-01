@@ -149,14 +149,14 @@ public sealed class UltimateAnnihilationScenario : IScenario
         if (lost is not { StatusId: StatusId.ThermalLow, Reason: StatusLossReason.Removed }) return;
         lost.Holder.AddStatus(StatusId.ThermalHigh, ThermalHighSeconds, sourceObject: garuda?.GameObjectId ?? default);
         if (!party.ActiveMembers().Any(m => m != lost.Holder && m.IsAlive() && m.FindStatus(StatusId.ThermalLow) != null))
-            world.Fail("Every Thermal Low was cleansed");
+            world.Fail(Loc.T("Every Thermal Low was cleansed"));
     }
 
     public void OnActionResolved(ActionResolved resolved)
     {
         if (resolved.Action != Actions.Aetheroplasm) return;
         if (resolved.Caster is SimEnemy orb && orbSoakersNeeded.Remove(orb, out var needed) && resolved.Hits.Count < needed)
-            world.Fail($"An orb went off with {resolved.Hits.Count} in it; it needs {needed}");
+            world.Fail(Loc.F("An orb went off with {0} in it; it needs {1}", resolved.Hits.Count, needed));
         foreach (var hit in resolved.Hits)
             world.Events.Add(OrbTetherAfterPop, () => world.Tether(hit, ultima, TetherId.Aetheroplasm, OrbTetherSeconds));
     }

@@ -202,7 +202,7 @@ internal sealed class EnemyActionHandler(SimCharacter caster, SimCast cast, SimW
                 });
             }
             if (outcome.Killed)
-                Schedule(action.Timing.DamageDelay, () => who.Die(action.ActionId, Explain(action.DeathExplanation, outcome.Explanation)));
+                Schedule(action.Timing.DamageDelay, () => who.Die(action.ActionId, Explain(action.DeathExplanation is { } death ? Loc.T(death) : null, outcome.Explanation)));
         }
     }
 

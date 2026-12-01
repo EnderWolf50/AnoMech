@@ -90,8 +90,8 @@ public unsafe class MainWindow : Window, IDisposable
     // Index 0 = Auto (null override); indices 1..8 map to (PartyRole)(idx - 1).
     // Labels are the canonical raid role abbreviations: MT/OT tanks, H1/H2 healers
     // (H1 = regen), M1/M2 melee DPS, R1/R2 ranged DPS (R1 = phys).
-    private static readonly string[] RoleLabels =
-        ["Auto", "MT", "OT", "H1", "H2", "M1", "M2", "R1", "R2"];
+    private static string[] RoleLabels =>
+        [Loc.T("Auto"), "MT", "OT", "H1", "H2", "M1", "M2", "R1", "R2"];
 
 #if DEBUG
     private readonly DebugMenu debugMenu;
@@ -109,7 +109,7 @@ public unsafe class MainWindow : Window, IDisposable
     }
 
     // The title bar still shows while the window is collapsed for the run.
-    private static string Title(bool failed) => $"{TitleText}{(failed ? " — Failed" : "")}###MainWindow";
+    private static string Title(bool failed) => $"{TitleText}{(failed ? Loc.T(" — Failed") : "")}###MainWindow";
 
     public MainWindow(Plugin plugin)
         : base(Title(failed: false))
@@ -140,7 +140,7 @@ public unsafe class MainWindow : Window, IDisposable
                 Plugin.Config.Save();
             },
             ShowTooltip = () => ImGui.SetTooltip(
-                $"Auto-collapse while running: {(Plugin.Config.AutoCollapseWhileRunning ? "On" : "Off")}"),
+                Loc.F("Auto-collapse while running: {0}", (Plugin.Config.AutoCollapseWhileRunning ? Loc.T("On") : Loc.T("Off")))),
         };
         TitleBarButtons.Add(autoCollapseButton);
 
@@ -151,7 +151,7 @@ public unsafe class MainWindow : Window, IDisposable
             IconOffset = new Vector2(2f, 1f) * uiScale,
             Priority = 0,
             Click = _ => plugin.ToggleConfigUi(),
-            ShowTooltip = () => ImGui.SetTooltip("Settings"),
+            ShowTooltip = () => ImGui.SetTooltip(Loc.T("Settings")),
         });
 #if DEBUG
         debugMenu = new DebugMenu(plugin);
@@ -315,10 +315,10 @@ public unsafe class MainWindow : Window, IDisposable
         var widest = 0f;
         foreach (var zone in Plugin.Game.Catalog.Zones)
         {
-            widest = Math.Max(widest, ImGui.CalcTextSize(zone.Name).X + style.IndentSpacing);
+            widest = Math.Max(widest, ImGui.CalcTextSize(Loc.T(zone.Name)).X + style.IndentSpacing);
             foreach (var phase in Plugin.Game.Catalog.PhasesOf(zone))
                 foreach (var scenario in Plugin.Game.Catalog.ScenariosOf(phase))
-                    widest = Math.Max(widest, ImGui.CalcTextSize(scenario.DisplayName()).X + style.IndentSpacing);
+                    widest = Math.Max(widest, ImGui.CalcTextSize(scenario.LocalizedDisplayName()).X + style.IndentSpacing);
         }
         var measured = widest
             + style.FramePadding.X * 2
@@ -334,7 +334,7 @@ public unsafe class MainWindow : Window, IDisposable
         // Switching scenarios inside a loaded zone skips the zone reload, so another zone's
         // scenario would run on the wrong territory.
         var lockedZone = Plugin.Game.World.Map.IsInInstance ? _selectedScenario?.Phase.Zone : null;
-        ImGui.TextUnformatted(lockedZone?.Name ?? "Scenarios");
+        ImGui.TextUnformatted(lockedZone is { } locked ? Loc.T(locked.Name) : Loc.T("Scenarios"));
         ImGui.Separator();
 
         if (lockedZone != null)
@@ -356,7 +356,7 @@ public unsafe class MainWindow : Window, IDisposable
                 containsSelection ? BlendColor(headerColor, SelectionColor, 0.58f) : headerColor);
             ImGui.PushStyleColor(ImGuiCol.HeaderHovered, containsSelection ? SelectionHoveredColor : HoverColor);
             ImGui.PushStyleColor(ImGuiCol.HeaderActive, SelectionActiveColor);
-            var open = ImGui.CollapsingHeader($"{zone.Name}###scenario-zone-{zone.GetType().FullName}");
+            var open = ImGui.CollapsingHeader($"{Loc.T(zone.Name)}###scenario-zone-{zone.GetType().FullName}");
             ImGui.PopStyleColor(3);
             if (containsSelection) DrawSelectionAccent();
             var sectionRight = ImGui.GetItemRectMax().X;
@@ -389,10 +389,10 @@ public unsafe class MainWindow : Window, IDisposable
                 ImGui.PushID(scenario.FullName());
                 var buttonWidth = sectionRight - ImGui.GetCursorScreenPos().X;
                 ImGui.BeginDisabled(mpUnsupported || guest);
-                var clicked = ImGui.Button(scenario.DisplayName(), new Vector2(buttonWidth, 0));
+                var clicked = ImGui.Button(scenario.LocalizedDisplayName(), new Vector2(buttonWidth, 0));
                 ImGui.EndDisabled();
                 if ((mpUnsupported || guest) && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                    ImGui.SetTooltip(guest ? "The host picks the scenario." : "This scenario doesn't support multiplayer.");
+                    ImGui.SetTooltip(guest ? Loc.T("The host picks the scenario.") : Loc.T("This scenario doesn't support multiplayer."));
                 if (selected)
                 {
                     DrawSelectionAccent();
@@ -447,7 +447,7 @@ public unsafe class MainWindow : Window, IDisposable
         }
     }
 
-    private const string MpDisabledReason = "Disabled in a multiplayer session.";
+    private static string MpDisabledReason => Loc.T("Disabled in a multiplayer session.");
 
     // Distinct, ordered region labels from the strats' IScenarioAi.Group; empty = ungrouped.
     private static IReadOnlyList<string> StratGroups(IScenario scenario)
@@ -465,7 +465,7 @@ public unsafe class MainWindow : Window, IDisposable
         {
             DrawScenarioPanelToggle();
             ImGui.SameLine();
-            ImGui.TextDisabled("Select a scenario");
+            ImGui.TextDisabled(Loc.T("Select a scenario"));
             if (inSession) DrawSession();
             else DrawMultiplayerButton();
             return;
@@ -591,7 +591,7 @@ public unsafe class MainWindow : Window, IDisposable
         var hasSetup = !inSession || HasStratChoice(scenario) || HasWaymarkChoice(scenario);
         if (hasSetup)
         {
-            if (ImGui.TreeNodeEx("Setup###scenario-setup-v3",
+            if (ImGui.TreeNodeEx(Loc.T("Setup###scenario-setup-v3"),
                     ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.FramePadding))
             {
                 if (SettingsGrid.Begin("##scenario-setup-grid"))
@@ -606,7 +606,7 @@ public unsafe class MainWindow : Window, IDisposable
             ImGui.Spacing();
         }
 
-        if (ImGui.TreeNodeEx("Scenario settings###scenario-config-v3",
+        if (ImGui.TreeNodeEx(Loc.T("Scenario settings###scenario-config-v3"),
                 ImGuiTreeNodeFlags.FramePadding))
         {
             if (inSession)
@@ -647,9 +647,9 @@ public unsafe class MainWindow : Window, IDisposable
 
         DrawScenarioPanelToggle();
         ImGui.SameLine();
-        ImGui.TextDisabled($"{scenario.Phase.Zone.Name} —");
+        ImGui.TextDisabled($"{Loc.T(scenario.Phase.Zone.Name)} —");
         ImGui.SameLine(0f, 4f * uiScale);
-        ImGui.TextUnformatted(scenario.DisplayName());
+        ImGui.TextUnformatted(scenario.LocalizedDisplayName());
         DrawRunStatus(game);
 
         var dividerColor = StyleColor(ImGuiCol.TextDisabled);
@@ -681,18 +681,18 @@ public unsafe class MainWindow : Window, IDisposable
     // The live run's state, else how the selected scenario's last run ended.
     private (string Label, Vector4 Color) RunStatus(AnoMech.Core.Game.Game game)
     {
-        var idle = ("Idle", StyleColor(ImGuiCol.TextDisabled));
-        if (game.LastRun is not { } run) return RunActive ? ("Running", RunningColor) : idle;
+        var idle = (Loc.T("Idle"), StyleColor(ImGuiCol.TextDisabled));
+        if (game.LastRun is not { } run) return RunActive ? (Loc.T("Running"), RunningColor) : idle;
         if (run.Ended && run.Scenario != _selectedScenario) return idle;
         var status = run.Status;
-        if (IsFailed(status)) return ("Failed", FailedColor);
+        if (IsFailed(status)) return (Loc.T("Failed"), FailedColor);
         return status switch
         {
-            SessionStatus.Succeeded => ("Cleared", RunningColor),
-            SessionStatus.CompletedWithMistake => ("Cleared with mistakes", MistakeColor),
-            _ when run.Ended => ("Stopped", StyleColor(ImGuiCol.TextDisabled)),
-            SessionStatus.RunningWithMistake => ("Running with mistakes", MistakeColor),
-            _ => ("Running", RunningColor),
+            SessionStatus.Succeeded => (Loc.T("Cleared"), RunningColor),
+            SessionStatus.CompletedWithMistake => (Loc.T("Cleared with mistakes"), MistakeColor),
+            _ when run.Ended => (Loc.T("Stopped"), StyleColor(ImGuiCol.TextDisabled)),
+            SessionStatus.RunningWithMistake => (Loc.T("Running with mistakes"), MistakeColor),
+            _ => (Loc.T("Running"), RunningColor),
         };
     }
 
@@ -756,7 +756,7 @@ public unsafe class MainWindow : Window, IDisposable
             DrawStartButton(game, actionSize);
         else if (RunActive)
         {
-            if (DrawSemanticButton("Stop", actionSize, StopColor))
+            if (DrawSemanticButton(Loc.T("Stop"), actionSize, StopColor))
                 plugin.Runs.Reset();
         }
         else
@@ -765,16 +765,16 @@ public unsafe class MainWindow : Window, IDisposable
         if (!inSession && RunLive(game))
         {
             ImGui.SameLine();
-            if (DrawSemanticButton("Stop###stop", actionSize, StopRunColor))
+            if (DrawSemanticButton(Loc.T("Stop###stop"), actionSize, StopRunColor))
                 plugin.Runs.Reset();
         }
         else if (game.World.Map.IsInInstance)
         {
             ImGui.SameLine();
-            if (DrawSemanticButton(inSession ? "Return to inn###leave-instance" : "Leave###leave-instance", actionSize, StopColor))
+            if (DrawSemanticButton(inSession ? Loc.T("Return to inn###leave-instance") : Loc.T("Leave###leave-instance"), actionSize, StopColor))
                 plugin.Runs.Leave();
             if (inSession && ImGui.IsItemHovered())
-                ImGui.SetTooltip("Takes the whole party back to the inn. Everyone stays in the session.");
+                ImGui.SetTooltip(Loc.T("Takes the whole party back to the inn. Everyone stays in the session."));
         }
         else if (!inSession && !RunActive)
         {
@@ -807,7 +807,7 @@ public unsafe class MainWindow : Window, IDisposable
         var selection = Selection;
         var refusal = plugin.Runs.StartRefusal(selection, solo);
         var restart = game.ActiveScenario is { } active && active == _selectedScenario;
-        var label = plugin.Runs.StartWaitingOn != null ? "Waiting to start..." : restart ? "Restart" : "Start";
+        var label = plugin.Runs.StartWaitingOn != null ? Loc.T("Waiting to start...") : restart ? Loc.T("Restart") : Loc.T("Start");
         ImGui.BeginDisabled(refusal != null);
         if (DrawSemanticButton($"{label}###start", size, StartColor))
             plugin.Runs.Start(selection, solo);
@@ -876,12 +876,12 @@ public unsafe class MainWindow : Window, IDisposable
         if (!_selectedScenario!.SupportsSolo) return;
         var running = RunLive(game);
         ImGui.BeginDisabled(running);
-        ImGui.Checkbox("Solo", ref _soloMode);
+        ImGui.Checkbox(Loc.T("Solo"), ref _soloMode);
         ImGui.EndDisabled();
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(running
-                ? "Stop the current scenario before changing the run mode."
-                : "Run without simulated party members or party AI.");
+                ? Loc.T("Stop the current scenario before changing the run mode.")
+                : Loc.T("Run without simulated party members or party AI."));
     }
 
     // God mode and auto-restart are disabled while a session is being set up or is live; forced
@@ -892,7 +892,7 @@ public unsafe class MainWindow : Window, IDisposable
         if (mpActive) game.GodMode = false;
         ImGui.BeginDisabled(mpActive);
         var god = game.GodMode;
-        if (ImGui.Checkbox("God mode", ref god)) game.GodMode = god;
+        if (ImGui.Checkbox(Loc.T("God mode"), ref god)) game.GodMode = god;
         ImGui.EndDisabled();
         if (mpActive && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(MpDisabledReason);
@@ -901,14 +901,14 @@ public unsafe class MainWindow : Window, IDisposable
         if (mpActive) practice.AutoRestart = false;
         ImGui.BeginDisabled(mpActive);
         var autoRestart = practice.AutoRestart;
-        if (ImGui.Checkbox("Auto-restart", ref autoRestart)) practice.AutoRestart = autoRestart;
+        if (ImGui.Checkbox(Loc.T("Auto-restart"), ref autoRestart)) practice.AutoRestart = autoRestart;
         ImGui.EndDisabled();
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(mpActive
                 ? MpDisabledReason
-                : "Restart the same scenario immediately after a successful run. A failed run turns this back off.");
+                : Loc.T("Restart the same scenario immediately after a successful run. A failed run turns this back off."));
         ImGui.SameLine();
-        ImGui.TextDisabled($"Streak: {practice.Streak}");
+        ImGui.TextDisabled(Loc.F("Streak: {0}", practice.Streak));
     }
 
     // Drawn below the strat picker for scenarios that declare WaymarkPresets. _selectedWaymark
@@ -922,9 +922,9 @@ public unsafe class MainWindow : Window, IDisposable
         if (_selectedWaymark < 0 || _selectedWaymark >= presets.Count) _selectedWaymark = 0;
 
         var labels = new string[presets.Count];
-        for (var i = 0; i < presets.Count; i++) labels[i] = presets[i].Name;
+        for (var i = 0; i < presets.Count; i++) labels[i] = Loc.T(presets[i].Name);
 
-        SettingsGrid.Row("Waymarks:");
+        SettingsGrid.Row(Loc.T("Waymarks:"));
         ImGui.SetNextItemWidth(SetupDropdownWidth * ImGuiHelpers.GlobalScale);
         if (ImGui.Combo("##waymarks", ref _selectedWaymark, labels, labels.Length))
         {
@@ -937,7 +937,7 @@ public unsafe class MainWindow : Window, IDisposable
     private void DrawRoleSelector()
     {
         var idx = _roleOverride is { } role ? (int)role + 1 : 0;
-        SettingsGrid.Row("Role:");
+        SettingsGrid.Row(Loc.T("Role:"));
         ImGui.SetNextItemWidth(SetupDropdownWidth * ImGuiHelpers.GlobalScale);
         if (ImGui.Combo("##role", ref idx, RoleLabels, RoleLabels.Length))
             _roleOverride = idx == 0 ? null : (PartyRole)(idx - 1);
@@ -958,20 +958,20 @@ public unsafe class MainWindow : Window, IDisposable
         else
         {
             var labels = new string[strats.Count];
-            for (var i = 0; i < strats.Count; i++) labels[i] = strats[i].Name;
-            SettingsGrid.Row("Strategy:");
+            for (var i = 0; i < strats.Count; i++) labels[i] = Loc.T(strats[i].Name);
+            SettingsGrid.Row(Loc.T("Strategy:"));
             ImGui.SetNextItemWidth(SetupDropdownWidth * ImGuiHelpers.GlobalScale);
             ImGui.Combo("##strat", ref _selectedStrat, labels, labels.Length);
         }
         ImGui.EndDisabled();
         if (mpGuest && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip("Only the host's selection is used in multiplayer.");
+            ImGui.SetTooltip(Loc.T("Only the host's selection is used in multiplayer."));
     }
 
     // Region buttons + a region-filtered strat dropdown, over the pick ReconcileStrat keeps valid.
     private void DrawGroupedStratSelector(IReadOnlyList<IScenarioAi> strats, IReadOnlyList<string> groups)
     {
-        SettingsGrid.Row("Region:");
+        SettingsGrid.Row(Loc.T("Region:"));
         for (var i = 0; i < groups.Count; i++)
         {
             if (i > 0) ImGui.SameLine();
@@ -990,16 +990,16 @@ public unsafe class MainWindow : Window, IDisposable
         }
 
         var filtered = RegionStrats(strats);
-        SettingsGrid.Row("Strategy:");
+        SettingsGrid.Row(Loc.T("Strategy:"));
         if (filtered.Count == 0)
         {
-            ImGui.TextDisabled("(no strats for this region yet)");
+            ImGui.TextDisabled(Loc.T("(no strats for this region yet)"));
             return;
         }
 
         var localIdx = filtered.IndexOf(_selectedStrat);
         var labels = new string[filtered.Count];
-        for (var i = 0; i < filtered.Count; i++) labels[i] = strats[filtered[i]].Name;
+        for (var i = 0; i < filtered.Count; i++) labels[i] = Loc.T(strats[filtered[i]].Name);
         ImGui.SetNextItemWidth(SetupDropdownWidth * ImGuiHelpers.GlobalScale);
         if (ImGui.Combo("##strat", ref localIdx, labels, labels.Length))
             _selectedStrat = filtered[localIdx];
@@ -1026,8 +1026,8 @@ public unsafe class MainWindow : Window, IDisposable
     private void DrawLocationHint()
     {
         if (ZoneControl.IsInInn()) return;
-        ImGui.TextDisabled("Scenarios only run in an inn");
+        ImGui.TextDisabled(Loc.T("Scenarios only run in an inn"));
         ImGui.SameLine();
-        ImGuiComponents.HelpMarker("Scenarios can only be started from an inn — return to one to run a scenario.");
+        ImGuiComponents.HelpMarker(Loc.T("Scenarios can only be started from an inn — return to one to run a scenario."));
     }
 }

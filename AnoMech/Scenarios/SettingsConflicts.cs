@@ -32,8 +32,8 @@ public sealed class SettingsConflicts
     {
         if (claimants.Count <= places) return;
         Add(places == 1
-            ? $"{Seats(claimants)} all want {what}, but only one player gets it."
-            : $"{Seats(claimants)} all want {what}, but only {places} players get it.");
+            ? Loc.F("{0} all want {1}, but only one player gets it.", Seats(claimants), what)
+            : Loc.F("{0} all want {1}, but only {2} players get it.", Seats(claimants), what, places));
     }
 
     // So many seats refuse that the fight can't fill the places it has to fill.
@@ -41,15 +41,15 @@ public sealed class SettingsConflicts
     {
         if (candidates - refusers.Count >= needed) return;
         Add(needed == 1
-            ? $"{Seats(refusers)} all refuse {what}, but someone has to take it."
-            : $"{Seats(refusers)} all refuse {what}, but {needed} players have to take it.");
+            ? Loc.F("{0} all refuse {1}, but someone has to take it.", Seats(refusers), what)
+            : Loc.F("{0} all refuse {1}, but {2} players have to take it.", Seats(refusers), what, needed));
     }
 
     // A seat asked for something its role can never hold.
     public void Forbidden(IReadOnlyCollection<PartyRole> roles, string what)
     {
         if (roles.Count == 0) return;
-        Add($"{Seats(roles)} can never {what}.");
+        Add(Loc.F("{0} can never {1}.", Seats(roles), what));
     }
 
     // Can every listed role be given one of its allowed indices, all at once? Roles with no

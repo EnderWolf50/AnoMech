@@ -23,7 +23,7 @@ internal sealed class MultiplayerUi
     private static readonly Vector4 CodeColor = new(1f, 0.85f, 0.3f, 1f);
     // Hidden until EmbeddedRelay is backed by a real server.
     private static bool ShowEmbeddedServer => false;
-    private const string LockedWhileRunning = "Locked while the fight is running -- changes apply to the next start.";
+    private static string LockedWhileRunning => Loc.T("Locked while the fight is running -- changes apply to the next start.");
 
     private readonly Plugin plugin;
     private readonly MultiplayerManager mp;
@@ -50,20 +50,20 @@ internal sealed class MultiplayerUi
     internal void DrawSetupScreen(Action back)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        if (ImGui.Button("‹ Back")) back();
+        if (ImGui.Button(Loc.T("‹ Back"))) back();
         ImGui.SameLine();
-        ImGui.TextUnformatted("Multiplayer");
+        ImGui.TextUnformatted(Loc.T("Multiplayer"));
         ImGui.Separator();
 
         if (ShowEmbeddedServer)
         {
-            if (ImGui.Button("Run embedded server"))
+            if (ImGui.Button(Loc.T("Run embedded server")))
             {
                 UseCharacterName();
                 embeddedError = mp.HostEmbeddedSession(Plugin.Config.EmbeddedRelayPort);
             }
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("Run the server on this PC and host a session on it.");
+                ImGui.SetTooltip(Loc.T("Run the server on this PC and host a session on it."));
             if (embeddedError != null) ImGui.TextColored(BadColor, embeddedError);
 
             ImGui.Spacing();
@@ -75,8 +75,8 @@ internal sealed class MultiplayerUi
         var group = RelayGroups.Current;
         ImGui.Spacing();
 
-        const string hostLabel = "Host";
-        const string joinLabel = "Join";
+        var hostLabel = Loc.T("Host");
+        var joinLabel = Loc.T("Join");
         var buttonWidth = MathF.Max(80f * scale,
             MathF.Max(ImGui.CalcTextSize(hostLabel).X, ImGui.CalcTextSize(joinLabel).X) + ImGui.GetStyle().FramePadding.X * 2);
         ImGui.BeginDisabled(!canConnect);
@@ -93,10 +93,10 @@ internal sealed class MultiplayerUi
             ImGui.SetTooltip(serverProblem);
         // The code only matters for joining: a hosted session gets one from the server.
         var code = joinCode.Trim().ToUpperInvariant();
-        var codeProblem = code.Length == 0 ? "Type the session code first."
+        var codeProblem = code.Length == 0 ? Loc.T("Type the session code first.")
             : RelayWire.IsValidCode(code) ? null
-            : code.Length != RelayWire.CodeLength ? $"A session code is {RelayWire.CodeLength} characters."
-            : "Session codes never contain 0, O, 1 or I. Check it for typos.";
+            : code.Length != RelayWire.CodeLength ? Loc.F("A session code is {0} characters.", RelayWire.CodeLength)
+            : Loc.T("Session codes never contain 0, O, 1 or I. Check it for typos.");
         ImGui.BeginDisabled(codeProblem != null);
         var join = ImGui.Button(joinLabel, new Vector2(buttonWidth, 0));
         ImGui.EndDisabled();
@@ -104,14 +104,14 @@ internal sealed class MultiplayerUi
             ImGui.SetTooltip(joinBlocked);
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f * scale);
-        join |= ImGui.InputTextWithHint("##joincode", "Session code", ref joinCode, 16,
+        join |= ImGui.InputTextWithHint("##joincode", Loc.T("Session code"), ref joinCode, 16,
             ImGuiInputTextFlags.CharsUppercase | ImGuiInputTextFlags.EnterReturnsTrue);
         ImGui.EndDisabled();
         if (join && canConnect)
         {
             // The server has listed every member of its group, so a code naming none of them is mistyped.
             var problem = codeProblem ?? (group is not null && RelayGroups.Confirmed && group.Member(RelayWire.CodeServer(code)) is null
-                ? $"No server has a session {code}. Check the code for typos."
+                ? Loc.F("No server has a session {0}. Check the code for typos.", code)
                 : null);
             codeError = problem is null ? null : (code, problem);
             if (problem is null)
@@ -125,7 +125,7 @@ internal sealed class MultiplayerUi
         if (codeError is { } shown && shown.Code == code)
             ImGui.TextColored(BadColor, shown.Message);
         else if (mp.ConnectionError is { } err)
-            ImGui.TextColored(BadColor, $"Connection failed: {err}");
+            ImGui.TextColored(BadColor, Loc.F("Connection failed: {0}", err));
         else if (mp.SessionEndReason is { } endReason)
             ImGui.TextColored(WarnColor, endReason);
     }
@@ -156,26 +156,26 @@ internal sealed class MultiplayerUi
         if (group is not null) RelayPings.Measure(url, group);
 
         ImGui.AlignTextToFramePadding();
-        ImGui.TextDisabled("Server");
+        ImGui.TextDisabled(Loc.T("Server"));
         ImGui.SameLine();
         var detailX = ImGui.GetCursorPosX();
         if (valid)
         {
-            ImGui.TextUnformatted(config.UseCustomRelay ? url : "Default server");
+            ImGui.TextUnformatted(config.UseCustomRelay ? url : Loc.T("Default server"));
             ImGui.SameLine();
             DrawServerStatus(state);
         }
-        else ImGui.TextColored(WarnColor, "No address set");
+        else ImGui.TextColored(WarnColor, Loc.T("No address set"));
         ImGui.SameLine();
-        if (ImGui.Button("Change...")) plugin.OpenSettings();
-        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Choose the server in Settings.");
+        if (ImGui.Button(Loc.T("Change..."))) plugin.OpenSettings();
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Choose the server in Settings."));
         ImGui.SetCursorPosX(detailX);
         if (group is not null) DrawHostTarget(group);
-        else ImGui.TextDisabled(config.UseCustomRelay ? "Custom server" : DefaultRelay.Location);
+        else ImGui.TextDisabled(config.UseCustomRelay ? Loc.T("Custom server") : DefaultRelay.Location);
 
-        if (!valid) return "Enter your server's address in Settings first.";
+        if (!valid) return Loc.T("Enter your server's address in Settings first.");
         if (!needsPassword || config.TokenForRelay(url).Length != 0) return null;
-        const string passwordMissing = "This server needs a password. Enter it in Settings.";
+        var passwordMissing = Loc.T("This server needs a password. Enter it in Settings.");
         ImGui.TextColored(WarnColor, passwordMissing);
         return passwordMissing;
     }
@@ -185,13 +185,13 @@ internal sealed class MultiplayerUi
     {
         var chosen = Plugin.Config.HostRelayUrl;
         var target = RelayGroups.HostOrder(group, chosen, RelayPings.Of)[0];
-        ImGui.TextDisabled(RelayGroups.SameServer(target.Url, chosen) ? $"{target.Location}{PingSuffix(target.Url)} (picked in Settings)"
-            : RelayPings.Of(target.Url) is not null ? $"Closest: {target.Location}{PingSuffix(target.Url)}"
-            : RelayPings.Measuring ? "Finding the closest server..."
+        ImGui.TextDisabled(RelayGroups.SameServer(target.Url, chosen) ? Loc.F("{0}{1} (picked in Settings)", target.Location, PingSuffix(target.Url))
+            : RelayPings.Of(target.Url) is not null ? Loc.F("Closest: {0}{1}", target.Location, PingSuffix(target.Url))
+            : RelayPings.Measuring ? Loc.T("Finding the closest server...")
             : target.Location);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Sessions you host run on this server. Players who join are connected to it automatically.\n" +
-                             "Pick a different server in Settings.");
+            ImGui.SetTooltip(Loc.T("Sessions you host run on this server. Players who join are connected to it automatically.\n") +
+                             Loc.T("Pick a different server in Settings."));
     }
 
     internal static string PingSuffix(string url) => RelayPings.Of(url) is { } ms ? $" · {ms:F0} ms" : "";
@@ -201,14 +201,14 @@ internal sealed class MultiplayerUi
         switch (state)
         {
             case RelayServerStatus.Reachability.Online:
-                ImGui.TextColored(GoodColor, "● Online");
+                ImGui.TextColored(GoodColor, Loc.T("● Online"));
                 break;
             case RelayServerStatus.Reachability.Unreachable:
-                ImGui.TextColored(BadColor, "● Can't reach");
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("No answer from this server. Check the address, or try again later.");
+                ImGui.TextColored(BadColor, Loc.T("● Can't reach"));
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("No answer from this server. Check the address, or try again later."));
                 break;
             default:
-                ImGui.TextColored(MutedColor, "● Checking...");
+                ImGui.TextColored(MutedColor, Loc.T("● Checking..."));
                 break;
         }
     }
@@ -236,56 +236,56 @@ internal sealed class MultiplayerUi
         var joining = !mp.IsHost && !mp.EverHeardFromHost;
         if (mp.IsHostConnecting || joining)
         {
-            ImGui.TextUnformatted(mp.IsHostConnecting ? "Starting session..." : $"Joining {mp.SessionCode}: {JoinProgress()}");
+            ImGui.TextUnformatted(mp.IsHostConnecting ? Loc.T("Starting session...") : Loc.F("Joining {0}: {1}", mp.SessionCode, JoinProgress()));
             ImGui.SameLine();
-            if (StripButton("Cancel")) LeaveSession();
+            if (StripButton(Loc.T("Cancel"))) LeaveSession();
             return;
         }
 
         if (mp.IsHost)
         {
-            ImGui.TextUnformatted("Hosting");
+            ImGui.TextUnformatted(Loc.T("Hosting"));
             ImGui.SameLine();
             ImGui.TextColored(CodeColor, mp.SessionCode);
             ImGui.SameLine();
-            if (StripButton("Copy")) ImGui.SetClipboardText(mp.SessionCode);
+            if (StripButton(Loc.T("Copy"))) ImGui.SetClipboardText(mp.SessionCode);
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip(Plugin.Config.UseCustomRelay
-                    ? "Copy the session code. Others join with it and your server's address."
-                    : "Copy the session code. Anyone on the default server can join with it.");
+                    ? Loc.T("Copy the session code. Others join with it and your server's address.")
+                    : Loc.T("Copy the session code. Anyone on the default server can join with it."));
         }
         else
         {
-            ImGui.TextUnformatted($"Joined {mp.SessionCode} · host {mp.Session.NameOf(mp.Session.HostId)}");
+            ImGui.TextUnformatted(Loc.F("Joined {0} · host {1}", mp.SessionCode, mp.Session.NameOf(mp.Session.HostId)));
         }
 
         ImGui.SameLine();
-        if (StripButton($"Party {mp.Session.Names.Count}/8###partyToggle")) partyPanel.ToggleRequested();
+        if (StripButton(Loc.F("Party {0}/8###partyToggle", mp.Session.Names.Count))) partyPanel.ToggleRequested();
 
         if (mp.Embedded.IsRunning)
         {
             ImGui.SameLine();
-            ImGui.TextColored(GoodColor, $"Server :{mp.Embedded.Port}");
+            ImGui.TextColored(GoodColor, Loc.F("Server :{0}", mp.Embedded.Port));
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip($"Running the server on this PC (port {mp.Embedded.Port}). It stops when you leave.");
+                ImGui.SetTooltip(Loc.F("Running the server on this PC (port {0}). It stops when you leave.", mp.Embedded.Port));
         }
 
         ImGui.SameLine();
         MainWindow.PushSemanticColors(MainWindow.StopColor);
-        if (StripButton("Disconnect###leave-session")) LeaveSession();
+        if (StripButton(Loc.T("Disconnect###leave-session"))) LeaveSession();
         MainWindow.PopSemanticColors();
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(mp.IsHost
-                ? "End the session for everyone and go back to solo play."
-                : "Leave the session and go back to solo play. Mid-fight this ends the run for everyone.");
+                ? Loc.T("End the session for everyone and go back to solo play.")
+                : Loc.T("Leave the session and go back to solo play. Mid-fight this ends the run for everyone."));
     }
 
     // Where the join is, and how long until it gives up.
     private string JoinProgress()
     {
-        var step = mp.IsReconnecting ? "can't reach the server, retrying"
-            : mp.IsWaitingForHost ? "waiting for the host to answer"
-            : "connecting to the server";
+        var step = mp.IsReconnecting ? Loc.T("can't reach the server, retrying")
+            : mp.IsWaitingForHost ? Loc.T("waiting for the host to answer")
+            : Loc.T("connecting to the server");
         return $"{step}... ({mp.JoinElapsedSeconds:F0}/{MultiplayerManager.JoinDeadlineSeconds:F0}s)";
     }
 
@@ -300,28 +300,28 @@ internal sealed class MultiplayerUi
         if (mp.IsConnected)
         {
             color = mp.IsEncrypted ? GoodColor : WarnColor;
-            tooltip = (RelayGroups.LocationOf(mp.RelayUrl) is { } location ? $"Connected to the server in {location}" : "Connected to the server")
-                      + (mp.IsEncrypted ? " (encrypted)."
-                         : mp.FellBackToUnencrypted ? " -- NOT encrypted, this server doesn't support wss://."
-                         : " -- NOT encrypted.");
-            if (!mp.SupportsCompression) tooltip += "\nThis server doesn't support compression.";
+            tooltip = (RelayGroups.LocationOf(mp.RelayUrl) is { } location ? Loc.F("Connected to the server in {0}", location) : Loc.T("Connected to the server"))
+                      + (mp.IsEncrypted ? Loc.T(" (encrypted).")
+                         : mp.FellBackToUnencrypted ? Loc.T(" -- NOT encrypted, this server doesn't support wss://.")
+                         : Loc.T(" -- NOT encrypted."));
+            if (!mp.SupportsCompression) tooltip += Loc.T("\nThis server doesn't support compression.");
         }
         else if (mp.IsReconnecting)
         {
             color = WarnColor;
-            tooltip = $"Reconnecting to the server... (attempt {mp.ReconnectAttempt})";
+            tooltip = Loc.F("Reconnecting to the server... (attempt {0})", mp.ReconnectAttempt);
         }
         else if (mp.IsHostConnecting || (!mp.IsHost && !mp.EverHeardFromHost))
         {
             color = MutedColor;
-            tooltip = "Connecting...";
+            tooltip = Loc.T("Connecting...");
         }
         else
         {
             color = BadColor;
-            tooltip = "Not connected to the server.";
+            tooltip = Loc.T("Not connected to the server.");
         }
-        if (!mp.IsConnected && mp.ConnectionError is { } err) tooltip += $"\nLast error: {err}";
+        if (!mp.IsConnected && mp.ConnectionError is { } err) tooltip += Loc.F("\nLast error: {0}", err);
 
         ImGui.TextColored(color, "●");
         if (ImGui.IsItemHovered()) ImGui.SetTooltip(tooltip);
@@ -341,7 +341,7 @@ internal sealed class MultiplayerUi
         if (!mp.IsHost)
         {
             ImGui.BeginDisabled();
-            ImGui.Button("Waiting for host###start", size);
+            ImGui.Button(Loc.T("Waiting for host###start"), size);
             ImGui.EndDisabled();
             return;
         }
@@ -349,7 +349,7 @@ internal sealed class MultiplayerUi
         var blocked = StartBlockedReason(selection);
         ImGui.BeginDisabled(blocked != null);
         MainWindow.PushSemanticColors(MainWindow.StartColor);
-        if (ImGui.Button($"{(mp.StartWaitingOn != null || mp.IsStartCheckPending ? "Waiting to start..." : "Start")}###start", size))
+        if (ImGui.Button($"{(mp.StartWaitingOn != null || mp.IsStartCheckPending ? Loc.T("Waiting to start...") : Loc.T("Start"))}###start", size))
             mp.StartScenario(selection);
         MainWindow.PopSemanticColors();
         ImGui.EndDisabled();
@@ -363,33 +363,33 @@ internal sealed class MultiplayerUi
         if (mp.IsHostConnecting) return;
         if (!mp.IsHost && !mp.EverHeardFromHost)
         {
-            if (mp.ConnectionError is { } joinError) ImGui.TextColored(WarnColor, $"Last attempt: {joinError}");
+            if (mp.ConnectionError is { } joinError) ImGui.TextColored(WarnColor, Loc.F("Last attempt: {0}", joinError));
             return;
         }
 
         if (!mp.IsConnected)
         {
             ImGui.TextColored(mp.IsReconnecting ? WarnColor : BadColor, mp.IsReconnecting
-                ? $"⚠ Reconnecting to the server... (attempt {mp.ReconnectAttempt})"
-                : "⚠ Not connected to the server.");
-            if (mp.ConnectionError is { } err) ImGui.TextColored(BadColor, $"Last error: {err}");
+                ? Loc.F("⚠ Reconnecting to the server... (attempt {0})", mp.ReconnectAttempt)
+                : Loc.T("⚠ Not connected to the server."));
+            if (mp.ConnectionError is { } err) ImGui.TextColored(BadColor, Loc.F("Last error: {0}", err));
         }
 
         // Shown with both checksums rather than as a silently rejected Claim.
         if (!mp.IsHost && mp.IsVersionMismatched(mp.Session.HostId))
         {
             var hostBuild = mp.Session.Builds.GetValueOrDefault(mp.Session.HostId);
-            ImGui.TextColored(WarnColor, "⚠ Different AnoMech build than the host -- update before taking a seat.");
+            ImGui.TextColored(WarnColor, Loc.T("⚠ Different AnoMech build than the host -- update before taking a seat."));
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip($"Yours: {PluginBuildInfo.Version} ({PluginBuildInfo.ShortChecksum})\nHost: {hostBuild?.Version ?? "?"} ({hostBuild?.ShortChecksum ?? "?"})");
+                ImGui.SetTooltip(Loc.F("Yours: {0} ({1})\nHost: {2} ({3})", PluginBuildInfo.Version, PluginBuildInfo.ShortChecksum, hostBuild?.Version ?? "?", hostBuild?.ShortChecksum ?? "?"));
         }
 
         if (mp.IsHost)
         {
             if (mp.IsStartCheckPending)
-                ImGui.TextColored(CodeColor, "Checking everyone's ready...");
+                ImGui.TextColored(CodeColor, Loc.T("Checking everyone's ready..."));
             else if (mp.StartWaitingOn is { } waitingOn)
-                ImGui.TextColored(CodeColor, $"Waiting for {waitingOn} to settle...");
+                ImGui.TextColored(CodeColor, Loc.F("Waiting for {0} to settle...", Loc.T(waitingOn)));
             else if (mp.StartCheckFailureReason is { } startFail)
                 ImGui.TextColored(BadColor, startFail);
             else if (mp.IsConnected && StartBlockedReason(selection) is { } blocked && !mp.Session.Started)
@@ -397,7 +397,7 @@ internal sealed class MultiplayerUi
             else if (OwnStartRefusal() is { } own)
                 ImGui.TextColored(WarnColor, own);
             else if (mp.RunEndReason is { } runEnd)
-                ImGui.TextColored(WarnColor, $"Last run ended: {runEnd}");
+                ImGui.TextColored(WarnColor, Loc.F("Last run ended: {0}", runEnd));
         }
         else if (OwnStartRefusal() is { } own)
         {
@@ -405,32 +405,32 @@ internal sealed class MultiplayerUi
         }
         else if (mp.RunEndReason is { } runEnd)
         {
-            ImGui.TextColored(WarnColor, $"Last run ended: {runEnd}");
+            ImGui.TextColored(WarnColor, Loc.F("Last run ended: {0}", runEnd));
         }
     }
 
     // What keeps this client out of a run, shown before anyone presses Start; a settle passes by itself.
     private string? OwnStartRefusal()
         => mp.IsConnected && !mp.Session.Started && ZoneControl.StartBlockedReason(out var settling) is { } blocked && settling == null
-            ? $"⚠ You can't start a run yet: {blocked}."
+            ? Loc.F("⚠ You can't start a run yet: {0}.", blocked)
             : null;
 
     private string? StartBlockedReason(ScenarioSelection? selection)
     {
-        if (!mp.IsConnected) return "Not connected to the server.";
+        if (!mp.IsConnected) return Loc.T("Not connected to the server.");
         if (selection is not { Scenario: { SupportsMultiplayer: true } scenario })
-            return "Select a multiplayer-supported scenario.";
-        if (selection.Strat is null) return "No strat available for the selected scenario/region.";
+            return Loc.T("Select a multiplayer-supported scenario.");
+        if (selection.Strat is null) return Loc.T("No strat available for the selected scenario/region.");
         var conflicts = scenario.SettingsConflicts;
         if (conflicts.Count > 0)
-            return $"The fight can't produce these settings together:\n{string.Join("\n", conflicts)}";
+            return Loc.F("The fight can't produce these settings together:\n{0}", string.Join("\n", conflicts));
         if (mp.Session.ClaimedBy.Values.Any(mp.IsVersionMismatched))
-            return "A player is on a different plugin build -- everyone needs to match.";
-        if (mp.MyClaimedRole == null) return "Take a seat in the Party panel first.";
+            return Loc.T("A player is on a different plugin build -- everyone needs to match.");
+        if (mp.MyClaimedRole == null) return Loc.T("Take a seat in the Party panel first.");
         // A connected person without a seat would be left behind at Start.
         var seated = mp.Session.ClaimedBy.Values.ToHashSet();
         if (mp.Session.Names.Keys.FirstOrDefault(id => !seated.Contains(id)) is var unseated && unseated != Guid.Empty)
-            return $"{mp.Session.NameOf(unseated)} hasn't taken a seat.";
+            return Loc.F("{0} hasn't taken a seat.", mp.Session.NameOf(unseated));
         return null;
     }
 
@@ -443,13 +443,13 @@ internal sealed class MultiplayerUi
         if (!mp.IsHost)
         {
             var lines = mp.Session.ScenarioSettings;
-            ImGui.TextDisabled(lines.Count == 0 ? "Set by the host -- everything random." : "Set by the host:");
+            ImGui.TextDisabled(lines.Count == 0 ? Loc.T("Set by the host -- everything random.") : Loc.T("Set by the host:"));
             foreach (var line in lines) ImGui.BulletText(line);
             return;
         }
         if (!scenario.SupportsMultiplayer)
         {
-            ImGui.TextDisabled("This scenario doesn't support multiplayer.");
+            ImGui.TextDisabled(Loc.T("This scenario doesn't support multiplayer."));
             return;
         }
         ImGui.BeginGroup();
@@ -463,7 +463,7 @@ internal sealed class MultiplayerUi
         scenario.DrawMultiplayerSettings();
     }
 
-    private const string MechanicsPopupId = "Mechanics###AnoMechAssignMechanics";
+    private static string MechanicsPopupId => Loc.T("Mechanics###AnoMechAssignMechanics");
 
     // The mechanic a given player carries (a number, an Accretion, a tether) is a different
     // question from the fight-wide rolls, so it gets its own dialog.
@@ -471,22 +471,22 @@ internal sealed class MultiplayerUi
     {
         if (!scenario.HasPerPlayerSettings) return;
         ImGui.BeginDisabled(locked);
-        if (ImGui.Button("Assign specific mechanics to players")) ImGui.OpenPopup(MechanicsPopupId);
+        if (ImGui.Button(Loc.T("Assign specific mechanics to players"))) ImGui.OpenPopup(MechanicsPopupId);
         ImGui.EndDisabled();
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(locked
                 ? lockedReason
-                : $"Choose which mechanic each player gets in {scenario.Name}. Anyone left on Auto gets the fight's own roll.");
+                : Loc.F("Choose which mechanic each player gets in {0}. Anyone left on Auto gets the fight's own roll.", Loc.T(scenario.Name)));
 
         if (!ImGui.BeginPopup(MechanicsPopupId)) return;
-        ImGui.TextUnformatted($"{scenario.Name}: mechanics per player");
+        ImGui.TextUnformatted(Loc.F("{0}: mechanics per player", Loc.T(scenario.Name)));
         ImGui.TextDisabled(PerRole.SeatsActive
-            ? "Pick a seat, then what that player gets. Anyone left on Auto gets the fight's own roll."
-            : "Yours only. Anything left on Auto gets the fight's own roll.");
+            ? Loc.T("Pick a seat, then what that player gets. Anyone left on Auto gets the fight's own roll.")
+            : Loc.T("Yours only. Anything left on Auto gets the fight's own roll."));
         ImGui.Separator();
         scenario.DrawPerPlayerSettings();
         ImGui.Separator();
-        if (ImGui.Button("Done")) ImGui.CloseCurrentPopup();
+        if (ImGui.Button(Loc.T("Done"))) ImGui.CloseCurrentPopup();
         ImGui.EndPopup();
     }
 }

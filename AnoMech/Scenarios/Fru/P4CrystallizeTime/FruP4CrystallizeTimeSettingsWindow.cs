@@ -5,13 +5,13 @@ namespace AnoMech.Scenarios.Fru.P4CrystallizeTime;
 
 public sealed class FruP4CrystallizeTimeSettingsWindow
 {
-    private static readonly (string Label, CrystallizeDebuff[]? Debuffs)[] PlayerChoices =
+    private static (string Label, CrystallizeDebuff[]? Debuffs)[] PlayerChoices =>
     [
-        ("Random", null),
-        ("Red + Ice", [CrystallizeDebuff.RedIce]),
-        ("Red + Aero", [CrystallizeDebuff.RedAero]),
-        ("Blue + Darkness", [CrystallizeDebuff.BlueDarkness]),
-        ("Blue + Ice / Water / Eruption", [CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueWater, CrystallizeDebuff.BlueEruption]),
+        (Loc.T("Random"), null),
+        (Loc.T("Red + Ice"), [CrystallizeDebuff.RedIce]),
+        (Loc.T("Red + Aero"), [CrystallizeDebuff.RedAero]),
+        (Loc.T("Blue + Darkness"), [CrystallizeDebuff.BlueDarkness]),
+        (Loc.T("Blue + Ice / Water / Eruption"), [CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueWater, CrystallizeDebuff.BlueEruption]),
     ];
 
     private int selected;
@@ -20,34 +20,42 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
 
     public void Draw()
     {
-        if (ImGui.Button("Auto")) Reset();
+        if (ImGui.Button(Loc.T("Auto"))) Reset();
         if (SettingsGrid.Begin("##frup4crystallize"))
         {
             SettingsGrid.FightOnlyNote();
-            SettingsGrid.Row("Your debuffs:");
+            SettingsGrid.Row(Loc.T("Your debuffs:"));
             SettingsGrid.ItemWidth(300);
             var labels = Array.ConvertAll(PlayerChoices, c => c.Label);
             if (ImGui.Combo("##ctplayer", ref selected, labels, labels.Length)) Select(selected);
 
             var slow = Overrides.SlowNorthwest;
-            SettingsGrid.Row("Slowed hourglasses:");
-            if (ImGui.RadioButton("Auto##ctslow", slow == null)) Overrides.SlowNorthwest = null;
+            SettingsGrid.Row(Loc.T("Slowed hourglasses:"));
+            if (ImGui.RadioButton(Loc.T("Auto##ctslow"), slow == null)) Overrides.SlowNorthwest = null;
             ImGui.SameLine();
-            if (ImGui.RadioButton("NW + SE##ctslow", slow == true)) Overrides.SlowNorthwest = true;
+            if (ImGui.RadioButton(Loc.T("NW + SE##ctslow"), slow == true)) Overrides.SlowNorthwest = true;
             ImGui.SameLine();
-            if (ImGui.RadioButton("NE + SW##ctslow", slow == false)) Overrides.SlowNorthwest = false;
+            if (ImGui.RadioButton(Loc.T("NE + SW##ctslow"), slow == false)) Overrides.SlowNorthwest = false;
 
             var corner = Overrides.Corner;
-            SettingsGrid.Row("Last safe corner:");
-            if (ImGui.RadioButton("Auto##ctcorner", corner == null)) Overrides.Corner = null;
+            SettingsGrid.Row(Loc.T("Last safe corner:"));
+            if (ImGui.RadioButton(Loc.T("Auto##ctcorner"), corner == null)) Overrides.Corner = null;
             foreach (var choice in Enum.GetValues<CrystallizeCorner>())
             {
                 ImGui.SameLine();
-                if (ImGui.RadioButton($"{choice}##ctcorner", corner == choice)) Overrides.Corner = choice;
+                if (ImGui.RadioButton($"{CornerLabel(choice)}##ctcorner", corner == choice)) Overrides.Corner = choice;
             }
             SettingsGrid.End();
         }
     }
+
+    private static string CornerLabel(CrystallizeCorner corner) => corner switch
+    {
+        CrystallizeCorner.NW => Loc.T("NW"),
+        CrystallizeCorner.NE => Loc.T("NE"),
+        CrystallizeCorner.SE => Loc.T("SE"),
+        _ => Loc.T("SW"),
+    };
 
     private void Select(int index)
     {

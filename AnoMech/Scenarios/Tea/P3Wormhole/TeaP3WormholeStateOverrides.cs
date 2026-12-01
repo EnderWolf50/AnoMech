@@ -21,11 +21,11 @@ public sealed class TeaP3WormholeStateOverrides
         var conflicts = new SettingsConflicts();
         if (!PerRole.SeatsActive) return conflicts;
         foreach (var number in Enumerable.Range(1, 8))
-            conflicts.AtMost(1, PerRole.All.Where(r => Number[r] == number).ToList(), $"number {number}");
-        conflicts.AtMost(2, PerRole.All.Where(r => Enumeration[r] == true).ToList(), "an Enumeration");
+            conflicts.AtMost(1, PerRole.All.Where(r => Number[r] == number).ToList(), Loc.F("number {0}", number));
+        conflicts.AtMost(2, PerRole.All.Where(r => Enumeration[r] == true).ToList(), Loc.T("an Enumeration"));
         var supportsAsking = PerRole.All.Where(r => !r.IsDps() && Enumeration[r] == true).ToList();
         if (supportsAsking.Count > 0)
-            conflicts.Add($"{SettingsConflicts.Seats(supportsAsking)} asked for a DPS-only marker.");
+            conflicts.Add(Loc.F("{0} asked for a DPS-only marker.", SettingsConflicts.Seats(supportsAsking)));
         return conflicts;
     }
 }

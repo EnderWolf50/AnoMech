@@ -245,24 +245,24 @@ public sealed unsafe partial class ZoneControl
     {
         settling = null;
         if (Current is { IsActive: true } active)
-            return active.tripReason is { } tripped ? $"the session guard tripped ({tripped})" : null;
+            return active.tripReason is { } tripped ? Loc.F("the session guard tripped ({0})", tripped) : null;
         // The previous stay's delayed lift is still pending; a new stay under it would lose its
         // firewall a second in.
         if (Current is { guardArmed: true }) return Settling("the previous run", out settling);
-        if (!Plugin.ClientState.IsLoggedIn || Plugin.ObjectTable.LocalPlayer is not { } player) return "not logged in";
-        if (!IsInInn()) return "not in an inn";
+        if (!Plugin.ClientState.IsLoggedIn || Plugin.ObjectTable.LocalPlayer is not { } player) return Loc.T("not logged in");
+        if (!IsInInn()) return Loc.T("not in an inn");
         var c = Plugin.Condition;
-        if (c[ConditionFlag.BetweenAreas] || c[ConditionFlag.BetweenAreas51]) return "zoning";
+        if (c[ConditionFlag.BetweenAreas] || c[ConditionFlag.BetweenAreas51]) return Loc.T("zoning");
         if (SecondsSince(lastTerritoryChangeAt) < SettleSeconds) return Settling("the zone", out settling);
-        if (player.IsCasting) return $"casting {Natives.Data.ActionName(player.CastActionId)}";
+        if (player.IsCasting) return Loc.F("casting {0}", Natives.Data.ActionName(player.CastActionId));
         if (zoneChangePressedAt is { } pressed)
-            return $"{Natives.Data.ActionName(zoneChangeActionId)} was used {Stopwatch.GetElapsedTime(pressed).TotalSeconds:F0}s ago and has not resolved";
-        if (IsPlayerBusy()) return "busy (cutscene, NPC event, crafting, trading, zoning, combat, mounted, queued, etc.)";
+            return Loc.F("{0} was used {1:F0}s ago and has not resolved", Natives.Data.ActionName(zoneChangeActionId), Stopwatch.GetElapsedTime(pressed).TotalSeconds);
+        if (IsPlayerBusy()) return Loc.T("busy (cutscene, NPC event, crafting, trading, zoning, combat, mounted, queued, etc.)");
         // The server keeps a pose or an accessory through the run, which the run's own moves and
         // actions would end only on the client.
-        if (c[ConditionFlag.Emoting] || c[ConditionFlag.InThatPosition]) return "seated, dozing or in an emote";
-        if (c[ConditionFlag.UsingFashionAccessory]) return "a fashion accessory is out";
-        if (ThresholdUp()) return "Reaper's Threshold is up (the Hell's Ingress/Egress portal); start once it has ended";
+        if (c[ConditionFlag.Emoting] || c[ConditionFlag.InThatPosition]) return Loc.T("seated, dozing or in an emote");
+        if (c[ConditionFlag.UsingFashionAccessory]) return Loc.T("a fashion accessory is out");
+        if (ThresholdUp()) return Loc.T("Reaper's Threshold is up (the Hell's Ingress/Egress portal); start once it has ended");
         // Nothing the character did during the hold reached the server.
         if (Current is { sendHoldActive: true }) return Settling("the debug send hold", out settling);
         if (SecondsSince(lastBusyAt) < SettleSeconds || ActionInFlight()) return Settling("the last action", out settling);
@@ -289,7 +289,7 @@ public sealed unsafe partial class ZoneControl
     private static string Settling(string subject, out string? settling)
     {
         settling = subject;
-        return $"{subject} is still settling";
+        return Loc.F("{0} is still settling", Loc.T(subject));
     }
 
     // ---- Session guard ------------------------------------------------------------------
@@ -673,11 +673,11 @@ public sealed unsafe partial class ZoneControl
     private static void Die(string reason)
     {
         var note = DiagnosticLog.Fatal($"[ZoneGuard] FATAL: {reason} -- stopping the game with the firewall up.");
-        var text = "AnoMech stopped the game on purpose.\n\n"
-                   + $"Reason: {reason}.\n\n"
-                   + "The packet filter was still up, so nothing was sent to the server. Log in again; your character will be wherever the server has it.\n\n"
-                   + (note != null ? $"Details: {note}" : "See dalamud.log.");
-        try { MessageBoxW(0, text, "AnoMech safety stop", MessageBoxErrorOnTop); }
+        var text = Loc.T("AnoMech stopped the game on purpose.\n\n")
+                   + Loc.F("Reason: {0}.\n\n", reason)
+                   + Loc.T("The packet filter was still up, so nothing was sent to the server. Log in again; your character will be wherever the server has it.\n\n")
+                   + (note != null ? Loc.F("Details: {0}", note) : Loc.T("See dalamud.log."));
+        try { MessageBoxW(0, text, Loc.T("AnoMech safety stop"), MessageBoxErrorOnTop); }
         catch { /* the stop must not depend on the dialog */ }
         Environment.FailFast($"AnoMech safety stop: {reason}");
     }

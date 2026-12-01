@@ -15,7 +15,7 @@ public sealed class FruP2LightRampantSettingsWindow
     public void Draw()
     {
         var solo = !PerRole.SeatsActive;
-        if (ImGui.Button("Auto")) ResetAll();
+        if (ImGui.Button(Loc.T("Auto"))) ResetAll();
         if (SettingsGrid.Begin("##frup2lightrampant"))
         {
             if (solo) DrawDuty();
@@ -27,12 +27,12 @@ public sealed class FruP2LightRampantSettingsWindow
 
     public void DrawPerPlayer()
     {
-        if (ImGui.Button("Auto")) Overrides.Duty.Clear();
+        if (ImGui.Button(Loc.T("Auto"))) Overrides.Duty.Clear();
         if (SettingsGrid.Begin("##frup2lightrampantplayers"))
         {
             editingSeat = SettingsGrid.SeatRow("##lrseat", editingSeat);
             DrawDuty();
-            SettingsGrid.ForcedRecapRow("Duties set:", Overrides.Duty);
+            SettingsGrid.ForcedRecapRow(Loc.T("Duties set:"), Overrides.Duty);
             SettingsGrid.End();
         }
         SettingsGrid.ConflictRows(Overrides.Validate());
@@ -49,33 +49,33 @@ public sealed class FruP2LightRampantSettingsWindow
     private void DrawDuty()
     {
         var v = Overrides.Duty.Effective(editingSeat);
-        SettingsGrid.PlayerRow("duty:");
-        if (ImGui.RadioButton("Auto##lrduty", v == null)) Overrides.Duty.Set(editingSeat, null);
+        SettingsGrid.PlayerRow(Loc.T("duty:"));
+        if (ImGui.RadioButton(Loc.T("Auto##lrduty"), v == null)) Overrides.Duty.Set(editingSeat, null);
         ImGui.SameLine();
-        if (ImGui.RadioButton("Tether##lrduty", v == LightRampantDuty.Tether)) Overrides.Duty.Set(editingSeat, LightRampantDuty.Tether);
+        if (ImGui.RadioButton(Loc.T("Tether##lrduty"), v == LightRampantDuty.Tether)) Overrides.Duty.Set(editingSeat, LightRampantDuty.Tether);
         ImGui.SameLine();
-        if (ImGui.RadioButton("Bait##lrduty", v == LightRampantDuty.Bait)) Overrides.Duty.Set(editingSeat, LightRampantDuty.Bait);
+        if (ImGui.RadioButton(Loc.T("Bait##lrduty"), v == LightRampantDuty.Bait)) Overrides.Duty.Set(editingSeat, LightRampantDuty.Bait);
     }
 
     private void DrawOrbs()
     {
         var v = Overrides.NorthOrbsFirst;
-        SettingsGrid.Row("First orbs:");
-        if (ImGui.RadioButton("Auto##lrorbs", v == null)) Overrides.NorthOrbsFirst = null;
+        SettingsGrid.Row(Loc.T("First orbs:"));
+        if (ImGui.RadioButton(Loc.T("Auto##lrorbs"), v == null)) Overrides.NorthOrbsFirst = null;
         ImGui.SameLine();
-        if (ImGui.RadioButton("North##lrorbs", v == true)) Overrides.NorthOrbsFirst = true;
+        if (ImGui.RadioButton(Loc.T("North##lrorbs"), v == true)) Overrides.NorthOrbsFirst = true;
         ImGui.SameLine();
-        if (ImGui.RadioButton("South##lrorbs", v == false)) Overrides.NorthOrbsFirst = false;
+        if (ImGui.RadioButton(Loc.T("South##lrorbs"), v == false)) Overrides.NorthOrbsFirst = false;
     }
 
     private void DrawBanish()
     {
         var v = Overrides.Pairs;
-        SettingsGrid.Row("Banish III:");
-        if (ImGui.RadioButton("Auto##lrbanish", v == null)) Overrides.Pairs = null;
+        SettingsGrid.Row(Loc.T("Banish III:"));
+        if (ImGui.RadioButton(Loc.T("Auto##lrbanish"), v == null)) Overrides.Pairs = null;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Pairs##lrbanish", v == true)) Overrides.Pairs = true;
+        if (ImGui.RadioButton(Loc.T("Pairs##lrbanish"), v == true)) Overrides.Pairs = true;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Spread##lrbanish", v == false)) Overrides.Pairs = false;
+        if (ImGui.RadioButton(Loc.T("Spread##lrbanish"), v == false)) Overrides.Pairs = false;
     }
 }

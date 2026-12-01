@@ -9,13 +9,13 @@ public sealed class UwuP3TitanGaolsSettingsWindow
     public void Draw()
     {
         var always = Overrides.PlayerAlwaysInFirstGaols;
-        if (ImGui.Checkbox("Always one of the three first gaols##titangaols", ref always))
+        if (ImGui.Checkbox(Loc.T("Always one of the three first gaols##titangaols"), ref always))
             Overrides.PlayerAlwaysInFirstGaols = always;
-        if (ImGui.IsItemHovered()) ImGui.SetTooltip("The main tank is never gaoled, so this does nothing when you play main tank.");
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("The main tank is never gaoled, so this does nothing when you play main tank."));
 
-        ImGui.TextUnformatted("Titan jumps to:");
+        ImGui.TextUnformatted(Loc.T("Titan jumps to:"));
         ImGui.SameLine();
-        if (ImGui.RadioButton("Auto##titangaolsjump", Overrides.FirstJump == null)) Overrides.FirstJump = null;
+        if (ImGui.RadioButton(Loc.T("Auto##titangaolsjump"), Overrides.FirstJump == null)) Overrides.FirstJump = null;
         foreach (var d in Direction.Cardinal)
         {
             ImGui.SameLine();

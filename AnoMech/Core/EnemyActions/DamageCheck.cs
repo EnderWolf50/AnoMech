@@ -15,14 +15,14 @@ internal static class DamageCheck
         if (spec.Protections.Any(id => target.FindStatus(id) != null)) return null;
         if (severity.Kind == SeverityKind.Lethal) return MissingProtection(spec) ?? "";
         var vuln = CarriedVulnerability(target, spec);
-        if (vuln is { RequiredMitigation: null }) return "had vuln up debuff";
-        if (severity.Kind == SeverityKind.TankBuster && !IsTank(target)) return "tank buster";
+        if (vuln is { RequiredMitigation: null }) return Loc.T("had vuln up debuff");
+        if (severity.Kind == SeverityKind.TankBuster && !IsTank(target)) return Loc.T("tank buster");
         if (Survives(target, party, MathF.Max(severity.MinMitigation, vuln?.RequiredMitigation ?? 0f), kind)) return null;
-        return vuln != null ? "not enough mitigation for a hit with vuln up" : "not enough mitigation";
+        return vuln != null ? Loc.T("not enough mitigation for a hit with vuln up") : Loc.T("not enough mitigation");
     }
 
     private static string? MissingProtection(VulnSpec spec)
-        => spec.Protections.Count > 0 ? $"no {Natives.Data.StatusName(spec.Protections[0])}" : null;
+        => spec.Protections.Count > 0 ? Loc.F("no {0}", Natives.Data.StatusName(spec.Protections[0])) : null;
 
     public static bool IsTank(SimCharacter target) => target is ISimPartyMember { Role: PartyRole.OffTank or PartyRole.MainTank };
 

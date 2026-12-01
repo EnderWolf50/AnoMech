@@ -14,7 +14,7 @@ public sealed class TopP2PartySynergySettingsWindow
     public void Draw()
     {
         var solo = !PerRole.SeatsActive;
-        if (ImGui.Button("Auto"))
+        if (ImGui.Button(Loc.T("Auto")))
         {
             ResetAll();
             if (solo) ResetMine();
@@ -35,13 +35,13 @@ public sealed class TopP2PartySynergySettingsWindow
 
     public void DrawPerPlayer()
     {
-        if (ImGui.Button("Auto")) ResetPerPlayer();
+        if (ImGui.Button(Loc.T("Auto"))) ResetPerPlayer();
         if (SettingsGrid.Begin("##partysynergyplayers"))
         {
             editingSeat = SettingsGrid.SeatRow("##partysynergyseat", editingSeat);
             DrawPlayerRows();
-            SettingsGrid.ForcedRecapRow("Symbols set:", Overrides.Symbol);
-            SettingsGrid.ForcedRecapRow("Stacks set:", Overrides.Stack);
+            SettingsGrid.ForcedRecapRow(Loc.T("Symbols set:"), Overrides.Symbol);
+            SettingsGrid.ForcedRecapRow(Loc.T("Stacks set:"), Overrides.Stack);
             SettingsGrid.End();
         }
         SettingsGrid.ConflictRows(Overrides.Validate());
@@ -77,27 +77,35 @@ public sealed class TopP2PartySynergySettingsWindow
         Overrides.Stack.Mine = null;
     }
 
+    private static string SymbolLabel(PlaystationSymbol symbol) => symbol switch
+    {
+        PlaystationSymbol.Cross => Loc.T("Cross"),
+        PlaystationSymbol.Square => Loc.T("Square"),
+        PlaystationSymbol.Circle => Loc.T("Circle"),
+        _ => Loc.T("Triangle"),
+    };
+
     private void DrawSymbol()
     {
         var s = Overrides.Symbol.Effective(editingSeat);
-        SettingsGrid.PlayerRow("symbol:");
-        if (ImGui.RadioButton("Auto##symbol", s == null)) Overrides.Symbol.Set(editingSeat, null);
+        SettingsGrid.PlayerRow(Loc.T("symbol:"));
+        if (ImGui.RadioButton(Loc.T("Auto##symbol"), s == null)) Overrides.Symbol.Set(editingSeat, null);
         foreach (var symbol in Enum.GetValues<PlaystationSymbol>())
         {
             ImGui.SameLine();
-            if (ImGui.RadioButton($"{symbol}##symbol", s == symbol)) Overrides.Symbol.Set(editingSeat, symbol);
+            if (ImGui.RadioButton($"{SymbolLabel(symbol)}##symbol", s == symbol)) Overrides.Symbol.Set(editingSeat, symbol);
         }
     }
 
     private void DrawStack()
     {
         var s = Overrides.Stack.Effective(editingSeat);
-        SettingsGrid.PlayerRow("stack:");
-        if (ImGui.RadioButton("Auto##stack", s == null))  Overrides.Stack.Set(editingSeat, null);
+        SettingsGrid.PlayerRow(Loc.T("stack:"));
+        if (ImGui.RadioButton(Loc.T("Auto##stack"), s == null))  Overrides.Stack.Set(editingSeat, null);
         ImGui.SameLine();
-        if (ImGui.RadioButton("Yes##stack",  s == true))  Overrides.Stack.Set(editingSeat, true);
+        if (ImGui.RadioButton(Loc.T("Yes##stack"),  s == true))  Overrides.Stack.Set(editingSeat, true);
         ImGui.SameLine();
-        if (ImGui.RadioButton("No##stack",   s == false)) Overrides.Stack.Set(editingSeat, false);
+        if (ImGui.RadioButton(Loc.T("No##stack"),   s == false)) Overrides.Stack.Set(editingSeat, false);
     }
 
 #if DEBUG
@@ -127,33 +135,33 @@ public sealed class TopP2PartySynergySettingsWindow
     private void DrawGlitch()
     {
         var v = Overrides.Glitch;
-        SettingsGrid.Row("Glitch:");
-        if (ImGui.RadioButton("Auto##glitch", v == null))           Overrides.Glitch = null;
+        SettingsGrid.Row(Loc.T("Glitch:"));
+        if (ImGui.RadioButton(Loc.T("Auto##glitch"), v == null))           Overrides.Glitch = null;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Mid##glitch",  v == GlitchType.Mid)) Overrides.Glitch = GlitchType.Mid;
+        if (ImGui.RadioButton(Loc.T("Mid##glitch"),  v == GlitchType.Mid)) Overrides.Glitch = GlitchType.Mid;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Far##glitch",  v == GlitchType.Far)) Overrides.Glitch = GlitchType.Far;
+        if (ImGui.RadioButton(Loc.T("Far##glitch"),  v == GlitchType.Far)) Overrides.Glitch = GlitchType.Far;
     }
 
     private void DrawAttackM()
     {
         var v = Overrides.AttackM;
-        SettingsGrid.Row("Omega-M form:");
-        if (ImGui.RadioButton("Auto##atkM",   v == null))               Overrides.AttackM = null;
+        SettingsGrid.Row(Loc.T("Omega-M form:"));
+        if (ImGui.RadioButton(Loc.T("Auto##atkM"),   v == null))               Overrides.AttackM = null;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Sword##atkM",  v == OmegaAttack.Sword))  Overrides.AttackM = OmegaAttack.Sword;
+        if (ImGui.RadioButton(Loc.T("Sword##atkM"),  v == OmegaAttack.Sword))  Overrides.AttackM = OmegaAttack.Sword;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Shield##atkM", v == OmegaAttack.Shield)) Overrides.AttackM = OmegaAttack.Shield;
+        if (ImGui.RadioButton(Loc.T("Shield##atkM"), v == OmegaAttack.Shield)) Overrides.AttackM = OmegaAttack.Shield;
     }
 
     private void DrawAttackF()
     {
         var v = Overrides.AttackF;
-        SettingsGrid.Row("Omega-F form:");
-        if (ImGui.RadioButton("Auto##atkF",  v == null))              Overrides.AttackF = null;
+        SettingsGrid.Row(Loc.T("Omega-F form:"));
+        if (ImGui.RadioButton(Loc.T("Auto##atkF"),  v == null))              Overrides.AttackF = null;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Staff##atkF", v == OmegaAttack.Staff)) Overrides.AttackF = OmegaAttack.Staff;
+        if (ImGui.RadioButton(Loc.T("Staff##atkF"), v == OmegaAttack.Staff)) Overrides.AttackF = OmegaAttack.Staff;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Legs##atkF",  v == OmegaAttack.Legs))  Overrides.AttackF = OmegaAttack.Legs;
+        if (ImGui.RadioButton(Loc.T("Legs##atkF"),  v == OmegaAttack.Legs))  Overrides.AttackF = OmegaAttack.Legs;
     }
 }

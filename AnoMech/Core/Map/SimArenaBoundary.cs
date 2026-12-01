@@ -31,7 +31,7 @@ internal sealed class SimArenaBoundary : ISimObject
         foreach (var member in party.ActiveMembers())
         {
             if (!shape.IsOutside(member.Position)) continue;
-            member.Die(SimCharacterDeathExtensions.Environment, cause);
+            member.Die(SimCharacterDeathExtensions.Environment, Loc.T(cause));
         }
     }
 

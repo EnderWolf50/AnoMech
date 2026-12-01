@@ -13,6 +13,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Localization\zh-TW.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../AnoMech.Relay/AnoMech.Relay.csproj" />
     <InternalsVisibleTo Include="AnoMech.Tests" />
     <AdditionalFiles Include="BannedSymbols.txt" />

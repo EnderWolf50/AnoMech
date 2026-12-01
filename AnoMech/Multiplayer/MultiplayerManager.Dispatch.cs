@@ -323,14 +323,14 @@ public sealed partial class MultiplayerManager
                 DiagnosticLog.Info($"[Multiplayer] StartCheck reply from {Session.NameOf(resp.PeerId)}: ready={resp.Ready}{(resp.Reason is { } r ? $" ({NetGuard.Clean(r)})" : "")}.");
                 // A duplicate/stale reply, or the timeout already gave up on this peer.
                 if (pendingStartResponses == null || !pendingStartResponses.Remove(resp.PeerId)) break;
-                if (!resp.Ready) startCheckFailures[resp.PeerId] = NetGuard.Clean(resp.Reason) is { Length: > 0 } cleaned ? cleaned : "not ready";
+                if (!resp.Ready) startCheckFailures[resp.PeerId] = NetGuard.Clean(resp.Reason) is { Length: > 0 } cleaned ? cleaned : Loc.T("not ready");
                 if (pendingStartResponses.Count == 0) FinishStartCheck();
                 break;
             // Ending the run beats simulating around a player who never entered.
             case StartAbortMessage abort when IsHost:
             {
                 var who = Session.NameOf(abort.PeerId);
-                var reason = $"{who} couldn't start: {NetGuard.Clean(abort.Reason)}";
+                var reason = Loc.F("{0} couldn't start: {1}", who, NetGuard.Clean(abort.Reason));
                 DiagnosticLog.Warn($"[Multiplayer] {reason} -- ending the run for everyone.");
                 if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
                 BroadcastRunEnded(returnedToInn: true, reason);
@@ -383,7 +383,7 @@ public sealed partial class MultiplayerManager
                 // IsInInstance, not running: a Reset clears running while staying in-instance.
                 if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
                 LeaveSessionInternal(notifyOthers: false);
-                SessionEndReason = $"{who} left -- session ended.";
+                SessionEndReason = Loc.F("{0} left -- session ended.", who);
                 LobbyChanged?.Invoke();
                 break;
             }
@@ -407,8 +407,8 @@ public sealed partial class MultiplayerManager
                 if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
                 LeaveSessionInternal(notifyOthers: false);
                 SessionEndReason = kick.Banned
-                    ? "You were banned from the session by the host."
-                    : "You were removed from the session by the host.";
+                    ? Loc.T("You were banned from the session by the host.")
+                    : Loc.T("You were removed from the session by the host.");
                 LobbyChanged?.Invoke();
                 break;
             // Only a seated peer can end the run for everyone.

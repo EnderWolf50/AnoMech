@@ -10,15 +10,15 @@ public sealed class TeaI1LimitCutSettingsWindow
     // Which seat the per-player rows are showing. UI state only; never broadcast.
     private PartyRole editingSeat = PartyRole.MainTank;
 
-    private static readonly string[] AxisLabels = ["Random", "N/S", "NE/SW", "E/W", "SE/NW"];
-    private static readonly string[] NumberLabels = ["Random", "1", "2", "3", "4", "5", "6", "7", "8"];
+    private static string[] AxisLabels => [Loc.T("Random"), Loc.T("N/S"), Loc.T("NE/SW"), Loc.T("E/W"), Loc.T("SE/NW")];
+    private static string[] NumberLabels => [Loc.T("Random"), "1", "2", "3", "4", "5", "6", "7", "8"];
 
     // Solo, the player's own number sits in this panel; a host assigns seats from the Multiplayer
     // window.
     public void Draw()
     {
         var solo = !PerRole.SeatsActive;
-        if (ImGui.Button("Auto"))
+        if (ImGui.Button(Loc.T("Auto")))
         {
             Overrides.FirstBlasterAxis = null;
             if (solo) Overrides.Number.Mine = null;
@@ -26,7 +26,7 @@ public sealed class TeaI1LimitCutSettingsWindow
 
         if (SettingsGrid.Begin("##tealimitcut"))
         {
-            SettingsGrid.Row("First Hawk Blasters:");
+            SettingsGrid.Row(Loc.T("First Hawk Blasters:"));
             var axis = (Overrides.FirstBlasterAxis ?? -1) + 1;
             SettingsGrid.ItemWidth(140);
             if (ImGui.Combo("##tealcaxis", ref axis, AxisLabels, AxisLabels.Length))
@@ -39,12 +39,12 @@ public sealed class TeaI1LimitCutSettingsWindow
 
     public void DrawPerPlayer()
     {
-        if (ImGui.Button("Auto")) Overrides.Number.Clear();
+        if (ImGui.Button(Loc.T("Auto"))) Overrides.Number.Clear();
         if (SettingsGrid.Begin("##tealimitcutplayers"))
         {
             editingSeat = SettingsGrid.SeatRow("##tealcseat", editingSeat);
             DrawPlayerRows();
-            SettingsGrid.ForcedRecapRow("Numbers set:", Overrides.Number);
+            SettingsGrid.ForcedRecapRow(Loc.T("Numbers set:"), Overrides.Number);
             SettingsGrid.End();
         }
         SettingsGrid.ConflictRows(Overrides.Validate());
@@ -52,7 +52,7 @@ public sealed class TeaI1LimitCutSettingsWindow
 
     private void DrawPlayerRows()
     {
-        SettingsGrid.Row($"{(PerRole.SeatsActive ? "" : "Your ")}number:");
+        SettingsGrid.Row(PerRole.SeatsActive ? Loc.T("number:") : Loc.T("Your number:"));
         var number = Overrides.Number.Effective(editingSeat) ?? 0;
         SettingsGrid.ItemWidth(140);
         if (ImGui.Combo("##tealcnumber", ref number, NumberLabels, NumberLabels.Length))

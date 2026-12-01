@@ -49,7 +49,7 @@ public sealed class InstanceSession
         // spawn) assumes the inn; a deferred call may land in a state the click didn't see, and
         // ZoneControl.Enter asks once more before the firewall goes up.
         refusal = Natives.Zone.StartBlockedReason(out _)
-                  ?? (Natives.BattleCharas.LocalPlayer.Exists ? null : "no local player");
+                  ?? (Natives.BattleCharas.LocalPlayer.Exists ? null : Loc.T("no local player"));
         if (refusal is not null) return null;
         
         var init = zone.DutyInitData;
@@ -58,7 +58,7 @@ public sealed class InstanceSession
             AddRsData(init); // need to be done before Enter
             if (!Natives.Zone.Enter(zone.TerritoryId, init.EntranceBarrier.Position))
             {
-                refusal = "the zone was not entered (see the log)";
+                refusal = Loc.T("the zone was not entered (see the log)");
                 return null;
             }
         }

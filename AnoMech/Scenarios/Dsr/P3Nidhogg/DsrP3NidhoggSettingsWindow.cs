@@ -15,24 +15,24 @@ public sealed class DsrP3NidhoggSettingsWindow
     public void Draw()
     {
         var solo = !PerRole.SeatsActive;
-        if (ImGui.Button("Auto"))
+        if (ImGui.Button(Loc.T("Auto")))
         {
             ResetAll();
             if (solo) ResetMine();
         }
         if (SettingsGrid.Begin("##dsrp3nidhogg"))
         {
-            SettingsGrid.Row("Arrows on:");
+            SettingsGrid.Row(Loc.T("Arrows on:"));
             DrawChoices("arrows", ["1 & 2", "3", "2 & 3", "1", "1 & 3", "2"], [0, 1, 2, 3, 4, 5], Overrides.ArrowPattern, v => Overrides.ArrowPattern = v);
-            SettingsGrid.Row("First wheels:");
-            DrawChoices("wheel1", ["Out first", "In first"], [true, false], Overrides.FirstOutFirst, v => Overrides.FirstOutFirst = v);
-            SettingsGrid.Row("Second wheels:");
-            DrawChoices("wheel2", ["Out first", "In first"], [true, false], Overrides.SecondOutFirst, v => Overrides.SecondOutFirst = v);
-            SettingsGrid.Row("Tower counts:");
+            SettingsGrid.Row(Loc.T("First wheels:"));
+            DrawChoices("wheel1", [Loc.T("Out first"), Loc.T("In first")], [true, false], Overrides.FirstOutFirst, v => Overrides.FirstOutFirst = v);
+            SettingsGrid.Row(Loc.T("Second wheels:"));
+            DrawChoices("wheel2", [Loc.T("Out first"), Loc.T("In first")], [true, false], Overrides.SecondOutFirst, v => Overrides.SecondOutFirst = v);
+            SettingsGrid.Row(Loc.T("Tower counts:"));
             DrawChoices("towers", ["2-2-2-2", "1-1-2-4", "1-1-3-3", "1-2-2-3"], [0, 1, 2, 3], Overrides.CounterTowerShape, v => Overrides.CounterTowerShape = v);
-            SettingsGrid.Row("Tethered tower:");
-            DrawChoices("tether", ["NE", "SE", "SW", "NW"], [0, 1, 2, 3], Overrides.TetherTower, v => Overrides.TetherTower = v);
-            SettingsGrid.Row("Drachenlance on:");
+            SettingsGrid.Row(Loc.T("Tethered tower:"));
+            DrawChoices("tether", [Loc.T("NE"), Loc.T("SE"), Loc.T("SW"), Loc.T("NW")], [0, 1, 2, 3], Overrides.TetherTower, v => Overrides.TetherTower = v);
+            SettingsGrid.Row(Loc.T("Drachenlance on:"));
             DrawChoices("lance", PerRole.All.Select(SettingsGrid.RoleLabel).ToArray(), PerRole.All, Overrides.FirstDrachenlanceTarget, v => Overrides.FirstDrachenlanceTarget = v);
             if (solo) DrawPlayerRows();
             SettingsGrid.End();
@@ -42,13 +42,13 @@ public sealed class DsrP3NidhoggSettingsWindow
 
     public void DrawPerPlayer()
     {
-        if (ImGui.Button("Auto")) ResetPerPlayer();
+        if (ImGui.Button(Loc.T("Auto"))) ResetPerPlayer();
         if (SettingsGrid.Begin("##dsrp3nidhoggplayers"))
         {
             editingSeat = SettingsGrid.SeatRow("##dsrp3nidhoggseat", editingSeat);
             DrawPlayerRows();
-            SettingsGrid.ForcedRecapRow("Numbers set:", Overrides.Order);
-            SettingsGrid.ForcedRecapRow("Jumps set:", Overrides.Jump);
+            SettingsGrid.ForcedRecapRow(Loc.T("Numbers set:"), Overrides.Order);
+            SettingsGrid.ForcedRecapRow(Loc.T("Jumps set:"), Overrides.Jump);
             SettingsGrid.End();
         }
         SettingsGrid.ConflictRows(Overrides.Validate());
@@ -56,10 +56,10 @@ public sealed class DsrP3NidhoggSettingsWindow
 
     private void DrawPlayerRows()
     {
-        SettingsGrid.PlayerRow("number:");
+        SettingsGrid.PlayerRow(Loc.T("number:"));
         DrawChoices("order", ["1", "2", "3"], [1, 2, 3], Overrides.Order.Effective(editingSeat), v => Overrides.Order.Set(editingSeat, v));
-        SettingsGrid.PlayerRow("jump:");
-        DrawChoices("jump", ["High Jump", "Up arrow", "Down arrow"], [JumpKind.High, JumpKind.Forward, JumpKind.Backward],
+        SettingsGrid.PlayerRow(Loc.T("jump:"));
+        DrawChoices("jump", [Loc.T("High Jump"), Loc.T("Up arrow"), Loc.T("Down arrow")], [JumpKind.High, JumpKind.Forward, JumpKind.Backward],
             Overrides.Jump.Effective(editingSeat), v => Overrides.Jump.Set(editingSeat, v));
     }
 
@@ -88,7 +88,7 @@ public sealed class DsrP3NidhoggSettingsWindow
 
     private static void DrawChoices<T>(string id, string[] labels, T[] values, T? current, Action<T?> set) where T : struct
     {
-        if (ImGui.RadioButton($"Auto##{id}", current == null)) set(null);
+        if (ImGui.RadioButton(Loc.F("Auto##{0}", id), current == null)) set(null);
         for (var i = 0; i < labels.Length; i++)
         {
             ImGui.SameLine();

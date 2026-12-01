@@ -211,7 +211,7 @@ public sealed partial class MultiplayerManager : IDisposable
     // reconnect loop sends.
     private string? relayAccessToken;
     private string peerSecret = "";
-    public string DisplayName { get; set; } = "Player";
+    public string DisplayName { get; set; } = Loc.T("Player");
     // Failed-connect reason for the UI; cleared on the next Host/Join.
     public string? ConnectionError { get; private set; }
     // Servers still to try, best first, while hosting hasn't been given a code.
@@ -374,11 +374,9 @@ public sealed partial class MultiplayerManager : IDisposable
     {
         var seconds = JoinDeadlineMs / 1000;
         if (joinReachedRelay)
-            return $"Reached the server, but the host of session {SessionCode} didn't answer within {seconds} seconds. "
-                   + "Check the code, or ask the host whether their session is still up.";
+            return Loc.F("Reached the server, but the host of session {0} didn't answer within {1} seconds. Check the code, or ask the host whether their session is still up.", SessionCode, seconds);
         var detail = ConnectionError is { } error ? $" ({error})" : "";
-        return $"Couldn't reach the server at {RelayUrl} within {seconds} seconds{detail}. "
-               + "Check the address, and that the server is running and reachable.";
+        return Loc.F("Couldn't reach the server at {0} within {1} seconds{2}. Check the address, and that the server is running and reachable.", RelayUrl, seconds, detail);
     }
 
     // Disconnected captures the instance so an event from a replaced client can be told apart.
@@ -523,17 +521,17 @@ public sealed partial class MultiplayerManager : IDisposable
                 if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
                 LeaveSessionInternal(notifyOthers: false);
                 SessionEndReason = rejected.Message == "banned from room"
-                    ? "You were banned from the session by the host."
+                    ? Loc.T("You were banned from the session by the host.")
                     : wasJoining
                         ? rejected.Message switch
                         {
-                            "session not found" => $"There's no session {sessionCode} on this server. Check the code, or ask the host for a new one.",
-                            "session full" => $"Session {sessionCode} is full.",
-                            _ => $"The server refused to join session {sessionCode} ({rejected.Message}).",
+                            "session not found" => Loc.F("There's no session {0} on this server. Check the code, or ask the host for a new one.", sessionCode),
+                            "session full" => Loc.F("Session {0} is full.", sessionCode),
+                            _ => Loc.F("The server refused to join session {0} ({1}).", sessionCode, rejected.Message),
                         }
                         : wasHost
-                            ? $"The relay lost this session ({rejected.Message}) -- start a new one."
-                            : $"The relay lost this session ({rejected.Message}) -- ask the host to start a new one.";
+                            ? Loc.F("The relay lost this session ({0}) -- start a new one.", rejected.Message)
+                            : Loc.F("The relay lost this session ({0}) -- ask the host to start a new one.", rejected.Message);
                 LobbyChanged?.Invoke();
             });
             return;
@@ -880,7 +878,7 @@ public sealed partial class MultiplayerManager : IDisposable
     {
         RunEndReason = reason;
         DiagnosticLog.Warn($"[Multiplayer] Run ended: {reason}");
-        Plugin.ChatGui.PrintError($"[AnoMech] Run ended -- {reason}");
+        Plugin.ChatGui.PrintError(Loc.F("[AnoMech] Run ended -- {0}", reason));
         LobbyChanged?.Invoke();
     }
 
@@ -888,7 +886,7 @@ public sealed partial class MultiplayerManager : IDisposable
     {
         DiagnosticLog.Warn($"[Multiplayer] Refusing the host's start: {reason}.");
         _ = Send(new StartAbortMessage(MyPeerId, reason));
-        AnnounceRunEnded($"you couldn't start: {reason}");
+        AnnounceRunEnded(Loc.F("you couldn't start: {0}", reason));
     }
 
     // The preconditions Game.ZoneIn/StartScenario enforce, checked up front so a failure is reported
@@ -903,7 +901,7 @@ public sealed partial class MultiplayerManager : IDisposable
         {
             var jobId = Natives.BattleCharas.LocalPlayer.ClassJob;
             if (!PartyPresets.SkipRoleForJob(jobId).IsTank())
-                return "queued as a tank role but not on a tank job";
+                return Loc.T("queued as a tank role but not on a tank job");
         }
         return null;
     }
@@ -968,7 +966,7 @@ public sealed partial class MultiplayerManager : IDisposable
                 return;
             }
             startWait.Cancel();
-            StartCheckFailureReason = $"You cannot start: {ownReason}.";
+            StartCheckFailureReason = Loc.F("You cannot start: {0}.", ownReason);
             DiagnosticLog.Info($"[Multiplayer] Cannot start: {ownReason}.");
             LobbyChanged?.Invoke();
             return;
@@ -984,7 +982,7 @@ public sealed partial class MultiplayerManager : IDisposable
         foreach (var peerId in pendingStartResponses.ToList())
         {
             if (!IsPeerStale(peerId)) continue;
-            startCheckFailures[peerId] = "disconnected";
+            startCheckFailures[peerId] = Loc.T("disconnected");
             pendingStartResponses.Remove(peerId);
         }
         DiagnosticLog.Info($"[Multiplayer] Start requested -- waiting on readiness from: {string.Join(", ", pendingStartResponses.Select(Session.NameOf))}.");
@@ -1016,7 +1014,7 @@ public sealed partial class MultiplayerManager : IDisposable
         if (startCheckFailures.Count > 0)
         {
             var summary = string.Join(", ", startCheckFailures.Select(kv => $"{Session.NameOf(kv.Key)} ({kv.Value})"));
-            StartCheckFailureReason = $"{startCheckFailures.Count} player(s) cannot start: {summary}.";
+            StartCheckFailureReason = Loc.F("{0} player(s) cannot start: {1}.", startCheckFailures.Count, summary);
             DiagnosticLog.Info($"[Multiplayer] Start check failed: {StartCheckFailureReason}");
             LobbyChanged?.Invoke();
             return;
@@ -1095,7 +1093,7 @@ public sealed partial class MultiplayerManager : IDisposable
         if (refusal != null)
         {
             DiagnosticLog.Warn($"[Multiplayer] Host's own start was refused: {refusal}.");
-            StartCheckFailureReason = $"You couldn't start: {refusal}.";
+            StartCheckFailureReason = Loc.F("You couldn't start: {0}.", refusal);
             if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
             // Any lobby broadcast made while the start was queued carried Started.
             BroadcastRunEnded(returnedToInn: true);

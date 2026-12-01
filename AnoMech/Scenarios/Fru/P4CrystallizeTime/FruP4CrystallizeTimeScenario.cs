@@ -302,7 +302,7 @@ public sealed class FruP4CrystallizeTimeScenario : IScenario
     private void BreakFragmentOnAvoidableHit(ActionResolved resolved)
     {
         if (fragment is null || !resolved.NpcHits.Contains(fragment) || FragmentSurvives.Contains(resolved.Action.ActionId)) return;
-        world.Fail($"{Natives.Data.ActionName(resolved.Action.ActionId)} hit the Fragment of Fate");
+        world.Fail(Loc.F("{0} hit the Fragment of Fate", Natives.Data.ActionName(resolved.Action.ActionId)));
     }
 
     private void CastOnHolders(CrystallizeDebuff debuff, EnemyAction action)
@@ -324,7 +324,7 @@ public sealed class FruP4CrystallizeTimeScenario : IScenario
     private static void KillUncleansed(StatusLost lost)
     {
         if (lost is { StatusId: StatusId.Wyrmclaw or StatusId.Wyrmfang, Reason: StatusLossReason.Expired })
-            lost.Holder.DieOfStatus(lost.StatusId, "not cleansed");
+            lost.Holder.DieOfStatus(lost.StatusId, Loc.T("not cleansed"));
     }
 
     private void PositionUsurperForWaves(bool second)

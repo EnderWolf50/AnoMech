@@ -16,7 +16,7 @@ public class ConfigWindow : Window, IDisposable
     private string relayPassword;
     private bool askedForLocations;
 
-    public ConfigWindow(Plugin plugin) : base("AnoMech Settings###AnoMechConfig")
+    public ConfigWindow(Plugin plugin) : base(Loc.T("AnoMech Settings###AnoMechConfig"))
     {
         Flags = ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar |
                 ImGuiWindowFlags.NoScrollWithMouse | ImGuiWindowFlags.AlwaysAutoResize;
@@ -36,28 +36,28 @@ public class ConfigWindow : Window, IDisposable
     public override void Draw()
     {
         var onInn = configuration.OpenSimMenuOnInn;
-        if (ImGui.Checkbox("Open Sim Menu when entering Inn", ref onInn))
+        if (ImGui.Checkbox(Loc.T("Open Sim Menu when entering Inn"), ref onInn))
         {
             configuration.OpenSimMenuOnInn = onInn;
             configuration.Save();
         }
 
         var suppressBgm = configuration.SuppressBgm;
-        if (ImGui.Checkbox("Suppress scenario BGM", ref suppressBgm))
+        if (ImGui.Checkbox(Loc.T("Suppress scenario BGM"), ref suppressBgm))
         {
             configuration.SuppressBgm = suppressBgm;
             configuration.Save();
         }
 
         var resultMarks = configuration.EnableMechanicResultMarks;
-        if (ImGui.Checkbox("Show mechanic success/failure marks", ref resultMarks))
+        if (ImGui.Checkbox(Loc.T("Show mechanic success/failure marks"), ref resultMarks))
         {
             configuration.EnableMechanicResultMarks = resultMarks;
             configuration.Save();
         }
 
         var userActions = configuration.EnableUserActions;
-        if (ImGui.Checkbox("Resolve your own actions", ref userActions))
+        if (ImGui.Checkbox(Loc.T("Resolve your own actions"), ref userActions))
         {
             configuration.EnableUserActions = userActions;
             configuration.Save();
@@ -69,26 +69,26 @@ public class ConfigWindow : Window, IDisposable
         {
             var threshold = configuration.CastInterruptThreshold;
             ImGui.SetNextItemWidth(90 * ImGuiHelpers.GlobalScale);
-            if (ImGui.InputFloat("Slidecast window (s)", ref threshold, 0.05f, 0.1f, "%.2f"))
+            if (ImGui.InputFloat(Loc.T("Slidecast window (s)"), ref threshold, 0.05f, 0.1f, "%.2f"))
             {
                 configuration.CastInterruptThreshold = Math.Clamp(threshold, 0f, 5f);
                 configuration.Save();
             }
 
             var tankMitigation = configuration.EnableTankMitigation;
-            if (ImGui.Checkbox("Require tank mitigation", ref tankMitigation))
+            if (ImGui.Checkbox(Loc.T("Require tank mitigation"), ref tankMitigation))
             {
                 configuration.EnableTankMitigation = tankMitigation;
                 configuration.Save();
             }
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("Some tankbusters (depending on scenario support) will check your mitigation.");
+                ImGui.SetTooltip(Loc.T("Some tankbusters (depending on scenario support) will check your mitigation."));
         }
 
         ImGui.Separator();
 
         var logging = configuration.EnableEventLogging;
-        if (ImGui.Checkbox("Enable event logging", ref logging))
+        if (ImGui.Checkbox(Loc.T("Enable event logging"), ref logging))
         {
             configuration.EnableEventLogging = logging;
             configuration.Save();
@@ -96,7 +96,7 @@ public class ConfigWindow : Window, IDisposable
             else Plugin.LogManager.Close();
         }
         ImGui.SameLine();
-        if (ImGui.Button("Open logs folder"))
+        if (ImGui.Button(Loc.T("Open logs folder")))
             Plugin.LogManager.OpenLogsFolder();
 
         ImGui.Separator();
@@ -127,9 +127,9 @@ public class ConfigWindow : Window, IDisposable
 
     private void DrawMultiplayerServer()
     {
-        ImGui.TextUnformatted("Multiplayer server");
+        ImGui.TextUnformatted(Loc.T("Multiplayer server"));
         if (Plugin.Multiplayer.InSession)
-            ImGui.TextDisabled("Changes apply the next time you host or join.");
+            ImGui.TextDisabled(Loc.T("Changes apply the next time you host or join."));
 
         var activeUrl = configuration.ActiveRelayUrl();
         var valid = MultiplayerUi.IsPlausibleRelayUrl(activeUrl);
@@ -141,7 +141,7 @@ public class ConfigWindow : Window, IDisposable
             !valid ? null : ask ? RelayServerStatus.Of(activeUrl) : RelayServerStatus.Known(activeUrl);
         var needsPassword = status?.RequiresPassword ?? false;
 
-        if (ImGui.RadioButton("Default server", !configuration.UseCustomRelay)) UseCustomRelay(false);
+        if (ImGui.RadioButton(Loc.T("Default server"), !configuration.UseCustomRelay)) UseCustomRelay(false);
         if (!configuration.UseCustomRelay)
         {
             if (status is { } defaultStatus)
@@ -156,7 +156,7 @@ public class ConfigWindow : Window, IDisposable
             ImGui.Unindent();
         }
 
-        if (ImGui.RadioButton("Custom server", configuration.UseCustomRelay)) UseCustomRelay(true);
+        if (ImGui.RadioButton(Loc.T("Custom server"), configuration.UseCustomRelay)) UseCustomRelay(true);
         if (!configuration.UseCustomRelay) return;
         if (status is { } customStatus)
         {
@@ -174,11 +174,11 @@ public class ConfigWindow : Window, IDisposable
             relayPassword = configuration.TokenForRelay(customRelayUrl);
         }
         if (!valid && !string.IsNullOrWhiteSpace(customRelayUrl))
-            ImGui.TextColored(MultiplayerUi.BadColor, "Doesn't look like a valid server address.");
+            ImGui.TextColored(MultiplayerUi.BadColor, Loc.T("Doesn't look like a valid server address."));
         DrawLocations(null);
         if (needsPassword) DrawPassword();
         DrawHostOn();
-        MultiplayerUi.DrawLink("How to run your own server", MultiplayerUi.RelayReadmeUrl);
+        MultiplayerUi.DrawLink(Loc.T("How to run your own server"), MultiplayerUi.RelayReadmeUrl);
         ImGui.Unindent();
     }
 
@@ -190,26 +190,26 @@ public class ConfigWindow : Window, IDisposable
         if (!RelayGroups.Known)
         {
             if (builtIn == null) return;
-            if (ImGui.Button("Connect to see available locations")) askedForLocations = true;
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Asks the default server which locations it has.");
+            if (ImGui.Button(Loc.T("Connect to see available locations"))) askedForLocations = true;
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Asks the default server which locations it has."));
             return;
         }
         if (RelayGroups.Current is not { Members.Length: > 1 } group)
         {
-            if ((RelayGroups.Current?.Members[0].Location ?? builtIn) is { } location) ImGui.TextDisabled($"Location: {location}");
+            if ((RelayGroups.Current?.Members[0].Location ?? builtIn) is { } location) ImGui.TextDisabled(Loc.F("Location: {0}", location));
             return;
         }
-        ImGui.TextDisabled("Locations:");
+        ImGui.TextDisabled(Loc.T("Locations:"));
         foreach (var member in group.Members) ImGui.BulletText($"{member.Location}{MultiplayerUi.PingSuffix(member.Url)}");
     }
 
     private void DrawHostOn()
     {
         if (RelayGroups.Current is not { Members.Length: > 1 } group) return;
-        const string closest = "Closest (automatic)";
+        var closest = Loc.T("Closest (automatic)");
         var chosen = group.Members.FirstOrDefault(m => RelayGroups.SameServer(m.Url, configuration.HostRelayUrl));
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Host on");
+        ImGui.TextUnformatted(Loc.T("Host on"));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(240f * ImGuiHelpers.GlobalScale);
         if (ImGui.BeginCombo("##hostOn", chosen?.Location ?? closest))
@@ -221,7 +221,7 @@ public class ConfigWindow : Window, IDisposable
             ImGui.EndCombo();
         }
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Where sessions you host run. Players who join are connected there automatically.");
+            ImGui.SetTooltip(Loc.T("Where sessions you host run. Players who join are connected there automatically."));
     }
 
     private void SetHostOn(string url)
@@ -240,7 +240,7 @@ public class ConfigWindow : Window, IDisposable
     private void DrawPassword()
     {
         ImGui.SetNextItemWidth(240f * ImGuiHelpers.GlobalScale);
-        if (!ImGui.InputTextWithHint("##relayToken", "Server password", ref relayPassword, 128, ImGuiInputTextFlags.Password)) return;
+        if (!ImGui.InputTextWithHint("##relayToken", Loc.T("Server password"), ref relayPassword, 128, ImGuiInputTextFlags.Password)) return;
         configuration.RelayAccessToken = relayPassword;
         configuration.RelayTokenOrigin = Configuration.OriginOf(configuration.ActiveRelayUrl());
         configuration.Save();

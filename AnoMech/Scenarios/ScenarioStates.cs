@@ -20,7 +20,7 @@ public record Direction
     public static readonly IReadOnlyList<Direction> Intercardinal = [NE, SE, SW, NW];
     public static readonly IReadOnlyList<Direction> Cardinal = [N, E, S, W];
 
-    private static readonly string[] Names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    private static string[] Names => [Loc.T("N"), Loc.T("NE"), Loc.T("E"), Loc.T("SE"), Loc.T("S"), Loc.T("SW"), Loc.T("W"), Loc.T("NW")];
     
     public float RadiansFromNorth { get; private init; }
 

@@ -26,11 +26,11 @@ public sealed class DsrP3NidhoggStateOverrides
         var conflicts = new SettingsConflicts();
         if (PerRole.SeatsActive)
             foreach (var order in new[] { 1, 2, 3 })
-                conflicts.AtMost(DsrP3NidhoggState.OrderSize(order), PerRole.All.Where(r => Order[r] == order).ToList(), $"number {order}");
+                conflicts.AtMost(DsrP3NidhoggState.OrderSize(order), PerRole.All.Where(r => Order[r] == order).ToList(), Loc.F("number {0}", order));
         if (!conflicts.Any && !DsrP3NidhoggState.CanDeal(this, PartyRole.MainTank))
             conflicts.Add(ArrowPattern == null
-                ? "no Dive from Grace roll gives every pick its number and jump."
-                : "the forced arrows can't give every pick its number and jump.");
+                ? Loc.T("no Dive from Grace roll gives every pick its number and jump.")
+                : Loc.T("the forced arrows can't give every pick its number and jump."));
         return conflicts;
     }
 }

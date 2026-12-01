@@ -24,8 +24,8 @@ public sealed class FruP2LightRampantStateOverrides
     {
         var conflicts = new SettingsConflicts();
         if (!PerRole.SeatsActive) return conflicts;
-        conflicts.AtMost(2, PerRole.All.Where(r => Duty[r] == LightRampantDuty.Bait).ToList(), "a Luminous Hammer bait");
-        conflicts.AtMost(6, PerRole.All.Where(r => Duty[r] == LightRampantDuty.Tether).ToList(), "a tether");
+        conflicts.AtMost(2, PerRole.All.Where(r => Duty[r] == LightRampantDuty.Bait).ToList(), Loc.T("a Luminous Hammer bait"));
+        conflicts.AtMost(6, PerRole.All.Where(r => Duty[r] == LightRampantDuty.Tether).ToList(), Loc.T("a tether"));
         return conflicts;
     }
 }

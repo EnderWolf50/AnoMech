@@ -10,12 +10,12 @@ public sealed class UcobP5ExaflaresSettingsWindow
 
     public void Draw()
     {
-        if (ImGui.Button("Auto")) Overrides.Direction = null;
+        if (ImGui.Button(Loc.T("Auto"))) Overrides.Direction = null;
 
         if (SettingsGrid.Begin("##ucobp5exaflares"))
         {
-            SettingsGrid.Row("Rolls toward:");
-            if (ImGui.RadioButton("Auto##exadir", Overrides.Direction == null)) Overrides.Direction = null;
+            SettingsGrid.Row(Loc.T("Rolls toward:"));
+            if (ImGui.RadioButton(Loc.T("Auto##exadir"), Overrides.Direction == null)) Overrides.Direction = null;
             foreach (var d in Direction.All)
             {
                 ImGui.SameLine();

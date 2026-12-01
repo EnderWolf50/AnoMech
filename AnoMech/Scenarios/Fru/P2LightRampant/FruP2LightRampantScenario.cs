@@ -292,6 +292,6 @@ public sealed class FruP2LightRampantScenario : IScenario
     {
         foreach (var tower in towers) tower.Tick(world.Party);
         centerTower?.Tick(world.Party);
-        puddles.BleedWhoeverStandsIn(world, elapsed, "stepped in a Luminous Hammer puddle");
+        puddles.BleedWhoeverStandsIn(world, elapsed, Loc.T("stepped in a Luminous Hammer puddle"));
     }
 }

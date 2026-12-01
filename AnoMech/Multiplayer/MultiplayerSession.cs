@@ -64,5 +64,5 @@ public sealed class MultiplayerSession
     // 0 = unknown, leaving the seat preset's job.
     public byte JobOf(Guid peerId) => Jobs.GetValueOrDefault(peerId);
 
-    public string NameOf(Guid peerId) => Names.GetValueOrDefault(peerId, "Player") is { Length: > 0 } name ? name : "Player";
+    public string NameOf(Guid peerId) => Names.GetValueOrDefault(peerId, Loc.T("Player")) is { Length: > 0 } name ? name : Loc.T("Player");
 }

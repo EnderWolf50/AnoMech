@@ -66,6 +66,6 @@ public sealed partial class MultiplayerManager
     {
         stream?.Lost(host, next);
         DiagnosticLog.Warn($"[Multiplayer] The host no longer has the messages this client missed -- going on from #{next}.");
-        if (running) OnEndReceived(new EndMessage(ReturnedToInn: true, "Lost the host's messages after a connection drop."));
+        if (running) OnEndReceived(new EndMessage(ReturnedToInn: true, Loc.T("Lost the host's messages after a connection drop.")));
     }
 }

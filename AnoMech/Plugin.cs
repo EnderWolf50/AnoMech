@@ -72,6 +72,7 @@ public sealed class Plugin : IDalamudPlugin
 
     public Plugin()
     {
+        Loc.Init(PluginInterface);
         // First, so every subsequent construction step's own logging is captured from the start.
         DiagnosticLog.Initialize();
         try
@@ -108,11 +109,11 @@ public sealed class Plugin : IDalamudPlugin
 
             CommandManager.AddHandler(CommandName, new CommandInfo(OnCommand)
             {
-                HelpMessage = "Open AnoMech. Subcommands: config, mp, start, reset, leave"
+                HelpMessage = Loc.T("Open AnoMech. Subcommands: config, mp, start, reset, leave")
             });
             CommandManager.AddHandler(CommandAlias, new CommandInfo(OnCommand)
             {
-                HelpMessage = "Alias for /anomech"
+                HelpMessage = Loc.T("Alias for /anomech")
             });
             commandsRegistered = true;
 
@@ -201,6 +202,7 @@ public sealed class Plugin : IDalamudPlugin
 
         // Last, so it captures every other subsystem's teardown logging before the DLL unloads.
         DiagnosticLog.Shutdown();
+        Loc.Dispose();
     }
 
     private void DisposeSubsystems()

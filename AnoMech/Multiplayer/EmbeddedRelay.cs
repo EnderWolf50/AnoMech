@@ -16,8 +16,8 @@ public sealed class EmbeddedRelay : IDisposable
     public string? Start(int port)
     {
         if (IsRunning) return null;
-        if (port is < 1 or > 65535) return $"Port {port} is out of range.";
-        return "The embedded server isn't implemented yet.";
+        if (port is < 1 or > 65535) return Loc.F("Port {0} is out of range.", port);
+        return Loc.T("The embedded server isn't implemented yet.");
     }
 
     public void Stop()

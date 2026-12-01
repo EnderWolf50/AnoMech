@@ -1,8 +1,8 @@
 {
     "Author": "Anomek",
     "Name": "AnoMech",
-    "Punchline": "Another FFXIV mechanics simulator. Go to an inn and start practice.",
-    "Description": "Spawns fake party members and bosses client-side so you can practice raid mechanics without a full party.",
+    "Punchline": "另一個 FFXIV 機制模擬器。前往旅店並開始練習。",
+    "Description": "在本機端生成假的小隊隊員與頭目，讓你不需完整小隊也能練習大型任務的機制。",
     "RepoUrl": "https://github.com/anomek/AnoMech",
     "IconUrl": "https://raw.githubusercontent.com/anomek/AnoMech/master/images/icon.png",
     "Tags": [

@@ -108,7 +108,7 @@ public sealed class ScenarioSession
     {
         roster = null;
         var scenario = run.Scenario;
-        if (!instance.IsLoaded || instance.Zone != scenario.Phase.Zone) return $"not in {scenario.Phase.Zone.Name}";
+        if (!instance.IsLoaded || instance.Zone != scenario.Phase.Zone) return Loc.F("not in {0}", Loc.T(scenario.Phase.Zone.Name));
         // A deferred start may land in a state the click didn't see.
         if (Natives.Zone.StartBlockedReason(out _) is { } blocked) return blocked;
 
@@ -119,17 +119,17 @@ public sealed class ScenarioSession
         {
             foreach (var conflict in conflicts)
                 Plugin.Log.Warning($"ScenarioSession: {scenario.Name} settings conflict -- {conflict}");
-            return "impossible scenario settings";
+            return Loc.T("impossible scenario settings");
         }
 
         var player = Natives.BattleCharas.LocalPlayer;
-        if (!player.Exists) return "no local player";
+        if (!player.Exists) return Loc.T("no local player");
 
         roster = run.Party.Roster(player.ClassJob);
         if (instance.Mode != SessionMode.Peer && roster.Any(slot => slot is null))
         {
-            if (!scenario.SupportsSolo) return $"{scenario.Name} does not support Solo mode";
-            if (run.SelectedAi is not null) return "a strat needs a full party";
+            if (!scenario.SupportsSolo) return Loc.F("{0} does not support Solo mode", Loc.T(scenario.Name));
+            if (run.SelectedAi is not null) return Loc.T("a strat needs a full party");
         }
         return null;
     }
@@ -178,7 +178,7 @@ public sealed class ScenarioSession
         instance.PlacePlayer();
         Natives.UserActions.OnScenarioStart();
         StartMusic();
-        Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = $"[AnoMech] Starting: {Scenario.FullName()}{(Mode == SessionMode.Local ? " (Solo)" : "")}" });
+        Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = Loc.F("[AnoMech] Starting: {0}{1}", Scenario.LocalizedFullName(), (Mode == SessionMode.Local ? Loc.T(" (Solo)") : "")) });
     }
 
     public void Tick(float deltaSeconds)
@@ -215,11 +215,11 @@ public sealed class ScenarioSession
     // A death reported in this run, godmode or not: the first one's overlay, and the mistake mark.
     public void OnDeathReported(string describedTarget, string cause)
     {
-        issues.Add(new RunIssue(elapsed, $"{describedTarget} died: {cause}"));
+        issues.Add(new RunIssue(elapsed, Loc.F("{0} died: {1}", describedTarget, cause)));
         if (!firstDeathShown)
         {
             firstDeathShown = true;
-            Plugin.ToastGui.ShowError($"{describedTarget} died: {cause}");
+            Plugin.ToastGui.ShowError(Loc.F("{0} died: {1}", describedTarget, cause));
         }
         MarkMistake();
     }
@@ -229,7 +229,7 @@ public sealed class ScenarioSession
         mechanicFailed = true;
         issues.Add(new RunIssue(elapsed, reason));
         DiagnosticLog.Warn($"[ScenarioSession] Mechanic failed at t={elapsed:F2}: {reason}");
-        Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = $"[AnoMech] Mechanic failed: {reason}" });
+        Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = Loc.F("[AnoMech] Mechanic failed: {0}", reason) });
         MarkMistake();
         MechanicFailed?.Invoke(reason);
         if (freeze) ScheduleFreeze();
@@ -245,7 +245,7 @@ public sealed class ScenarioSession
     private void PrintFailureSummary()
     {
         var lines = string.Join("; ", issues.Select(i => $"{i.Description} ({i.Time:F1}s)"));
-        Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = $"[AnoMech] Run failed: {lines}" });
+        Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = Loc.F("[AnoMech] Run failed: {0}", lines) });
     }
 
     private void PlayMark(uint actionId)
