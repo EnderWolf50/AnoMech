@@ -21,7 +21,7 @@ public sealed class TeaI1LimitCutStateOverrides
         var conflicts = new SettingsConflicts();
         if (!PerRole.SeatsActive) return conflicts;
         foreach (var number in Enumerable.Range(1, 8))
-            conflicts.AtMost(1, PerRole.All.Where(r => Number[r] == number).ToList(), $"number {number}");
+            conflicts.AtMost(1, PerRole.All.Where(r => Number[r] == number).ToList(), Loc.F("number {0}", number));
         return conflicts;
     }
 }

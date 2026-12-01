@@ -47,9 +47,9 @@ public static class ScenarioSettingsSummary
     {
         switch (value)
         {
-            case bool b: return b ? "Yes" : "No";
+            case bool b: return b ? Loc.T("Yes") : Loc.T("No");
             case PartyRole role: return SettingsGrid.RoleLabel(role);
-            case Enum e: return e.ToString();
+            case Enum e: return EnumLabel(e);
             case string s: return s;
             case uint u: return $"0x{u:X}";
             case int or float or double: return value.ToString();
@@ -60,6 +60,36 @@ public static class ScenarioSettingsSummary
                 return field.Name;
         return value.ToString();
     }
+
+    // The per-player option enums read as their settings rows do.
+    private static string EnumLabel(Enum e) => (e.GetType().Name, e.ToString()) switch
+    {
+        ("JumpKind", "High") => Loc.T("High Jump"),
+        ("JumpKind", "Forward") => Loc.T("Up arrow"),
+        ("JumpKind", "Backward") => Loc.T("Down arrow"),
+        ("LightRampantDuty", "Tether") => Loc.T("Tether"),
+        ("LightRampantDuty", "Bait") => Loc.T("Bait"),
+        ("PlaystationSymbol", "Cross") => Loc.T("Cross"),
+        ("PlaystationSymbol", "Square") => Loc.T("Square"),
+        ("PlaystationSymbol", "Circle") => Loc.T("Circle"),
+        ("PlaystationSymbol", "Triangle") => Loc.T("Triangle"),
+        ("PlayerTetherAssignment", "CloseAny") => Loc.T("Close any"),
+        ("PlayerTetherAssignment", "CloseInner") => Loc.T("Close inner"),
+        ("PlayerTetherAssignment", "CloseOuter") => Loc.T("Close outer"),
+        ("PlayerTetherAssignment", "FarAny") => Loc.T("Far any"),
+        ("PlayerTetherAssignment", "FarInner") => Loc.T("Far inner"),
+        ("PlayerTetherAssignment", "FarOuter") => Loc.T("Far outer"),
+        ("HelloWorldOption", "Near") => Loc.T("Near"),
+        ("HelloWorldOption", "Far") => Loc.T("Far"),
+        ("HelloWorldOption", "No") => Loc.T("No"),
+        ("HelloWorldOrderOption", "Any") => Loc.T("Any"),
+        ("HelloWorldOrderOption", "First") => Loc.T("First"),
+        ("HelloWorldOrderOption", "Second") => Loc.T("Second"),
+        ("HelloWorldOrderOption", "None") => Loc.T("None"),
+        ("HelloWorldTypeOption", "Near") => Loc.T("Near"),
+        ("HelloWorldTypeOption", "Far") => Loc.T("Far"),
+        _ => e.ToString(),
+    };
 
     // "PlayerNumber" -> "Player number", "NewNorthA" -> "New north A".
     private static string Label(string name)

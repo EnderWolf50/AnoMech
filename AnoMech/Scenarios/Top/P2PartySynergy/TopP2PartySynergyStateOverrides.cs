@@ -28,9 +28,9 @@ public sealed class TopP2PartySynergyStateOverrides
         var conflicts = new SettingsConflicts();
         if (!PerRole.SeatsActive) return conflicts;
         foreach (var symbol in Enum.GetValues<PlaystationSymbol>())
-            conflicts.AtMost(2, PerRole.All.Where(r => Symbol[r] == symbol).ToList(), $"the {symbol} symbol");
-        conflicts.AtMost(2, PerRole.All.Where(r => Stack[r] == true).ToList(), "a stack");
-        conflicts.AtLeast(2, PerRole.All.Where(r => Stack[r] == false).ToList(), 8, "a stack");
+            conflicts.AtMost(2, PerRole.All.Where(r => Symbol[r] == symbol).ToList(), Loc.F("the {0} symbol", symbol));
+        conflicts.AtMost(2, PerRole.All.Where(r => Stack[r] == true).ToList(), Loc.T("a stack"));
+        conflicts.AtLeast(2, PerRole.All.Where(r => Stack[r] == false).ToList(), 8, Loc.T("a stack"));
         return conflicts;
     }
 }

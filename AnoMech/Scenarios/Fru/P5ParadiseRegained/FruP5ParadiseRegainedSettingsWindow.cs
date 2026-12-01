@@ -8,7 +8,7 @@ public sealed class FruP5ParadiseRegainedSettingsWindow
 
     public void Draw()
     {
-        if (ImGui.Button("Auto")) ResetAll();
+        if (ImGui.Button(Loc.T("Auto"))) ResetAll();
         if (SettingsGrid.Begin("##frup5paradise"))
         {
             SettingsGrid.FightOnlyNote();
@@ -28,22 +28,22 @@ public sealed class FruP5ParadiseRegainedSettingsWindow
     private void DrawWings()
     {
         var v = Overrides.DarkFirst;
-        SettingsGrid.Row("First wing:");
-        if (ImGui.RadioButton("Auto##prwing", v == null)) Overrides.DarkFirst = null;
+        SettingsGrid.Row(Loc.T("First wing:"));
+        if (ImGui.RadioButton(Loc.T("Auto##prwing"), v == null)) Overrides.DarkFirst = null;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Dark##prwing", v == true)) Overrides.DarkFirst = true;
+        if (ImGui.RadioButton(Loc.T("Dark##prwing"), v == true)) Overrides.DarkFirst = true;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Light##prwing", v == false)) Overrides.DarkFirst = false;
+        if (ImGui.RadioButton(Loc.T("Light##prwing"), v == false)) Overrides.DarkFirst = false;
     }
 
     private void DrawSecondTower()
     {
         var v = Overrides.EastSecond;
-        SettingsGrid.Row("Second tower:");
-        if (ImGui.RadioButton("Auto##prtower", v == null)) Overrides.EastSecond = null;
+        SettingsGrid.Row(Loc.T("Second tower:"));
+        if (ImGui.RadioButton(Loc.T("Auto##prtower"), v == null)) Overrides.EastSecond = null;
         ImGui.SameLine();
-        if (ImGui.RadioButton("East##prtower", v == true)) Overrides.EastSecond = true;
+        if (ImGui.RadioButton(Loc.T("East##prtower"), v == true)) Overrides.EastSecond = true;
         ImGui.SameLine();
-        if (ImGui.RadioButton("West##prtower", v == false)) Overrides.EastSecond = false;
+        if (ImGui.RadioButton(Loc.T("West##prtower"), v == false)) Overrides.EastSecond = false;
     }
 }

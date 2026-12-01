@@ -8,17 +8,17 @@ public sealed class FruP3UltimateRelativitySettingsWindow
 
     public void Draw()
     {
-        if (ImGui.Button("Auto")) Overrides.DpsIce = null;
+        if (ImGui.Button(Loc.T("Auto"))) Overrides.DpsIce = null;
         if (SettingsGrid.Begin("##frup3relativity"))
         {
             SettingsGrid.FightOnlyNote();
             var v = Overrides.DpsIce;
-            SettingsGrid.Row("Dark Blizzard:");
-            if (ImGui.RadioButton("Auto##urice", v == null)) Overrides.DpsIce = null;
+            SettingsGrid.Row(Loc.T("Dark Blizzard:"));
+            if (ImGui.RadioButton(Loc.T("Auto##urice"), v == null)) Overrides.DpsIce = null;
             ImGui.SameLine();
-            if (ImGui.RadioButton("Long DPS##urice", v == true)) Overrides.DpsIce = true;
+            if (ImGui.RadioButton(Loc.T("Long DPS##urice"), v == true)) Overrides.DpsIce = true;
             ImGui.SameLine();
-            if (ImGui.RadioButton("Short support##urice", v == false)) Overrides.DpsIce = false;
+            if (ImGui.RadioButton(Loc.T("Short support##urice"), v == false)) Overrides.DpsIce = false;
             SettingsGrid.End();
         }
     }

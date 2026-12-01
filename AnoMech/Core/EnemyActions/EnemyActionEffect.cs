@@ -214,7 +214,7 @@ internal sealed class ApplyRuinEffect(RuinSpec ruin, ushort statusId, int times,
         {
             if (ctx.IsKilled(target) || !target.IsAlive()) continue;
             if (ruin.Overloads(target, times))
-                ctx.Kill(target, $"{Natives.Data.StatusName(statusId)} overload");
+                ctx.Kill(target, Loc.F("{0} overload", Natives.Data.StatusName(statusId)));
             else
                 ctx.AddStatus(target, statusId, duration);
         }

@@ -130,7 +130,7 @@ public sealed partial class MultiplayerManager
             var names = string.Join(", ", pending.Select(Session.NameOf));
             DiagnosticLog.Warn($"[Multiplayer] {names} didn't enter the zone within {EnterTimeoutSeconds:F0}s -- calling the run off.");
             if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
-            BroadcastRunEnded(returnedToInn: true, $"{names} didn't make it into the zone");
+            BroadcastRunEnded(returnedToInn: true, Loc.F("{0} didn't make it into the zone", names));
             return;
         }
         if (hostStageSetFor is not { } settled) return;
@@ -204,7 +204,7 @@ public sealed partial class MultiplayerManager
                 {
                     DiagnosticLog.Info($"[Multiplayer] StartCheck timed out waiting on: {string.Join(", ", pending.Select(Session.NameOf))}.");
                     foreach (var peerId in pending)
-                        startCheckFailures[peerId] = "no response";
+                        startCheckFailures[peerId] = Loc.T("no response");
                     FinishStartCheck();
                 }
             }
@@ -215,8 +215,7 @@ public sealed partial class MultiplayerManager
         else if (IsSessionNotFound)
         {
             DiagnosticLog.Warn($"[Multiplayer] No host responded within {NoHostFoundTimeoutMs / 1000}s of joining session {SessionCode} -- session not found.");
-            var reason = $"Reached the server, but no host answered in session {SessionCode}. "
-                         + "Check the code, or ask the host whether their session is still up.";
+            var reason = Loc.F("Reached the server, but no host answered in session {0}. Check the code, or ask the host whether their session is still up.", SessionCode);
             LeaveSession();
             SessionEndReason = reason;
             LobbyChanged?.Invoke();
@@ -230,7 +229,7 @@ public sealed partial class MultiplayerManager
             DiagnosticLog.Warn($"[Multiplayer] Lost contact with the host (no message in {SecondsSinceHostMessage:F1}s, threshold {PeerStaleTimeoutMs / 1000}s) -- leaving.");
             if (running && Plugin.Game.World.Map.IsInInstance) LeavePeerStay();
             LeaveSession();
-            SessionEndReason = "Lost contact with the host.";
+            SessionEndReason = Loc.T("Lost contact with the host.");
             LobbyChanged?.Invoke();
             return false;
         }

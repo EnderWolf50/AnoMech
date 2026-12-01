@@ -175,7 +175,7 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
 
     private void FailUnlessTitanAwakened()
     {
-        if (titan?.HasStatus(StatusId.Woken) == false) world.Fail("Titan wasn't awakened");
+        if (titan?.HasStatus(StatusId.Woken) == false) world.Fail(Loc.T("Titan wasn't awakened"));
     }
 
     private void AutoAttackMainTank() => titan?.Cast(Actions.TitanAutoAttack, Get(PartyRole.MainTank));
@@ -318,7 +318,7 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
     {
         foreach (var member in party.ActiveMembers().ToList())
             if (member.IsAlive() && sludges.Any(s => s.Touches(member)))
-                member.Die(SimCharacterDeathExtensions.Environment, "Died to Sludge (stepped into a broken gaol's puddle)");
+                member.Die(SimCharacterDeathExtensions.Environment, Loc.T("Died to Sludge (stepped into a broken gaol's puddle)"));
     }
 
     // A stack every 3s while he touches a sludge; the tick after the third wakes him.

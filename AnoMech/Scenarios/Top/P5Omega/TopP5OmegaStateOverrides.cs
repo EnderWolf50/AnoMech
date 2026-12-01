@@ -81,13 +81,13 @@ public sealed class TopP5OmegaStateOverrides
         if (!PerRole.SeatsActive) return conflicts;
 
         var (slots, membership) = ResolveHelloWorld(PartyRole.MainTank);
-        conflicts.AtMost(4, slots.Keys.ToList(), "a Hello World tether");
-        conflicts.AtLeast(4, membership.Where(m => !m.Value).Select(m => m.Key).ToList(), 8, "Hello World");
+        conflicts.AtMost(4, slots.Keys.ToList(), Loc.T("a Hello World tether"));
+        conflicts.AtLeast(4, membership.Where(m => !m.Value).Select(m => m.Key).ToList(), 8, Loc.T("Hello World"));
         if (!conflicts.Any && !SettingsConflicts.CanPlaceAll(slots, 4))
-            conflicts.Add($"{SettingsConflicts.Seats(slots.Keys)} can't all get the Hello World order and type they asked for.");
+            conflicts.Add(Loc.F("{0} can't all get the Hello World order and type they asked for.", SettingsConflicts.Seats(slots.Keys)));
 
-        conflicts.AtMost(4, PerRole.All.Where(r => ExtraDynamis[r] == true).ToList(), "an extra dynamis stack");
-        conflicts.AtLeast(4, PerRole.All.Where(r => ExtraDynamis[r] == false).ToList(), 8, "an extra dynamis stack");
+        conflicts.AtMost(4, PerRole.All.Where(r => ExtraDynamis[r] == true).ToList(), Loc.T("an extra dynamis stack"));
+        conflicts.AtLeast(4, PerRole.All.Where(r => ExtraDynamis[r] == false).ToList(), 8, Loc.T("an extra dynamis stack"));
         return conflicts;
     }
 }

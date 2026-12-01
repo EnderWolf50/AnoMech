@@ -67,4 +67,15 @@ public static class ScenarioExtensions
 
     public static string FullName(this IScenario scenario)
         => $"{scenario.Phase.Zone.Name} — {scenario.DisplayName()}";
+
+    // The same labels as drawn: DisplayName and FullName stay English, since FullName is the saved
+    // selection and an ImGui ID.
+    public static string LocalizedDisplayName(this IScenario scenario)
+    {
+        var phase = scenario.Phase;
+        return string.IsNullOrEmpty(phase.Name) ? Loc.T(scenario.Name) : $"{Loc.T(phase.Name)} {Loc.T(scenario.Name)}";
+    }
+
+    public static string LocalizedFullName(this IScenario scenario)
+        => $"{Loc.T(scenario.Phase.Zone.Name)} — {scenario.LocalizedDisplayName()}";
 }

@@ -29,17 +29,17 @@ internal sealed class RunController
 
     public string? StartRefusal(ScenarioSelection? selection, bool solo)
     {
-        if (selection is not { Scenario: var scenario }) return "No scenario selected.";
-        if (solo && !scenario.SupportsSolo) return $"{scenario.Name} does not support Solo mode.";
+        if (selection is not { Scenario: var scenario }) return Loc.T("No scenario selected.");
+        if (solo && !scenario.SupportsSolo) return Loc.F("{0} does not support Solo mode.", Loc.T(scenario.Name));
         // Starting here bypasses MultiplayerManager: a host would run the fight without a
         // StartMessage, a peer would start a second independent simulation.
         if (scenario.SupportsMultiplayer && multiplayer.IsConnected)
-            return "In a multiplayer session -- only the host's Start button runs it.";
-        if (startWait.WaitingOn is { } waiting) return $"Waiting for {waiting} to settle before starting...";
+            return Loc.T("In a multiplayer session -- only the host's Start button runs it.");
+        if (startWait.WaitingOn is { } waiting) return Loc.F("Waiting for {0} to settle before starting...", Loc.T(waiting));
         // A settle only delays the start; Start waits it out.
         if (ZoneControl.StartBlockedReason(out var settling) is { } blocked && settling == null)
-            return $"Cannot start: {blocked}.";
-        if (!solo && selection.Strat is null) return "No strat available for this region yet.";
+            return Loc.F("Cannot start: {0}.", blocked);
+        if (!solo && selection.Strat is null) return Loc.T("No strat available for this region yet.");
         return null;
     }
 

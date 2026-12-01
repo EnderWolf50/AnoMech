@@ -54,11 +54,11 @@ public sealed class TopP5SigmaStateOverrides
         var conflicts = new SettingsConflicts();
         if (!PerRole.SeatsActive) return conflicts;
 
-        conflicts.AtMost(1, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.Near).ToList(), "the Near tether");
-        conflicts.AtMost(1, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.Far).ToList(), "the Far tether");
-        conflicts.AtLeast(2, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.No).ToList(), 8, "Hello World");
-        conflicts.AtMost(6, PerRole.All.Where(r => Dynamis[r] == true).ToList(), "to start with Dynamis");
-        conflicts.AtLeast(6, PerRole.All.Where(r => Dynamis[r] == false).ToList(), 8, "Dynamis");
+        conflicts.AtMost(1, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.Near).ToList(), Loc.T("the Near tether"));
+        conflicts.AtMost(1, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.Far).ToList(), Loc.T("the Far tether"));
+        conflicts.AtLeast(2, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.No).ToList(), 8, Loc.T("Hello World"));
+        conflicts.AtMost(6, PerRole.All.Where(r => Dynamis[r] == true).ToList(), Loc.T("to start with Dynamis"));
+        conflicts.AtLeast(6, PerRole.All.Where(r => Dynamis[r] == false).ToList(), 8, Loc.T("Dynamis"));
         return conflicts;
     }
 }

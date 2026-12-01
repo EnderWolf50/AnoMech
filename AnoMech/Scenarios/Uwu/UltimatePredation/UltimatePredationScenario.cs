@@ -273,7 +273,7 @@ public class UltimatePredationScenario : IMultiplayerReplayable
         world.Events.Add(69, () =>
         {
             // TODO: Use a proper Enmity system for this
-            world.Announce($"{Name}: Assuming Tank Swap");
+            world.Announce(Loc.F("{0}: Assuming Tank Swap", Loc.T(Name)));
 
             ultima?.SetTarget(ot);
         });
@@ -287,7 +287,7 @@ public class UltimatePredationScenario : IMultiplayerReplayable
         world.Events.Add(77.34f, () =>
         {
             // TODO: Use a proper Enmity system for this
-            world.Announce($"{Name}: Assuming Tank Swap");
+            world.Announce(Loc.F("{0}: Assuming Tank Swap", Loc.T(Name)));
 
             ultima?.SetTarget(mt);
         });

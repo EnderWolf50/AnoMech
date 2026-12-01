@@ -162,7 +162,7 @@ public sealed partial class MultiplayerManager
         foreach (var peerId in Session.ClaimedBy.Values)
         {
             if (peerId == MyPeerId || IsPeerStale(peerId) || PingsBehindMs(peerId) <= MaxBehindMs) continue;
-            var reason = $"{Session.NameOf(peerId)} fell more than {MaxBehindMs / 1000} seconds behind";
+            var reason = Loc.F("{0} fell more than {1} seconds behind", Session.NameOf(peerId), MaxBehindMs / 1000);
             DiagnosticLog.Warn($"[Multiplayer] {reason} -- ending the run for everyone.");
             Plugin.Game.Leave();
             BroadcastRunEnded(returnedToInn: true, reason);

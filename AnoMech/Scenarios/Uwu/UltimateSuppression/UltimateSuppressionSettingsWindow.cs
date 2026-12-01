@@ -8,7 +8,7 @@ public class UltimateSuppressionSettingsWindow
 
     public void Draw()
     {
-        if (ImGui.Button("Auto"))
+        if (ImGui.Button(Loc.T("Auto")))
         {
             ResetAll();
         }
@@ -23,16 +23,16 @@ public class UltimateSuppressionSettingsWindow
     private void DrawAssignment()
     {
         var v = Overrides.Assignment;
-        SettingsGrid.Row("Assignment (Non-Tank Only):");
-        if (ImGui.RadioButton("Auto##assignment", v == UltimateSuppressionAssignment.Auto)) Overrides.Assignment = UltimateSuppressionAssignment.Auto;
+        SettingsGrid.Row(Loc.T("Assignment (Non-Tank Only):"));
+        if (ImGui.RadioButton(Loc.T("Auto##assignment"), v == UltimateSuppressionAssignment.Auto)) Overrides.Assignment = UltimateSuppressionAssignment.Auto;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Light Pillar##assignment", v == UltimateSuppressionAssignment.LightPillar)) Overrides.Assignment = UltimateSuppressionAssignment.LightPillar;
+        if (ImGui.RadioButton(Loc.T("Light Pillar##assignment"), v == UltimateSuppressionAssignment.LightPillar)) Overrides.Assignment = UltimateSuppressionAssignment.LightPillar;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Mistral Song##assignment", v == UltimateSuppressionAssignment.MistralSong)) Overrides.Assignment = UltimateSuppressionAssignment.MistralSong;
+        if (ImGui.RadioButton(Loc.T("Mistral Song##assignment"), v == UltimateSuppressionAssignment.MistralSong)) Overrides.Assignment = UltimateSuppressionAssignment.MistralSong;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Eruption##assignment", v == UltimateSuppressionAssignment.Eruption)) Overrides.Assignment = UltimateSuppressionAssignment.Eruption;
+        if (ImGui.RadioButton(Loc.T("Eruption##assignment"), v == UltimateSuppressionAssignment.Eruption)) Overrides.Assignment = UltimateSuppressionAssignment.Eruption;
         ImGui.SameLine();
-        if (ImGui.RadioButton("Gaol##assignment", v == UltimateSuppressionAssignment.Gaol)) Overrides.Assignment = UltimateSuppressionAssignment.Gaol;
+        if (ImGui.RadioButton(Loc.T("Gaol##assignment"), v == UltimateSuppressionAssignment.Gaol)) Overrides.Assignment = UltimateSuppressionAssignment.Gaol;
     }
 
     private void ResetAll()
