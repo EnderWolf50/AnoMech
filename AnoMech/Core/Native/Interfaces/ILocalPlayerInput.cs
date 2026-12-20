@@ -13,6 +13,8 @@ public interface ILocalPlayerInput : IDisposable
     // Where the player's last executed action was put on the ground, in world coordinates; null for
     // one aimed at a target.
     System.Numerics.Vector3? LastActionLocation { get; }
+    // World position captured before the current resolved action; valid during its callback only.
+    System.Numerics.Vector3? ActionOrigin => null;
 
     bool MovementInputActive { get; }
     bool IsJumping { get; }
