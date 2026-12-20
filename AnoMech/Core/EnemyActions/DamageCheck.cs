@@ -42,7 +42,7 @@ internal static class DamageCheck
     {
         if (requiredMitigation <= 0f || !ChecksMitigation(target, party)) return true;
         var statuses = target.ActiveStatuses.Where(s => !piercesInvulnerability || !Mitigation.IsInvulnerability(s.StatusId));
-        var effective = Mitigation.Effective(statuses, type, caster == null ? 0f : Mitigation.OutgoingReduction(caster));
+        var effective = Mitigation.EffectiveFor(statuses, type, caster == null ? 0f : Mitigation.OutgoingReduction(caster, type));
         Mitigation.SpendShields(target);
         var survives = effective >= requiredMitigation - 0.0005f;
         DiagnosticLog.Info($"[EnemyAction] Mitigation check: {(target as ISimPartyMember)?.Role} has {effective:P1} against {type}, needs {requiredMitigation:P1} -- {(survives ? "survives" : "dies")}.");
