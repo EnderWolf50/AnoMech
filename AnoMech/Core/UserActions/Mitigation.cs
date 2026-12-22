@@ -31,6 +31,7 @@ public readonly record struct Mitigation(
         [1191] = new(Damage: 0.20f),   // Rampart
         [1193] = new(Damage: 0.10f),   // Reprisal (on the enemy)
         [194]  = new(Damage: 0.20f),   // Shield Wall (limit break 1)
+        [1934] = new(Damage: 0.10f), // Troubadour
         [1951] = new(Damage: 0.15f), // Tactician
 
         // PLD
@@ -123,6 +124,7 @@ public readonly record struct Mitigation(
     internal static Mitigation ForStatus(ushort id, ushort param)
         => id switch
         {
+            1934 when param == 15 => new(Damage: 0.15f),
             1457 when param is 17 or 19 or 21 => new(ShieldHp: param / 100f),
             1174 when param == 20 => new(Damage: 0.20f),
             2675 when param == 10 => new(Damage: 0.10f),
