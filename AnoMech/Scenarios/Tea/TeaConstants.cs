@@ -12,6 +12,18 @@ public static class TeaConstants
     public const byte Level = 80;
     public const ushort ItemLevel = 475;
 
+    public static IReadOnlyList<Waymark> CaviarWaymarks =>
+    [
+        new(WaymarkSlot.A,     new Vector3(     0f, 0f,  -13.9f)),
+        new(WaymarkSlot.B,     new Vector3(  17.5f, 0f,      0f)),
+        new(WaymarkSlot.C,     new Vector3(     0f, 0f,   13.7f)),
+        new(WaymarkSlot.D,     new Vector3( -13.8f, 0f,      0f)),
+        new(WaymarkSlot.One,   new Vector3(   7.4f, 0f,    7.4f)),
+        new(WaymarkSlot.Two,   new Vector3(   7.4f, 0f,      0f)),
+        new(WaymarkSlot.Three, new Vector3(  15.4f, 0f,    1.8f)),
+        new(WaymarkSlot.Four,  new Vector3(  15.4f, 0f,   -1.7f)),
+    ];
+
     public static IReadOnlyList<Waymark> PfTrinesWaymarks =>
     [
         new(WaymarkSlot.A,     new Vector3(     0f, 0f, -13.75f)),

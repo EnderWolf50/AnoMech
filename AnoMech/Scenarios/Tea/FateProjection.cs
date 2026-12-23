@@ -16,6 +16,9 @@ public sealed class FateProjection(SimWorld world)
 {
     private const float ImageRadius = 23.5f;
     private const float ProjectionFade = 0.5f;
+
+    // The engine takes a few frames to create a projection; a tether to it sent before that draws nothing.
+    private const float TetherAfterSpawn = 0.25f;
     private static readonly float[] ImageBearings = [-67.5f, -22.5f, 22.5f, 67.5f];
 
     private readonly SimEnemy?[] images = new SimEnemy?[ImageBearings.Length];
@@ -99,9 +102,12 @@ public sealed class FateProjection(SimWorld world)
                     Visibility: SpawnVisibility.Visible, Placement: member.Placement(), Engaged: false, IsHostile: false,
                     Appearance: member.Appearance)) is not { } projection) continue;
             projections[role] = projection;
-            projection.SetTranslucent();
+            world.Events.Add(TetherAfterSpawn, () =>
+            {
+                projection.SetTranslucent();
+                world.Tether(member, projection, TetherId.FateProjection);
+            });
             world.Events.Add(0.5f, projection.SetTranslucent);
-            world.Tether(member, projection, TetherId.FateProjection);
         }
     }
 

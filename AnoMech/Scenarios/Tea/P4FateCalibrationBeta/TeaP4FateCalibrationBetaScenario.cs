@@ -20,7 +20,7 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
     private const int DarkOrb = 0x85;
 
     private const float MarchLength = 20f;
-    private const float MarchSpeed = 6f;
+    private const float MarchSpeed = 5f;
     private const float OrderSeconds = 5f;
 
     // Light must not reach its beacon and dark must not get this far from its own: read off which
@@ -68,8 +68,8 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         world.Events.Add(0f, () => state.RadiantAlexander = fate.Images[state.RadiantImageIndex]);
         world.Events.Add(0f, fate.GiveEnigmaCodex);
         world.Events.Add(1.0f, () => fate.PerfectAlexander?.Cast(ActionId.FateProjectionBeta));
+        world.Events.Add(6.9f, fate.SpawnProjections);
         world.Events.Add(7.1f, fate.VisionBegins);
-        world.Events.Add(7.1f, fate.SpawnProjections);
         world.Events.Add(7.2f, fate.ShowImages);
         world.Events.Add(9.2f, () => fate.PerfectAlexander?.Cast(ActionId.FateCalibrationBeta));
 
@@ -98,8 +98,8 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         world.Events.Add(45.2f, fate.VisionEnds);
         world.Events.Add(47.2f, fate.PerfectAlexanderLeaves);
         world.Events.Add(49.3f, OrderTheMarch);
-        world.Events.Add(49.8f, March);
-        world.Events.Add(54.3f, JudgeTheMarch);
+        world.Events.Add(50.3f, March);
+        world.Events.Add(54.4f, JudgeTheMarch);
         world.Events.Add(56.4f, JudgeTheTethers);
         world.Events.Add(56.4f, () =>
         {
