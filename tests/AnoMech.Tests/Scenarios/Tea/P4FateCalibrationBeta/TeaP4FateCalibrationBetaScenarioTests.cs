@@ -10,7 +10,7 @@ namespace AnoMech.Tests;
 // untethered H1, light untethered (Shared Sentence) H2, near tether M1 (dark) and M2, far tether
 // R (dark) and C.
 //
-//   49.80  The march, judged at 54.30.
+//   50.30  The march, judged at 54.40.
 //   56.40  Tethers and the Shared Sentence; jumps 57.40, stacks 63.40, Radiant Sacrament 68.40.
 public class TeaP4FateCalibrationBetaScenarioTests
 {

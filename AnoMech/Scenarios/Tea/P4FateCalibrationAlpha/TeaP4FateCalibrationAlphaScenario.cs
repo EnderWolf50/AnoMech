@@ -51,8 +51,8 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
         world.Events.Add(0f, fate.SpawnPerfectAlexander);
         world.Events.Add(0f, fate.GiveEnigmaCodex);
         world.Events.Add(1.0f, () => fate.PerfectAlexander?.Cast(ActionId.FateProjectionAlpha));
+        world.Events.Add(6.9f, fate.SpawnProjections);
         world.Events.Add(7.1f, fate.VisionBegins);
-        world.Events.Add(7.1f, fate.SpawnProjections);
         world.Events.Add(7.2f, fate.ShowImages);
         world.Events.Add(9.2f, () => fate.PerfectAlexander?.Cast(ActionId.FateCalibrationAlpha));
 
