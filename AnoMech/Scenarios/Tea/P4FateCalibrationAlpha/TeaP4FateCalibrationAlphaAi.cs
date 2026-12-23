@@ -17,7 +17,6 @@ public class TeaP4FateCalibrationAlphaAi : IScenarioAi<TeaP4FateCalibrationAlpha
     protected virtual float SharedSentenceSide => -1f;
 
     private const float Exact = 0f;
-    private const float StepLength = 2.9f;
     private const float SafeImageBearing = MathF.PI / 8f;
 
     private TeaP4FateCalibrationAlphaState state = null!;
@@ -29,8 +28,8 @@ public class TeaP4FateCalibrationAlphaAi : IScenarioAi<TeaP4FateCalibrationAlpha
 
         ai.Move(0f, AroundPerfectAlexander);
         ai.Move(27.0f, SentenceSpots, Exact);
-        if (state.FirstOrderMotion) ai.Move(38.1f, SentenceSpotsOneStepIn, Exact);
-        if (state.SecondOrderMotion) ai.Move(42.2f, state.FirstOrderMotion ? SentenceSpots : SentenceSpotsOneStepIn, Exact);
+        if (state.FirstOrderMotion) ai.Jump(38.1f);
+        if (state.SecondOrderMotion) ai.Jump(42.2f);
     }
 
     private static IAiMove AroundPerfectAlexander() => AiMove.Create(
@@ -38,15 +37,11 @@ public class TeaP4FateCalibrationAlphaAi : IScenarioAi<TeaP4FateCalibrationAlpha
             new Vector2(-5f, 5f), new Vector2(5f, 5f), new Vector2(-5f, -5f), new Vector2(5f, -5f))
         .NaturalOrder();
 
-    private IAiMove SentenceSpots() => SentenceSpots(stepIn: 0f);
-
-    private IAiMove SentenceSpotsOneStepIn() => SentenceSpots(StepLength);
-
-    private IAiMove SentenceSpots(float stepIn) => AiMove.Create(
-            new Vector2(0f, stepIn - 18.2f),
-            new Vector2(2.2f * SharedSentenceSide, 17.8f - stepIn),
-            new Vector2(-2.4f * SharedSentenceSide, 17.8f - stepIn), new Vector2(-2.4f * SharedSentenceSide, 18.6f - stepIn), new Vector2(-3.2f * SharedSentenceSide, 18.2f - stepIn),
-            new Vector2(3.2f * SharedSentenceSide, 17.8f - stepIn), new Vector2(2.2f * SharedSentenceSide, 18.6f - stepIn), new Vector2(3.2f * SharedSentenceSide, 18.6f - stepIn))
+    private IAiMove SentenceSpots() => AiMove.Create(
+            new Vector2(0f, -18.2f),
+            new Vector2(2.2f * SharedSentenceSide, 17.8f),
+            new Vector2(-2.4f * SharedSentenceSide, 17.8f), new Vector2(-2.4f * SharedSentenceSide, 18.6f), new Vector2(-3.2f * SharedSentenceSide, 18.2f),
+            new Vector2(3.2f * SharedSentenceSide, 17.8f), new Vector2(2.2f * SharedSentenceSide, 18.6f), new Vector2(3.2f * SharedSentenceSide, 18.6f))
         .Assignments(state.BySentence)
         .ApplyPositions(spots => spots.Rotate(state.SafeImage == 2 ? SafeImageBearing : -SafeImageBearing));
 }

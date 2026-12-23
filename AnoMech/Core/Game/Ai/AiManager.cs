@@ -65,6 +65,15 @@ public sealed class AiManager
         }, file, line);
     }
 
+    // The whole party jumps on the spot, for a mechanic that wants movement.
+    public void Jump(float time, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+    {
+        world.Events.Add(time, () =>
+        {
+            for (var i = 0; i < 8; i++) world.Party.Get(i)?.Jump();
+        }, file, line);
+    }
+
     // Walk, leaving as late as still arrives in time; sprint now if walking can't make it.
     private static (bool Sprint, float Delay) PlanArrival(float dist, float available)
     {

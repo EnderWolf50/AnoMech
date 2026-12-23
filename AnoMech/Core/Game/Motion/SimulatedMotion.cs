@@ -35,6 +35,20 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
     private float forcedSpeed;
     private ActorMoveFlags forcedFlags;
 
+    // UNVERIFIED: how long a jump takes and how high it goes.
+    public const float JumpSeconds = 0.7f;
+    private const float JumpHeight = 1f;
+
+    private static readonly (float At, ActorMoveFlags Flags, float Height)[] JumpStages =
+    [
+        (0f, ActorMoveFlags.JumpStart | ActorMoveFlags.InAir, 0f),
+        (JumpSeconds / 2f, ActorMoveFlags.Apex | ActorMoveFlags.InAir | ActorMoveFlags.Falling, JumpHeight),
+        (JumpSeconds, ActorMoveFlags.Landed, 0f),
+    ];
+
+    private float? jumpElapsed;
+    private int jumpStage;
+
     // An NPC, which the server moves through a knockback with its own packet; a bot's knockback is
     // what its client reports, ActorMoves.
     private readonly bool npc;
@@ -62,6 +76,7 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
 
     public override bool IsMoving => navigator.IsMoving || forcedMove != null;
     public override bool IsForcedMoving => forcedMove != null;
+    public override bool IsJumping => jumpElapsed != null;
     public override Vector3? Destination => navigator.Destination ?? forcedMove?.End;
     public override bool IsIntercepting => navigator.IsIntercepting;
 
@@ -121,6 +136,40 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
     {
         navigator.Clear();
         forcedMove = null;
+        jumpElapsed = null;
+    }
+
+    public override void Jump()
+    {
+        if (IsMoving || IsJumping) return;
+        jumpElapsed = 0f;
+        jumpStage = 0;
+    }
+
+    // One packet for each stage, as RemoteMotion shows another player's jump.
+    private void TickJump(float deltaSeconds, bool alive)
+    {
+        if (jumpElapsed is not { } elapsed) return;
+        if (IsMoving || !alive)
+        {
+            jumpElapsed = null;
+            model.Glide(position, ActorMoveFlags.Landed, 0f, now: true);
+            model.Flush(0f);
+            return;
+        }
+        if (jumpStage == JumpStages.Length)
+        {
+            jumpElapsed = null;
+            model.Glide(position, ActorMoveFlags.None, 0f, now: true);
+            return;
+        }
+        var stage = JumpStages[jumpStage];
+        if (elapsed >= stage.At)
+        {
+            model.Glide(position + new Vector3(0f, stage.Height, 0f), stage.Flags, 0f, now: true);
+            jumpStage++;
+        }
+        jumpElapsed = elapsed + deltaSeconds;
     }
 
     public override void Force(ForcedMove move)
@@ -216,6 +265,8 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
             modelDivergence = Vector2.Distance(new Vector2(position.X, position.Z), new Vector2(modelPosition.X, modelPosition.Z));
             maxModelDivergence = MathF.Max(maxModelDivergence, modelDivergence);
         }
+
+        TickJump(deltaSeconds, gates.Alive);
 
         if (forcedMove is { } trajectory)
         {
