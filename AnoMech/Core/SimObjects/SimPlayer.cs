@@ -23,6 +23,12 @@ public sealed class SimPlayer : SimCharacter, ISimPartyMember
     public bool IsMoving { get; private set; }
     public bool IsActing { get; private set; }
 
+    private float sinceMoving = float.MaxValue;
+
+    // For a mechanic that wants movement: the client reports nothing between two jumps on the spot,
+    // which leaves the player still for ~0.1s each time.
+    public bool HasMovedWithin(float seconds) => !Dead && (IsMoving || sinceMoving <= seconds);
+
     internal override IBattleCharaProxy Proxy => Natives.BattleCharas.LocalPlayer;
 
     public byte ClassJob => Proxy.ClassJob;
@@ -37,6 +43,7 @@ public sealed class SimPlayer : SimCharacter, ISimPartyMember
         base.Tick(deltaSeconds);
         SyncStatusAffliction();
         SampleActivity();
+        sinceMoving = IsMoving ? 0f : sinceMoving + deltaSeconds;
     }
 
     // Compared against the client every tick, so a PlayerStateFlags from the real server that

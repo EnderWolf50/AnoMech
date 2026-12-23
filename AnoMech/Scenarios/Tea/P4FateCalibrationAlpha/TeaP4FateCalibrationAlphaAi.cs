@@ -28,8 +28,8 @@ public class TeaP4FateCalibrationAlphaAi : IScenarioAi<TeaP4FateCalibrationAlpha
 
         ai.Move(0f, AroundPerfectAlexander);
         ai.Move(27.0f, SentenceSpots, Exact);
-        if (state.FirstOrderMotion) ai.Jump(38.1f);
-        if (state.SecondOrderMotion) ai.Jump(42.2f);
+        if (state.FirstOrderMotion) ai.Jump(37.7f);
+        if (state.SecondOrderMotion) ai.Jump(41.8f);
     }
 
     private static IAiMove AroundPerfectAlexander() => AiMove.Create(

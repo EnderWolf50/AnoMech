@@ -65,12 +65,18 @@ public sealed class AiManager
         }, file, line);
     }
 
-    // The whole party jumps on the spot, for a mechanic that wants movement.
-    public void Jump(float time, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+    // The whole party jumps on the spot, for a mechanic that wants movement; each bot up to `spread`
+    // seconds after `time`. A jump is on screen from 0.3s to 1s after its start.
+    public void Jump(float time, float spread = 0.3f, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
     {
         world.Events.Add(time, () =>
         {
-            for (var i = 0; i < 8; i++) world.Party.Get(i)?.Jump();
+            var rng = world.Stream("ai-jitter");
+            for (var i = 0; i < 8; i++)
+            {
+                var member = world.Party.Get(i);
+                world.Events.Add((float)rng.NextDouble() * spread, () => member?.Jump(), file, line);
+            }
         }, file, line);
     }
 

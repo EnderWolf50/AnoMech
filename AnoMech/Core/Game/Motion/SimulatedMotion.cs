@@ -35,16 +35,23 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
     private float forcedSpeed;
     private ActorMoveFlags forcedFlags;
 
-    // UNVERIFIED: how long a jump takes and how high it goes.
-    public const float JumpSeconds = 0.7f;
-    private const float JumpHeight = 1f;
+    public const float JumpSeconds = 0.77f;
 
+    // The packets a client gets for another player's jump. It flies the model itself, 0.3s behind
+    // them, and takes two limits from their heights: the model rises no higher than the apex
+    // packet's, and falls no lower than the last packet's until the landing. Heights short of a
+    // real jump's hang it in the air.
     private static readonly (float At, ActorMoveFlags Flags, float Height)[] JumpStages =
     [
         (0f, ActorMoveFlags.JumpStart | ActorMoveFlags.InAir, 0f),
-        (JumpSeconds / 2f, ActorMoveFlags.Apex | ActorMoveFlags.InAir | ActorMoveFlags.Falling, JumpHeight),
+        (0.2f, ActorMoveFlags.InAir, 0.9f),
+        (0.41f, ActorMoveFlags.Apex | ActorMoveFlags.InAir | ActorMoveFlags.Falling, 1.8f),
+        (0.6f, ActorMoveFlags.InAir | ActorMoveFlags.Falling, 1.3f),
         (JumpSeconds, ActorMoveFlags.Landed, 0f),
     ];
+
+    // The speed byte is the player's run speed even in a jump on the spot.
+    private const float JumpSpeedByte = 6f;
 
     private float? jumpElapsed;
     private int jumpStage;
@@ -146,30 +153,23 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
         jumpStage = 0;
     }
 
-    // One packet for each stage, as RemoteMotion shows another player's jump.
     private void TickJump(float deltaSeconds, bool alive)
     {
         if (jumpElapsed is not { } elapsed) return;
         if (IsMoving || !alive)
         {
             jumpElapsed = null;
-            model.Glide(position, ActorMoveFlags.Landed, 0f, now: true);
+            model.Glide(position, ActorMoveFlags.Landed, JumpSpeedByte, now: true);
             model.Flush(0f);
-            return;
-        }
-        if (jumpStage == JumpStages.Length)
-        {
-            jumpElapsed = null;
-            model.Glide(position, ActorMoveFlags.None, 0f, now: true);
             return;
         }
         var stage = JumpStages[jumpStage];
         if (elapsed >= stage.At)
         {
-            model.Glide(position + new Vector3(0f, stage.Height, 0f), stage.Flags, 0f, now: true);
+            model.Glide(position + new Vector3(0f, stage.Height, 0f), stage.Flags, JumpSpeedByte, now: true);
             jumpStage++;
         }
-        jumpElapsed = elapsed + deltaSeconds;
+        jumpElapsed = jumpStage < JumpStages.Length ? elapsed + deltaSeconds : null;
     }
 
     public override void Force(ForcedMove move)

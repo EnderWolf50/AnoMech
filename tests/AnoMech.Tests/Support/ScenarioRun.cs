@@ -232,6 +232,8 @@ internal sealed class ScenarioProbe(Game game, TraceLog log, Func<IEnumerable<Ao
     // The player keeps walking from now on, as far as stillness mechanics can tell.
     public void HoldMovementInput() => ((FakeLocalPlayerInput)Natives.PlayerInput).MovementInputActive = true;
 
+    public void HoldJump(bool jumping) => ((FakeLocalPlayerInput)Natives.PlayerInput).IsJumping = jumping;
+
     public void Log(string message) => log.Add("PROBE", message);
 
     public void Snapshot(string label)
