@@ -45,6 +45,7 @@ public abstract class SimCharacter : ISimObject, IPositioned
     public GameObjectId GameObjectId => Proxy?.GameObjectId ?? default;
     public float HitboxRadius => Proxy?.HitboxRadius ?? 0f;
     public uint EntityId => Proxy?.EntityId ?? 0u;
+    public NpcAppearance? Appearance => Proxy?.Appearance;
 
     public virtual void Tick(float deltaSeconds)
     {

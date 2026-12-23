@@ -369,6 +369,7 @@ internal sealed class PacketRecorder
         public bool HasDrawObject => inner.HasDrawObject;
         public bool IsDrawObjectVisible => inner.IsDrawObjectVisible;
         public byte ModelState => inner.ModelState;
+        public NpcAppearance? Appearance => inner.Appearance;
         public bool IsCasting => inner.IsCasting;
         public uint CastActionId => inner.CastActionId;
         public float CurrentCastTime => inner.CurrentCastTime;

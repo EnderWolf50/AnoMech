@@ -20,6 +20,9 @@ public sealed class TeaZone : IZone
         world.Map.DirectorUpdate(0x40000007, 0x0, 0x1);
     });
 
+    // UNVERIFIED: P3's floor and progress carried over.
+    public static readonly Phase P4 = new(Instance, "P4", Weather.BeyondTimeP4, Bgm.P4, init: P3.Run);
+
     public string Name => "The Epic of Alexander";
     public uint TerritoryId => 887;
     public Vector3 Origin => new(100f, 0f, 100f);
