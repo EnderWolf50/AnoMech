@@ -202,8 +202,7 @@ public static class TeaConstants
         // Also named Fair Skies; the weather from J Kick on.
         public const byte FairSkiesP2 = 105;
         public const byte BeyondTime = 71;
-        // UNVERIFIED: the one weather of the arena no earlier phase uses under this name.
-        public const byte BeyondTimeP4 = 72;
+        public const byte BeyondTimeP4 = 108;
     }
 
     public static class Bgm
@@ -211,7 +210,6 @@ public static class TeaConstants
         public const ushort P1 = 706;
         public const ushort P2 = 723;
         public const ushort P3 = 725;
-        // UNVERIFIED: the track after P3's.
         public const ushort P4 = 726;
     }
 

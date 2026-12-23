@@ -15,9 +15,15 @@ namespace AnoMech.Scenarios.Tea.P4FateCalibrationAlpha;
 // during Fate Calibration's cast; the party then gets the same orders, sentences and Sacraments.
 public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
 {
+    private static readonly Vector3[] ProjectionSideSpots =
+    [
+        new(7.3f, 0f, -0.2f), new(8.5f, 0f, 0.4f), new(6.9f, 0f, -3.1f), new(7.4f, 0f, 3f),
+        new(-7.6f, 0f, 0.4f), new(-8.7f, 0f, 3f), new(-8.7f, 0f, -0.2f), new(-7.8f, 0f, -1.6f),
+    ];
+
     public string Name => "Fate Calibration α";
     public IPhase Phase => TeaZone.P4;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP4FateCalibrationAlphaAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP4FateCalibrationAlphaCaviarAi(), new TeaP4FateCalibrationAlphaAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -37,7 +43,7 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
         state = new TeaP4FateCalibrationAlphaState(world.Rng, party, settingsWindow.Overrides);
         fate = new FateProjection(world);
         DiagnosticLog.Info($"[TeaP4Alpha] Roll: orders {OrderName(state.FirstOrderMotion)} / {OrderName(state.SecondOrderMotion)}, "
-                           + $"safe image {state.SafeImage + 1}, {string.Join(" ", state.Sentences.Select(s => $"{s.Key}={s.Value}"))}.");
+                           + $"given by images {state.FirstOrderImage + 1} / {state.SafeImage + 1}, {string.Join(" ", state.Sentences.Select(s => $"{s.Key}={s.Value}"))}.");
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<TeaP4FateCalibrationAlphaState>)AiStrats[idx]).Run(state, world);
@@ -45,38 +51,41 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
         world.Events.Add(0f, fate.SpawnPerfectAlexander);
         world.Events.Add(0f, fate.GiveEnigmaCodex);
         world.Events.Add(1.0f, () => fate.PerfectAlexander?.Cast(ActionId.FateProjectionAlpha));
-        world.Events.Add(7.2f, fate.SpawnProjections);
+        world.Events.Add(7.1f, fate.VisionBegins);
+        world.Events.Add(7.1f, fate.SpawnProjections);
+        world.Events.Add(7.2f, fate.ShowImages);
         world.Events.Add(9.2f, () => fate.PerfectAlexander?.Cast(ActionId.FateCalibrationAlpha));
 
-        // UNVERIFIED: where the projections walk, and when the images come and go.
-        world.Events.Add(10.7f, fate.ShowImages);
-        world.Events.Add(state.FirstOrderMotion ? 14.5f : 11.0f, ProjectionsSplitEastAndWest);
-        world.Events.Add(14.3f, () => SafeImage?.Cast(FateActionId.FirstOrder));
+        // The projections obey the first order. Those that live to the second break it.
+        world.Events.Add(11.0f, ProjectionsSplitEastAndWest);
+        world.Events.Add(14.3f, () => fate.Images[state.FirstOrderImage]?.Cast(FateActionId.FirstOrder));
+        if (state.FirstOrderMotion) world.Events.Add(15.1f, ProjectionsSurroundPerfectAlexander);
         world.Events.Add(15.4f, () => StrikeProjections(PerRole.All, state.FirstOrderMotion ? FateActionId.FirstMotion : FateActionId.FirstStillness, kill: false));
-        world.Events.Add(16.6f, ProjectionsSurroundPerfectAlexander);
+        if (!state.FirstOrderMotion) world.Events.Add(15.8f, ProjectionsSurroundPerfectAlexander);
         world.Events.Add(21.3f, ProjectionDefamation);
+        if (!state.SecondOrderMotion) world.Events.Add(21.7f, SurvivingProjectionsRunAcross);
         world.Events.Add(21.8f, () => StrikeProjections(state.With(AlphaSentence.SharedSentence), FateActionId.SharedSentence, kill: true));
         world.Events.Add(22.3f, () => SafeImage?.Cast(FateActionId.SecondOrder));
         world.Events.Add(22.3f, () => StrikeProjections(state.With(AlphaSentence.AggravatedAssault), FateActionId.AggravatedAssault, kill: true));
-        if (!state.SecondOrderMotion) world.Events.Add(23.3f, SurvivingProjectionsWalkIn);
         world.Events.Add(24.1f, () => StrikeProjections(PerRole.All, state.SecondOrderMotion ? FateActionId.SecondMotion : FateActionId.SecondStillness, kill: true));
         world.Events.Add(24.3f, () => FiringImage(0)?.Cast(FateActionId.Sacrament));
         world.Events.Add(24.9f, () => FiringImage(1)?.Cast(FateActionId.Sacrament));
         world.Events.Add(25.4f, () => FiringImage(2)?.Cast(FateActionId.Sacrament));
-        world.Events.Add(28.5f, fate.HideImages);
+        world.Events.Add(29.4f, fate.HideImages);
 
+        world.Events.Add(31.3f, fate.ShowImages);
+        world.Events.Add(32.2f, fate.VisionEnds);
         world.Events.Add(34.2f, fate.PerfectAlexanderLeaves);
-        world.Events.Add(36.0f, fate.ShowImages);
-        world.Events.Add(38.3f, () => EnforceOrder(state.FirstOrderMotion));
+        world.Events.Add(38.3f, () => EnforceOrder(state.FirstOrderMotion, state.FirstOrderImage));
         world.Events.Add(41.3f, () => Sentence(AlphaSentence.Defamation, TeaActions.PlaintOfObloquy));
         world.Events.Add(41.8f, () => Sentence(AlphaSentence.SharedSentence, TeaActions.PlaintOfSolidarity));
-        world.Events.Add(42.4f, () => EnforceOrder(state.SecondOrderMotion));
+        world.Events.Add(42.4f, () => EnforceOrder(state.SecondOrderMotion, state.SafeImage));
         world.Events.Add(42.4f, () => Sentence(AlphaSentence.AggravatedAssault, TeaActions.PlaintOfSeverity));
         world.Events.Add(42.4f, () => FiringImage(0)?.Cast(TeaActions.SacramentAlpha));
         world.Events.Add(42.9f, () => FiringImage(1)?.Cast(TeaActions.SacramentAlpha));
         world.Events.Add(43.5f, () => FiringImage(2)?.Cast(TeaActions.SacramentAlpha));
-        world.Events.Add(46.5f, fate.HideImages);
-        world.Events.Add(48.6f, fate.PerfectAlexanderReturns);
+        world.Events.Add(47.5f, fate.HideImages);
+        world.Events.Add(48.4f, fate.PerfectAlexanderReturns);
     }
 
     private static string OrderName(bool motion) => motion ? "motion" : "stillness";
@@ -89,17 +98,14 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
 
     private void ProjectionsSplitEastAndWest()
     {
-        for (var spot = 0; spot < state.ProjectionSpots.Count; spot++)
-        {
-            var side = spot < 4 ? -1f : 1f;
-            fate.Send(state.ProjectionSpots[spot], new Vector3(side * (12f + spot % 2 * 3f), 0f, 3f * (spot % 4) - 4.5f));
-        }
+        for (var spot = 0; spot < state.ProjectionSides.Count; spot++)
+            fate.Send(state.ProjectionSides[spot], ProjectionSideSpots[spot]);
     }
 
     private void ProjectionsSurroundPerfectAlexander()
     {
         for (var spot = 0; spot < state.ProjectionSpots.Count; spot++)
-            fate.Send(state.ProjectionSpots[spot], Geometry.OnCompass(202.5f + 45f * spot, 11f));
+            fate.Send(state.ProjectionSpots[spot], Geometry.OnCompass(22.5f + 45f * spot, 10f));
     }
 
     // Defamation strikes the ground its holder's projection stands on, not the projection.
@@ -110,9 +116,10 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
                 fate.PerfectAlexander?.CastFromHelper(FateActionId.Defamation, at: projection.Placement());
     }
 
-    private void SurvivingProjectionsWalkIn()
+    private void SurvivingProjectionsRunAcross()
     {
-        foreach (var role in PerRole.All) fate.Send(role, Vector3.Zero);
+        foreach (var role in state.With(AlphaSentence.Defamation).Concat(state.With(AlphaSentence.None)))
+            if (fate.ProjectionOf(role) is { } projection) fate.Send(role, -projection.Position);
     }
 
     private void StrikeProjections(IEnumerable<PartyRole> roles, uint fateActionId, bool kill)
@@ -122,9 +129,9 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
 
     // -- The party's ----------------------------------------------------------------------
 
-    private void EnforceOrder(bool motion)
+    private void EnforceOrder(bool motion, int image)
     {
-        SafeImage?.Cast(motion ? ActionId.OrdainedMotion : ActionId.OrdainedStillness);
+        fate.Images[image]?.Cast(motion ? ActionId.OrdainedMotion : ActionId.OrdainedStillness);
         foreach (var member in party.ActiveMembers().Where(m => m.IsAlive()).ToList())
         {
             var obeyed = motion ? IsMoving(member) : !IsActing(member);

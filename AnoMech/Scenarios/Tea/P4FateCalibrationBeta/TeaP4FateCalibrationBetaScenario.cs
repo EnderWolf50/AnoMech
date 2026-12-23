@@ -19,14 +19,14 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
     private const int LightOrb = 0x84;
     private const int DarkOrb = 0x85;
 
-    // UNVERIFIED: the march's pace and how soon after the orders it starts.
     private const float MarchLength = 20f;
     private const float MarchSpeed = 6f;
     private const float OrderSeconds = 5f;
 
-    // Light must not reach its beacon and dark must not get this far from its own. UNVERIFIED, both.
-    private const float LightContact = 2f;
-    private const float DarkEscape = 25f;
+    // Light must not reach its beacon and dark must not get this far from its own: read off which
+    // marches the fight lets live.
+    private const float LightContact = 1.5f;
+    private const float DarkEscape = 27.7f;
 
     private const float HouseArrestLength = 5f;
     private const float RestrainingOrderLength = 30f;
@@ -68,33 +68,35 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         world.Events.Add(0f, () => state.RadiantAlexander = fate.Images[state.RadiantImageIndex]);
         world.Events.Add(0f, fate.GiveEnigmaCodex);
         world.Events.Add(1.0f, () => fate.PerfectAlexander?.Cast(ActionId.FateProjectionBeta));
-        world.Events.Add(7.2f, fate.SpawnProjections);
+        world.Events.Add(7.1f, fate.VisionBegins);
+        world.Events.Add(7.1f, fate.SpawnProjections);
+        world.Events.Add(7.2f, fate.ShowImages);
         world.Events.Add(9.2f, () => fate.PerfectAlexander?.Cast(ActionId.FateCalibrationBeta));
 
-        // UNVERIFIED: the projections' exact spots, and when the images come and go.
-        world.Events.Add(10.7f, fate.ShowImages);
-        world.Events.Add(10.7f, ProjectionsGather);
-        world.Events.Add(13.7f, ProjectionsTakeTheirPlaces);
+        world.Events.Add(10.5f, ProjectionsGather);
+        world.Events.Add(13.9f, ProjectionsTakeTheirPlaces);
         world.Events.Add(19.2f, ProjectionsLightUp);
-        world.Events.Add(19.6f, ProjectionsMarch);
+        world.Events.Add(19.3f, ProjectionsMarch);
         world.Events.Add(21.0f, () => StrikeProjection(DarkFar, FateActionId.DarkRetribution));
-        world.Events.Add(21.4f, () => StrikeProjection(DarkNear, FateActionId.DarkRetribution));
-        world.Events.Add(21.9f, () => StrikeProjection(LightNear, FateActionId.LightRetribution));
-        world.Events.Add(22.3f, () => StrikeProjection(LightFar, FateActionId.LightRetribution));
-        world.Events.Add(23.3f, () => StrikeProjection(LightUntethered, FateActionId.SharedSentence));
+        world.Events.Add(22.2f, () => StrikeProjection(DarkNear, FateActionId.DarkRetribution));
+        world.Events.Add(22.2f, () => StrikeProjection(LightNear, FateActionId.LightRetribution));
+        world.Events.Add(22.2f, () => StrikeProjection(LightFar, FateActionId.LightRetribution));
+        world.Events.Add(23.4f, () => StrikeProjection(LightUntethered, FateActionId.SharedSentence));
         world.Events.Add(24.3f, ImagesJumpOnProjections);
         world.Events.Add(25.3f, () => fate.ProjectionOf(state.Holder(DarkUntethered))?.Defeat(0.5f));
-        world.Events.Add(29.9f, () => StayingImage?.Cast(state.Stack ? FateActionId.OpticalSightStack : FateActionId.OpticalSightSpread));
+        world.Events.Add(29.8f, () => StayingImage?.Cast(state.Stack ? FateActionId.OpticalSightStack : FateActionId.OpticalSightSpread));
+        world.Events.Add(31.1f, BeaconsWalkIn);
         world.Events.Add(31.9f, () =>
         {
             foreach (var beacon in (BetaFate[])[LightBeacon, DarkBeacon])
                 StrikeProjection(beacon, state.Stack ? FateActionId.CollectiveReprobation : FateActionId.IndividualReprobation);
         });
-        world.Events.Add(35.4f, () => state.RadiantAlexander?.Cast(FateActionId.RadiantSacrament));
-        world.Events.Add(40.0f, fate.HideImages);
+        world.Events.Add(35.3f, () => state.RadiantAlexander?.Cast(FateActionId.RadiantSacrament));
+        world.Events.Add(40.3f, fate.HideImages);
 
-        world.Events.Add(47.3f, fate.PerfectAlexanderLeaves);
-        world.Events.Add(48.5f, fate.ShowImages);
+        world.Events.Add(44.3f, fate.ShowImages);
+        world.Events.Add(45.2f, fate.VisionEnds);
+        world.Events.Add(47.2f, fate.PerfectAlexanderLeaves);
         world.Events.Add(49.3f, OrderTheMarch);
         world.Events.Add(49.8f, March);
         world.Events.Add(54.3f, JudgeTheMarch);
@@ -108,8 +110,8 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         world.Events.Add(61.4f, () => StayingImage?.Cast(state.Stack ? ActionId.OpticalSightStack : ActionId.OpticalSightSpread));
         world.Events.Add(63.4f, Reprobation);
         world.Events.Add(68.4f, () => state.RadiantAlexander?.Cast(TeaActions.RadiantSacrament));
-        world.Events.Add(71.0f, fate.HideImages);
-        world.Events.Add(73.6f, fate.PerfectAlexanderReturns);
+        world.Events.Add(72.3f, fate.HideImages);
+        world.Events.Add(73.4f, fate.PerfectAlexanderReturns);
     }
 
     private SimEnemy? StayingImage => fate.Images[state.StayingImage];
@@ -118,37 +120,48 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
 
     // -- The projections' future --------------------------------------------------------
 
-    // With the light beacon west; the other future is its mirror image. Both beacons stand on the
-    // outer ring and hold still, the untethered dark next to its own.
+    // All with the light beacon west; the other future is its mirror image.
+    private Vector3 ProjectionGathering(BetaFate which) => Mirror(which switch
+    {
+        DarkBeacon => new Vector3(-7.6f, 0f, 7.5f),
+        LightBeacon => new Vector3(6.5f, 0f, 7.5f),
+        DarkUntethered => new Vector3(-3.8f, 0f, 7.4f),
+        LightUntethered => new Vector3(10.4f, 0f, 7.3f),
+        DarkNear => new Vector3(-6.9f, 0f, 7.9f),
+        LightNear => new Vector3(7.3f, 0f, 7.9f),
+        DarkFar => new Vector3(-8.8f, 0f, 5.7f),
+        _ => new Vector3(5.4f, 0f, 5.7f),
+    });
+
     private Vector3 ProjectionStart(BetaFate which) => Mirror(which switch
     {
-        LightBeacon => new Vector3(-17.5f, 0f, -3f),
-        LightUntethered => new Vector3(5f, 0f, -11f),
-        LightNear => new Vector3(-3.5f, 0f, -9.5f),
-        LightFar => new Vector3(-3f, 0f, 9f),
-        DarkBeacon => new Vector3(6.9f, 0f, 16.6f),
-        DarkUntethered => new Vector3(8.5f, 0f, 13.5f),
-        DarkNear => new Vector3(8f, 0f, 7f),
-        _ => new Vector3(-8.5f, 0f, 6.5f),
+        DarkBeacon => new Vector3(-7.3f, 0f, 17.5f),
+        LightBeacon => new Vector3(-17.5f, 0f, 7.3f),
+        DarkUntethered => new Vector3(-4.6f, 0f, 16.4f),
+        LightUntethered => new Vector3(9.3f, 0f, -3.9f),
+        DarkNear => new Vector3(-6.9f, 0f, 7.9f),
+        LightNear => new Vector3(-7f, 0f, -7.1f),
+        DarkFar => new Vector3(7.1f, 0f, 7f),
+        _ => new Vector3(0f, 0f, 10f),
     });
 
     private Vector3 ProjectionEnd(BetaFate which) => Mirror(which switch
     {
-        LightUntethered => new Vector3(-13.7f, 0f, -4.3f),
-        LightNear => new Vector3(-16.5f, 0f, -3.8f),
-        LightFar => new Vector3(-16.5f, 0f, -1.8f),
-        DarkUntethered => new Vector3(17.7f, 0f, -4.4f),
-        DarkNear => new Vector3(9.5f, 0f, -12f),
-        DarkFar => new Vector3(-18f, 0f, 0.5f),
-        _ => throw new ArgumentOutOfRangeException(nameof(which), which, "a beacon holds still"),
+        DarkBeacon => new Vector3(-5.5f, 0f, 13.3f),
+        LightBeacon => new Vector3(-12.4f, 0f, 5.1f),
+        DarkUntethered => new Vector3(17.6f, 0f, 7.3f),
+        LightUntethered => new Vector3(-13f, 0f, 5.2f),
+        DarkNear => new Vector3(-6.7f, 0f, -10.4f),
+        LightNear => new Vector3(-17.5f, 0f, 7.3f),
+        DarkFar => new Vector3(15.3f, 0f, 1.1f),
+        _ => new Vector3(-17.5f, 0f, 7.3f),
     });
 
     private Vector3 Mirror(Vector3 spot) => state.ProjectionsMirrored ? spot with { X = -spot.X } : spot;
 
     private void ProjectionsGather()
     {
-        for (var k = 0; k < state.ByFate.Count; k++)
-            fate.Send(state.ByFate[k], new Vector3(k % 2 == 0 ? -8f : 8f, 0f, 7f + k / 2 * 0.8f));
+        for (var k = 0; k < state.ByFate.Count; k++) fate.Send(state.ByFate[k], ProjectionGathering((BetaFate)k));
     }
 
     private void ProjectionsTakeTheirPlaces()
@@ -168,7 +181,12 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
 
     private void ProjectionsMarch()
     {
-        foreach (var which in LightFollowers.Concat(DarkFollowers)) fate.Send(state.Holder(which), ProjectionEnd(which), speed: 9f);
+        foreach (var which in LightFollowers.Concat(DarkFollowers)) fate.Send(state.Holder(which), ProjectionEnd(which));
+    }
+
+    private void BeaconsWalkIn()
+    {
+        foreach (var which in (BetaFate[])[LightBeacon, DarkBeacon]) fate.Send(state.Holder(which), ProjectionEnd(which));
     }
 
     private void StrikeProjection(BetaFate which, uint fateActionId) => fate.Strike(state.Holder(which), fateActionId, kill: true);

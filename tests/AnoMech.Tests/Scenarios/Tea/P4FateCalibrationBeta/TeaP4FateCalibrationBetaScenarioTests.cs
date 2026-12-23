@@ -32,7 +32,7 @@ public class TeaP4FateCalibrationBetaScenarioTests
 
     [Test]
     public void DarkStartingTooFarFromItsBeaconDies()
-        => Beta(PhysRangedDps).TeleportAt(49.0f, to: new(8f, 3f)).ShouldKill(ActionId.DivineRetributionDark, PhysRangedDps);
+        => Beta(PhysRangedDps).TeleportAt(49.0f, to: new(5f, 3f)).ShouldKill(ActionId.DivineRetributionDark, PhysRangedDps);
 
     [Test]
     public void LeavingTheNearTetherKillsBothEnds()

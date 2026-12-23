@@ -5,9 +5,16 @@ using AnoMech.Core.SimObjects;
 
 namespace AnoMech.Scenarios.Tea.P4FateCalibrationAlpha;
 
-public sealed class TeaP4FateCalibrationAlphaAi : IScenarioAi<TeaP4FateCalibrationAlphaState>
+public sealed class TeaP4FateCalibrationAlphaCaviarAi : TeaP4FateCalibrationAlphaAi
 {
-    public string Name => "Tuufless";
+    public override string Name => "Caviar";
+    protected override float SharedSentenceSide => 1f;
+}
+
+public class TeaP4FateCalibrationAlphaAi : IScenarioAi<TeaP4FateCalibrationAlphaState>
+{
+    public virtual string Name => "Tuufless";
+    protected virtual float SharedSentenceSide => -1f;
 
     private const float Exact = 0f;
     private const float StepLength = 2.9f;
@@ -37,9 +44,9 @@ public sealed class TeaP4FateCalibrationAlphaAi : IScenarioAi<TeaP4FateCalibrati
 
     private IAiMove SentenceSpots(float stepIn) => AiMove.Create(
             new Vector2(0f, stepIn - 18.2f),
-            new Vector2(-2.2f, 17.8f - stepIn),
-            new Vector2(2.4f, 17.8f - stepIn), new Vector2(2.4f, 18.6f - stepIn), new Vector2(3.2f, 18.2f - stepIn),
-            new Vector2(-3.2f, 17.8f - stepIn), new Vector2(-2.2f, 18.6f - stepIn), new Vector2(-3.2f, 18.6f - stepIn))
+            new Vector2(2.2f * SharedSentenceSide, 17.8f - stepIn),
+            new Vector2(-2.4f * SharedSentenceSide, 17.8f - stepIn), new Vector2(-2.4f * SharedSentenceSide, 18.6f - stepIn), new Vector2(-3.2f * SharedSentenceSide, 18.2f - stepIn),
+            new Vector2(3.2f * SharedSentenceSide, 17.8f - stepIn), new Vector2(2.2f * SharedSentenceSide, 18.6f - stepIn), new Vector2(3.2f * SharedSentenceSide, 18.6f - stepIn))
         .Assignments(state.BySentence)
         .ApplyPositions(spots => spots.Rotate(state.SafeImage == 2 ? SafeImageBearing : -SafeImageBearing));
 }

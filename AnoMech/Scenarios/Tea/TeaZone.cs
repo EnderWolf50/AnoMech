@@ -20,8 +20,13 @@ public sealed class TeaZone : IZone
         world.Map.DirectorUpdate(0x40000007, 0x0, 0x1);
     });
 
-    // UNVERIFIED: P3's floor and progress carried over.
-    public static readonly Phase P4 = new(Instance, "P4", Weather.BeyondTimeP4, Bgm.P4, init: P3.Run);
+    // Slot 4 is the gears turning around the arena, slot 5 Perfect Alexander's floor.
+    public static readonly Phase P4 = new(Instance, "P4", Weather.BeyondTimeP4, Bgm.P4, init: world =>
+    {
+        world.Map.AddEffect(0x00010001, 4);
+        world.Map.AddEffect(0x00010001, 5);
+        world.Map.DirectorUpdate(0x40000007, 0x0, 0x1);
+    });
 
     public string Name => "The Epic of Alexander";
     public uint TerritoryId => 887;

@@ -33,7 +33,11 @@
 Features upstream lacks, so they stay off `api13`:
 
 - `Scenarios/Tea/I1LimitCut/TeaI1LimitCut1211Ai.cs`: the 1211 strat for TEA Limit Cut.
-- `Scenarios/Tea/P4FateCalibrationAlpha`, `P4FateCalibrationBeta` and `FateProjection.cs`: TEA P4's two Fate Calibrations, solo only (no `IMultiplayerReplayable`). Mechanics, ids and timings follow BossMod's TEA module and the Action sheet; the party's spots follow the Tuufless guide. No P4 replay was available: weather, BGM, the images' and projections' entrances, the projections' walks, the march's pace and the damage delays are marked `UNVERIFIED` and need a look in game or a replay.
+- `Scenarios/Tea/P4FateCalibrationAlpha`, `P4FateCalibrationBeta` and `FateProjection.cs`: TEA P4's two Fate Calibrations, solo only (no `IMultiplayerReplayable`). Mechanics and ids follow BossMod's TEA module and the Action sheet, cactbot for the two orders' ids. No P4 replay was available:
+  - The images' and projections' timings, the projections' walks, weather, BGM, arena map effects and the march's limits are figures from [Simulant](https://github.com/lancepokaiwang/Simulant)'s Traditional Chinese edition (GPL-3.0; numbers only, no code), which read them off one Taiwan combat log. β has two mirrored futures: one is that log's, the other its mirror image.
+  - What is random comes from [an analysis of P4](https://k.sina.cn/article_1649185463_624c92b702000q2ha.html) and [a walkthrough](https://na.finalfantasyxiv.com/lodestone/character/6463428/blog/4599872/): any image gives α's first order, one of the middle two the second; the projections' spots and sentences are random; the projections obey the first order and break the second, which strikes only Defamation's and the three without a sentence.
+  - α has two strats, which differ only in the sides across from the safe image: `Caviar` (Shared Sentence east, Aggravated Assault west, as two Taiwan clears play it) and `Tuufless` (the reverse). β's spots follow the Tuufless guide.
+  - Still `UNVERIFIED`: damage delays, and the ActorControl that makes the projections translucent.
 - `IBattleCharaProxy.Appearance`: reads a human character's gear and customize bytes, for projections that look like their player.
 - 38 entries in `Localization/zh-TW.json` for the above.
 
