@@ -39,7 +39,7 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
 
     public string Name => "Fate Calibration β";
     public IPhase Phase => TeaZone.P4;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP4FateCalibrationBetaAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP4FateCalibrationBetaCaviarAi(), new TeaP4FateCalibrationBetaAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -219,13 +219,12 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         if (Living(LightBeacon) is { } light)
             foreach (var member in LightFollowers.Select(Living).OfType<SimCharacter>())
             {
-                var toBeacon = light.Position - member.Position;
-                var distance = MathF.Min(MarchLength, new Vector2(toBeacon.X, toBeacon.Z).Length());
-                member.Push(MathF.Atan2(toBeacon.X, toBeacon.Z), distance, distance / MarchSpeed);
+                var distance = MathF.Min(MarchLength, Distance(member, light));
+                member.ForceWalk(member.Placement().Face(light.Position).MoveForward(distance).Position, MarchSpeed);
             }
         if (Living(DarkBeacon) is { } dark)
             foreach (var member in DarkFollowers.Select(Living).OfType<SimCharacter>())
-                member.Push(dark.Position, MarchLength, MarchLength / MarchSpeed);
+                member.ForceWalk(member.Placement().Face(dark.Position).MoveForward(-MarchLength).Position, MarchSpeed);
     }
 
     private void JudgeTheMarch()

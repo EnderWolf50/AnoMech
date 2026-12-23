@@ -50,10 +50,48 @@ public abstract class SimCharacter : ISimObject, IPositioned
     public virtual void Tick(float deltaSeconds)
     {
         statusList.Update(deltaSeconds);
+        HealUp(deltaSeconds);
         FlushStatusList();
         Casting.Tick(deltaSeconds);
         Motion.Tick(deltaSeconds, new MotionGates(this.IsAlive(), MovementLocked, AnimationLock, SpeedFactor()));
         confusedChaseHold = MathF.Max(0f, confusedChaseHold - deltaSeconds);
+    }
+
+    // -------------------------
+    // Health Subsystem: for show, what kills is DamageCheck's call.
+    // -------------------------
+
+    private const float LowestHealth = 0.05f;
+    private const float HealInterval = 3f;
+    private const float HealPerInterval = 0.2f;
+
+    // Null unless a hit of the run's is still being healed up.
+    private float? nextHealIn;
+
+    // The health a hit leaves a party member on; `damage` is out of Severity.NominalHealth.
+    internal uint LoseHealth(uint damage)
+    {
+        if (Proxy is not { } chara) return 0;
+        if (this is not ISimPartyMember || damage == 0) return chara.Health;
+        nextHealIn ??= HealInterval;
+        var left = (float)chara.Health / chara.MaxHealth - (float)damage / Severity.NominalHealth;
+        return Math.Min(chara.Health, (uint)(MathF.Max(left, LowestHealth) * chara.MaxHealth));
+    }
+
+    // Stands in for the healers.
+    private void HealUp(float deltaSeconds)
+    {
+        if (nextHealIn is not { } wait) return;
+        if (Dead || Proxy is not { } chara)
+        {
+            nextHealIn = null;
+            return;
+        }
+        nextHealIn = wait - deltaSeconds;
+        if (nextHealIn > 0f) return;
+        var healed = Math.Min(chara.MaxHealth, chara.Health + (uint)(HealPerInterval * chara.MaxHealth));
+        nextHealIn = healed < chara.MaxHealth ? HealInterval : null;
+        SendStatusList(healed, chara.Mana);
     }
 
     private float confusedChaseHold;
@@ -164,6 +202,11 @@ public abstract class SimCharacter : ISimObject, IPositioned
     // destination and the slide's heading, p4 ActionTimeline icefloor_short.
     // Sim: 0xDF for player and bot alike; no ActorMove while it plays.
     public void IceSlideTo(Vector3 destination, float durationSeconds) => Force(new ForcedMove.IceSlide(destination, durationSeconds));
+
+    // Never in a replay: the forced-move controller's position mode, which also has the contact order's
+    // own speed.
+    // Sim: player - that packet, which the client walks itself; bot - ActorMoves at walking pace.
+    public void ForceWalk(Vector3 destination, float speed) => Force(new ForcedMove.Walk(destination, speed));
 
     // A mechanic's snap, which a remote player's own client has to make; SetPosition is the
     // engine-side one. Replay and sim: ActorSetPos.
@@ -407,6 +450,7 @@ public abstract class SimCharacter : ISimObject, IPositioned
         EndStatuses(null);
         if (ActorControl.Confused) ActorControl.SetConfused(false);
         confusedChaseHold = 0f;
+        nextHealIn = null;
         Motion.Clear();
         if (Dead) Revive();
         else if (Proxy is { } chara) SendStatusList(chara.MaxHealth, chara.MaxMana);

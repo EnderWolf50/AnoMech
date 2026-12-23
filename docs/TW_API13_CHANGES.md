@@ -36,10 +36,12 @@ Features upstream lacks, so they stay off `api13`:
 - `Scenarios/Tea/P4FateCalibrationAlpha`, `P4FateCalibrationBeta` and `FateProjection.cs`: TEA P4's two Fate Calibrations, solo only (no `IMultiplayerReplayable`). Mechanics and ids follow BossMod's TEA module and the Action sheet, cactbot for the two orders' ids. No P4 replay was available:
   - The images' and projections' timings, the projections' walks, weather, BGM, arena map effects and how far apart the march's two ends may be are figures from [Simulant](https://github.com/lancepokaiwang/Simulant)'s Traditional Chinese edition (GPL-3.0; numbers only, no code), which read them off one Taiwan combat log. β has two mirrored futures: one is that log's, the other its mirror image.
   - What is random comes from [an analysis of P4](https://k.sina.cn/article_1649185463_624c92b702000q2ha.html) and [a walkthrough](https://na.finalfantasyxiv.com/lodestone/character/6463428/blog/4599872/): any image gives α's first order, one of the middle two the second; the projections' spots and sentences are random; the projections obey the first order and break the second, which strikes only Defamation's and the three without a sentence.
-  - α has two strats, which differ only in the sides across from the safe image: `Caviar` (Shared Sentence east, Aggravated Assault west, as two Taiwan clears play it) and `Tuufless` (the reverse). β's spots follow the Tuufless guide.
-  - The forced march, 20y at 5y/s from 1s after the orders until they run out, is measured off [a Taiwan clear](https://www.youtube.com/watch?v=V0Fvq75kLLs), scaled by the same player's own run right after it.
+  - α has two strats, which differ only in the sides across from the safe image: `Caviar` (Shared Sentence east, Aggravated Assault west, as two Taiwan clears play it) and `Tuufless` (the reverse). β has `Caviar` (the dark beacon on waymark B, the far tether's dark on 3, the untethered dark just inside B, everyone else on 4, from the same combat log and clear) and `Tuufless` (that guide's spots).
+  - The forced march, 20y at 5y/s from 1s after the orders until they run out, is measured off [a Taiwan clear](https://www.youtube.com/watch?v=V0Fvq75kLLs), scaled by the same player's own run right after it. It is walked, not slid: the client's forced-move controller holds the order's own id (2148) with a speed taken from the status. The player goes through that controller's position mode (`ForcedMove.Walk`, `HandleForcedWalkPacket`), read off the Taiwan client; UNVERIFIED in game.
   - TEA's default waymarks, `Caviar`, are the ones Taiwan's Caviar parties place, from that clear and the same combat log. They apply to every TEA scenario; `PF Trines` stays selectable.
   - Still `UNVERIFIED`: damage delays, and the ActorControl that makes the projections translucent.
+- `SimCharacter.LoseHealth`: in every scenario a hit now takes its flytext's share of 100,000 off the party member's HP bar, never below 5%, and 20% comes back every 3s in place of healers. For show: what kills is still `DamageCheck`'s call.
+- `Wormhole`, TEA P3, is shown as 斷絕.
 - `IBattleCharaProxy.Appearance`: reads a human character's gear and customize bytes, for projections that look like their player.
 - 38 entries in `Localization/zh-TW.json` for the above.
 
@@ -60,8 +62,8 @@ Last verified build: 2026-12-01, commit `98e4cc6` (the docs commit on top change
 - `DalamudApiLevel`: 13.
 - `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.1 at patch 1).
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
-- Tests: `AnoMech.Tests` 1237 passed, 51 skipped (the Umad tests), 0 failed.
-- Signature scan (`scripts/sigscan.py` in the home repo, Taiwan `ffxiv_dx11.exe`): 44 patterns, 43 found. Missing: `HandleBattleTalkPacket` (`AnoMech/Core/Native/Implementations/Pointers/PacketDispatcherPointers.cs`), fallible and nullable, so BattleTalk lines are skipped. `HandleMapEffectSnapshotPacket` matches twice, as upstream expects (two identical bodies).
+- Tests: `AnoMech.Tests` 1261 passed, 51 skipped (the Umad tests), 0 failed.
+- Signature scan (`scripts/sigscan.py` in the home repo, Taiwan `ffxiv_dx11.exe`): 45 patterns, 44 found. Missing: `HandleBattleTalkPacket` (`AnoMech/Core/Native/Implementations/Pointers/PacketDispatcherPointers.cs`), fallible and nullable, so BattleTalk lines are skipped. `HandleMapEffectSnapshotPacket` matches twice, as upstream expects (two identical bodies).
 
 ## Runtime verification
 

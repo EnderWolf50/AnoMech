@@ -33,6 +33,7 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
     // ActorMove may cut across it.
     private bool forcedByActorControl;
     private float forcedSpeed;
+    private ActorMoveFlags forcedFlags;
 
     // An NPC, which the server moves through a knockback with its own packet; a bot's knockback is
     // what its client reports, ActorMoves.
@@ -157,6 +158,18 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
                 model.Assume(slide.To, heading);
                 break;
             }
+            case ForcedMove.Walk walk:
+            {
+                navigator.Clear();
+                var offset = walk.To - position;
+                if (offset.LengthSquared() < 1e-6f) return;
+                TurnTo(MathF.Atan2(offset.X, offset.Z));
+                forcedMove = Trajectory.Walk(position, walk.To, offset.Length() / walk.Speed);
+                forcedByActorControl = false;
+                forcedSpeed = walk.Speed;
+                forcedFlags = ActorMoveFlags.None;
+                break;
+            }
             case ForcedMove.Teleport teleport:
                 SetPlacement(teleport.To);
                 break;
@@ -185,6 +198,7 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
         forcedMove = Trajectory.Slide(position, to, duration);
         forcedByActorControl = false;
         forcedSpeed = duration > 0f ? Vector3.Distance(position, to) / duration : 0f;
+        forcedFlags = ActorMoveFlags.Knockback;
     }
 
     public override void Tick(float deltaSeconds, MotionGates gates)
@@ -210,7 +224,7 @@ internal sealed class SimulatedMotion : CharacterMotion, INavigated
             if (!forcedByActorControl)
             {
                 stepping = true;
-                model.Glide(trajectory.Ahead(ModelSync.LeadSeconds), ActorMoveFlags.Knockback, forcedSpeed, now: trajectory.Done);
+                model.Glide(trajectory.Ahead(ModelSync.LeadSeconds), forcedFlags, forcedSpeed, now: trajectory.Done);
             }
             if (trajectory.Done) forcedMove = null;
             else if (forcedByActorControl) return;

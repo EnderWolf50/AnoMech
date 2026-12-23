@@ -79,6 +79,9 @@ public interface IBattleCharaProxy
     // Self-only; null ends it.
     void ForcedFollow(uint? targetEntityId);
 
+    // The server's forced walk to a spot, at `speed` y/s; the client ends it there. Self-only.
+    void ForcedWalk(Vector3 position, float rotation, float speed);
+
     // Ends the forced move and halts the player where they stand. Self-only.
     void StopForcedMove();
 

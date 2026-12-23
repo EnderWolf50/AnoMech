@@ -113,7 +113,7 @@ internal sealed class EnemyActionHandler(SimCharacter caster, SimCast cast, SimW
         if (target is not null) listed.Add(target);
         listed.AddRange(outcomes.Select(o => o.Target));
         var targets = new List<ActionEffectTarget>();
-        var confirmations = new List<(SimCharacter Target, byte Index)>();
+        var confirmations = new List<(SimCharacter Target, byte Index, uint Damage)>();
         foreach (var who in listed.Distinct())
         {
             if (!Natives.BattleCharas.IsInCharacterManager(who.GameObjectId.ObjectId)) continue;
@@ -122,7 +122,7 @@ internal sealed class EnemyActionHandler(SimCharacter caster, SimCast cast, SimW
             if (outcome?.Damage is { } damage)
             {
                 effects.Add(ActionEffectEntry.Damage(damage.Amount, damage.Kind.AttackType()));
-                confirmations.Add((who, (byte)targets.Count));
+                confirmations.Add((who, (byte)targets.Count, damage.Amount));
             }
             // A push that deals nothing still gets a typeless zero hit, and no EffectResult; an
             // NPC's gets only its Knockback entry.
@@ -250,9 +250,9 @@ internal sealed class EnemyActionHandler(SimCharacter caster, SimCast cast, SimW
     {
         delivery.ImpactDue = delivery.Sequence == 0;
         if (delivery.ImpactDue) return;
-        foreach (var (who, index) in delivery.Confirmations)
+        foreach (var (who, index, damage) in delivery.Confirmations)
             if (who.Proxy is { Exists: true } chara)
-                chara.ReceiveEffectResult(delivery.Sequence, index, chara.Health);
+                chara.ReceiveEffectResult(delivery.Sequence, index, who.LoseHealth(damage));
     }
 
     // Resolve's outcomes, for the ActionEffect; the ActionEffect's ids, for the EffectResults.
@@ -260,7 +260,7 @@ internal sealed class EnemyActionHandler(SimCharacter caster, SimCast cast, SimW
     {
         public IReadOnlyCollection<EnemyActionContext.TargetOutcome> Outcomes = [];
         public uint Sequence;
-        public IReadOnlyList<(SimCharacter Target, byte Index)> Confirmations = [];
+        public IReadOnlyList<(SimCharacter Target, byte Index, uint Damage)> Confirmations = [];
         public bool ImpactDue;
     }
 

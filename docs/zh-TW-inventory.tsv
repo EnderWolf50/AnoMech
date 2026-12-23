@@ -1865,7 +1865,7 @@ f1a7b44615	AnoMech/Scenarios/Tea/LimitCut.cs	58	preserve	-
 36a9618626	AnoMech/Scenarios/Tea/LimitCut.cs	91	log	-	[TeaLimitCut] Number {0} is dead; its hit goes to {1}.			
 cfb411ac80	AnoMech/Scenarios/Tea/LimitCut.cs	91	log	-	nobody			inside a log line
 aa4ca06292	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeAi.cs	14	preserve	-	NAUR			community strat name
-689d1ad150	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeScenario.cs	25	translate	P1	Wormhole	Wormhole=蟲洞#Action:7322:0	蟲洞	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
+689d1ad150	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeScenario.cs	25	translate	P1	Wormhole	Wormhole=蟲洞#Action:7322:0	斷絕	the name Taiwan players use; wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
 95c87a35ef	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeScenario.cs	59	log	-	[TeaP3Wormhole] Roll: Brute Justice {0}, 			
 535392fafb	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeScenario.cs	59	log	-	NW			inside a log line
 3431536d3e	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeScenario.cs	59	log	-	NE			inside a log line

@@ -62,6 +62,14 @@ public struct ForcedApproachPacket
     [FieldOffset(0x04)] public uint TargetEntityId;
 }
 
+[StructLayout(LayoutKind.Explicit, Size = 0x10)]
+public struct ForcedWalkPacket
+{
+    [FieldOffset(0x00)] public System.Numerics.Vector3 Position;
+    // Faced on arrival.
+    [FieldOffset(0x0C)] public float Rotation;
+}
+
 // The server moving an NPC a knockback pushed; it slides there over DurationSeconds.
 [StructLayout(LayoutKind.Explicit, Size = 0x10)]
 public struct NpcKnockbackPacket
@@ -428,6 +436,21 @@ internal unsafe class PacketDispatcherPointers
     public static HandleForcedApproachPacketDelegate HandleForcedApproachPacket { get; private set; } = null!;
 
     public delegate void HandleForcedApproachPacketDelegate(ForcedApproachPacket* packet);
+
+    // The same controller's position mode: the client walks its own player to the spot, then turns them.
+    [Signature("48 83 EC 38 F3 0F 10 01 48 8D 54 24 20 F3 0F 10 49 04 45 33 C9 F3 0F 10 51 0C F3 0F 11 44 24 20 F3 0F 10 41 08 48 8D 0D", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text, Fallibility = Fallibility.Fallible)]
+    public static HandleForcedWalkPacketDelegate HandleForcedWalkPacket { get; private set; } = null!;
+
+    public delegate void HandleForcedWalkPacketDelegate(ForcedWalkPacket* packet);
+
+    // The position mode's speed, which its handler resets to -1, the character's own.
+    public static void SetForcedWalkSpeed(float speed)
+    {
+        // The handler's `lea rcx, [rip + controller]` sits at +0x25.
+        var handler = (byte*)Marshal.GetFunctionPointerForDelegate(HandleForcedWalkPacket);
+        var controller = handler + 0x2C + *(int*)(handler + 0x28);
+        *(float*)(controller + 0x60) = speed;
+    }
 
     // Hard stop: ends the controller's mode and halts the local player where they stand. Takes no
     // payload; the handler loads the player itself.

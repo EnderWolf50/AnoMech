@@ -144,10 +144,17 @@ internal sealed class FakeBattleChara(FakeBattleCharas owner, int slot) : IBattl
         Actor?.StartForcedFollow(targetEntityId is { } id ? owner.Find(id) : null);
     }
 
+    public void ForcedWalk(Vector3 position, float rotation, float speed)
+    {
+        Record("forced_walk", position: position, rotation: rotation);
+        Actor?.StartForcedWalk(position, rotation, speed);
+    }
+
     public void StopForcedMove()
     {
         Record("forced_stop");
         Actor?.StartForcedFollow(null);
+        Actor?.StartForcedWalk(null, 0f, 0f);
     }
 
     // Only the categories whose result sim code reads back.

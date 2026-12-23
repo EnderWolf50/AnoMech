@@ -115,10 +115,30 @@ internal sealed class FakeCharacter(uint entityId, string name)
         Rotation = MathF.Atan2(dir.X, dir.Y);
     }
 
+    private (Vector3 To, float Rotation, float Speed)? forcedWalk;
+
+    public void StartForcedWalk(Vector3? to, float rotation, float speed) => forcedWalk = to is { } spot ? (spot, rotation, speed) : null;
+
+    private void WalkForced(float deltaSeconds)
+    {
+        if (forcedWalk is not { } walk) return;
+        var left = walk.To - Position;
+        var step = walk.Speed * deltaSeconds;
+        Rotation = walk.Rotation;
+        if (left.Length() > step)
+        {
+            Position += Vector3.Normalize(left) * step;
+            return;
+        }
+        Position = walk.To;
+        forcedWalk = null;
+    }
+
     // The engine's own per-frame update, which runs after the plugin's.
     public void Tick(float deltaSeconds)
     {
         WalkForcedFollow(deltaSeconds);
+        WalkForced(deltaSeconds);
         if (glideRemaining > 0f)
         {
             var dt = MathF.Min(deltaSeconds, glideRemaining);

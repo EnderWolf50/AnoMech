@@ -436,6 +436,8 @@ internal sealed class PacketRecorder
 
         public void ForcedFollow(uint? targetEntityId) => inner.ForcedFollow(targetEntityId);
 
+        public void ForcedWalk(Vector3 position, float rotation, float speed) => inner.ForcedWalk(position, rotation, speed);
+
         public void StopForcedMove() => inner.StopForcedMove();
 
         public void ReceiveStatusList(IReadOnlyList<StatusSlot> statuses, uint health, uint mana, byte shield)

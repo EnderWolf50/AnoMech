@@ -357,6 +357,13 @@ internal sealed unsafe class BattleCharaProxy : IBattleCharaProxy
         PacketDispatcherPointers.HandleForcedApproachPacket(&packet);
     }
 
+    public void ForcedWalk(Vector3 position, float rotation, float speed)
+    {
+        var packet = new ForcedWalkPacket { Position = position, Rotation = MathUtil.NormalizeRotation(rotation) };
+        PacketDispatcherPointers.HandleForcedWalkPacket(&packet);
+        PacketDispatcherPointers.SetForcedWalkSpeed(speed);
+    }
+
     public void StopForcedMove() => PacketDispatcherPointers.HandleForcedStopPacket(0);
 
     // ── Combat state ─────────────────────────────────────────────────────────
