@@ -152,6 +152,13 @@ public abstract class SimCharacter : ISimObject, IPositioned
     public void MoveTo(Placement p) => MoveTo(p.Position);
     public void StopMoving() => Motion.Stop();
 
+    // An AI order too: a jump on the spot.
+    public void Jump()
+    {
+        if (this.IsAlive() && !MovementLocked) Motion.Jump();
+    }
+    public bool IsJumping => Motion.IsJumping;
+
     public void Intercept(SimTether? tether, float margin = 3f)
     {
         if (!MovementLocked) Motion.Intercept(tether, margin);

@@ -42,6 +42,21 @@ public class TeaP4FateCalibrationAlphaScenarioTests
         => Alpha(RegenHealer).FreezeAt(38.0f).ShouldKill(ActionId.OrdainedMotionDisobeyed, RegenHealer).ShouldKillNoOneElse();
 
     [Test]
+    public void JumpingOnTheSpotObeysOrdainedMotion()
+    {
+        var before = Vector3.Zero;
+        Alpha(RegenHealer)
+            .At(38.0f, p => before = p.Member(MeleeDpsA)!.Position)
+            .At(38.4f, p =>
+            {
+                Assert.That(p.Member(MeleeDpsA)!.IsJumping, Is.True);
+                Assert.That(p.Member(MeleeDpsA)!.Position, Is.EqualTo(before));
+            })
+            .At(39.5f, p => Assert.That(p.Member(MeleeDpsA)!.IsJumping, Is.False))
+            .ShouldKillNoOneElse();
+    }
+
+    [Test]
     public void MovingThroughOrdainedStillnessDies()
         => Alpha(RegenHealer)
             .At(42.2f, p => p.Member(RegenHealer)!.MoveTo(Vector3.Zero))

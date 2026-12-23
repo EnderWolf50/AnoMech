@@ -45,6 +45,10 @@ internal abstract class CharacterMotion
 
     public abstract void Force(ForcedMove move);
 
+    // A jump on the spot, which leaves Position alone. Dropped while the character walks.
+    public virtual void Jump() { }
+    public virtual bool IsJumping => false;
+
     public abstract bool IsMoving { get; }
 
     // A knockback, push or carry still moving the character.

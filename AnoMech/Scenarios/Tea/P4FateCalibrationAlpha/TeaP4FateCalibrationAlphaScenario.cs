@@ -140,8 +140,8 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
         }
     }
 
-    private static bool IsMoving(SimCharacter member) => member is SimPlayer player ? player.IsMoving : member.MoveDestination is not null;
-    private static bool IsActing(SimCharacter member) => member is SimPlayer player ? player.IsActing : member.MoveDestination is not null;
+    private static bool IsMoving(SimCharacter member) => member is SimPlayer player ? player.IsMoving : member.IsJumping || member.MoveDestination is not null;
+    private static bool IsActing(SimCharacter member) => member is SimPlayer player ? player.IsActing : member.IsJumping || member.MoveDestination is not null;
 
     private void Sentence(AlphaSentence sentence, EnemyAction verdict)
     {

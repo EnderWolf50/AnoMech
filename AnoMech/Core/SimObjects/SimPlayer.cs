@@ -61,7 +61,7 @@ public sealed class SimPlayer : SimCharacter, ISimPartyMember
             IsActing = false;
             return;
         }
-        IsMoving = hooks.MovementInputActive || actedThisFrame || hooks.IsJumping || motion.IsMoving || motion.IsHeld;
+        IsMoving = hooks.MovementInputActive || actedThisFrame || hooks.IsJumping || motion.IsJumping || motion.IsMoving || motion.IsHeld;
         // The press is one frame, but the whole cast bar counts: an Acceleration Bomb landing
         // mid-cast catches the player acting, exactly as it would in the fight.
         IsActing = IsMoving || hooks.IsAutoAttacking || Proxy.IsCasting;

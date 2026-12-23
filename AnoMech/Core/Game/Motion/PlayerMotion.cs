@@ -41,6 +41,8 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
 
     private Vector3? forcedWalkTo;
 
+    private float jumpRemaining;
+
     private SimCharacter? forcedFollowTarget;
     private float forcedFollowResend;
     private bool forcedFollowArrived;
@@ -87,6 +89,14 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
     void INavigated.Turn(float rotation) => TurnTo(rotation);
 
     public override void Face(Vector3 target) => navigator.Face(target);
+
+    // Only counted as one: a debug driver doesn't press the key.
+    public override void Jump()
+    {
+        if (DebugBotControl.Enabled && !IsMoving) jumpRemaining = SimulatedMotion.JumpSeconds;
+    }
+
+    public override bool IsJumping => jumpRemaining > 0f;
 
     public override void MoveTo(Vector3 target, float speed, float? finalRotation)
     {
@@ -159,6 +169,7 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
         ForceFollow(null);
         EndForcedWalk();
         holdRemaining = 0f;
+        jumpRemaining = 0f;
     }
 
     public override void Force(ForcedMove move)
@@ -234,6 +245,7 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
     public override void Tick(float deltaSeconds, MotionGates gates)
     {
         holdRemaining = MathF.Max(0f, holdRemaining - deltaSeconds);
+        jumpRemaining = MathF.Max(0f, jumpRemaining - deltaSeconds);
         if (!gates.Alive || !IsHeld) EndForcedWalk();
         if (!gates.Alive)
         {
