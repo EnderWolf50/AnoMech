@@ -39,15 +39,15 @@ public class TeaP4FateCalibrationAlphaScenarioTests
 
     [Test]
     public void StandingStillThroughOrdainedMotionDies()
-        => Alpha(RegenHealer).FreezeAt(38.0f).ShouldKill(ActionId.OrdainedMotionDisobeyed, RegenHealer).ShouldKillNoOneElse();
+        => Alpha(RegenHealer).FreezeAt(37.6f).ShouldKill(ActionId.OrdainedMotionDisobeyed, RegenHealer).ShouldKillNoOneElse();
 
     [Test]
     public void JumpingOnTheSpotObeysOrdainedMotion()
     {
         var before = Vector3.Zero;
         Alpha(RegenHealer)
-            .At(38.0f, p => before = p.Member(MeleeDpsA)!.Position)
-            .At(38.4f, p =>
+            .At(37.6f, p => before = p.Member(MeleeDpsA)!.Position)
+            .At(38.3f, p =>
             {
                 Assert.That(p.Member(MeleeDpsA)!.IsJumping, Is.True);
                 Assert.That(p.Member(MeleeDpsA)!.Position, Is.EqualTo(before));
@@ -55,6 +55,17 @@ public class TeaP4FateCalibrationAlphaScenarioTests
             .At(39.5f, p => Assert.That(p.Member(MeleeDpsA)!.IsJumping, Is.False))
             .ShouldKillNoOneElse();
     }
+
+    private static NegativeRun<TeaP4FateCalibrationAlphaScenario> JumpingUntil(float landing)
+        => Alpha(RegenHealer).FreezeAt(37.0f).At(37.4f, p => p.HoldJump(true)).At(landing, p => p.HoldJump(false));
+
+    [Test]
+    public void LandingRightBeforeOrdainedMotionObeysIt()
+        => JumpingUntil(38.1f).ShouldKillNoOneElse();
+
+    [Test]
+    public void LandingLongBeforeOrdainedMotionDies()
+        => JumpingUntil(37.8f).ShouldKill(ActionId.OrdainedMotionDisobeyed, RegenHealer).ShouldKillNoOneElse();
 
     [Test]
     public void MovingThroughOrdainedStillnessDies()

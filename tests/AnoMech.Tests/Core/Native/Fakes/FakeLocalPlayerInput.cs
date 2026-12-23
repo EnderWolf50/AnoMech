@@ -11,7 +11,7 @@ internal sealed class FakeLocalPlayerInput : ILocalPlayerInput
     public event Action<ActionType, uint, ulong>? ActionExecuted { add { } remove { } }
 
     public bool MovementInputActive { get; set; }
-    public bool IsJumping => false;
+    public bool IsJumping { get; set; }
     public bool IsAutoAttacking => false;
     public bool PollActionUsed() => false;
     public bool PollCancelCast() => false;

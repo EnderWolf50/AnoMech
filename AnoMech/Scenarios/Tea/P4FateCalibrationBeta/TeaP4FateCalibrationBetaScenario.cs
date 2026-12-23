@@ -74,7 +74,7 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         world.Events.Add(9.2f, () => fate.PerfectAlexander?.Cast(ActionId.FateCalibrationBeta));
 
         world.Events.Add(10.5f, ProjectionsGather);
-        world.Events.Add(13.9f, ProjectionsTakeTheirPlaces);
+        world.Events.Add(14.3f, ProjectionsTakeTheirPlaces);
         world.Events.Add(19.2f, ProjectionsLightUp);
         world.Events.Add(19.3f, ProjectionsMarch);
         world.Events.Add(21.0f, () => StrikeProjection(DarkFar, FateActionId.DarkRetribution));

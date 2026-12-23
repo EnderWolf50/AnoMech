@@ -59,7 +59,7 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
         // The projections obey the first order. Those that live to the second break it.
         world.Events.Add(11.0f, ProjectionsSplitEastAndWest);
         world.Events.Add(14.3f, () => fate.Images[state.FirstOrderImage]?.Cast(FateActionId.FirstOrder));
-        if (state.FirstOrderMotion) world.Events.Add(15.1f, ProjectionsSurroundPerfectAlexander);
+        if (state.FirstOrderMotion) world.Events.Add(14.4f, ProjectionsSurroundPerfectAlexander);
         world.Events.Add(15.4f, () => StrikeProjections(PerRole.All, state.FirstOrderMotion ? FateActionId.FirstMotion : FateActionId.FirstStillness, kill: false));
         if (!state.FirstOrderMotion) world.Events.Add(15.8f, ProjectionsSurroundPerfectAlexander);
         world.Events.Add(21.3f, ProjectionDefamation);
@@ -140,7 +140,10 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
         }
     }
 
-    private static bool IsMoving(SimCharacter member) => member is SimPlayer player ? player.IsMoving : member.IsJumping || member.MoveDestination is not null;
+    // Long enough to land and jump again. UNVERIFIED how the real check treats a landing.
+    private const float MotionGrace = 0.3f;
+
+    private static bool IsMoving(SimCharacter member) => member is SimPlayer player ? player.HasMovedWithin(MotionGrace) : member.IsJumping || member.MoveDestination is not null;
     private static bool IsActing(SimCharacter member) => member is SimPlayer player ? player.IsActing : member.IsJumping || member.MoveDestination is not null;
 
     private void Sentence(AlphaSentence sentence, EnemyAction verdict)
