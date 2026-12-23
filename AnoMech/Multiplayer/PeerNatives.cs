@@ -327,6 +327,11 @@ internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat, Action<P
         if (Seat == PeerSeat.LocalPlayer) inner.ForcedFollow(targetEntityId);
     }
 
+    public void ForcedWalk(Vector3 position, float rotation, float speed)
+    {
+        if (Seat == PeerSeat.LocalPlayer) inner.ForcedWalk(position, rotation, speed);
+    }
+
     public void StopForcedMove()
     {
         if (Seat == PeerSeat.LocalPlayer) inner.StopForcedMove();

@@ -284,14 +284,17 @@ internal sealed class EnemyActionHandler(SimCharacter caster, SimCast cast, SimW
         if (delivery.ImpactDue) return;
         foreach (var (who, index) in delivery.StatusConfirmations)
             if (who.Proxy is { Exists: true } chara)
-                chara.ReceiveEffectResult(delivery.Sequence, index, chara.Health, Slots(delivery.Outcomes.First(o => o.Target == who)));
+                chara.ReceiveEffectResult(delivery.Sequence, index, HealthAfter(delivery, who), Slots(delivery.Outcomes.First(o => o.Target == who)));
         foreach (var (who, index) in delivery.Confirmations)
             if (!delivery.StatusConfirmations.Any(c => c.Target == who) && who.Proxy is { Exists: true } chara)
-                chara.ReceiveEffectResult(delivery.Sequence, index, chara.Health);
+                chara.ReceiveEffectResult(delivery.Sequence, index, HealthAfter(delivery, who));
         if (!caster.Dead)
             foreach (var (_, apply) in delivery.CasterStates)
                 apply(caster);
     }
+
+    private static uint HealthAfter(Delivery delivery, SimCharacter who)
+        => who.LoseHealth(delivery.Outcomes.FirstOrDefault(o => o.Target == who)?.Damage?.Amount ?? 0);
 
     // A slot taken by a status and freed by another goes out once, as the one holding it.
     private static List<EffectResultStatus> Slots(EnemyActionContext.TargetOutcome outcome)

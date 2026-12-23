@@ -26,6 +26,9 @@ internal abstract record ForcedMove
     // The icefloor slide (ActorControl 0xDF), FRU P2 Frost Armor.
     public sealed record IceSlide(Vector3 To, float DurationSeconds) : ForcedMove;
 
+    // A forced march: walked, not slid, straight to the spot (TEA P4's contact and escape orders).
+    public sealed record Walk(Vector3 To, float Speed) : ForcedMove;
+
     public sealed record Teleport(Placement To) : ForcedMove;
 
     // Confusion's chase; a null target hands control back. Re-issued as the target changes, so a
@@ -48,6 +51,9 @@ internal sealed class Trajectory(Vector3 start, Vector3 end, float delay, float 
 
     public static Trajectory Slide(Vector3 start, Vector3 end, float duration)
         => new(start, end, 0f, duration, EaseOutQuad);
+
+    public static Trajectory Walk(Vector3 start, Vector3 end, float duration)
+        => new(start, end, 0f, duration, t => t);
 
     public static Trajectory Carry(Vector3 start, Vector3 end)
         => new(start, end, CarryStartDelay, CarrySettledSeconds - CarryStartDelay, EaseOutCubic);

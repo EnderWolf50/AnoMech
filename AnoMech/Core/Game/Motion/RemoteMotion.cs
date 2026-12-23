@@ -182,6 +182,11 @@ internal sealed class RemoteMotion(Func<IBattleCharaProxy?> proxy, Coordinates c
                 if (offset.LengthSquared() < 1e-6f) return;
                 outbox.Add(new ForcedMove.Push(MathF.Atan2(offset.X, offset.Z), offset.Length(), slide.DurationSeconds));
                 return;
+            case ForcedMove.Walk walk:
+                var course = walk.To - Position;
+                if (course.LengthSquared() < 1e-6f) return;
+                outbox.Add(new ForcedMove.Push(MathF.Atan2(course.X, course.Z), course.Length(), course.Length() / walk.Speed));
+                return;
             // This copy snaps too, so mechanics read the new spot until the owner's next pose.
             case ForcedMove.Teleport teleport:
                 SetPlacement(teleport.To);

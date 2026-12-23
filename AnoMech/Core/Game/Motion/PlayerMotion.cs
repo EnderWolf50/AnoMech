@@ -24,6 +24,9 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
     private const float ForcedFollowArrivalSlack = 0.05f;
     private const float ForcedFollowResumeMargin = 0.5f;
 
+    private const float ForcedWalkSlack = 0.05f;
+    private const float ForcedWalkArrival = 0.5f;
+
     private readonly Coordinates coordinates;
     private readonly ActorControl actorControl;
     private readonly ObstacleField obstacles;
@@ -35,6 +38,8 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
 
     // The client is sliding the character; a debug driver's walk waits it out.
     private float holdRemaining;
+
+    private Vector3? forcedWalkTo;
 
     private SimCharacter? forcedFollowTarget;
     private float forcedFollowResend;
@@ -152,6 +157,7 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
     {
         navigator.Clear();
         ForceFollow(null);
+        EndForcedWalk();
         holdRemaining = 0f;
     }
 
@@ -186,6 +192,15 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
                 Hold(slide.DurationSeconds);
                 break;
             }
+            case ForcedMove.Walk walk:
+            {
+                var offset = walk.To - Position;
+                if (offset.LengthSquared() < 1e-6f) return;
+                forcedWalkTo = walk.To;
+                Proxy.ForcedWalk(coordinates.ToGlobal(walk.To), MathF.Atan2(offset.X, offset.Z), walk.Speed);
+                Hold(offset.Length() / walk.Speed + ForcedWalkSlack);
+                break;
+            }
             case ForcedMove.Teleport teleport:
                 SetPlacement(teleport.To);
                 break;
@@ -206,11 +221,20 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
         Hold(duration);
     }
 
+    // The client ends the walk itself on the spot; one kept from it (a wall) would walk on.
+    private void EndForcedWalk()
+    {
+        if (forcedWalkTo is not { } to) return;
+        forcedWalkTo = null;
+        if (Vector3.Distance(Position, to) > ForcedWalkArrival) Proxy.StopForcedMove();
+    }
+
     private void Hold(float seconds) => holdRemaining = MathF.Max(holdRemaining, seconds);
 
     public override void Tick(float deltaSeconds, MotionGates gates)
     {
         holdRemaining = MathF.Max(0f, holdRemaining - deltaSeconds);
+        if (!gates.Alive || !IsHeld) EndForcedWalk();
         if (!gates.Alive)
         {
             if (navigator.HasOrders) navigator.Clear();

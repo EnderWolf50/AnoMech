@@ -29,7 +29,9 @@ public sealed record Severity(SeverityKind Kind, float MinMitigation = 0f)
     // Checked on the human player only: a bot always passes.
     public Severity MinMit(float required) => this with { MinMitigation = required };
 
-    // Flytext only, never compared to HP.
+    // Out of NominalHealth: what the flytext shows and how far the HP bar drops, never whether it kills.
+    public const uint NominalHealth = 100_000u;
+
     public uint FlyTextAmount(bool kills) => (Kind, kills) switch
     {
             (SeverityKind.InstantDeath, _)  => 9_999_999u,
