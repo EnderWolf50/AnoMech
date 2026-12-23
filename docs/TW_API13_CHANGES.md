@@ -69,7 +69,7 @@ Last verified build: 2026-12-24, commit `6454bf1` on `tea-scenarios`, published 
 
 Confirmed in game: nothing item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed, and 0.5.2.4 was published before a second look.
 
-Pending for `tea-scenarios`, 0.5.2.4 and the commits after it (P4 tests pass on those; the full suite passed, 1264 with 51 skipped, before the last two projection departures moved):
+Pending for `tea-scenarios`, 0.5.2.4 and the commits after it (full suite on those: 1264 passed, 51 skipped):
 
 - α and β: arrows from each player to their projection, translucent projections, floor and weather, the Caviar waymarks.
 - β: the march is walked by bots and by the player, who has control again right after it; bots on B, 3 and 4 before it; three images jump.
