@@ -56,13 +56,13 @@ public class TeaP4FateCalibrationAlphaScenarioTests
     [Test]
     public void SharedSentenceTakenAloneDies()
         => Alpha(OffTank)
-            .TeleportAt(41.5f, to: FacingSafeImage(-8f, 14f))
+            .TeleportAt(41.5f, to: FacingSafeImage(8f, 14f))
             .ShouldKill(ActionId.PlaintOfSolidarity, OffTank);
 
     [Test]
     public void AggravatedAssaultInTheSharedSentenceDies()
         => Alpha(MeleeDpsA)
-            .TeleportAt(41.5f, to: FacingSafeImage(-2.5f, 15f))
+            .TeleportAt(41.5f, to: FacingSafeImage(2.5f, 15f))
             .ShouldKill(ActionId.PlaintOfSeverity, MeleeDpsA)
             .ShouldKillNoOneElse();
 

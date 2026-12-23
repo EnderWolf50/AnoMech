@@ -78,6 +78,8 @@ public class SimNpc : SimCharacter
 
     public void SetModelState(byte value) => ActorControl.SetModelState(value);
 
+    public void SetTranslucent() => ActorControl.SetTranslucent();
+
     // Which sub-meshes show, e.g. Omega-M's shield.
     public void SetModeAttributeFlags(byte value) => ActorControl.SetModeAttributeFlags(value);
 

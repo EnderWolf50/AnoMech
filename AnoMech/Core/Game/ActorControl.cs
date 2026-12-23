@@ -44,6 +44,7 @@ public sealed class ActorControl
     private const uint ActionTimelineCategory = 0x197;
     private const uint SetOwnerCategory = 0x1A1;
     private const uint FadeOutCategory = 0x25F;
+    private const uint TranslucentCategory = 0x5F4;
     private const uint ReviveCategory = 0x5F9;
     private const uint TransformCategory = 0x5FB;
 
@@ -183,6 +184,9 @@ public sealed class ActorControl
     }
 
     public void SetModelState(byte value) => Send(ModelStateCategory, value);
+
+    // UNVERIFIED
+    public void SetTranslucent() => Send(TranslucentCategory);
 
     public void SetModeAttributeFlags(byte value) => Send(ModeAttributeFlagsCategory, value);
 

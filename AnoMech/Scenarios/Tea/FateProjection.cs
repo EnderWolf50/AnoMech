@@ -54,6 +54,20 @@ public sealed class FateProjection(SimWorld world)
         PerfectAlexander?.SetTargetable(true);
     }
 
+    public void VisionBegins()
+    {
+        foreach (var slot in (byte[])[1, 4, 5]) world.Map.AddEffect(0x00800040, slot);
+        PerfectAlexander?.SetModelState(4);
+    }
+
+    public void VisionEnds()
+    {
+        world.Map.AddEffect(0x00020001, 1);
+        world.Map.AddEffect(0x00200001, 4);
+        world.Map.AddEffect(0x00200001, 5);
+        PerfectAlexander?.SetModelState(0);
+    }
+
     public void ShowImages()
     {
         for (var i = 0; i < images.Length; i++)
@@ -85,6 +99,8 @@ public sealed class FateProjection(SimWorld world)
                     Visibility: SpawnVisibility.Visible, Placement: member.Placement(), Engaged: false, IsHostile: false,
                     Appearance: member.Appearance)) is not { } projection) continue;
             projections[role] = projection;
+            projection.SetTranslucent();
+            world.Events.Add(0.5f, projection.SetTranslucent);
             world.Tether(member, projection, TetherId.FateProjection);
         }
     }

@@ -50,9 +50,9 @@ public sealed class TeaP4FateCalibrationBetaState
 
     public PartyRole Holder(BetaFate fate) => ByFate[(int)fate];
 
-    // Images, west to east: the outer two always jump, and the inner one on the light beacon's side.
-    public int StayingImage => ProjectionsMirrored ? 1 : 2;
-    public int InnerJumper => ProjectionsMirrored ? 2 : 1;
+    // Images, west to east: the outer two always jump, and the inner one across from the dark beacon's projection.
+    public int StayingImage => ProjectionsMirrored ? 2 : 1;
+    public int InnerJumper => ProjectionsMirrored ? 1 : 2;
     public int RadiantImageIndex => Radiant switch
     {
         RadiantImage.East => 0,
