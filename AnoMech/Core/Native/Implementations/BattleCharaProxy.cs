@@ -5,6 +5,7 @@ using System.Numerics;
 using AnoMech.Core.Native.Implementations.Interop;
 using AnoMech.Core.Native.Implementations.Pointers;
 using AnoMech.Core.Native.Interfaces;
+using AnoMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -176,6 +177,27 @@ internal sealed unsafe class BattleCharaProxy : IBattleCharaProxy
         {
             var obj = Ptr;
             return obj == null ? (byte)0 : obj->Timeline.ModelState;
+        }
+    }
+
+    public NpcAppearance? Appearance
+    {
+        get
+        {
+            var obj = Ptr;
+            if (obj == null || obj->ModelContainer.ModelCharaId != 0) return null;
+            ref var draw = ref obj->DrawData;
+            var equipment = new uint[draw.EquipmentModelIds.Length];
+            for (var i = 0; i < equipment.Length; i++)
+            {
+                ref var piece = ref draw.EquipmentModelIds[i];
+                equipment[i] = piece.Id | (uint)piece.Variant << 16 | (uint)piece.Stain0 << 24;
+            }
+            return new NpcAppearance(
+                draw.Weapon(DrawDataContainer.WeaponSlot.MainHand).ModelId.Value,
+                draw.Weapon(DrawDataContainer.WeaponSlot.OffHand).ModelId.Value,
+                equipment,
+                draw.CustomizeData.Data.ToArray());
         }
     }
 

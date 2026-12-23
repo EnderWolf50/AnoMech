@@ -139,4 +139,92 @@ public static class TeaActions
         Effects = [Damage(split: Distribution.Stack(8))],
         Timing = new() { DamageDelay = 1.10f },
     };
+
+    // -- Fate Calibrations -- damage delays and animation locks are UNVERIFIED throughout.
+
+    // Severity lands on its holder alone and kills one still vulnerable from another verdict.
+    private const float VerdictVulnerability = 2f;
+
+    public static readonly EnemyAction PlaintOfObloquy = new(ActionId.PlaintOfObloquy)
+    {
+        Effects = [OnTarget(Damage()), OnOthers(Damage(Lethal)), ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability)],
+        Timing = new() { DamageDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction PlaintOfSolidarity = new(ActionId.PlaintOfSolidarity)
+    {
+        Effects = [Damage(split: Distribution.Stack(3)), ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability)],
+        Timing = new() { DamageDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction PlaintOfSeverity = new(ActionId.PlaintOfSeverity)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.VulnerabilityUp))],
+        Timing = new() { DamageDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction OrdainedMotionDisobeyed = Execution(ActionId.OrdainedMotionDisobeyed) with
+    {
+        DeathExplanation = "standing still",
+    };
+
+    public static readonly EnemyAction OrdainedStillnessDisobeyed = Execution(ActionId.OrdainedStillnessDisobeyed) with
+    {
+        DeathExplanation = "moving or acting",
+    };
+
+    public static readonly EnemyAction DivineRetributionLight = Execution(ActionId.DivineRetributionLight) with
+    {
+        DeathExplanation = "reached the light beacon",
+    };
+
+    public static readonly EnemyAction DivineRetributionDark = Execution(ActionId.DivineRetributionDark) with
+    {
+        DeathExplanation = "too far from the dark beacon",
+    };
+
+    private static EnemyAction Execution(uint actionId) => new(actionId)
+    {
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction SacramentAlpha = new(ActionId.SacramentAlpha)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction JJump = new(ActionId.JJump)
+    {
+        Cast = new() { AnimationLock = 2.1f, FaceTarget = false },
+        Effects = [OnTarget(Damage(VulnerableTo(StatusId.VulnerabilityUp))), OnOthers(Damage(Lethal)), ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability)],
+        Timing = new() { DamageDelay = 0.98f },
+    };
+
+    public static readonly EnemyAction IndividualReprobation = new(ActionId.IndividualReprobation)
+    {
+        Effects = [OnTarget(Damage()), OnOthers(Damage(Lethal))],
+        Timing = new() { DamageDelay = 0.6f },
+    };
+
+    // Standing in both stacks is what the vulnerability punishes.
+    public static readonly EnemyAction CollectiveReprobation = new(ActionId.CollectiveReprobation)
+    {
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.VulnerabilityUp), split: Distribution.Stack(4)),
+            ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability),
+        ],
+        Timing = new() { DamageDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction RadiantSacrament = new(ActionId.RadiantSacrament)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Area = new() { Size = 8f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+    };
 }

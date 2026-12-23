@@ -30,6 +30,8 @@ public static class TeaConstants
         public const uint SteamChakram = 11341;
         public const uint CruiseChaser = 11342;
         public const uint AlexanderPrime = 11347;
+        public const uint PerfectAlexander = 11349;
+        public const uint FateProjection = 11350;
     }
 
     public static class BNpcNameId
@@ -38,6 +40,7 @@ public static class TeaConstants
         public const uint SteamChakram = 9217;
         public const uint CruiseChaser = 9218;
         public const uint AlexanderPrime = 9220;
+        public const uint PerfectAlexander = 9042;
     }
 
     public static class BNpcLayoutId
@@ -89,6 +92,69 @@ public static class TeaConstants
         public const uint Repentance3 = 18535;
         public const uint Confession = 18538;
         public const uint IncineratingHeat = 19025;
+
+        // The Fate Calibrations' verdicts on the party
+        public const uint PlaintOfObloquy = 18528;
+        public const uint PlaintOfSeverity = 18529;
+        public const uint PlaintOfSolidarity = 18530;
+        public const uint PlaintOfSurety = 18531;
+
+        // Fate Calibration alpha
+        public const uint FateProjectionAlpha = 18555;
+        public const uint FateCalibrationAlpha = 18556;
+        public const uint OrdainedMotion = 18859;
+        public const uint OrdainedStillness = 18860;
+        public const uint OrdainedMotionObeyed = 19039;
+        public const uint OrdainedStillnessObeyed = 19040;
+        public const uint OrdainedMotionDisobeyed = 18560;
+        public const uint OrdainedStillnessDisobeyed = 18561;
+        public const uint SacramentAlpha = 18569;
+
+        // Fate Calibration beta
+        public const uint FateProjectionBeta = 19219;
+        public const uint FateCalibrationBeta = 19220;
+        // UNVERIFIED which of the two goes with which beacon.
+        public const uint DivineRetributionDark = 18562;
+        public const uint DivineRetributionLight = 18563;
+        public const uint JJump = 18565;
+        public const uint RadiantSacrament = 18566;
+        public const uint IndividualReprobation = 18572;
+        public const uint CollectiveReprobation = 18573;
+        public const uint OpticalSightSpread = 18861;
+        public const uint OpticalSightStack = 18862;
+    }
+
+    // What the projections go through: nameless actions that only show.
+    public static class FateActionId
+    {
+        public const uint FirstOrder = 18584;
+        public const uint SecondOrder = 18858;
+        public const uint FirstMotion = 19213;
+        public const uint FirstStillness = 19214;
+        public const uint SecondMotion = 18585;
+        public const uint SecondStillness = 18586;
+        public const uint Defamation = 18596;
+        public const uint AggravatedAssault = 18597;
+        public const uint SharedSentence = 18598;
+        public const uint Sacrament = 18591;
+
+        public const uint DarkRetribution = 18587;
+        public const uint LightRetribution = 18588;
+        public const uint JJump = 18589;
+        public const uint RadiantSacrament = 18590;
+        public const uint OpticalSightSpread = 18592;
+        public const uint OpticalSightStack = 18593;
+        public const uint IndividualReprobation = 18594;
+        public const uint CollectiveReprobation = 18595;
+    }
+
+    public static class TetherId
+    {
+        // Red and green: the two must end up close.
+        public const ushort HouseArrest = 28;
+        // Blue: the two must end up far apart.
+        public const ushort RestrainingOrder = 29;
+        public const ushort FateProjection = 98;
     }
 
     public static class StatusId
@@ -99,6 +165,13 @@ public static class TeaConstants
         public const ushort PhysicalVulnerabilityUp = 695;
         public const ushort EnigmaCodex = 2146;
         public const ushort VulnerabilityUp = 444;
+
+        // The light or dark orb over a projection, by its param.
+        public const ushort FateOrb = 2195;
+        public const ushort ContactProhibitionOrdained = 3055;
+        public const ushort ContactRegulationOrdained = 3056;
+        public const ushort EscapeProhibitionOrdained = 3057;
+        public const ushort EscapeDetectionOrdained = 3058;
     }
 
     // Limit Cut numbers 1..8.
@@ -129,6 +202,8 @@ public static class TeaConstants
         // Also named Fair Skies; the weather from J Kick on.
         public const byte FairSkiesP2 = 105;
         public const byte BeyondTime = 71;
+        // UNVERIFIED: the one weather of the arena no earlier phase uses under this name.
+        public const byte BeyondTimeP4 = 72;
     }
 
     public static class Bgm
@@ -136,6 +211,8 @@ public static class TeaConstants
         public const ushort P1 = 706;
         public const ushort P2 = 723;
         public const ushort P3 = 725;
+        // UNVERIFIED: the track after P3's.
+        public const ushort P4 = 726;
     }
 
     // MapEffect slots 1..7 as every restart sets them.

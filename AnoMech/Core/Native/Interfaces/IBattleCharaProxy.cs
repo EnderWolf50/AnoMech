@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Numerics;
+using AnoMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 
@@ -46,6 +47,9 @@ public interface IBattleCharaProxy
     bool IsDrawObjectVisible { get; }
 
     byte ModelState { get; }
+
+    // The parts a human model is drawn from right now, to spawn a likeness from; null for any other model.
+    NpcAppearance? Appearance => null;
 
     // ── Casting ──────────────────────────────────────────────────────────────
 
