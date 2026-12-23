@@ -57,17 +57,24 @@ dotnet build AnoMech/AnoMech.csproj -c Release --no-restore "-p:DalamudLibPath=$
 dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 ```
 
-Last verified build: 2026-12-01, commit `98e4cc6` (the docs commit on top changes no source):
+Last verified build: 2026-12-24, commit `6454bf1` on `tea-scenarios`, published as 0.5.2.4:
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.1 at patch 1).
+- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.4 at patch 4).
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
 - Tests: `AnoMech.Tests` 1261 passed, 51 skipped (the Umad tests), 1 failed: FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too.
 - Signature scan (`scripts/sigscan.py` in the home repo, Taiwan `ffxiv_dx11.exe`): 45 patterns, 44 found. Missing: `HandleBattleTalkPacket` (`AnoMech/Core/Native/Implementations/Pointers/PacketDispatcherPointers.cs`), fallible and nullable, so BattleTalk lines are skipped. `HandleMapEffectSnapshotPacket` matches twice, as upstream expects (two identical bodies).
 
 ## Runtime verification
 
-Confirmed in game: none.
+Confirmed in game: nothing item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed, and 0.5.2.4 was published before a second look.
+
+Pending for `tea-scenarios` 0.5.2.4:
+
+- α and β: arrows from each player to their projection, translucent projections, floor and weather, the Caviar waymarks.
+- β: the march is walked by bots and by the player, who has control again right after it; bots on B, 3 and 4 before it; three images jump.
+- α: bots jump on the spot for Ordained Motion and land properly.
+- Any scenario: a survived hit lowers the HP bar, which fills again.
 
 Pending in the Taiwan client:
 
