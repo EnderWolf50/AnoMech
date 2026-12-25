@@ -27,8 +27,11 @@ public class TeaP3WormholeScenarioTests
         o.Enumeration[PhysRangedDps] = true;
     }
 
-    private static NegativeRun<TeaP3WormholeScenario> Wormhole(PartyRole player)
-        => Negative<TeaP3WormholeScenario>(player).Overrides<TeaP3WormholeStateOverrides>(Pin);
+    private const int Caviar = 0;
+    private const int Naur = 1;
+
+    private static NegativeRun<TeaP3WormholeScenario> Wormhole(PartyRole player, int strat = Naur)
+        => Negative<TeaP3WormholeScenario>(player, strat).Overrides<TeaP3WormholeStateOverrides>(Pin);
 
     private static TeaP3WormholeState State(ScenarioProbe p)
         => p.Game.Catalog.Scenarios.OfType<TeaP3WormholeScenario>().Single().LastState!;
@@ -73,6 +76,36 @@ public class TeaP3WormholeScenarioTests
         => Wormhole(CasterDps)
             .TeleportAt(42.8f, to: new(0, -15f))
             .ShouldKillSomeone(ActionId.IncineratingHeat);
+
+    // Tanks north, healers south, whichever two are marked: the first of them in D1 to D4 order north.
+    [TestCase(MeleeDpsA, MeleeDpsB)]
+    [TestCase(MeleeDpsA, PhysRangedDps)]
+    [TestCase(MeleeDpsA, CasterDps)]
+    [TestCase(MeleeDpsB, PhysRangedDps)]
+    [TestCase(MeleeDpsB, CasterDps)]
+    [TestCase(PhysRangedDps, CasterDps)]
+    public void CaviarSplitsTheEnumerationsNorthAndSouth(PartyRole north, PartyRole south)
+    {
+        var z = new Dictionary<PartyRole, float>();
+        Negative<TeaP3WormholeScenario>(MainTank, Caviar)
+            .Overrides<TeaP3WormholeStateOverrides>(o =>
+            {
+                Pin(o);
+                foreach (var role in TeaP3WormholeState.Dps) o.Enumeration[role] = role == north || role == south;
+            })
+            .At(49.0f, p =>
+            {
+                foreach (var role in PerRole.All) z[role] = p.Member(role)!.Position.Z;
+            })
+            .TeleportAt(49.1f, to: new(-15f, 0f))
+            .ShouldKill(ActionId.Enumeration, OffTank, north)
+            .ShouldKillNoOneElse();
+        Assert.Multiple(() =>
+        {
+            foreach (var role in new[] { MainTank, OffTank, north }) Assert.That(z[role], Is.LessThan(-5f), $"{role}");
+            foreach (var role in new[] { RegenHealer, ShieldHealer, south }) Assert.That(z[role], Is.GreaterThan(3f), $"{role}");
+        });
+    }
 
     // OT stands between the two stacks and H2 leaves the west one, so each holds exactly three.
     [Test]
