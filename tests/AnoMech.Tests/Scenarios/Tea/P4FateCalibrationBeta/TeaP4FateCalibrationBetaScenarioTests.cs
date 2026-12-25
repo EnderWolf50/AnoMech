@@ -11,6 +11,7 @@ namespace AnoMech.Tests;
 // untethered H1, light untethered (Shared Sentence) H2, near tether M1 (dark) and M2, far tether
 // R (dark) and C.
 //
+//   49.30  Orders and the party's tethers, which go at 56.30.
 //   50.30  The march, judged at 54.40.
 //   56.40  Tethers and the Shared Sentence; jumps 57.40, stacks 63.40, Radiant Sacrament 68.40.
 public class TeaP4FateCalibrationBetaScenarioTests
@@ -42,6 +43,24 @@ public class TeaP4FateCalibrationBetaScenarioTests
     [Test]
     public void StayingCloseOnTheFarTetherKillsBothEnds()
         => Beta(PhysRangedDps).TeleportAt(55.8f, to: new(0f, 0f)).ShouldKill(ActionId.PlaintOfSurety, PhysRangedDps, CasterDps);
+
+    // Each tether is drawn from its light end; both ends carry its status.
+    [Test]
+    public void ThePartyIsTetheredFromTheOrdersToTheVerdict()
+    {
+        var seen = new List<(ushort Near, ushort Far, bool Statuses)>();
+        void Look(ScenarioProbe p) => seen.Add((TetherOf(p, MeleeDpsB), TetherOf(p, CasterDps),
+            new[] { MeleeDpsA, MeleeDpsB }.All(r => p.Member(r)!.HasStatus(StatusId.HouseArrestDecided))
+            && new[] { PhysRangedDps, CasterDps }.All(r => p.Member(r)!.HasStatus(StatusId.RestrainingOrderDecided))));
+        Beta(CasterDps)
+            .At(49.2f, Look).At(49.5f, Look).At(56.2f, Look).At(56.38f, Look)
+            .TeleportAt(67.5f, to: new(0f, 0f))
+            .ShouldKill(ActionId.RadiantSacrament, CasterDps);
+        (ushort, ushort, bool) tethered = (TetherId.HouseArrest, TetherId.RestrainingOrder, true);
+        Assert.That(seen, Is.EqualTo(new[] { ((ushort)0, (ushort)0, false), tethered, tethered, ((ushort)0, (ushort)0, false) }));
+    }
+
+    private static ushort TetherOf(ScenarioProbe probe, PartyRole role) => probe.Member(role)!.Proxy!.GetTetherId(0);
 
     [Test]
     public void SharedSentenceTakenAloneDies()

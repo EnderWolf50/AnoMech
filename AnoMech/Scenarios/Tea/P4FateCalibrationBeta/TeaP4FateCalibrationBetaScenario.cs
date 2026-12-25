@@ -42,6 +42,7 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
     private SimParty party = null!;
     private TeaP4FateCalibrationBetaState state = null!;
     private FateProjection fate = null!;
+    private readonly List<SimTether> partyTethers = [];
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
@@ -91,8 +92,10 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         world.Events.Add(45.2f, fate.VisionEnds);
         world.Events.Add(47.2f, fate.PerfectAlexanderLeaves);
         world.Events.Add(49.3f, march.Order);
+        world.Events.Add(49.3f, TetherTheParty);
         world.Events.Add(50.3f, march.March);
         world.Events.Add(54.4f, march.Judge);
+        world.Events.Add(56.3f, ReleaseTheTethers);
         world.Events.Add(56.4f, JudgeTheTethers);
         world.Events.Add(56.4f, () =>
         {
@@ -198,7 +201,28 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
 
     // -- The party's ----------------------------------------------------------------------
 
-    // The tethers only ever showed between the projections.
+    private void TetherTheParty()
+    {
+        partyTethers.Clear();
+        Bind(LightNear, DarkNear, TetherId.HouseArrest, StatusId.HouseArrestDecided);
+        Bind(LightFar, DarkFar, TetherId.RestrainingOrder, StatusId.RestrainingOrderDecided);
+
+        void Bind(BetaFate light, BetaFate dark, ushort tetherId, ushort statusId)
+        {
+            var (a, b) = (Living(light), Living(dark));
+            a?.AddStatus(statusId);
+            b?.AddStatus(statusId);
+            if (a is not null && b is not null) partyTethers.Add(world.Tether(a, b, tetherId));
+        }
+    }
+
+    private void ReleaseTheTethers()
+    {
+        foreach (var tether in partyTethers) tether.Despawn();
+        foreach (var which in (BetaFate[])[LightNear, DarkNear]) Living(which)?.RemoveStatus(StatusId.HouseArrestDecided);
+        foreach (var which in (BetaFate[])[LightFar, DarkFar]) Living(which)?.RemoveStatus(StatusId.RestrainingOrderDecided);
+    }
+
     private void JudgeTheTethers()
     {
         fate.PerfectAlexander?.CastFromHelper(ActionId.PlaintOfSurety);

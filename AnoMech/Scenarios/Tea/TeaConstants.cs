@@ -188,6 +188,10 @@ public static class TeaConstants
         // The light or dark orb over a projection, by its param.
         public const ushort FateOrb = 2195;
 
+        // On both ends of β's tethers.
+        public const ushort HouseArrestDecided = 1123;
+        public const ushort RestrainingOrderDecided = 1124;
+
         // The Final Word's, which turn into the orders below.
         public const ushort ContactProhibitionDecided = 2152;
         public const ushort ContactRegulationDecided = 2153;
