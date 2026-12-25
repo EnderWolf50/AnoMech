@@ -19,15 +19,6 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
     private const int LightOrb = 0x84;
     private const int DarkOrb = 0x85;
 
-    private const float MarchLength = 20f;
-    private const float MarchSpeed = 5f;
-    private const float OrderSeconds = 5f;
-
-    // Light must not reach its beacon and dark must not get this far from its own: read off which
-    // marches the fight lets live.
-    private const float LightContact = 1.5f;
-    private const float DarkEscape = 27.7f;
-
     private const float HouseArrestLength = 5f;
     private const float RestrainingOrderLength = 30f;
 
@@ -58,6 +49,8 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         party = world.Party;
         state = new TeaP4FateCalibrationBetaState(world.Rng, party, settingsWindow.Overrides);
         fate = new FateProjection(world);
+        var march = new ForcedMarch(party, () => fate.PerfectAlexander, state.Holder(LightBeacon), state.Holder(DarkBeacon),
+            LightFollowers.Select(state.Holder).ToList(), DarkFollowers.Select(state.Holder).ToList());
         DiagnosticLog.Info($"[TeaP4Beta] Roll: light beacon's projection {(state.ProjectionsMirrored ? "east" : "west")}, "
                            + $"{(state.Stack ? "stack" : "spread")}, Radiant Sacrament {state.Radiant}, {string.Join(" ", state.Fates.Select(f => $"{f.Key}={f.Value}"))}.");
 
@@ -97,9 +90,9 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         world.Events.Add(44.3f, fate.ShowImages);
         world.Events.Add(45.2f, fate.VisionEnds);
         world.Events.Add(47.2f, fate.PerfectAlexanderLeaves);
-        world.Events.Add(49.3f, OrderTheMarch);
-        world.Events.Add(50.3f, March);
-        world.Events.Add(54.4f, JudgeTheMarch);
+        world.Events.Add(49.3f, march.Order);
+        world.Events.Add(50.3f, march.March);
+        world.Events.Add(54.4f, march.Judge);
         world.Events.Add(56.4f, JudgeTheTethers);
         world.Events.Add(56.4f, () =>
         {
@@ -205,40 +198,6 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
 
     // -- The party's ----------------------------------------------------------------------
 
-    private void OrderTheMarch()
-    {
-        Living(LightBeacon)?.AddStatus(StatusId.ContactRegulationOrdained, OrderSeconds);
-        Living(DarkBeacon)?.AddStatus(StatusId.EscapeDetectionOrdained, OrderSeconds);
-        foreach (var which in LightFollowers) Living(which)?.AddStatus(StatusId.ContactProhibitionOrdained, OrderSeconds);
-        foreach (var which in DarkFollowers) Living(which)?.AddStatus(StatusId.EscapeProhibitionOrdained, OrderSeconds);
-    }
-
-    // Light walks at its beacon and stops on reaching it; dark walks straight away from its own.
-    private void March()
-    {
-        if (Living(LightBeacon) is { } light)
-            foreach (var member in LightFollowers.Select(Living).OfType<SimCharacter>())
-            {
-                var distance = MathF.Min(MarchLength, Distance(member, light));
-                member.ForceWalk(member.Placement().Face(light.Position).MoveForward(distance).Position, MarchSpeed);
-            }
-        if (Living(DarkBeacon) is { } dark)
-            foreach (var member in DarkFollowers.Select(Living).OfType<SimCharacter>())
-                member.ForceWalk(member.Placement().Face(dark.Position).MoveForward(-MarchLength).Position, MarchSpeed);
-    }
-
-    private void JudgeTheMarch()
-    {
-        if (Living(LightBeacon) is { } light)
-            foreach (var member in LightFollowers.Select(Living).OfType<SimCharacter>())
-                if (Distance(member, light) <= LightContact)
-                    fate.PerfectAlexander?.CastFromHelper(TeaActions.DivineRetributionLight, member);
-        if (Living(DarkBeacon) is { } dark)
-            foreach (var member in DarkFollowers.Select(Living).OfType<SimCharacter>())
-                if (Distance(member, dark) > DarkEscape)
-                    fate.PerfectAlexander?.CastFromHelper(TeaActions.DivineRetributionDark, member);
-    }
-
     // The tethers only ever showed between the projections.
     private void JudgeTheTethers()
     {
@@ -249,14 +208,11 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
         void Judge(BetaFate one, BetaFate other, Func<float, bool> obeyed, string explanation)
         {
             var (a, b) = (Living(one), Living(other));
-            if (a is not null && b is not null && obeyed(Distance(a, b))) return;
+            if (a is not null && b is not null && obeyed(ForcedMarch.Distance(a, b))) return;
             a?.Die(ActionId.PlaintOfSurety, explanation);
             b?.Die(ActionId.PlaintOfSurety, explanation);
         }
     }
-
-    private static float Distance(SimCharacter a, SimCharacter b)
-        => Vector2.Distance(new Vector2(a.Position.X, a.Position.Z), new Vector2(b.Position.X, b.Position.Z));
 
     private void ImagesJumpOnTheFarthest()
     {
