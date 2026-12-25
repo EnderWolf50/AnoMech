@@ -64,22 +64,22 @@ dotnet build AnoMech/AnoMech.csproj -c Release --no-restore "-p:DalamudLibPath=$
 dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 ```
 
-Last verified build: 2026-12-25, commit `f7cef6d` on `tea-scenarios`, published as 0.5.2.7:
+Last verified build: 2026-12-26, commit `fa811a5` on `tea-scenarios`, published as 0.5.2.8:
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.7 at patch 7).
+- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.8 at patch 8).
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
-- Tests: `AnoMech.Tests` 1277 passed, 51 skipped (the Umad tests). FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too, so a run can show 1 failure.
+- Tests: `AnoMech.Tests` 1293 passed, 51 skipped (the Umad tests). FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too, so a run can show 1 failure.
 - Signature scan (`scripts/sigscan.py` in the home repo, Taiwan `ffxiv_dx11.exe`): 45 patterns, 44 found. Missing: `HandleBattleTalkPacket` (`AnoMech/Core/Native/Implementations/Pointers/PacketDispatcherPointers.cs`), fallible and nullable, so BattleTalk lines are skipped. `HandleMapEffectSnapshotPacket` matches twice, as upstream expects (two identical bodies).
 
 ## Runtime verification
 
-Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
+Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); β's `Caviar` spots and the north and south Enumerations of 斷絕 (0.5.2.8, 2026-12-26); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
 
-Pending for `tea-scenarios` 0.5.2.7:
+Pending for `tea-scenarios`, from before 0.5.2.8:
 
 - α and β: arrows from each player to their projection, translucent projections, floor and weather, the Caviar waymarks.
-- β: the march is walked by bots and by the player, who has control again right after it; bots on B, 3 and 4 before it; three images jump.
+- β: the march is walked by bots and by the player, who has control again right after it; three images jump.
 - α: bots jump on the spot for Ordained Motion. 0.5.2.4 sent an apex of 1y, which the client held the jump under; the user reported it as unnatural.
 - α: a jump that lands just before Ordained Motion still obeys it.
 - Any scenario: a survived hit lowers the HP bar, which fills again.
