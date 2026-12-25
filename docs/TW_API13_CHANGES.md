@@ -48,7 +48,7 @@ Features upstream lacks, so they stay off `api13`:
   - A stack kills with fewer than three. The log has three live, the guides ask for three to five, and Caviar says two can live with enough mitigation. β still asks for four.
 - `ForcedMarch.cs` and `TeaP4.cs`: the march and the orders' check, moved out of β and α to be shared. New for β too: a beacon dead when the orders begin kills its followers (both guides). The fight does it at the beacon's death.
 - `SimCharacter.LoseHealth`: in every scenario a hit now takes its flytext's share of 100,000 off the party member's HP bar, never below 5%, and 20% comes back every 3s in place of healers. For show: what kills is still `DamageCheck`'s call.
-- `Wormhole`, TEA P3, is shown as 斷絕.
+- `Wormhole`, TEA P3, is shown as 斷絕, and has a second strat, `Caviar`, now its default. It differs from upstream's `NAUR` only in the Enumerations: tanks north, healers south, the two marked split by D1 > D2 > D3 > D4 from north to south, as the user gave it. The spots are off [Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) at 6:15, scaled by waymark C. That diagram has C at the top and sends the tanks to Alexander's side, so to the south; the user's party plays tanks north, and one pull of theirs (2026-12-22) has both tanks in the stack on A's side while he stands past C. The numbers' spots agree with that pull.
 - `IBattleCharaProxy.Appearance`: reads a human character's gear and customize bytes, for projections that look like their player.
 - 44 entries in `Localization/zh-TW.json` for the above.
 

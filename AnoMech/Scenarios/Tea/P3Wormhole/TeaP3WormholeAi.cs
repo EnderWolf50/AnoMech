@@ -9,9 +9,27 @@ using static AnoMech.Scenarios.Tea.TeaConstants;
 
 namespace AnoMech.Scenarios.Tea.P3Wormhole;
 
-public sealed class TeaP3WormholeAi : IScenarioAi<TeaP3WormholeState>
+// Tanks take the north Enumeration and healers the south one. Of the two marked, the first in
+// D1 to D4 order goes north; the two unmarked step out west and east.
+public sealed class TeaP3WormholeCaviarAi : TeaP3WormholeAi
 {
-    public string Name => "NAUR";
+    public override string Name => "Caviar";
+
+    protected override IAiMove EnumerationSpots()
+    {
+        var marked = state.Enumerations.Order().ToList();
+        var free = TeaP3WormholeState.Dps.Except(marked).ToList();
+        return AiMove.Create(
+                new Vector2(0f, -6.8f), new Vector2(0.3f, -5.6f), new Vector2(2.6f, -5.6f),
+                new Vector2(0.8f, 3.5f), new Vector2(0f, 5.8f), new Vector2(2.6f, 5.7f),
+                new Vector2(-5.3f, -1.2f), new Vector2(6.7f, -1.4f))
+            .Assignments([marked[0], MainTank, OffTank, marked[1], RegenHealer, ShieldHealer, free[0], free[1]]);
+    }
+}
+
+public class TeaP3WormholeAi : IScenarioAi<TeaP3WormholeState>
+{
+    public virtual string Name => "NAUR";
 
     private const float Exact = 0f;
     private const float NumberSpotsBy = 25.39f;
@@ -23,7 +41,7 @@ public sealed class TeaP3WormholeAi : IScenarioAi<TeaP3WormholeState>
     private static readonly float FacingNorthWest = MathF.Atan2(-1f, -1f);
     private static readonly float FacingSouthWest = MathF.Atan2(-1f, 1f);
 
-    private TeaP3WormholeState state = null!;
+    protected TeaP3WormholeState state = null!;
     private AiManager ai = null!;
 
     public void Run(TeaP3WormholeState stateParam, SimWorld world)
@@ -126,7 +144,7 @@ public sealed class TeaP3WormholeAi : IScenarioAi<TeaP3WormholeState>
     private Vector2 SevenWaitsForSecondSoak => Mirrored ? new(-17.5f, -3.0f) : new(-18.0f, 1.5f);
     private Vector2 EightWaitsForSecondSoak => Mirrored ? new(18.5f, 2.5f) : new(18.3f, -3.0f);
 
-    private IAiMove EnumerationSpots()
+    protected virtual IAiMove EnumerationSpots()
     {
         var marked = state.Enumerations.ToList();
         var melee = marked.Where(r => r is MeleeDpsA or MeleeDpsB).ToList();
