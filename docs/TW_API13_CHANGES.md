@@ -39,7 +39,7 @@ Features upstream lacks, so they stay off `api13`:
   - α has two strats, which differ only in the sides across from the safe image: `Caviar` (Shared Sentence east, Aggravated Assault west, as two Taiwan clears play it) and `Tuufless` (the reverse). In both, bots obey Ordained Motion by jumping on the spot (`AiManager.Jump`); the jump's five packets (times, heights, flags, speed byte) are the medians of 429 other players' jumps in the user's own replays, and what the client does with them is read off its move controller (gravity -30, 0.3s behind the packets, heights as limits). The player also obeys it by having moved within the last 0.3s, so landing between two jumps does not fail; how the server treats a landing is UNVERIFIED, though that log has four players pass who had jumped 0.6 to 1.0s before the order. β has `Caviar` (the dark beacon on waymark B, the far tether's dark on 3, the untethered dark just inside B, everyone else on 4, from the same combat log and clear) and `Tuufless` (that guide's spots).
   - The forced march, 20y at 5y/s from 1s after the orders until they run out, is measured off [a Taiwan clear](https://www.youtube.com/watch?v=V0Fvq75kLLs), scaled by the same player's own run right after it. It is walked, not slid: the client's forced-move controller holds the order's own id (2148) with a speed taken from the status. The player goes through that controller's position mode (`ForcedMove.Walk`, `HandleForcedWalkPacket`), read off the Taiwan client; UNVERIFIED in game.
   - TEA's default waymarks, `Caviar`, are the ones Taiwan's Caviar parties place, from that clear and the same combat log. They apply to every TEA scenario; `PF Trines` stays selectable.
-  - β's party tethers and their two statuses (1123, 1124, without a timer) go out with the march's orders, light end to dark, and the statuses go 7.0s later, just before the verdict: read off one β pull in the user's own combat log (2026-12-25). That the drawn tether goes with the statuses is UNVERIFIED. The same log's α gives the party neither tether nor sentence status in that part.
+  - β's party tethers and their two statuses (1123, 1124, without a timer) go out with the march's orders, light end to dark, and the statuses go 7.0s later, just before the verdict: read off one β pull in the user's own combat log (2026-12-25). That the fight's drawn tether goes with the statuses is UNVERIFIED. The same log's α gives the party neither tether nor sentence status in that part.
   - Still `UNVERIFIED`: damage delays, and the ActorControl that makes the projections translucent.
 - `Scenarios/Tea/P4FinalWord`: the Final Word through both Optical Sights, what Chinese players call 0.5測, solo only:
   - Timings are one clean pull in the user's own combat log (2026-12-25), 1s later here; BossMod's TEA module and cactbot's timeline agree. The same pull has the march begin 1s after the orders and cover 20y at 5y/s, as β's does.
@@ -64,22 +64,22 @@ dotnet build AnoMech/AnoMech.csproj -c Release --no-restore "-p:DalamudLibPath=$
 dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 ```
 
-Last verified build: 2026-12-25, commit `0331164` on `tea-scenarios`, published as 0.5.2.6:
+Last verified build: 2026-12-25, commit `f7cef6d` on `tea-scenarios`, published as 0.5.2.7:
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.6 at patch 6).
+- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.7 at patch 7).
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
-- Tests: `AnoMech.Tests` 1276 passed, 51 skipped (the Umad tests). FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too, so a run can show 1 failure.
+- Tests: `AnoMech.Tests` 1277 passed, 51 skipped (the Umad tests). FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too, so a run can show 1 failure.
 - Signature scan (`scripts/sigscan.py` in the home repo, Taiwan `ffxiv_dx11.exe`): 45 patterns, 44 found. Missing: `HandleBattleTalkPacket` (`AnoMech/Core/Native/Implementations/Pointers/PacketDispatcherPointers.cs`), fallible and nullable, so BattleTalk lines are skipped. `HandleMapEffectSnapshotPacket` matches twice, as upstream expects (two identical bodies).
 
 ## Runtime verification
 
-Confirmed in game: nothing item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
+Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
 
-Pending for `tea-scenarios` 0.5.2.6:
+Pending for `tea-scenarios` 0.5.2.7:
 
 - α and β: arrows from each player to their projection, translucent projections, floor and weather, the Caviar waymarks.
-- β: the march is walked by bots and by the player, who has control again right after it; bots on B, 3 and 4 before it; three images jump. The red/green and the blue tether show between their players from the march's orders to the verdict, with their status icons.
+- β: the march is walked by bots and by the player, who has control again right after it; bots on B, 3 and 4 before it; three images jump.
 - α: bots jump on the spot for Ordained Motion. 0.5.2.4 sent an apex of 1y, which the client held the jump under; the user reported it as unnatural.
 - α: a jump that lands just before Ordained Motion still obeys it.
 - Any scenario: a survived hit lowers the HP bar, which fills again.
