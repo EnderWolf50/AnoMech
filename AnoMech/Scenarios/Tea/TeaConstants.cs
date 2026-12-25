@@ -111,6 +111,13 @@ public static class TeaConstants
         public const uint PlaintOfSolidarity = 18530;
         public const uint PlaintOfSurety = 18531;
 
+        // The Final Word
+        public const uint FinalWord = 18557;
+        public const uint OrdainedMotionCast = 18558;
+        public const uint OrdainedStillnessCast = 18559;
+        public const uint OpticalSightSpreadCast = 18570;
+        public const uint OpticalSightStackCast = 18571;
+
         // Fate Calibration alpha
         public const uint FateProjectionAlpha = 18555;
         public const uint FateCalibrationAlpha = 18556;
@@ -180,6 +187,12 @@ public static class TeaConstants
 
         // The light or dark orb over a projection, by its param.
         public const ushort FateOrb = 2195;
+
+        // The Final Word's, which turn into the orders below.
+        public const ushort ContactProhibitionDecided = 2152;
+        public const ushort ContactRegulationDecided = 2153;
+        public const ushort EscapeProhibitionDecided = 2154;
+        public const ushort EscapeDetectionDecided = 2155;
         public const ushort ContactProhibitionOrdained = 3055;
         public const ushort ContactRegulationOrdained = 3056;
         public const ushort EscapeProhibitionOrdained = 3057;
@@ -192,6 +205,8 @@ public static class TeaConstants
     public static class LockonId
     {
         public const uint Enumeration = 65;
+        public const uint OpticalSightStack = 62;
+        public const uint OpticalSightSpread = 139;
         public const uint IncineratingHeat = 93;
     }
 

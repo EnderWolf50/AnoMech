@@ -132,19 +132,8 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
     private void EnforceOrder(bool motion, int image)
     {
         fate.Images[image]?.Cast(motion ? ActionId.OrdainedMotion : ActionId.OrdainedStillness);
-        foreach (var member in party.ActiveMembers().Where(m => m.IsAlive()).ToList())
-        {
-            var obeyed = motion ? IsMoving(member) : !IsActing(member);
-            if (obeyed) fate.PerfectAlexander?.CastFromHelper(motion ? ActionId.OrdainedMotionObeyed : ActionId.OrdainedStillnessObeyed, member);
-            else fate.PerfectAlexander?.CastFromHelper(motion ? TeaActions.OrdainedMotionDisobeyed : TeaActions.OrdainedStillnessDisobeyed, member);
-        }
+        TeaP4.EnforceOrder(fate.PerfectAlexander, party, motion);
     }
-
-    // Long enough to land and jump again. UNVERIFIED how the real check treats a landing.
-    private const float MotionGrace = 0.3f;
-
-    private static bool IsMoving(SimCharacter member) => member is SimPlayer player ? player.HasMovedWithin(MotionGrace) : member.IsJumping || member.MoveDestination is not null;
-    private static bool IsActing(SimCharacter member) => member is SimPlayer player ? player.IsActing : member.IsJumping || member.MoveDestination is not null;
 
     private void Sentence(AlphaSentence sentence, EnemyAction verdict)
     {

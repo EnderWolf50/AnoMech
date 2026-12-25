@@ -17,6 +17,7 @@ using AnoMech.Scenarios.Tea.I1LimitCut;
 using AnoMech.Scenarios.Tea.P3Wormhole;
 using AnoMech.Scenarios.Tea.P4FateCalibrationAlpha;
 using AnoMech.Scenarios.Tea.P4FateCalibrationBeta;
+using AnoMech.Scenarios.Tea.P4FinalWord;
 using AnoMech.Scenarios.Top.P6WaveCannon2;
 using AnoMech.Scenarios.Ucob.P5Exaflares;
 using AnoMech.Scenarios.Uwu.P3TitanGaols;
@@ -87,6 +88,7 @@ public sealed class ScenarioCatalog
         new DsrP3NidhoggScenario(),
         new TeaI1LimitCutScenario(),
         new TeaP3WormholeScenario(),
+        new TeaP4FinalWordScenario(),
         new TeaP4FateCalibrationAlphaScenario(),
         new TeaP4FateCalibrationBetaScenario(),
         new UwuP3TitanGaolsScenario(),

@@ -34,10 +34,7 @@ public sealed class FateProjection(SimWorld world)
 
     public void SpawnPerfectAlexander()
     {
-        PerfectAlexander = world.SpawnEnemy(new EnemySpawnConfig(
-            BNpcBaseId: BNpcBaseId.PerfectAlexander, NameId: BNpcNameId.PerfectAlexander, Level: Level,
-            Targetable: true, EnemyList: EnemyListMode.Always, Visibility: SpawnVisibility.Visible,
-            Placement: new Placement(Vector3.Zero, 0f)));
+        PerfectAlexander = TeaP4.SpawnPerfectAlexander(world);
         for (var i = 0; i < images.Length; i++)
             images[i] = world.SpawnEnemy(new EnemySpawnConfig(
                 BNpcBaseId: BNpcBaseId.PerfectAlexander, NameId: BNpcNameId.PerfectAlexander, Level: Level,
@@ -85,11 +82,7 @@ public sealed class FateProjection(SimWorld world)
         foreach (var image in images) image?.PlayActionTimeline(ActionTimelineId.WarpStart);
     }
 
-    // The codex from Inception is what lets the party see its projections.
-    public void GiveEnigmaCodex()
-    {
-        foreach (var member in world.Party.ActiveMembers().Where(m => m.IsAlive())) member.AddStatus(StatusId.EnigmaCodex);
-    }
+    public void GiveEnigmaCodex() => TeaP4.GiveEnigmaCodex(world);
 
     // UNVERIFIED: each looks like its player, and stays tethered to them for as long as it lives.
     public void SpawnProjections()

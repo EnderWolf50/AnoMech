@@ -1919,6 +1919,12 @@ cb273dfc8a	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeStateOverrides.cs	28	tr
 eec182d923	AnoMech/Scenarios/Tea/TeaZone.cs	17	preserve	-	P3			
 a3ba857be6	AnoMech/Scenarios/Tea/TeaZone.cs	23	translate	P1	The Epic of Alexander	The Epic of Alexander=絕 亞歷山大殲滅戰#ContentFinderCondition:694:43	絕 亞歷山大殲滅戰	wrapped at use: zone Name
 5a531aa202	AnoMech/Scenarios/Tea/TeaZone.cs	30	translate	P1	PF Trines		PF Trines	wrapped at use: waymark layout name, MainWindow.cs
+c8412d46a6	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordScenario.cs	17	translate	P1	The Final Word		終審判決	
+e2b82cb474	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	23	translate	P1	Light, walks to the light beacon		光・接觸禁止（走向大光）	
+29cce18389	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	24	translate	P1	Dark, walks away from the dark beacon		暗・逃亡禁止（遠離大暗）	
+db45cd2046	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	39	translate	P1	First Optical Sight:		第一次制導：	
+aa14c8113a	AnoMech/Scenarios/Tea/TeaActions.cs	188	translate	P1	the light beacon died		接觸保護的玩家已死亡	
+d0d5de4992	AnoMech/Scenarios/Tea/TeaActions.cs	193	translate	P1	the dark beacon died		逃亡監察的玩家已死亡	
 1dd497d613	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	10	preserve	-	NA pf			community strat name
 ca3182172d	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	150	log	-	Stack adjustments positions {0} {1}			
 214006db32	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	158	log	-	Stack adjustments partners {0} {1}			

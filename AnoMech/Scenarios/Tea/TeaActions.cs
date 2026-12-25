@@ -183,6 +183,16 @@ public static class TeaActions
         DeathExplanation = "too far from the dark beacon",
     };
 
+    public static readonly EnemyAction LightBeaconLost = Execution(ActionId.DivineRetributionLight) with
+    {
+        DeathExplanation = "the light beacon died",
+    };
+
+    public static readonly EnemyAction DarkBeaconLost = Execution(ActionId.DivineRetributionDark) with
+    {
+        DeathExplanation = "the dark beacon died",
+    };
+
     private static EnemyAction Execution(uint actionId) => new(actionId)
     {
         Effects = [Damage(Lethal)],
@@ -218,6 +228,16 @@ public static class TeaActions
             ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability),
         ],
         Timing = new() { DamageDelay = 0.6f },
+    };
+
+    // Three live through it, fewer only with everything the party has to mitigate it.
+    public static readonly EnemyAction FinalWordCollectiveReprobation = CollectiveReprobation with
+    {
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.VulnerabilityUp), split: Distribution.Stack(3)),
+            ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability),
+        ],
     };
 
     public static readonly EnemyAction RadiantSacrament = new(ActionId.RadiantSacrament)

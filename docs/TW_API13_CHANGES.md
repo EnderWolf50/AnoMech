@@ -40,10 +40,16 @@ Features upstream lacks, so they stay off `api13`:
   - The forced march, 20y at 5y/s from 1s after the orders until they run out, is measured off [a Taiwan clear](https://www.youtube.com/watch?v=V0Fvq75kLLs), scaled by the same player's own run right after it. It is walked, not slid: the client's forced-move controller holds the order's own id (2148) with a speed taken from the status. The player goes through that controller's position mode (`ForcedMove.Walk`, `HandleForcedWalkPacket`), read off the Taiwan client; UNVERIFIED in game.
   - TEA's default waymarks, `Caviar`, are the ones Taiwan's Caviar parties place, from that clear and the same combat log. They apply to every TEA scenario; `PF Trines` stays selectable.
   - Still `UNVERIFIED`: damage delays, and the ActorControl that makes the projections translucent.
+- `Scenarios/Tea/P4FinalWord`: the Final Word through both Optical Sights, what Chinese players call 0.5測, solo only:
+  - Timings are one clean pull in the user's own combat log (2026-12-25), 1s later here; BossMod's TEA module and cactbot's timeline agree. The same pull has the march begin 1s after the orders and cover 20y at 5y/s, as β's does.
+  - Random: the fates, which order comes first, whether the stack or the spread comes first, and the two stack marks. The second order is always the opposite of the first, and the second Optical Sight the other kind ([Caviar's P4 guide](https://www.bilibili.com/video/BV1DD4y1t7LZ), [an illustrated guide](https://gl.ffsusu.com/jy/shenshen/p4a.html)).
+  - The one strat, `Caviar`, takes its spots off that guide's diagrams at 2:17, 4:13 and 4:20, scaled by waymarks A and C; the log's light beacon stood on the same spot, and two Taiwan clears show the same strat in their macros. The guide leaves two marks on one side to the players: here one marked player crosses, the ranged damage dealer first ([a Taiwan clear's macro](https://www.youtube.com/watch?v=Otsh-H4K2Kg)). Which healer takes the middle is a choice.
+  - A stack kills with fewer than three. The log has three live, the guides ask for three to five, and Caviar says two can live with enough mitigation. β still asks for four.
+- `ForcedMarch.cs` and `TeaP4.cs`: the march and the orders' check, moved out of β and α to be shared. New for β too: a beacon dead when the orders begin kills its followers (both guides). The fight does it at the beacon's death.
 - `SimCharacter.LoseHealth`: in every scenario a hit now takes its flytext's share of 100,000 off the party member's HP bar, never below 5%, and 20% comes back every 3s in place of healers. For show: what kills is still `DamageCheck`'s call.
 - `Wormhole`, TEA P3, is shown as 斷絕.
 - `IBattleCharaProxy.Appearance`: reads a human character's gear and customize bytes, for projections that look like their player.
-- 38 entries in `Localization/zh-TW.json` for the above.
+- 44 entries in `Localization/zh-TW.json` for the above.
 
 ## Build and package
 
@@ -76,6 +82,12 @@ Pending for `tea-scenarios` 0.5.2.5:
 - α: bots jump on the spot for Ordained Motion. 0.5.2.4 sent an apex of 1y, which the client held the jump under; the user reported it as unnatural.
 - α: a jump that lands just before Ordained Motion still obeys it.
 - Any scenario: a survived hit lowers the HP bar, which fills again.
+
+Pending for the Final Word:
+
+- The four fates' icons on the party, then the orders' in their place; the white or black sword of each order.
+- The march is walked by bots and by the player, who has control again before the second order.
+- The stack and spread marks over the party, and the Reprobations' effects.
 
 Pending in the Taiwan client:
 
