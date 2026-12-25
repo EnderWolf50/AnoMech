@@ -1,5 +1,6 @@
 using System.Numerics;
 using AnoMech.Core.Game.Party;
+using AnoMech.Scenarios;
 using AnoMech.Scenarios.Tea.P4FateCalibrationBeta;
 using static AnoMech.Core.Game.Party.PartyRole;
 using static AnoMech.Scenarios.Tea.TeaConstants;
@@ -19,8 +20,11 @@ public class TeaP4FateCalibrationBetaScenarioTests
     private static readonly PartyRole[] ByFate =
         [MainTank, OffTank, RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
 
-    private static NegativeRun<TeaP4FateCalibrationBetaScenario> Beta(PartyRole player)
-        => Negative<TeaP4FateCalibrationBetaScenario>(player).Overrides<TeaP4FateCalibrationBetaStateOverrides>(o =>
+    private const int Caviar = 0;
+    private const int Tuufless = 1;
+
+    private static NegativeRun<TeaP4FateCalibrationBetaScenario> Beta(PartyRole player, int strat = Caviar)
+        => Negative<TeaP4FateCalibrationBetaScenario>(player, strat).Overrides<TeaP4FateCalibrationBetaStateOverrides>(o =>
         {
             o.ProjectionsMirrored = false;
             o.Stack = true;
@@ -75,9 +79,36 @@ public class TeaP4FateCalibrationBetaScenarioTests
     public void StackOneShortKillsTheRest()
         => Beta(RegenHealer).TeleportAt(62.8f, to: new(-14f, 6f)).ShouldKill(ActionId.CollectiveReprobation, MainTank, MeleeDpsA, PhysRangedDps);
 
+    // Caviar's stacks are too far apart to stand in both.
     [Test]
     public void StandingInBothStacksDies()
-        => Beta(RegenHealer).TeleportAt(62.8f, to: new(0f, 3f)).ShouldKill(ActionId.CollectiveReprobation, RegenHealer);
+        => Beta(RegenHealer, Tuufless).TeleportAt(62.8f, to: new(0f, 3f)).ShouldKill(ActionId.CollectiveReprobation, RegenHealer);
+
+    // Whatever its fate, and nobody within reach of its mark.
+    [Test]
+    public void CaviarSpreadsAroundTheRegenHealer([Values] BetaFate healersFate)
+    {
+        var spots = new Dictionary<PartyRole, Vector3>();
+        Beta(MainTank)
+            .Overrides<TeaP4FateCalibrationBetaStateOverrides>(o =>
+            {
+                o.Stack = false;
+                (o.Fate[ByFate[(int)healersFate]], o.Fate[RegenHealer]) = (o.Fate[RegenHealer], o.Fate[ByFate[(int)healersFate]]);
+            })
+            .At(63.3f, p =>
+            {
+                foreach (var role in PerRole.All) spots[role] = p.Member(role)!.Position;
+            })
+            .TeleportAt(67.5f, to: new(0f, 0f))
+            .ShouldKill(ActionId.RadiantSacrament, MainTank)
+            .ShouldKillNoOneElse();
+        Assert.Multiple(() =>
+        {
+            Assert.That(spots[RegenHealer].Length(), Is.LessThan(0.1f));
+            foreach (var role in PerRole.All.Where(r => r != RegenHealer))
+                Assert.That(spots[role].Length(), Is.GreaterThan(10f), $"{role}");
+        });
+    }
 
     // Walked at a steady 5y/s facing the way it goes; a push would be past halfway in its first second.
     [TestCase(RegenHealer)]
