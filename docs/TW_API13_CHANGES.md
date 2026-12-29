@@ -88,14 +88,12 @@ Last verified build: 2026-12-30, commit `ebf1955` on `tea-scenarios`, published 
 
 ## Runtime verification
 
-Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); β's `Caviar` spots and the north and south Enumerations of 斷絕 (0.5.2.8, 2026-12-26); FRU's `TW` region, reported OK as a whole: its waymarks, 安基 and 啟基, and the Y return (0.5.2.9, 2026-12-30); 0.5.2.10, reported OK as a whole: TEA's regions, each region's waymarks in TEA and FRU, and the Enumeration spots of 斷絕 34 固定 (2026-12-30); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
+Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); β's `Caviar` spots and the north and south Enumerations of 斷絕 (0.5.2.8, 2026-12-26); FRU's `TW` region, reported OK as a whole: its waymarks, 安基 and 啟基, and the Y return (0.5.2.9, 2026-12-30); 0.5.2.10, reported OK as a whole: TEA's regions, each region's waymarks in TEA and FRU, and the Enumeration spots of 斷絕 34 固定 (2026-12-30); P4's arrows to the projections and α's jumps for Ordained Motion (reported OK on 2026-12-30); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; the arrows and the jump are now OK, and no second look at the march is reported yet.
 
 Pending for `tea-scenarios`, from before 0.5.2.8:
 
-- α and β: arrows from each player to their projection, translucent projections, floor and weather, the Caviar waymarks.
+- α and β: translucent projections, floor and weather, the Caviar waymarks.
 - β: the march is walked by bots and by the player, who has control again right after it; three images jump.
-- α: bots jump on the spot for Ordained Motion. 0.5.2.4 sent an apex of 1y, which the client held the jump under; the user reported it as unnatural.
-- α: a jump that lands just before Ordained Motion still obeys it.
 - Any scenario: a survived hit lowers the HP bar, which fills again.
 
 Pending for the Final Word, new in 0.5.2.6:
