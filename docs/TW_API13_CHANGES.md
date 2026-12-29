@@ -78,7 +78,7 @@ python tools/run_tests.py
 
 `tools/run_tests.py` is ours: it splits `AnoMech.Tests` over processes, each with its own `TestResults/scenario-runs/shard-<n>/`. `AnoMech.csproj` and `tests/Directory.Build.props` turn the optimizer on in Debug for it; Release packages are unchanged.
 
-Last verified build: 2026-12-30, commit `ebf1955` on `tea-scenarios`, 0.5.2.10, deployed for the in-game check and not published; the published one is 0.5.2.9, commit `c6911ef`:
+Last verified build: 2026-12-30, commit `ebf1955` on `tea-scenarios`, published as 0.5.2.10:
 
 - `DalamudApiLevel`: 13.
 - `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.10 at patch 10).
@@ -88,7 +88,7 @@ Last verified build: 2026-12-30, commit `ebf1955` on `tea-scenarios`, 0.5.2.10, 
 
 ## Runtime verification
 
-Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); β's `Caviar` spots and the north and south Enumerations of 斷絕 (0.5.2.8, 2026-12-26); FRU's `TW` region, reported OK as a whole: its waymarks, 安基 and 啟基, and the Y return (0.5.2.9, 2026-12-30); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
+Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); β's `Caviar` spots and the north and south Enumerations of 斷絕 (0.5.2.8, 2026-12-26); FRU's `TW` region, reported OK as a whole: its waymarks, 安基 and 啟基, and the Y return (0.5.2.9, 2026-12-30); 0.5.2.10, reported OK as a whole: TEA's regions, each region's waymarks in TEA and FRU, and the Enumeration spots of 斷絕 34 固定 (2026-12-30); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
 
 Pending for `tea-scenarios`, from before 0.5.2.8:
 
@@ -97,12 +97,6 @@ Pending for `tea-scenarios`, from before 0.5.2.8:
 - α: bots jump on the spot for Ordained Motion. 0.5.2.4 sent an apex of 1y, which the client held the jump under; the user reported it as unnatural.
 - α: a jump that lands just before Ordained Motion still obeys it.
 - Any scenario: a survived hit lowers the HP bar, which fills again.
-
-Pending for TEA's regions, new in 0.5.2.10:
-
-- All five scenarios show region buttons, `TW` last; `NA` (1256, `NAUR`) or `JP` (`Tuufless`) is selected at first, and the Final Word has `TW` alone. The strat of 斷絕 under `TW` reads 34 固定（ぬけまる）.
-- The waymarks change to `Caviar` on picking `TW` and back to `PF Trines` on leaving it, and no region shows a waymark row. FRU under `TW` has `JP · Mana` and no row; its other regions keep the choice.
-- 斷絕 34 固定: for the Enumerations the marked south player stands outside the healers, and the two unmarked step out about 8y east and west.
 
 Pending for the Final Word, new in 0.5.2.6:
 
