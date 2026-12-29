@@ -28,8 +28,8 @@ public class TeaP3WormholeScenarioTests
         o.Enumeration[PhysRangedDps] = true;
     }
 
-    private const int FixedThreeFour = 0;
-    private const int Naur = 1;
+    private const int FixedThreeFour = 1;
+    private const int Naur = 0;
 
     private static NegativeRun<TeaP3WormholeScenario> Wormhole(PartyRole player, int strat = Naur)
         => Negative<TeaP3WormholeScenario>(player, strat).Overrides<TeaP3WormholeStateOverrides>(Pin);
