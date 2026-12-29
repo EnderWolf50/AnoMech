@@ -35,7 +35,7 @@ public sealed class FruZone : IZone
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
         [new WaymarkLayout("Inner Circle", InnerCircleWaymarks), FruJpWaymarks.Layout];
 
-    public int DefaultWaymark(string? region) => region == "TW" ? 1 : 0;
+    public IReadOnlyList<int> OfferedWaymarks(string? region) => region == "TW" ? [1] : [0, 1];
 
     public DutyInitData DutyInitData => FruReplayData.DutyInitData;
 

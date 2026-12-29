@@ -74,7 +74,7 @@ public unsafe class MainWindow : Window, IDisposable
     private int SelectedWaymark => WaymarkKey is { } key ? _waymarkMemory.GetValueOrDefault(key, key.Default) : 0;
 
     private (IZone Zone, int Default)? WaymarkKey => _selectedScenario?.Phase.Zone is { } zone
-        ? (zone, zone.DefaultWaymark(_selectedStratGroup))
+        ? (zone, zone.OfferedWaymarks(_selectedStratGroup)[0])
         : null;
 
     // Seed for the next Start: empty rolls a fresh one each time, a number replays it every time.
@@ -582,16 +582,7 @@ public unsafe class MainWindow : Window, IDisposable
     private static bool HasStratChoice(IScenario scenario) =>
         StratGroups(scenario).Count > 0 || scenario.AiStrats.Count > 1;
 
-    private bool HasWaymarkChoice(IScenario scenario) => ShownWaymarks(scenario.Phase.Zone).Count > 1;
-
-    // Indices into the zone's WaymarkPresets that the selected region offers.
-    private List<int> ShownWaymarks(IZone zone)
-    {
-        var shown = new List<int>();
-        for (var i = 0; i < zone.WaymarkPresets.Count; i++)
-            if (zone.WaymarkPresets[i].ShownIn(_selectedStratGroup)) shown.Add(i);
-        return shown;
-    }
+    private bool HasWaymarkChoice(IScenario scenario) => scenario.Phase.Zone.OfferedWaymarks(_selectedStratGroup).Count > 1;
 
     private void DrawSections(IScenario scenario, bool inSession, bool mpGuest)
     {
@@ -926,18 +917,17 @@ public unsafe class MainWindow : Window, IDisposable
     {
         if (WaymarkKey is not { } key) return;
         var presets = key.Zone.WaymarkPresets;
-        var shown = ShownWaymarks(key.Zone);
-        if (shown.Count <= 1) return;
+        var offered = key.Zone.OfferedWaymarks(_selectedStratGroup);
+        if (offered.Count <= 1) return;
 
-        var labels = new string[shown.Count];
-        for (var i = 0; i < shown.Count; i++) labels[i] = Loc.T(presets[shown[i]].Name);
+        var labels = offered.Select(i => Loc.T(presets[i].Name)).ToArray();
 
         SettingsGrid.Row(Loc.T("Waymarks:"));
         ImGui.SetNextItemWidth(SetupDropdownWidth * ImGuiHelpers.GlobalScale);
-        var picked = shown.IndexOf(SelectedWaymark);
+        var picked = offered.ToList().IndexOf(SelectedWaymark);
         if (ImGui.Combo("##waymarks", ref picked, labels, labels.Length))
         {
-            _waymarkMemory[key] = shown[picked];
+            _waymarkMemory[key] = offered[picked];
             PlaceSelectedWaymarks();
         }
     }
