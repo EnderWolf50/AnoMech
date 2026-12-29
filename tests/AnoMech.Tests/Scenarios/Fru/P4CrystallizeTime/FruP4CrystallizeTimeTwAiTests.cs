@@ -33,9 +33,9 @@ public class FruP4CrystallizeTimeTwAiTests
             {
                 var spot = role switch
                 {
-                    MainTank => new Vector3(-7.74f, 0, -8.42f),
-                    OffTank => new Vector3(7.74f, 0, -8.42f),
-                    _ => new Vector3(0, 0, -2.53f),
+                    MainTank => new Vector3(-4.7f, 0, -11.5f),
+                    OffTank => new Vector3(4.7f, 0, -11.5f),
+                    _ => new Vector3(0, 0, -5f),
                 } * north;
                 Assert.That(Vector3.Distance(at[Rewound][role], spot), Is.LessThan(1f), $"{role} returned to {at[Rewound][role]}, expected {spot}");
                 Assert.That(Vector3.Distance(at[AfterFirstWing][role], at[Rewound][role]), Is.LessThan(0.1f), $"{role} moved by the first wing");

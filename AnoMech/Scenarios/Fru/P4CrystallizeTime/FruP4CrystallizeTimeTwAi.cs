@@ -11,9 +11,9 @@ public sealed class FruP4CrystallizeTimeTwAi : FruP4CrystallizeTimeJpAi
     public override string Group => "TW";
 
     private const float KnockbackImmunityAt = 49.8f;
-    private const float TankForward = 20f * ReferenceScale;
-    private const float TankSide = 18.38f * ReferenceScale;
-    private const float PartyForward = 6f * ReferenceScale;
+    private const float TankForward = 11.5f;
+    private const float TankSide = 4.7f;
+    private const float PartyForward = 5f;
 
     public override void Run(FruP4CrystallizeTimeState stateParam, SimWorld worldParam)
     {
