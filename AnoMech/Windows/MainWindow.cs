@@ -55,7 +55,7 @@ public unsafe class MainWindow : Window, IDisposable
     private IScenario? _selectedScenario;
 
     internal ScenarioSelection? Selection => _selectedScenario is { } scenario
-        ? new ScenarioSelection(scenario, HasStartableStrat() ? _selectedStrat : null, _selectedWaymark, SelectedSeed, _roleOverride)
+        ? new ScenarioSelection(scenario, HasStartableStrat() ? _selectedStrat : null, SelectedWaymark, SelectedSeed, _roleOverride)
         : null;
 
     private PartyRole? _roleOverride;
@@ -66,10 +66,16 @@ public unsafe class MainWindow : Window, IDisposable
     // (Start is then gated off).
     private int _selectedStrat;
 
-    // Index into the selected zone's WaymarkPresets. Remembered per zone so switching between
-    // scenarios in the same encounter keeps the chosen layout.
-    private int _selectedWaymark;
-    private readonly Dictionary<IZone, int> _waymarkMemory = new();
+    // Picked index into the zone's WaymarkPresets. Remembered per zone so switching between
+    // scenarios in the same encounter keeps the chosen layout, and per default so a pick made in
+    // one region doesn't override another region's own default.
+    private readonly Dictionary<(IZone Zone, int Default), int> _waymarkMemory = new();
+
+    private int SelectedWaymark => WaymarkKey is { } key ? _waymarkMemory.GetValueOrDefault(key, key.Default) : 0;
+
+    private (IZone Zone, int Default)? WaymarkKey => _selectedScenario?.Phase.Zone is { } zone
+        ? (zone, zone.DefaultWaymark(_selectedStratGroup))
+        : null;
 
     // Seed for the next Start: empty rolls a fresh one each time, a number replays it every time.
 #if DEBUG
@@ -423,19 +429,13 @@ public unsafe class MainWindow : Window, IDisposable
         }
     }
 
-    // Select a scenario and reset its per-scenario UI state (strat, waymark, remembered region).
+    // Select a scenario and reset its per-scenario UI state (strat, remembered region).
     private void SelectScenario(IScenario scenario, bool persist = true)
     {
-        if (_selectedScenario is { } previousScenario)
-            _waymarkMemory[previousScenario.Phase.Zone] = _selectedWaymark;
-
         _selectedScenario = scenario;
         _openZone = scenario.Phase.Zone;
         _soloMode = false;
         _selectedStrat = 0;
-        _selectedWaymark = _waymarkMemory.GetValueOrDefault(scenario.Phase.Zone);
-        if (_selectedWaymark < 0 || _selectedWaymark >= scenario.Phase.Zone.WaymarkPresets.Count)
-            _selectedWaymark = 0;
         // Restore the last region picked for this scenario; ReconcileStrat snaps null to its first region.
         _selectedStratGroup = _stratGroupMemory.GetValueOrDefault(scenario);
         ReconcileStrat();
@@ -911,27 +911,32 @@ public unsafe class MainWindow : Window, IDisposable
         ImGui.TextDisabled(Loc.F("Streak: {0}", practice.Streak));
     }
 
-    // Drawn below the strat picker for scenarios that declare WaymarkPresets. _selectedWaymark
+    // Drawn below the strat picker for scenarios that declare WaymarkPresets. SelectedWaymark
     // is the index passed to RunScenario on Start; changing it while a scenario is loaded
     // re-places the markers immediately (same live-feedback loop as the position readout).
     private void DrawWaymarkSelector()
     {
-        if (_selectedScenario is null) return;
-        var presets = _selectedScenario.Phase.Zone.WaymarkPresets;
+        if (WaymarkKey is not { } key) return;
+        var presets = key.Zone.WaymarkPresets;
         if (presets.Count <= 1) return;
-        if (_selectedWaymark < 0 || _selectedWaymark >= presets.Count) _selectedWaymark = 0;
 
         var labels = new string[presets.Count];
         for (var i = 0; i < presets.Count; i++) labels[i] = Loc.T(presets[i].Name);
 
         SettingsGrid.Row(Loc.T("Waymarks:"));
         ImGui.SetNextItemWidth(SetupDropdownWidth * ImGuiHelpers.GlobalScale);
-        if (ImGui.Combo("##waymarks", ref _selectedWaymark, labels, labels.Length))
+        var picked = SelectedWaymark;
+        if (ImGui.Combo("##waymarks", ref picked, labels, labels.Length))
         {
-            _waymarkMemory[_selectedScenario.Phase.Zone] = _selectedWaymark;
-            if (Plugin.Game.World.Map.IsInInstance)
-                Plugin.Game.World.PlaceWaymarks(presets[_selectedWaymark].Markers);
+            _waymarkMemory[key] = picked;
+            PlaceSelectedWaymarks();
         }
+    }
+
+    private void PlaceSelectedWaymarks()
+    {
+        if (_selectedScenario is { } scenario && Plugin.Game.World.Map.IsInInstance)
+            Plugin.Game.World.PlaceWaymarks(scenario.Phase.Zone.WaymarkPresets[SelectedWaymark].Markers);
     }
 
     private void DrawRoleSelector()
@@ -981,9 +986,11 @@ public unsafe class MainWindow : Window, IDisposable
             ImGui.PushID($"region{i}");
             if (ImGui.Button(group))
             {
+                var previousWaymark = SelectedWaymark;
                 _selectedStratGroup = group;
                 _stratGroupMemory[_selectedScenario!] = group; // remember across scenario switches
                 ReconcileStrat();
+                if (SelectedWaymark != previousWaymark) PlaceSelectedWaymarks();
             }
             ImGui.PopID();
             if (selected) ImGui.PopStyleColor();

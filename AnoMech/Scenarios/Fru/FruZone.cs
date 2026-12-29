@@ -35,6 +35,8 @@ public sealed class FruZone : IZone
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
         [new WaymarkLayout("Inner Circle", InnerCircleWaymarks), FruJpWaymarks.Layout];
 
+    public int DefaultWaymark(string? region) => region == "TW" ? 1 : 0;
+
     public DutyInitData DutyInitData => FruReplayData.DutyInitData;
 
     public void Run(SimWorld world) => world.EnforceArenaBoundary(new CircleArena(Geometry.ArenaRadius));
