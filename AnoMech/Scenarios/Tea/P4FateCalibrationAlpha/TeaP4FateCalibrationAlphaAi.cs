@@ -8,12 +8,14 @@ namespace AnoMech.Scenarios.Tea.P4FateCalibrationAlpha;
 public sealed class TeaP4FateCalibrationAlphaCaviarAi : TeaP4FateCalibrationAlphaAi
 {
     public override string Name => "Caviar";
+    public override string Group => "TW";
     protected override float SharedSentenceSide => 1f;
 }
 
 public class TeaP4FateCalibrationAlphaAi : IScenarioAi<TeaP4FateCalibrationAlphaState>
 {
     public virtual string Name => "Tuufless";
+    public virtual string Group => "JP";
     protected virtual float SharedSentenceSide => -1f;
 
     private const float Exact = 0f;

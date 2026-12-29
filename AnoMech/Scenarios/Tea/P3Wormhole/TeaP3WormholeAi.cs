@@ -11,9 +11,10 @@ namespace AnoMech.Scenarios.Tea.P3Wormhole;
 
 // Tanks take the north Enumeration and healers the south one. Of the two marked, the first in
 // D1 to D4 order goes north; the two unmarked step out west and east.
-public sealed class TeaP3WormholeCaviarAi : TeaP3WormholeAi
+public sealed class TeaP3WormholeFixedThreeFourAi : TeaP3WormholeAi
 {
-    public override string Name => "Caviar";
+    public override string Name => "3 and 4 fixed (Nukemaru)";
+    public override string Group => "TW";
 
     protected override IAiMove EnumerationSpots()
     {
@@ -30,6 +31,7 @@ public sealed class TeaP3WormholeCaviarAi : TeaP3WormholeAi
 public class TeaP3WormholeAi : IScenarioAi<TeaP3WormholeState>
 {
     public virtual string Name => "NAUR";
+    public virtual string Group => "NA";
 
     private const float Exact = 0f;
     private const float NumberSpotsBy = 25.39f;

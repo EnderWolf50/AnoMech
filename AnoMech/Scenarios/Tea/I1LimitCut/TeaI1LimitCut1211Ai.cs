@@ -9,6 +9,7 @@ namespace AnoMech.Scenarios.Tea.I1LimitCut;
 public sealed class TeaI1LimitCut1211Ai : IScenarioAi<TeaI1LimitCutState>
 {
     public string Name => "1211";
+    public string Group => "TW";
 
     private const float Exact = 0f;
     private const float EvenInsideCruiseChaser = 3.5f;

@@ -12,6 +12,7 @@ namespace AnoMech.Scenarios.Tea.P4FinalWord;
 public sealed class TeaP4FinalWordCaviarAi : IScenarioAi<TeaP4FinalWordState>
 {
     public string Name => "Caviar";
+    public string Group => "TW";
 
     private const float Exact = 0f;
 
