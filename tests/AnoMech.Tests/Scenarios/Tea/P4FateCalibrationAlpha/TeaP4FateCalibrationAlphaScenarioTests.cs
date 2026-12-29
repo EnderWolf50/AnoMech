@@ -21,8 +21,10 @@ public class TeaP4FateCalibrationAlphaScenarioTests
         (RegenHealer, AlphaSentence.None), (ShieldHealer, AlphaSentence.None), (CasterDps, AlphaSentence.None),
     ];
 
+    private const int Caviar = 1;
+
     private static NegativeRun<TeaP4FateCalibrationAlphaScenario> Alpha(PartyRole player)
-        => Negative<TeaP4FateCalibrationAlphaScenario>(player).Overrides<TeaP4FateCalibrationAlphaStateOverrides>(o =>
+        => Negative<TeaP4FateCalibrationAlphaScenario>(player, Caviar).Overrides<TeaP4FateCalibrationAlphaStateOverrides>(o =>
         {
             o.FirstOrderMotion = true;
             o.SecondOrderMotion = false;

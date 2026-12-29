@@ -26,8 +26,6 @@ public class TeaI1LimitCutScenarioTests
     private static readonly PartyRole[] PinnedNumbers =
         [ShieldHealer, MainTank, OffTank, RegenHealer, CasterDps, MeleeDpsA, MeleeDpsB, PhysRangedDps];
 
-    private const int Strat1256 = 1;
-
     private static void Pin(TeaI1LimitCutStateOverrides o) => Pin(o, axis: 2);
 
     private static void Pin(TeaI1LimitCutStateOverrides o, int axis)
@@ -37,7 +35,7 @@ public class TeaI1LimitCutScenarioTests
     }
 
     private static NegativeRun<TeaI1LimitCutScenario> LimitCut(PartyRole player)
-        => Negative<TeaI1LimitCutScenario>(player, Strat1256).Overrides<TeaI1LimitCutStateOverrides>(Pin);
+        => Negative<TeaI1LimitCutScenario>(player).Overrides<TeaI1LimitCutStateOverrides>(Pin);
 
     private static SimEnemy CruiseChaser(ScenarioProbe p)
         => p.World.Children.OfType<SimEnemy>().Single(e => e.BNpcBaseId == BNpcBaseId.CruiseChaser);
@@ -72,7 +70,7 @@ public class TeaI1LimitCutScenarioTests
     [TestCase(2)]
     [TestCase(3)]
     public void DiesToFirstHawkBlasters(int axis)
-        => Negative<TeaI1LimitCutScenario>(MeleeDpsB, Strat1256)
+        => Negative<TeaI1LimitCutScenario>(MeleeDpsB)
             .Overrides<TeaI1LimitCutStateOverrides>(o => Pin(o, axis))
             .TeleportAt(6f, to: OnCompass(axis * 45f + 180f, 14f))
             .ShouldKill(ActionId.HawkBlaster, MeleeDpsB);

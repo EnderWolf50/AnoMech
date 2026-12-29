@@ -23,7 +23,7 @@ public sealed class TeaP4FateCalibrationAlphaScenario : IScenario
 
     public string Name => "Fate Calibration α";
     public IPhase Phase => TeaZone.P4;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP4FateCalibrationAlphaCaviarAi(), new TeaP4FateCalibrationAlphaAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP4FateCalibrationAlphaAi(), new TeaP4FateCalibrationAlphaCaviarAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();

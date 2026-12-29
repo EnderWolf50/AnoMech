@@ -20,8 +20,8 @@ public class TeaP4FateCalibrationBetaScenarioTests
     private static readonly PartyRole[] ByFate =
         [MainTank, OffTank, RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
 
-    private const int Caviar = 0;
-    private const int Tuufless = 1;
+    private const int Caviar = 1;
+    private const int Tuufless = 0;
 
     private static NegativeRun<TeaP4FateCalibrationBetaScenario> Beta(PartyRole player, int strat = Caviar)
         => Negative<TeaP4FateCalibrationBetaScenario>(player, strat).Overrides<TeaP4FateCalibrationBetaStateOverrides>(o =>

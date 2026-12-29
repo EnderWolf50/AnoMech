@@ -12,24 +12,25 @@ public class TeaRegionTests
 {
     private static IEnumerable<TestCaseData> Strats()
     {
-        yield return new TestCaseData(new TeaI1LimitCutScenario(), new[] { "TW: 1211", "NA: 1256" }).SetArgDisplayNames("I1");
-        yield return new TestCaseData(new TeaP3WormholeScenario(), new[] { "TW: 3 and 4 fixed (Nukemaru)", "NA: NAUR" }).SetArgDisplayNames("P3");
+        yield return new TestCaseData(new TeaI1LimitCutScenario(), new[] { "NA: 1256", "TW: 1211" }).SetArgDisplayNames("I1");
+        yield return new TestCaseData(new TeaP3WormholeScenario(), new[] { "NA: NAUR", "TW: 3 and 4 fixed (Nukemaru)" }).SetArgDisplayNames("P3");
         yield return new TestCaseData(new TeaP4FinalWordScenario(), new[] { "TW: Caviar" }).SetArgDisplayNames("P4 Final Word");
-        yield return new TestCaseData(new TeaP4FateCalibrationAlphaScenario(), new[] { "TW: Caviar", "JP: Tuufless" }).SetArgDisplayNames("P4 alpha");
-        yield return new TestCaseData(new TeaP4FateCalibrationBetaScenario(), new[] { "TW: Caviar", "JP: Tuufless" }).SetArgDisplayNames("P4 beta");
+        yield return new TestCaseData(new TeaP4FateCalibrationAlphaScenario(), new[] { "JP: Tuufless", "TW: Caviar" }).SetArgDisplayNames("P4 alpha");
+        yield return new TestCaseData(new TeaP4FateCalibrationBetaScenario(), new[] { "JP: Tuufless", "TW: Caviar" }).SetArgDisplayNames("P4 beta");
     }
 
     // A strat without a region disappears from the menu once another has one; the first region is the default.
     [TestCaseSource(nameof(Strats))]
-    public void EveryStratHasARegionAndTaiwanComesFirst(IScenario scenario, string[] expected)
+    public void EveryStratHasARegionAndTaiwanComesLast(IScenario scenario, string[] expected)
         => Assert.That(scenario.AiStrats.Select(ai => $"{ai.Group}: {ai.Name}"), Is.EqualTo(expected));
 
-    [TestCase("TW")]
-    [TestCase("JP")]
-    [TestCase("NA")]
-    public void EveryRegionStartsOnTheCaviarWaymarks(string region)
+    [TestCase("TW", "Caviar")]
+    [TestCase("JP", "PF Trines")]
+    [TestCase("NA", "PF Trines")]
+    [TestCase(null, "PF Trines")]
+    public void DefaultWaymarksFollowTheRegion(string? region, string expected)
     {
         IZone zone = TeaZone.Instance;
-        Assert.That(zone.WaymarkPresets[zone.DefaultWaymark(region)].Name, Is.EqualTo("Caviar"));
+        Assert.That(zone.WaymarkPresets[zone.DefaultWaymark(region)].Name, Is.EqualTo(expected));
     }
 }
