@@ -24,6 +24,13 @@ public class TeaRegionTests
     public void EveryStratHasARegionAndTaiwanComesLast(IScenario scenario, string[] expected)
         => Assert.That(scenario.AiStrats.Select(ai => $"{ai.Group}: {ai.Name}"), Is.EqualTo(expected));
 
+    [TestCase("TW", new[] { "PF Trines", "Caviar" })]
+    [TestCase("JP", new[] { "PF Trines" })]
+    [TestCase("NA", new[] { "PF Trines" })]
+    [TestCase(null, new[] { "PF Trines" })]
+    public void CaviarWaymarksAreOfferedOnlyInTaiwan(string? region, string[] expected)
+        => Assert.That(TeaZone.Instance.WaymarkPresets.Where(w => w.ShownIn(region)).Select(w => w.Name), Is.EqualTo(expected));
+
     [TestCase("TW", "Caviar")]
     [TestCase("JP", "PF Trines")]
     [TestCase("NA", "PF Trines")]
