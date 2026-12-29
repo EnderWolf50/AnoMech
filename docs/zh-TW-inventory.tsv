@@ -1620,6 +1620,10 @@ de883cfeac	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	5
 259bf1e3c1	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	55	translate	P1	Spirit Taker:	Spirit Taker=碎靈一擊#Action:22724:0	碎靈一擊：	
 ccf90b464a	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	56	translate	P1	Auto		自動	
 bf051a0d10	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	60	preserve	-	{0}			
+844c9ebf6d	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	5	translate	P1	Safe spot reference		安基（安全區基準）	wrapped at use: strat Name, MainWindow.cs
+e6677fbdda	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	6	preserve	-	TW			region tag
+a475e6fc64	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	13	translate	P1	Apocalypse reference		啟基（啟示基準）	wrapped at use: strat Name, MainWindow.cs
+b7ed69e96a	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	14	preserve	-	TW			region tag
 3890da178d	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativityAi.cs	13	preserve	-	NA			region tag
 23df509faf	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativityAi.cs	14	preserve	-	NA			region tag
 159ea28459	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativityJpAi.cs	15	preserve	-	JP · Mana			community strat name
@@ -1659,6 +1663,8 @@ c8fa43e5cb	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsW
 3ae1c6725e	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	55	translate	P1	NE		東北	
 bce831e6a4	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	56	translate	P1	SE		東南	
 bd42c808a3	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	57	translate	P1	SW		西南	
+c9ddc94442	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeTwAi.cs	10	translate	P1	Y return / knockback immunity		Y 字回返 / 防擊退	wrapped at use: strat Name, MainWindow.cs
+85cb999c96	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeTwAi.cs	11	preserve	-	TW			region tag
 06ef6dd4ec	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongAi.cs	14	translate	P1	NA · you take Somber Dance	Somber Dance=真夜舞蹈#Action:22717:0	NA · 你承受真夜舞蹈	wrapped at use: strat Name, MainWindow.cs
 3a0afc77cd	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongAi.cs	14	preserve	-	NA			region tag
 dde31efd00	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongAi.cs	15	preserve	-	NA			region tag

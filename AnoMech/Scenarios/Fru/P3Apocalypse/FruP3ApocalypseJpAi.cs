@@ -9,10 +9,10 @@ using static AnoMech.Scenarios.Fru.P3Apocalypse.FruP3ApocalypseState;
 
 namespace AnoMech.Scenarios.Fru.P3Apocalypse;
 
-public sealed class FruP3ApocalypseJpAi : IScenarioAi<FruP3ApocalypseState>
+public class FruP3ApocalypseJpAi : IScenarioAi<FruP3ApocalypseState>
 {
-    public string Name => "JP · Mana";
-    public string Group => "JP";
+    public virtual string Name => "JP · Mana";
+    public virtual string Group => "JP";
 
     private static readonly PartyRole[] ZOrder =
     [
@@ -111,9 +111,17 @@ public sealed class FruP3ApocalypseJpAi : IScenarioAi<FruP3ApocalypseState>
 
     private int AgainstTheLights => state.Clockwise ? -1 : 1;
 
-    private int TankHealerLight => state.Rotation <= 1 ? state.Rotation : state.Rotation + 4;
+    protected int FirstSafeSpoke => state.Rotation + AgainstTheLights;
 
-    private int ReferenceSpoke(PartyRole role) => TankHealerLight + AgainstTheLights + (InTankHealerGroup(role) ? 0 : 4);
+    protected virtual int TankHealerSafeSpoke => OnTankHealerMarkers(state.Rotation) + AgainstTheLights;
+
+    protected static int OnTankHealerMarkers(int spoke)
+    {
+        var northern = (spoke % 4 + 4) % 4;
+        return northern <= 1 ? northern : northern + 4;
+    }
+
+    private int ReferenceSpoke(PartyRole role) => TankHealerSafeSpoke + (InTankHealerGroup(role) ? 0 : 4);
 
     private Vector3? ApocalypseSpread(PartyRole role)
     {

@@ -11,13 +11,13 @@ using static AnoMech.Scenarios.Fru.P4CrystallizeTime.FruP4CrystallizeTimeState;
 
 namespace AnoMech.Scenarios.Fru.P4CrystallizeTime;
 
-public sealed class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
+public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
 {
-    public string Name => "JP · Mana";
-    public string Group => "JP";
+    public virtual string Name => "JP · Mana";
+    public virtual string Group => "JP";
 
     private const float RunSpeed = 6f;
-    private const float ReferenceScale = 10f / 23.74f;
+    protected const float ReferenceScale = 10f / 23.74f;
     private const float AeroKnockbackEndsAt = 27.45f;
     private const float StopCleansingAt = 41.1f;
     private const float ArrivalMargin = 0.25f;
@@ -29,7 +29,7 @@ public sealed class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeS
         [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA,
          PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.ShieldHealer];
 
-    private FruP4CrystallizeTimeState state = null!;
+    protected FruP4CrystallizeTimeState state = null!;
     private SimWorld world = null!;
     private readonly Dictionary<PartyRole, CrystallizeTimeAssignment> assignments = new();
     private readonly Dictionary<PartyRole, CrystallizeTimeAssignment> puddleTargets = new();
@@ -39,7 +39,7 @@ public sealed class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeS
     private readonly Dictionary<PartyRole, int> moveOrders = new();
     private float elapsed;
 
-    public void Run(FruP4CrystallizeTimeState stateParam, SimWorld worldParam)
+    public virtual void Run(FruP4CrystallizeTimeState stateParam, SimWorld worldParam)
     {
         state = stateParam;
         world = worldParam;
@@ -209,7 +209,7 @@ public sealed class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeS
                 bot.MoveTo(puddle, RunSpeed);
     }
 
-    private Vector3 RewindSpot(PartyRole role)
+    protected virtual Vector3 RewindSpot(PartyRole role)
     {
         var groupOne = role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.PhysRangedDps;
         var tank = role.IsTank();

@@ -50,7 +50,11 @@ Features upstream lacks, so they stay off `api13`:
 - `SimCharacter.LoseHealth`: in every scenario a hit now takes its flytext's share of 100,000 off the party member's HP bar, never below 5%, and 20% comes back every 3s in place of healers. For show: what kills is still `DamageCheck`'s call.
 - `Wormhole`, TEA P3, is shown as 斷絕, and has a second strat, `Caviar`, now its default. It differs from upstream's `NAUR` only in the Enumerations: tanks north, healers south, the two marked split by D1 > D2 > D3 > D4 from north to south, as the user gave it. The spots are off [Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) at 6:15, scaled by waymark C. That diagram has C at the top and sends the tanks to Alexander's side, so to the south; the user's party plays tanks north, and one pull of theirs (2026-12-22) has both tanks in the stack on A's side while he stands past C. The numbers' spots agree with that pull.
 - `IBattleCharaProxy.Appearance`: reads a human character's gear and customize bytes, for projections that look like their player.
-- 44 entries in `Localization/zh-TW.json` for the above.
+- FRU region `TW`, in two scenarios; the others keep NA and JP:
+  - `P3Apocalypse`: 安基 (`FruP3ApocalypseTwSafeSpotAi`, the region's default) and 啟基 (`FruP3ApocalypseTwLightAi`), both as the user named them, Taiwan parties mostly playing the first. They are upstream's `JP · Mana` but for the spoke each group reads off its markers, tanks and healers D, 4, A, 1 and damage dealers B, 2, C, 3: 安基 reads the first safe spoke, 啟基 the first light and then its neighbour against the roll, which is what `JP · Mana` already does. Six of the eight patterns come out the same; lights on 1 and 3 rolling anticlockwise and on 2 and 4 rolling clockwise swap the two groups' sides. The definitions and the priority are from [FRU-Sim-zh-TW](https://github.com/jerrysimon/FRU-Sim-zh-TW) and [a player's comparison](https://na.finalfantasyxiv.com/lodestone/character/22012044/blog/5521975/).
+  - `P4CrystallizeTime`: `FruP4CrystallizeTimeTwAi` is `JP · Mana` with the Y return: MT and ST ahead on the left and right, the other six ahead of the middle, facing the second Tidal Light's origin. The spots are FRU-Sim-zh-TW's (numbers only, no code). Bots use knockback immunity 2s before Return ends, so it holds the first Hallowed Wings and is gone by the second ([guide](https://jp.finalfantasyxiv.com/lodestone/character/1916261/blog/5702650/)).
+  - The Y puts some of the same players in front of both wings, so with this strat only, the second wing on Magic Vulnerability Up is survivable with 30% mitigation, [one guide's rule of thumb](https://na.finalfantasyxiv.com/lodestone/character/43372135/blog/5508058/) for the party; UNVERIFIED in a log. It is asked only of a human, and only with the mitigation setting on.
+- 47 entries in `Localization/zh-TW.json` for the above.
 
 ## Build and package
 
@@ -89,6 +93,12 @@ Pending for the Final Word, new in 0.5.2.6:
 - The four fates' icons on the party, then the orders' in their place; the white or black sword of each order.
 - The march is walked by bots and by the player, who has control again before the second order.
 - The stack and spread marks over the party, and the Reprobations' effects.
+
+Pending for FRU's `TW` region, new in 0.5.2.9:
+
+- The region button and the three strat names in Chinese.
+- Apocalypse: 安基 and 啟基 on lights 1 and 3 rolling anticlockwise, where the groups' sides differ.
+- Crystallize Time: the Y return, bots holding the first wing and flying with the second; the player's own knockback immunity doing the same.
 
 Pending in the Taiwan client:
 
