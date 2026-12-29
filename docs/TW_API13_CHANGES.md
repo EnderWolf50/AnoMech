@@ -69,17 +69,17 @@ dotnet build AnoMech/AnoMech.csproj -c Release --no-restore "-p:DalamudLibPath=$
 dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 ```
 
-Last verified build: 2026-12-26, commit `fa811a5` on `tea-scenarios`, published as 0.5.2.8:
+Last verified build: 2026-12-30, commit `c6911ef` on `tea-scenarios`, published as 0.5.2.9:
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.8 at patch 8).
+- `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.9 at patch 9).
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
-- Tests: `AnoMech.Tests` 1293 passed, 51 skipped (the Umad tests). FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too, so a run can show 1 failure.
+- Tests: `AnoMech.Tests` 1309 passed, 51 skipped (the Umad tests) at `3c1e77c`; `c6911ef` changes only the waymark defaults, and its 4 new tests passed on their own. FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too, so a run can show 1 failure.
 - Signature scan (`scripts/sigscan.py` in the home repo, Taiwan `ffxiv_dx11.exe`): 45 patterns, 44 found. Missing: `HandleBattleTalkPacket` (`AnoMech/Core/Native/Implementations/Pointers/PacketDispatcherPointers.cs`), fallible and nullable, so BattleTalk lines are skipped. `HandleMapEffectSnapshotPacket` matches twice, as upstream expects (two identical bodies).
 
 ## Runtime verification
 
-Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); β's `Caviar` spots and the north and south Enumerations of 斷絕 (0.5.2.8, 2026-12-26); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
+Confirmed in game: β's tethers between the players, from the march's orders to the verdict (0.5.2.7, 2026-12-25); β's `Caviar` spots and the north and south Enumerations of 斷絕 (0.5.2.8, 2026-12-26); FRU's `TW` region, reported OK as a whole: its waymarks, 安基 and 啟基, and the Y return (0.5.2.9, 2026-12-30); nothing else item by item. The user has run TEA P4's scenarios in the Taiwan client (2026-12-23 and 24) and reported what looked wrong: no arrows to the projections, a march too fast and then dragged instead of walked, bots stepping forward for Ordained Motion. Each is changed in 0.5.2.4, and the unnatural jump they reported there in 0.5.2.5; no second look at either is reported yet.
 
 Pending for `tea-scenarios`, from before 0.5.2.8:
 
@@ -94,13 +94,6 @@ Pending for the Final Word, new in 0.5.2.6:
 - The four fates' icons on the party, then the orders' in their place; the white or black sword of each order.
 - The march is walked by bots and by the player, who has control again before the second order.
 - The stack and spread marks over the party, and the Reprobations' effects.
-
-Pending for FRU's `TW` region, new in 0.5.2.9:
-
-- The region button and the three strat names in Chinese.
-- Picking `TW` switches the waymarks to `JP · Mana`, and picking another region switches them back.
-- Apocalypse: 安基 and 啟基 on lights 1 and 3 rolling anticlockwise, where the groups' sides differ.
-- Crystallize Time: the Y return, bots holding the first wing and flying with the second; the player's own knockback immunity doing the same.
 
 Pending in the Taiwan client:
 
