@@ -17,7 +17,8 @@ public sealed class FruP3ApocalypseScenario : IScenario
     public string Name => "Apocalypse";
     public IPhase Phase => FruZone.P3;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3ApocalypseAi(), new FruP3ApocalypseJpAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => 
+        [new FruP3ApocalypseAi(), new FruP3ApocalypseJpAi(), new FruP3ApocalypseTwSafeSpotAi(), new FruP3ApocalypseTwLightAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

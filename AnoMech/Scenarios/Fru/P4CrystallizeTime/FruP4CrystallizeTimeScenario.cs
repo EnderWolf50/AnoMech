@@ -21,7 +21,7 @@ public sealed class FruP4CrystallizeTimeScenario : IScenario
     public IPhase Phase => FruZone.P4;
 
     public IReadOnlyList<IScenarioAi> AiStrats => strats;
-    private readonly IReadOnlyList<IScenarioAi> strats = [new FruP4CrystallizeTimeAi(), new FruP4CrystallizeTimeJpAi()];
+    private readonly IReadOnlyList<IScenarioAi> strats = [new FruP4CrystallizeTimeAi(), new FruP4CrystallizeTimeJpAi(), new FruP4CrystallizeTimeTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -140,7 +140,7 @@ public sealed class FruP4CrystallizeTimeScenario : IScenario
         world.Events.Add(56.3f, () => usurper?.Cast(Actions.HallowedWingsSwap));
         world.Events.Add(56.6f, VanishHungryHeads);
         world.Events.Add(58.1f, () => PositionUsurperForWaves(second: true));
-        world.Events.Add(58.3f, () => usurper?.Cast(Actions.HallowedWingsKnockback));
+        world.Events.Add(58.3f, () => usurper?.Cast(SecondWing));
         world.Events.Add(60.7f, PunishHungryHeads);
         world.Events.Add(62.5f, () => world.Map.SetWeather(WeatherId.Oracle, 0f));
         world.Events.Add(62.5f, () => world.Map.AddEffect(MapEffect.ThawFloor, MapEffect.OracleStage));
@@ -326,6 +326,9 @@ public sealed class FruP4CrystallizeTimeScenario : IScenario
         if (lost is { StatusId: StatusId.Wyrmclaw or StatusId.Wyrmfang, Reason: StatusLossReason.Expired })
             lost.Holder.DieOfStatus(lost.StatusId, Loc.T("not cleansed"));
     }
+
+    // The Y return stands the same players in front of both wings and mitigates the second.
+    private EnemyAction SecondWing => ai is FruP4CrystallizeTimeTwAi ? Actions.HallowedWingsKnockbackMitigated : Actions.HallowedWingsKnockback;
 
     private void PositionUsurperForWaves(bool second)
         => usurper?.SetPosition(new Placement(state.WaveOrigin(second, 0), WaveRotation(second)));
