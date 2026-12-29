@@ -78,12 +78,12 @@ python tools/run_tests.py
 
 `tools/run_tests.py` is ours: it splits `AnoMech.Tests` over processes, each with its own `TestResults/scenario-runs/shard-<n>/`. `AnoMech.csproj` and `tests/Directory.Build.props` turn the optimizer on in Debug for it; Release packages are unchanged.
 
-Last verified build: 2026-12-30, commit `ce096e3` on `tea-scenarios`, 0.5.2.10, deployed for the in-game check and not published; the published one is 0.5.2.9, commit `c6911ef`:
+Last verified build: 2026-12-30, commit `f5a9582` on `tea-scenarios`, 0.5.2.10, deployed for the in-game check and not published; the published one is 0.5.2.9, commit `c6911ef`:
 
 - `DalamudApiLevel`: 13.
 - `AssemblyVersion`: 0.5.2.0 in the DLL; the published manifest carries the one `scripts/build_plugins.py` in the home repo stamps from `twPatch` (0.5.2.10 at patch 10).
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
-- Tests: `AnoMech.Tests` 1323 passed, 51 skipped (the Umad tests) at `ce096e3`, and the 9 TEA strats at 600 seeds each. FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too, so a run can show 1 failure.
+- Tests: `AnoMech.Tests` 1324 passed, 51 skipped (the Umad tests) at `f5a9582`, and the 9 TEA strats at 600 seeds each. FRU P3 Ultimate Relativity rolls random seeds and fails on some (310456797, 1294746717), on `api13` too, so a run can show 1 failure.
 - Signature scan (`scripts/sigscan.py` in the home repo, Taiwan `ffxiv_dx11.exe`): 45 patterns, 44 found. Missing: `HandleBattleTalkPacket` (`AnoMech/Core/Native/Implementations/Pointers/PacketDispatcherPointers.cs`), fallible and nullable, so BattleTalk lines are skipped. `HandleMapEffectSnapshotPacket` matches twice, as upstream expects (two identical bodies).
 
 ## Runtime verification
