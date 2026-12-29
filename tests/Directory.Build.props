@@ -4,6 +4,9 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <!-- The simulation tests run 2 to 3 times faster optimized. To step through one, build with
+         -p:Optimize=false and no-incremental. -->
+    <Optimize Condition="'$(Optimize)' == ''">true</Optimize>
   </PropertyGroup>
 
   <ItemGroup>

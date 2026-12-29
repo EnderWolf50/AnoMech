@@ -7,13 +7,15 @@ using AnoMech.Scenarios;
 namespace AnoMech.Tests;
 
 // The per-run folder a failing (or replayed) run leaves behind:
-// tests/AnoMech.Tests/TestResults/scenario-runs/<Scenario>-s<strat>-<seed>/
+// tests/AnoMech.Tests/TestResults/scenario-runs/<Scenario>-s<strat>-<seed>/, under shard-<n>/ first when
+// tools/run_tests.py runs it, whose processes would otherwise write to the same folder.
 // The previous run of the same seed moves to <folder>.prev, so two runs can be diffed.
 internal static class ScenarioArtifacts
 {
     public static string Write(ScenarioRun run, IReadOnlyList<string> trace, IScenario? scenario, string finalSnapshot)
     {
-        var directory = Path.Combine(ProjectDirectory(), "TestResults", "scenario-runs", $"{run.ScenarioType.Name}-s{run.Strat}-{run.Seed}");
+        var shard = TestContext.Parameters.Get("Shard") is { } n ? $"shard-{n}" : "";
+        var directory = Path.Combine(ProjectDirectory(), "TestResults", "scenario-runs", shard, $"{run.ScenarioType.Name}-s{run.Strat}-{run.Seed}");
         var previous = directory + ".prev";
         if (Directory.Exists(previous))
             Directory.Delete(previous, recursive: true);
