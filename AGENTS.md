@@ -31,6 +31,8 @@ inn, drives their casts and movement, and renders the real VFX, cast bars, tethe
 
 - The user verifies most changes in game; unit tests cover the logic that can run headless.
 - NUnit suites: `tests/AnoMech.Tests` and `tests/AnoMech.Relay.Tests`. 
+- `python tools/run_tests.py [--filter EXPR] [--seeds N]` runs `AnoMech.Tests` over several processes, about
+  five times faster than `dotnet test`. Simulation state is static, so tests can't run in parallel threads.
 - Scenarios run headless against fakes (`ScenarioCatalogTests`: every strat, random seeds, no
   deaths). `IGameData` in tests (`DataminingGameData`) reads real sheets from
   xivapi/ffxiv-datamining CSVs downloaded into `obj/datamining/<commit>/`; bump `DataminingCommit`

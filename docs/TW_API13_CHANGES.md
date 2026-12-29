@@ -66,8 +66,10 @@ Build command, run from the repository root:
 ```bash
 dotnet restore AnoMech/AnoMech.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 dotnet build AnoMech/AnoMech.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
-dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+python tools/run_tests.py
 ```
+
+`tools/run_tests.py` is ours: it splits `AnoMech.Tests` over processes, each with its own `TestResults/scenario-runs/shard-<n>/`. `AnoMech.csproj` and `tests/Directory.Build.props` turn the optimizer on in Debug for it; Release packages are unchanged.
 
 Last verified build: 2026-12-30, commit `c6911ef` on `tea-scenarios`, published as 0.5.2.9:
 
