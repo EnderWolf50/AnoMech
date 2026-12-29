@@ -1831,7 +1831,10 @@ b01397c8f7	AnoMech/Scenarios/SettingsGrid.cs	62	translate	P1	bot		機器人
 ca19350a1c	AnoMech/Scenarios/SettingsGrid.cs	63	preserve	-	{0} — {1}			
 12ca0fae52	AnoMech/Scenarios/SettingsGrid.cs	70	translate	P1	Which seat the rows below are for. Each seat keeps its own settings; everyone left on Random gets the fight's usual roll.		選擇要編輯下方設定的座位。每個座位會保留各自的設定。維持隨機的玩家會依戰鬥的原有規則隨機分配。	
 b0989a4f42	AnoMech/Scenarios/SettingsGrid.cs	89	translate	P1	Can't happen: {0}		不可能發生：{0}	
+bf469e1f99	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCut1211Ai.cs	11	preserve	-	1211			community strat name
+15798e551c	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCut1211Ai.cs	12	preserve	-	TW			region tag
 c155e48029	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCutAi.cs	13	preserve	-	1256			
+0596e2e86c	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCutAi.cs	14	preserve	-	NA			region tag
 d76dcaf0fb	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCutScenario.cs	19	translate	P1	Limit Cut	Limit Cut=限制器減檔#Action:6784:0	限制器減檔	wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
 6d3fded68f	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCutScenario.cs	47	log	-	[TeaI1LimitCut] Roll: first Hawk Blasters on axis {0}, numbers 			
 25f5889802	AnoMech/Scenarios/Tea/I1LimitCut/TeaI1LimitCutScenario.cs	48	preserve	-	 			
@@ -1871,6 +1874,9 @@ f1a7b44615	AnoMech/Scenarios/Tea/LimitCut.cs	58	preserve	-
 36a9618626	AnoMech/Scenarios/Tea/LimitCut.cs	91	log	-	[TeaLimitCut] Number {0} is dead; its hit goes to {1}.			
 cfb411ac80	AnoMech/Scenarios/Tea/LimitCut.cs	91	log	-	nobody			inside a log line
 aa4ca06292	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeAi.cs	14	preserve	-	NAUR			community strat name
+55b3e6b1e2	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeAi.cs	16	translate	P1	3 and 4 fixed (Nukemaru)		34 固定（ぬけまる）	wrapped at use: strat Name, MainWindow.cs
+a3e2ab0eb6	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeAi.cs	17	preserve	-	TW			region tag
+b0a300ef8a	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeAi.cs	34	preserve	-	NA			region tag
 689d1ad150	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeScenario.cs	25	translate	P1	Wormhole	Wormhole=蟲洞#Action:7322:0	斷絕	the name Taiwan players use; wrapped at use: scenario Name, MainWindow.cs / IScenario.cs
 95c87a35ef	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeScenario.cs	59	log	-	[TeaP3Wormhole] Roll: Brute Justice {0}, 			
 535392fafb	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeScenario.cs	59	log	-	NW			inside a log line
@@ -1920,6 +1926,16 @@ e8f757e98d	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeSettingsWindow.cs	69	tr
 24314eebb0	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeStateOverrides.cs	24	translate	P1	number {0}		編號 {0}	
 a0cc99215b	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeStateOverrides.cs	25	translate	P1	an Enumeration	Enumeration=計數#Action:5647:0	計數	
 cb273dfc8a	AnoMech/Scenarios/Tea/P3Wormhole/TeaP3WormholeStateOverrides.cs	28	translate	P1	{0} asked for a DPS-only marker.	!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	{0}要求了僅限 DPS 的標記。	
+ab5f344634	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaAi.cs	10	translate	P1	Caviar		魚子醬	wrapped at use: strat Name, MainWindow.cs
+e8ef0c7fca	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaAi.cs	11	preserve	-	TW			region tag
+73f9e01dd8	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaAi.cs	17	preserve	-	Tuufless			community strat name
+21054ee2e6	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaAi.cs	18	preserve	-	JP			region tag
+7d2849e841	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaAi.cs	12	translate	P1	Caviar		魚子醬	wrapped at use: strat Name, MainWindow.cs
+76447c89bb	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaAi.cs	13	preserve	-	TW			region tag
+7990fc86fc	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaAi.cs	52	preserve	-	Tuufless			community strat name
+d3c7335c14	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaAi.cs	53	preserve	-	JP			region tag
+7c131e982b	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordAi.cs	14	translate	P1	Caviar		魚子醬	wrapped at use: strat Name, MainWindow.cs
+6e8c843e61	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordAi.cs	15	preserve	-	TW			region tag
 6d58a35426	AnoMech/Scenarios/Tea/TeaActions.cs	117	translate	P0	a wormhole nobody soaked	Wormhole=蟲洞#Action:7322:0	沒人踩的蟲洞	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 99544bcff2	AnoMech/Scenarios/Tea/TeaZone.cs	14	preserve	-	I1			
 eec182d923	AnoMech/Scenarios/Tea/TeaZone.cs	17	preserve	-	P3			

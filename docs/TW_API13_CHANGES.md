@@ -32,7 +32,11 @@
 
 Features upstream lacks, so they stay off `api13`:
 
-- `Scenarios/Tea/I1LimitCut/TeaI1LimitCut1211Ai.cs`: the 1211 strat for TEA Limit Cut.
+- TEA regions, in all five scenarios. `TW` comes first, so it is the default; `Caviar` stays the default waymarks everywhere:
+  - `TW` holds 1211, 斷絕 34 固定 and, in the three P4 scenarios, `Caviar`. That is what the Taiwan party finder plays by [a Bahamut round-up](https://forum.gamer.com.tw/C.php?bsn=17608&snA=30348) (P1無視 1211 / SEP改 / 時停腦死 34固定 / P4魚子醬) and by the descriptions of the Taiwan clears a YouTube search finds (2026-12-30, up to four searches of 25): 40 videos from 30 channels name 1211 and none 1256, 31 from 22 name 34 固定, 31 from 23 name 魚子醬 in P4. [One clear](https://www.youtube.com/watch?v=Otsh-H4K2Kg) links the guide for each part.
+  - `NA` holds `1256` and `NAUR`: [a Primal guide](https://ultistrats.com/guides/tea/) plays 1256, and NAUR is North American by its name. `JP` holds `Tuufless`, whose [guide](https://ffxiv.tuufless.com/elemental/tea/) is for Elemental, a Japanese data centre, though in English.
+  - Not added, each named by few of those clears: 斷絕 KOM (4), 斷絕 雲玩家改 (1; [the odd numbers take Brute Justice's side](https://www.youtube.com/watch?v=5SKS9mPynfA), after Caviar's guide), Tuufless (2) and ぬけまる in P4 (1). What KOM and ぬけまる's P4 do is not checked.
+- `Scenarios/Tea/I1LimitCut/TeaI1LimitCut1211Ai.cs`: the 1211 strat for TEA Limit Cut, now the scenario's default. The lines the pairs stop on match [Nukemaru's guide](https://www.youtube.com/watch?v=AMdtMyvbPNs) at 24:13, the one Taiwan clears link: the second blast for 1 and 2, the fourth for 3 and 4, the sixth for 5 and 6, the seventh for 7 and 8.
 - `Scenarios/Tea/P4FateCalibrationAlpha`, `P4FateCalibrationBeta` and `FateProjection.cs`: TEA P4's two Fate Calibrations, solo only (no `IMultiplayerReplayable`). Mechanics and ids follow BossMod's TEA module and the Action sheet, cactbot for the two orders' ids. No P4 replay was available:
   - The images' and projections' timings, the projections' walks, weather, BGM, arena map effects and how far apart the march's two ends may be are figures from [Simulant](https://github.com/lancepokaiwang/Simulant)'s Traditional Chinese edition (GPL-3.0; numbers only, no code), which read them off one Taiwan combat log. β has two mirrored futures: one is that log's, the other its mirror image. The projections run at 6y/s: that log's arrivals on the second α leg, the second β leg and the β walk fit it from one shared departure each, bar the one projection that skips a β leg. α's orders, 4.1s apart, agree between that log, BossMod and cactbot.
   - What is random comes from [an analysis of P4](https://k.sina.cn/article_1649185463_624c92b702000q2ha.html) and [a walkthrough](https://na.finalfantasyxiv.com/lodestone/character/6463428/blog/4599872/): any image gives α's first order, one of the middle two the second; the projections' spots and sentences are random; the projections obey the first order and break the second, which strikes only Defamation's and the three without a sentence.
@@ -48,14 +52,17 @@ Features upstream lacks, so they stay off `api13`:
   - A stack kills with fewer than three. The log has three live, the guides ask for three to five, and Caviar says two can live with enough mitigation. β still asks for four.
 - `ForcedMarch.cs` and `TeaP4.cs`: the march and the orders' check, moved out of β and α to be shared. New for β too: a beacon dead when the orders begin kills its followers (both guides). The fight does it at the beacon's death.
 - `SimCharacter.LoseHealth`: in every scenario a hit now takes its flytext's share of 100,000 off the party member's HP bar, never below 5%, and 20% comes back every 3s in place of healers. For show: what kills is still `DamageCheck`'s call.
-- `Wormhole`, TEA P3, is shown as 斷絕, and has a second strat, `Caviar`, now its default. It differs from upstream's `NAUR` only in the Enumerations: tanks north, healers south, the two marked split by D1 > D2 > D3 > D4 from north to south, as the user gave it. The spots are off [Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) at 6:15, scaled by waymark C. That diagram has C at the top and sends the tanks to Alexander's side, so to the south; the user's party plays tanks north, and one pull of theirs (2026-12-22) has both tanks in the stack on A's side while he stands past C. The numbers' spots agree with that pull.
+- `Wormhole`, TEA P3, is shown as 斷絕, and has a second strat, 34 固定 (`TeaP3WormholeFixedThreeFourAi`), its default. Up to 0.5.2.9 it was called `Caviar`, wrongly: Caviar's own Wormhole puts the odd numbers on Brute Justice's side and the tanks south.
+  - It is [Nukemaru's guide](https://www.youtube.com/watch?v=3wtfeXognIY) at 11:05: odd numbers west and even ones east whichever side Brute Justice takes, 3 south-west, 4 south-east, the wormholes 5 and 6, 7 and 8, 1 and 2; for the Enumerations tanks north, healers south, the two marked split by D1 > D2 > D3 > D4 from north to south. [A Taiwan clear](https://www.youtube.com/watch?v=Otsh-H4K2Kg) shows the same numbers in its macro (7:40) and the north and south Enumerations (8:05).
+  - 24 pulls in the user's own combat logs (2026-12-19 to 26) agree, 11 with Brute Justice north-east and 13 north-west: Super Jump lands on the south-west player in 10 of the 11 (the other on the west edge) and on the south-east one in all 13.
+  - It differs from upstream's `NAUR` only in the Enumerations, whose spots are off [Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) at 6:15, scaled by waymark C and turned to put the tanks north.
 - `IBattleCharaProxy.Appearance`: reads a human character's gear and customize bytes, for projections that look like their player.
 - FRU region `TW`, in two scenarios; the others keep NA and JP:
   - `FruZone.DefaultWaymark` starts the region on the `JP · Mana` waymarks, whose colours and numbers its strats read; the other regions keep `Inner Circle`. A layout the user picks is remembered per zone and default, so a pick under one default leaves the other alone.
   - `P3Apocalypse`: 安基 (`FruP3ApocalypseTwSafeSpotAi`, the region's default) and 啟基 (`FruP3ApocalypseTwLightAi`), both as the user named them, Taiwan parties mostly playing the first. They are upstream's `JP · Mana` but for the spoke each group reads off its markers, tanks and healers D, 4, A, 1 and damage dealers B, 2, C, 3: 安基 reads the first safe spoke, 啟基 the first light and then its neighbour against the roll, which is what `JP · Mana` already does. Six of the eight patterns come out the same; lights on 1 and 3 rolling anticlockwise and on 2 and 4 rolling clockwise swap the two groups' sides. Both are defined, and compared over the patterns, in [Nukemaru's guide](https://www.youtube.com/watch?v=4gWtS7GWiFQ) at 13:15 and 22:50; [Simulant](https://github.com/lancepokaiwang/Simulant)'s Taiwan defaults (`FruStrategy.cs`) and [FRU-Sim-zh-TW](https://github.com/jerrysimon/FRU-Sim-zh-TW) agree on the sides, the swaps, the priority and the off tank baiting.
   - `P4CrystallizeTime`: `FruP4CrystallizeTimeTwAi` is `JP · Mana` with the Y return: MT and ST ahead on the left and right, the other six ahead of the middle, facing the second Tidal Light's origin. The spots are off [Nukemaru's P4 guide](https://www.youtube.com/watch?v=nX2kfaMnCiU) at 14:10, scaled by waymark A; Simulant and FRU-Sim-zh-TW stand within about 4y of them. Its first spread example, at 14:30, is the one `JP · Mana` already plays. Bots use knockback immunity 2s before Return ends, so it holds the first Hallowed Wings and is gone by the second (same guide, 15:08).
   - The Y puts some of the same players in front of both wings, so with this strat only, the second wing on Magic Vulnerability Up is survivable with 30% mitigation, 40% for the tank in front: that guide's figures (13:50), UNVERIFIED in a log. It is asked only of a human, and only with the mitigation setting on.
-- 47 entries in `Localization/zh-TW.json` for the above.
+- 48 entries in `Localization/zh-TW.json` for the above.
 
 ## Build and package
 
@@ -90,6 +97,11 @@ Pending for `tea-scenarios`, from before 0.5.2.8:
 - α: bots jump on the spot for Ordained Motion. 0.5.2.4 sent an apex of 1y, which the client held the jump under; the user reported it as unnatural.
 - α: a jump that lands just before Ordained Motion still obeys it.
 - Any scenario: a survived hit lowers the HP bar, which fills again.
+
+Pending for TEA's regions, new in 0.5.2.10:
+
+- All five scenarios show region buttons, `TW` first and selected; 1211 is Limit Cut's default; the strat of 斷絕 reads 34 固定（ぬけまる）.
+- 1256 and `NAUR` are under `NA`, `Tuufless` under `JP`; the waymarks stay `Caviar` on switching.
 
 Pending for the Final Word, new in 0.5.2.6:
 

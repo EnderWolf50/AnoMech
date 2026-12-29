@@ -1,3 +1,4 @@
+using System.Numerics;
 using AnoMech.Core.Game.Party;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Tea.P3Wormhole;
@@ -27,7 +28,7 @@ public class TeaP3WormholeScenarioTests
         o.Enumeration[PhysRangedDps] = true;
     }
 
-    private const int Caviar = 0;
+    private const int FixedThreeFour = 0;
     private const int Naur = 1;
 
     private static NegativeRun<TeaP3WormholeScenario> Wormhole(PartyRole player, int strat = Naur)
@@ -84,10 +85,10 @@ public class TeaP3WormholeScenarioTests
     [TestCase(MeleeDpsB, PhysRangedDps)]
     [TestCase(MeleeDpsB, CasterDps)]
     [TestCase(PhysRangedDps, CasterDps)]
-    public void CaviarSplitsTheEnumerationsNorthAndSouth(PartyRole north, PartyRole south)
+    public void FixedThreeFourSplitsTheEnumerationsNorthAndSouth(PartyRole north, PartyRole south)
     {
         var z = new Dictionary<PartyRole, float>();
-        Negative<TeaP3WormholeScenario>(MainTank, Caviar)
+        Negative<TeaP3WormholeScenario>(MainTank, FixedThreeFour)
             .Overrides<TeaP3WormholeStateOverrides>(o =>
             {
                 Pin(o);
@@ -104,6 +105,36 @@ public class TeaP3WormholeScenarioTests
         {
             foreach (var role in new[] { MainTank, OffTank, north }) Assert.That(z[role], Is.LessThan(-5f), $"{role}");
             foreach (var role in new[] { RegenHealer, ShieldHealer, south }) Assert.That(z[role], Is.GreaterThan(3f), $"{role}");
+        });
+    }
+
+    // Odd numbers west and even ones east, whichever side Brute Justice takes: he jumps on #4 from the
+    // north-west and on #3 from the north-east. #5 leaves its wormhole, so the party does not live on.
+    [TestCase(true)]
+    [TestCase(false)]
+    public void FixedThreeFourKeepsOddNumbersWest(bool bruteJusticeNorthWest)
+    {
+        var spots = new Dictionary<int, Vector3>();
+        var landing = Vector3.Zero;
+        Negative<TeaP3WormholeScenario>(OffTank, FixedThreeFour)
+            .Overrides<TeaP3WormholeStateOverrides>(o =>
+            {
+                Pin(o);
+                o.BruteJusticeNorthWest = bruteJusticeNorthWest;
+            })
+            .At(26.5f, p =>
+            {
+                for (var number = 1; number <= 8; number++) spots[number] = p.Member(PinnedNumbers[number - 1])!.Position;
+            })
+            .At(28.5f, p => landing = State(p).Objects.BruteJustice!.Position)
+            .TeleportAt(30.5f, to: new(-18.5f, 4.5f))
+            .ShouldKill(ActionId.Confession, PerRole.All);
+        Assert.Multiple(() =>
+        {
+            foreach (var (number, spot) in spots) Assert.That(number % 2 == 1 ? -spot.X : spot.X, Is.GreaterThan(10f), $"#{number}");
+            foreach (var number in new[] { 1, 2 }) Assert.That(spots[number].Z, Is.LessThan(-10f), $"#{number}");
+            foreach (var number in new[] { 3, 4 }) Assert.That(spots[number].Z, Is.GreaterThan(10f), $"#{number}");
+            Assert.That(bruteJusticeNorthWest ? landing.X : -landing.X, Is.GreaterThan(10f), "Super Jump");
         });
     }
 

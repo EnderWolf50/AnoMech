@@ -10,6 +10,7 @@ namespace AnoMech.Scenarios.Tea.P4FateCalibrationBeta;
 public sealed class TeaP4FateCalibrationBetaCaviarAi : TeaP4FateCalibrationBetaAi
 {
     public override string Name => "Caviar";
+    public override string Group => "TW";
 
     protected override Vector2?[] MarchSpots =>
     [
@@ -49,6 +50,7 @@ public sealed class TeaP4FateCalibrationBetaCaviarAi : TeaP4FateCalibrationBetaA
 public class TeaP4FateCalibrationBetaAi : IScenarioAi<TeaP4FateCalibrationBetaState>
 {
     public virtual string Name => "Tuufless";
+    public virtual string Group => "JP";
 
     // All in BetaFate's order.
     protected virtual Vector2?[] MarchSpots =>
