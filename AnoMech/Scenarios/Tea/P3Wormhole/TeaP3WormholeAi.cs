@@ -10,7 +10,7 @@ using static AnoMech.Scenarios.Tea.TeaConstants;
 namespace AnoMech.Scenarios.Tea.P3Wormhole;
 
 // Tanks take the north Enumeration and healers the south one. Of the two marked, the first in
-// D1 to D4 order goes north; the two unmarked step out west and east.
+// D1 to D4 order goes north; the two unmarked step out east and west.
 public sealed class TeaP3WormholeFixedThreeFourAi : TeaP3WormholeAi
 {
     public override string Name => "3 and 4 fixed (Nukemaru)";
@@ -21,9 +21,9 @@ public sealed class TeaP3WormholeFixedThreeFourAi : TeaP3WormholeAi
         var marked = state.Enumerations.Order().ToList();
         var free = TeaP3WormholeState.Dps.Except(marked).ToList();
         return AiMove.Create(
-                new Vector2(0f, -6.8f), new Vector2(0.3f, -5.6f), new Vector2(2.6f, -5.6f),
-                new Vector2(0.8f, 3.5f), new Vector2(0f, 5.8f), new Vector2(2.6f, 5.7f),
-                new Vector2(-5.3f, -1.2f), new Vector2(6.7f, -1.4f))
+                new Vector2(1.1f, -6.4f), new Vector2(3.4f, -5.6f), new Vector2(-1.3f, -6.3f),
+                new Vector2(0f, 7.3f), new Vector2(-2.7f, 6.2f), new Vector2(2.6f, 6.2f),
+                new Vector2(8.8f, 1.3f), new Vector2(-7.7f, -1.7f))
             .Assignments([marked[0], MainTank, OffTank, marked[1], RegenHealer, ShieldHealer, free[0], free[1]]);
     }
 }

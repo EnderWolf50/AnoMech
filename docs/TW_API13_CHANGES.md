@@ -32,9 +32,9 @@
 
 Features upstream lacks, so they stay off `api13`:
 
-- TEA regions, in all five scenarios. `TW` comes last, so upstream's own strat stays the default, and in P4's two Fate Calibrations `Tuufless`; the Final Word has only `TW`. The `TW` region starts on the `Caviar` waymarks (`TeaZone.DefaultWaymark`), the others on upstream's `PF Trines`:
+- TEA regions, in all five scenarios. `TW` comes last, so upstream's own strat stays the default, and in P4's two Fate Calibrations `Tuufless`; the Final Word has only `TW`. The `TW` region starts on the `Caviar` waymarks (`TeaZone.DefaultWaymark`), the others on upstream's `PF Trines`, and the menu offers `Caviar` only under `TW` (`WaymarkLayout.Region`):
   - `TW` holds 1211, 斷絕 34 固定 and, in the three P4 scenarios, `Caviar`. That is what the Taiwan party finder plays by [a Bahamut round-up](https://forum.gamer.com.tw/C.php?bsn=17608&snA=30348) (P1無視 1211 / SEP改 / 時停腦死 34固定 / P4魚子醬) and by the descriptions of the Taiwan clears a YouTube search finds (2026-12-30, up to four searches of 25): 40 videos from 30 channels name 1211 and none 1256, 31 from 22 name 34 固定, 31 from 23 name 魚子醬 in P4. [One clear](https://www.youtube.com/watch?v=Otsh-H4K2Kg) links the guide for each part.
-  - `NA` holds `1256` and `NAUR`: [a Primal guide](https://ultistrats.com/guides/tea/) plays 1256, and NAUR is North American by its name. `JP` holds `Tuufless`, whose [guide](https://ffxiv.tuufless.com/elemental/tea/) is for Elemental, a Japanese data centre, though in English.
+  - `NA` holds `1256` and `NAUR`: [a Primal guide](https://ultistrats.com/guides/tea/) plays 1256, and [NAUR](https://naurffxiv.com/ultimate/tea) is a North American community whose cheat sheet has the same Wormhole lanes, tower order and tank and healer sides as `NAUR` here, and whose page gives the `PF Trines` waymarks (which marked player takes which side was not checked). `JP` holds `Tuufless`, whose [guide](https://ffxiv.tuufless.com/elemental/tea/) is for Elemental, a Japanese data centre, though in English.
   - Not added, each named by few of those clears: 斷絕 KOM (4), 斷絕 雲玩家改 (1; [the odd numbers take Brute Justice's side](https://www.youtube.com/watch?v=5SKS9mPynfA), after Caviar's guide), Tuufless (2) and ぬけまる in P4 (1). What KOM and ぬけまる's P4 do is not checked.
 - `Scenarios/Tea/I1LimitCut/TeaI1LimitCut1211Ai.cs`: the 1211 strat for TEA Limit Cut. The lines the pairs stop on match [Nukemaru's guide](https://www.youtube.com/watch?v=AMdtMyvbPNs) at 24:13, the one Taiwan clears link: the second blast for 1 and 2, the fourth for 3 and 4, the sixth for 5 and 6, the seventh for 7 and 8.
 - `Scenarios/Tea/P4FateCalibrationAlpha`, `P4FateCalibrationBeta` and `FateProjection.cs`: TEA P4's two Fate Calibrations, solo only (no `IMultiplayerReplayable`). Mechanics and ids follow BossMod's TEA module and the Action sheet, cactbot for the two orders' ids. No P4 replay was available:
@@ -55,7 +55,7 @@ Features upstream lacks, so they stay off `api13`:
 - `Wormhole`, TEA P3, is shown as 斷絕, and has a second strat, 34 固定 (`TeaP3WormholeFixedThreeFourAi`). Up to 0.5.2.9 it was called `Caviar`, wrongly: Caviar's own Wormhole puts the odd numbers on Brute Justice's side and the tanks south.
   - It is [Nukemaru's guide](https://www.youtube.com/watch?v=3wtfeXognIY) at 11:05: odd numbers west and even ones east whichever side Brute Justice takes, 3 south-west, 4 south-east, the wormholes 5 and 6, 7 and 8, 1 and 2; for the Enumerations tanks north, healers south, the two marked split by D1 > D2 > D3 > D4 from north to south. [A Taiwan clear](https://www.youtube.com/watch?v=Otsh-H4K2Kg) shows the same numbers in its macro (7:40) and the north and south Enumerations (8:05).
   - 24 pulls in the user's own combat logs (2026-12-19 to 26) agree, 11 with Brute Justice north-east and 13 north-west: Super Jump lands on the south-west player in 10 of the 11 (the other on the west edge) and on the south-east one in all 13.
-  - It differs from upstream's `NAUR` only in the Enumerations, whose spots are off [Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) at 6:15, scaled by waymark C and turned to put the tanks north.
+  - It differs from upstream's `NAUR` only in the Enumerations, whose spots are off the same guide's diagram at 14:46, scaled by the arena's red dots (13y west and north of the centre). The diagram has D4 north and D2 south, against the priority written beside it; the written one is used. Up to the first 0.5.2.10 builds the spots came from Caviar's diagram, turned round.
 - `IBattleCharaProxy.Appearance`: reads a human character's gear and customize bytes, for projections that look like their player.
 - FRU region `TW`, in two scenarios; the others keep NA and JP:
   - `FruZone.DefaultWaymark` starts the region on the `JP · Mana` waymarks, whose colours and numbers its strats read; the other regions keep `Inner Circle`. A layout the user picks is remembered per zone and default, so a pick under one default leaves the other alone.
@@ -101,7 +101,8 @@ Pending for `tea-scenarios`, from before 0.5.2.8:
 Pending for TEA's regions, new in 0.5.2.10:
 
 - All five scenarios show region buttons, `TW` last; `NA` (1256, `NAUR`) or `JP` (`Tuufless`) is selected at first, and the Final Word has `TW` alone. The strat of 斷絕 under `TW` reads 34 固定（ぬけまる）.
-- The waymarks change to `Caviar` on picking `TW` and back to `PF Trines` on leaving it.
+- The waymarks change to `Caviar` on picking `TW` and back to `PF Trines` on leaving it; `NA` and `JP` show no waymark row, since `PF Trines` is all they offer.
+- 斷絕 34 固定: for the Enumerations the marked south player stands outside the healers, and the two unmarked step out about 8y east and west.
 
 Pending for the Final Word, new in 0.5.2.6:
 

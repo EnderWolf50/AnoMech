@@ -14,7 +14,11 @@ public sealed record Waymark(WaymarkSlot Slot, Vector3 Offset);
 
 // A named waymark layout, selectable in the main window's "Waymarks:" dropdown.
 // Markers are scenario-local offsets, same frame as Waymark.Offset.
-public sealed record WaymarkLayout(string Name, IReadOnlyList<Waymark> Markers);
+// With a Region the menu offers the layout only there; without one, everywhere.
+public sealed record WaymarkLayout(string Name, IReadOnlyList<Waymark> Markers, string? Region = null)
+{
+    public bool ShownIn(string? region) => Region is null || Region == region;
+}
 
 public static class WaymarkPresets
 {
