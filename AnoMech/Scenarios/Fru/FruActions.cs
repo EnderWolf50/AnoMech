@@ -482,19 +482,21 @@ public static class FruActions
     // facing. The front four take the wing, the first as a tank buster, die to it if they still
     // carry the first wing's Magic Vuln Up, and gain it; the rest take a lighter hit. Retail tanks
     // have survived the vulnerable hit under heavy cooldowns, which the sim doesn't model.
-    public static readonly EnemyAction HallowedWingsKnockback = HallowedWingsPush(VulnToMagic);
+    public static readonly EnemyAction HallowedWingsKnockback = HallowedWingsPush(VulnToMagic, VulnToMagic);
 
-    // Survivable on the first wing's Magic Vuln Up with party mitigation. The amount is UNVERIFIED.
+    // Survivable on the first wing's Magic Vuln Up under mitigation, the front tank needing more.
     public static readonly EnemyAction HallowedWingsKnockbackMitigated =
-        HallowedWingsPush(VulnerableTo(StatusId.MagicVulnerabilityUp, requiredMitigation: 0.3f));
+        HallowedWingsPush(
+            VulnerableTo(StatusId.MagicVulnerabilityUp, requiredMitigation: 0.3f),
+            VulnerableTo(StatusId.MagicVulnerabilityUp, requiredMitigation: 0.4f));
 
-    private static EnemyAction HallowedWingsPush(VulnSpec vulns) => new(ActionId.HallowedWingsKnockback)
+    private static EnemyAction HallowedWingsPush(VulnSpec vulns, VulnSpec frontVulns) => new(ActionId.HallowedWingsKnockback)
     {
         Cast = new() { AnimationLock = 2.1f },
         Effects =
         [
             OnFront(4, 
-                    Damage(vulns, split: WildCharge(front: 1, frontHit: TankBuster)), 
+                    Damage(vulns, split: WildCharge(front: 1, frontHit: new Hit(frontVulns, TankBuster))), 
                     ApplyStatus(StatusId.MagicVulnerabilityUp, 6f, delayToEffectResult: true)
             ),
             OnBehindFront(4, Damage()),

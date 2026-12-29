@@ -17,7 +17,7 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
     public virtual string Group => "JP";
 
     private const float RunSpeed = 6f;
-    protected const float ReferenceScale = 10f / 23.74f;
+    private const float ReferenceScale = 10f / 23.74f;
     private const float AeroKnockbackEndsAt = 27.45f;
     private const float StopCleansingAt = 41.1f;
     private const float ArrivalMargin = 0.25f;
