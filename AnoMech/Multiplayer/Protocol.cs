@@ -337,11 +337,11 @@ public sealed record TopP5OmegaAiReplayStateMessage(
 // Resolved live at t=46s (a status-stack read + shuffle), so it follows the replay state.
 public sealed record TopP5OmegaHelloWorld2UpdateMessage(PartyRole[] Roles) : MpMessage, IScenarioMidRunUpdateMessage;
 
-// The subset TopP5DeltaAi reads; Side/NorthSouth/ArmRotation travel as bools. BeyondDefenseTarget is
+// The subset TopP5DeltaAi reads; Side/ArmRotation travel as bools. BeyondDefenseTarget is
 // resolved at t=35.7s and follows in TopP5DeltaBeyondDefenseUpdateMessage.
 public sealed record TopP5DeltaAiReplayStateMessage(
     PartyRole[] TetherOrder, uint[] FistColors, int PlayerMonitorIndex, bool PlayerMonitorSideIsLeft,
-    bool OmegaMonitorSideIsLeft, bool EyeSpawnIsNorth, bool SwivelCannonSideIsLeft, bool[] ArmRotatesClockwise,
+    bool OmegaMonitorSideIsLeft, float EyeSpawnRadians, bool SwivelCannonSideIsLeft, bool[] ArmRotatesClockwise,
     PartyRole FarWorldRole, PartyRole NearWorldRole, int FarWorldTetherIndex) : MpMessage, IScenarioReplayStateMessage;
 
 public sealed record TopP5DeltaBeyondDefenseUpdateMessage(PartyRole BeyondDefenseTarget) : MpMessage, IScenarioMidRunUpdateMessage;

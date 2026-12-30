@@ -172,7 +172,7 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
             EnemyList: EnemyListMode.OnlyWhenVisible,
             Visibility: SpawnVisibility.HiddenUntilShown,
             LayoutId: BNpcLayoutId.BeetleHelper,
-            Placement: new Placement(new Vector3(-20f, 0f, 0f) * state.EyeSpawn.Mul, MathF.PI / 2f * state.EyeSpawn.Mul)));
+            Placement: state.EyeSpawn.Apply(new Placement(new Vector3(-20f, 0f, 0f), MathF.PI / 2f))));
 
         finalHelper = world.SpawnEnemy(new EnemySpawnConfig(
             BNpcBaseId: BNpcBaseId.FinalHelper,
@@ -182,7 +182,7 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
             EnemyList: EnemyListMode.OnlyWhenVisible,
             Visibility: SpawnVisibility.HiddenUntilShown,
             LayoutId: BNpcLayoutId.FinalHelper,
-            Placement: new Placement(new Vector3(20f, 0f, 0f) * state.EyeSpawn.Mul, -MathF.PI / 2f * state.EyeSpawn.Mul)));
+            Placement: state.EyeSpawn.Apply(new Placement(new Vector3(20f, 0f, 0f), -MathF.PI / 2f))));
     }
 
     private void RevealDeltaAdds()
@@ -200,7 +200,7 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
             Targetable: false,
             EnemyList: EnemyListMode.Never,
             LayoutId: BNpcLayoutId.OpticalUnit,
-            Placement: new Placement(new Vector3(0f, 0f, -45f) * state.EyeSpawn.Mul, MathF.PI / 2f - MathF.PI / 2 * state.EyeSpawn.Mul)));
+            Placement: state.EyeSpawn.Apply(new Placement(new Vector3(0f, 0f, -45f), 0f))));
     }
 
     private void ApplyDeltaTethers()
@@ -246,7 +246,7 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
                 Targetable: false,
                 EnemyList: EnemyListMode.Manual,
                 LayoutId: state.ArmHandedness[i].ArmUnitLayoutId,
-                Placement: new Placement(Geometry.ArmUnitPlacements[i].Position * new Vector3(state.EyeSpawn.Mul, 1, 1), Geometry.ArmUnitPlacements[i].Rotation)));
+                Placement: state.EyeSpawn.Apply(Geometry.ArmUnitPlacements[i])));
             unit?.PlayActionTimeline(state.ArmHandedness[i].ArmUnitWarpEndTimelineId);
             return unit;
         }).ToList();
@@ -437,16 +437,17 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
 
     // Delta arena transition animation (index 0x07).
     // Real game fires at +8/+24/+27/+42s relative to "Run: mi (Delta Version)" cast.
-    private void EyeSpawn() => world.Map.AddEffect(0x00020001, state.EyeSpawn.EffectIndex);
-    private void EyeStartCharging()  => world.Map.AddEffect(0x00800040, state.EyeSpawn.EffectIndex);
-    private void EyeDoneCharging()  => world.Map.AddEffect(0x10000001, state.EyeSpawn.EffectIndex);
-    private void EyeDespawn()    => world.Map.AddEffect(0x00080004, state.EyeSpawn.EffectIndex);
+    private byte EyeEffectIndex => (byte)(state.EyeSpawn.Index() + 1);
+    private void EyeSpawn() => world.Map.AddEffect(0x00020001, EyeEffectIndex);
+    private void EyeStartCharging()  => world.Map.AddEffect(0x00800040, EyeEffectIndex);
+    private void EyeDoneCharging()  => world.Map.AddEffect(0x10000001, EyeEffectIndex);
+    private void EyeDespawn()    => world.Map.AddEffect(0x00080004, EyeEffectIndex);
 
     public MpMessage? BuildReplayStateMessage()
         => LastState is { } s ? new TopP5DeltaAiReplayStateMessage(
             s.TetherOrder.ToArray(), s.FistColors.ToArray(), s.PlayerMonitorIndex,
             s.PlayerMonitorSide == Side.Left, s.OmegaMonitorSide == Side.Left,
-            s.EyeSpawn == NorthSouth.North, s.SwivelCannonSide == Side.Left,
+            s.EyeSpawn.RadiansFromNorth, s.SwivelCannonSide == Side.Left,
             s.ArmRotations.Select(rotation => rotation == ArmRotation.Clockwise).ToArray(),
             s.FarWorldRole, s.NearWorldRole, s.FarWorldTetherIndex)
         : null;
@@ -458,7 +459,7 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
         // Ai reads it (t=35.7s < 36.2s).
         var shadowState = TopP5DeltaState.FromNetworkReplay(
             msg.TetherOrder, msg.FistColors, msg.PlayerMonitorIndex,
-            msg.PlayerMonitorSideIsLeft, msg.OmegaMonitorSideIsLeft, msg.EyeSpawnIsNorth,
+            msg.PlayerMonitorSideIsLeft, msg.OmegaMonitorSideIsLeft, msg.EyeSpawnRadians,
             msg.SwivelCannonSideIsLeft, msg.ArmRotatesClockwise, msg.FarWorldRole,
             msg.NearWorldRole, msg.FarWorldTetherIndex);
         ((IScenarioAi<TopP5DeltaState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);

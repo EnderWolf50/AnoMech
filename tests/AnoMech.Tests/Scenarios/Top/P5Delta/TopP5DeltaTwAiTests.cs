@@ -36,8 +36,8 @@ public class TopP5DeltaTwAiTests
         => Assert.That(new TopP5DeltaScenario().AiStrats.Select(ai => ai.Group), Is.EqualTo(new[] { "NA", "EU", "TW" }));
 
     [Test]
-    public void GreenTethersStandAtTheBeetleAndBlueAtFinalOmega([Values] bool eyeNorth)
-        => Stands(Run(eyeNorth)[Tethered], eyeNorth, new()
+    public void GreenTethersStandAtTheBeetleAndBlueAtFinalOmega([Values(0, 2, 4, 6)] int eye)
+        => Stands(Run(eye)[Tethered], eye, new()
         {
             [MainTank] = new(9f, -7.5f), [OffTank] = new(9f, 7.5f),
             [RegenHealer] = new(13f, -3.2f), [ShieldHealer] = new(13f, 3.2f),
@@ -47,21 +47,21 @@ public class TopP5DeltaTwAiTests
 
     // Fists of one colour on a side: the outer pair crosses, takes the other fist and the other arm.
     [Test]
-    public void OnlyTheOuterPairsSwapForFists([Values] bool eyeNorth, [Values] bool blueSwap, [Values] bool greenSwap)
+    public void OnlyTheOuterPairsSwapForFists([Values(0, 2, 4, 6)] int eye, [Values] bool blueSwap, [Values] bool greenSwap)
     {
-        var at = Run(eyeNorth, o => o.FistColors =
+        var at = Run(eye, o => o.FistColors =
         [
             Yellow, Blue, blueSwap ? Yellow : Blue, blueSwap ? Blue : Yellow,
             Yellow, Blue, greenSwap ? Yellow : Blue, greenSwap ? Blue : Yellow,
         ]);
         var (blueNorth, blueSouth) = blueSwap ? (ShieldHealer, RegenHealer) : (RegenHealer, ShieldHealer);
         var (greenNorth, greenSouth) = greenSwap ? (CasterDps, PhysRangedDps) : (PhysRangedDps, CasterDps);
-        Stands(at[FistsAimed], eyeNorth, new()
+        Stands(at[FistsAimed], eye, new()
         {
             [MainTank] = new(10.5f, -2.8f), [blueNorth] = new(10.5f, -2.8f), [OffTank] = new(10.5f, 2.8f), [blueSouth] = new(10.5f, 2.8f),
             [MeleeDpsA] = new(-9.5f, -10.3f), [greenNorth] = new(-9.5f, -10.3f), [MeleeDpsB] = new(-9.5f, 10.3f), [greenSouth] = new(-9.5f, 10.3f),
         });
-        Stands(at[ArmsAimed], eyeNorth, new()
+        Stands(at[ArmsAimed], eye, new()
         {
             [MainTank] = new(2f, -3.4f), [OffTank] = new(2f, 3.4f),
             [blueNorth] = new(16.9f, -9.75f), [blueSouth] = new(16.9f, 9.75f),
@@ -72,9 +72,9 @@ public class TopP5DeltaTwAiTests
 
     // The monitor stands farthest out: of the stack, or by Final Omega if it also took Beyond Defense.
     [Test]
-    public void BluesStackInTheHalfFinalOmegaSpares([Values] bool eyeNorth, [Values] bool omegaLeft, [Values] bool holderLeft, [Values(0, 1, 2, 3)] int holder)
+    public void BluesStackInTheHalfFinalOmegaSpares([Values(0, 2)] int eye, [Values] bool omegaLeft, [Values] bool holderLeft, [Values(0, 1, 2, 3)] int holder)
     {
-        var at = Run(eyeNorth, o =>
+        var at = Run(eye, o =>
         {
             o.OmegaMonitorSide = omegaLeft ? Side.Left : Side.Right;
             o.PlayerMonitorSide = holderLeft ? Side.Left : Side.Right;
@@ -89,16 +89,16 @@ public class TopP5DeltaTwAiTests
         spots[MeleeDpsB] = new(0, 14.5f);
         spots[PhysRangedDps] = new(-9.2f, -10.8f);
         spots[CasterDps] = new(-9.2f, 10.8f);
-        Stands(at, eyeNorth, spots);
+        Stands(at, eye, spots);
     }
 
     // Unbroken green: danger side under the beetle, safe side across from it. Broken green: danger side
     // to the wall, safe side at the number mark. The two blues without a world at the wall across.
     [Test]
-    public void HelloWorldInTheHalfTheBeetleSpares([Values] bool eyeNorth, [Values] bool beetleLeft, [Values] bool greenSwap, [Values(0, 1, 2, 3)] int near)
+    public void HelloWorldInTheHalfTheBeetleSpares([Values(0, 2)] int eye, [Values] bool beetleLeft, [Values] bool greenSwap, [Values(0, 1, 2, 3)] int near)
     {
         var far = (near + 1) % 4;
-        var run = Run(eyeNorth, o =>
+        var run = Run(eye, o =>
         {
             o.SwivelCannonSide = beetleLeft ? Side.Left : Side.Right;
             o.HelloWorld[Order[near]] = HelloWorldOption.Near;
@@ -109,7 +109,7 @@ public class TopP5DeltaTwAiTests
         Vector2 Safe(float x, float z) => new(x, z * south);
         var (outerNorth, outerSouth) = greenSwap ? (CasterDps, PhysRangedDps) : (PhysRangedDps, CasterDps);
         var idle = Order.Take(4).Except([Order[near], Order[far]]).ToArray();
-        Stands(run[HelloWorld], eyeNorth, new()
+        Stands(run[HelloWorld], eye, new()
         {
             [Order[near]] = Safe(0, 6.4f), [Order[far]] = Safe(0, 18.2f),
             [idle[0]] = Safe(11.9f, 14.1f), [idle[1]] = Safe(11.9f, 14.1f),
@@ -137,7 +137,7 @@ public class TopP5DeltaTwAiTests
     private static NegativeRun<TopP5DeltaScenario> Pinned(PartyRole player, Action<TopP5DeltaStateOverrides>? tweak = null)
         => Negative<TopP5DeltaScenario>(player, Taiwan).Overrides<TopP5DeltaStateOverrides>(o =>
         {
-            Pin(o, eyeNorth: true);
+            Pin(o, eye: 0);
             o.HelloWorld[MainTank] = HelloWorldOption.Far;
             o.HelloWorld[OffTank] = HelloWorldOption.Near;
             o.Monitor[ShieldHealer] = true;
@@ -145,9 +145,9 @@ public class TopP5DeltaTwAiTests
             tweak?.Invoke(o);
         });
 
-    private static void Pin(TopP5DeltaStateOverrides o, bool eyeNorth)
+    private static void Pin(TopP5DeltaStateOverrides o, int eye)
     {
-        o.EyeSpawn = eyeNorth ? NorthSouth.North : NorthSouth.South;
+        o.EyeSpawn = Direction.All[eye];
         o.TetherOrder = Order;
         o.FistColors = [Yellow, Blue, Blue, Yellow, Yellow, Blue, Blue, Yellow];
         o.BeyondDefence[MainTank] = true;
@@ -155,14 +155,14 @@ public class TopP5DeltaTwAiTests
 
     private HashSet<PartyRole> dynamis = [];
 
-    private static void Stands(Dictionary<PartyRole, Vector3> at, bool eyeNorth, Dictionary<PartyRole, Vector2> spots, float within = 0.6f)
+    private static void Stands(Dictionary<PartyRole, Vector3> at, int eye, Dictionary<PartyRole, Vector2> spots, float within = 0.6f)
         => Assert.Multiple(() =>
         {
             foreach (var (role, spot) in spots)
-                Assert.That(Vector3.Distance(at[role], new Vector3(spot.X, 0, spot.Y) * (eyeNorth ? 1 : -1)), Is.LessThan(within), $"{role} at {at[role]}");
+                Assert.That(Vector3.Distance(at[role], Direction.All[eye].Apply(new Vector3(spot.X, 0, spot.Y))), Is.LessThan(within), $"{role} at {at[role]}");
         });
 
-    private Dictionary<float, Dictionary<PartyRole, Vector3>> Run(bool eyeNorth, Action<TopP5DeltaStateOverrides>? tweak = null)
+    private Dictionary<float, Dictionary<PartyRole, Vector3>> Run(int eye, Action<TopP5DeltaStateOverrides>? tweak = null)
     {
         var captured = new Dictionary<float, Dictionary<PartyRole, Vector3>>();
         var run = ScenarioRun.Execute(typeof(TopP5DeltaScenario), Taiwan, seed: 1, new ScenarioRunOptions
@@ -171,7 +171,7 @@ public class TopP5DeltaTwAiTests
             Overrides = overrides =>
             {
                 var o = (TopP5DeltaStateOverrides)overrides;
-                Pin(o, eyeNorth);
+                Pin(o, eye);
                 tweak?.Invoke(o);
             },
             Probe = p =>

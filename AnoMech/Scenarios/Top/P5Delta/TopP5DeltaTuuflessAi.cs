@@ -8,7 +8,7 @@ public sealed class TopP5DeltaTuuflessAi : TopP5DeltaAi
     public override string Name => "Tuufless (Elemental)";
     public override string Group => "EU";
 
-    private int SafeSideSlot => state.SwivelCannonSide.Mul * state.EyeSpawn.Mul > 0 ? 5 : 4;
+    private int SafeSideSlot => state.SwivelCannonSide.Mul > 0 ? 5 : 4;
 
     protected override void ScheduleTetherBreak(AiManager ai)
     {

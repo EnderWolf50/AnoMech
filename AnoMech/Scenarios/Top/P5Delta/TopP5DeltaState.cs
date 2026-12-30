@@ -31,16 +31,10 @@ public sealed record ArmRotation(int Mul, uint LockonId)
     public static readonly ArmRotation CounterClockwise = new(1, TopConstants.LockonId.RotateCcw);
 }
 
-public record NorthSouth(float Mul, byte EffectIndex)
-{
-    public static readonly NorthSouth North = new(1, 1);
-    public static readonly NorthSouth South = new(-1, 5);
-}
-
 public sealed class TopP5DeltaState
 {
     public IReadOnlyList<PartyRole> TetherOrder { get; }
-    public NorthSouth EyeSpawn { get; }
+    public Direction EyeSpawn { get; }
     public IReadOnlyList<ArmRotation> ArmRotations { get; } // length 6, one per arm, rolled independently
     public IReadOnlyList<uint> FistColors { get; }    // length 8, each half has two BNpcBaseId.RocketPunchYellow and two RocketPunchBlue
     public IReadOnlyList<Side> ArmHandedness { get; } // length 6, three Left and three Right
@@ -97,7 +91,7 @@ public sealed class TopP5DeltaState
                 case HelloWorldOption.No:   wantsNear[role] = false; wantsFar[role] = false; break;
             }
 
-        EyeSpawn = overrides.EyeSpawn ?? (rng.Next(2) == 0 ? NorthSouth.North : NorthSouth.South);
+        EyeSpawn = overrides.EyeSpawn ?? rng.NextCardinal();
         var rotations = Enumerable.Range(0, 6).Select(_ => rng.Next(2) == 0 ? ArmRotation.Clockwise : ArmRotation.CounterClockwise).ToArray();
         ArmRotations = overrides.ArmRotations ?? rotations;
         var arms = ShuffleSides(rng);
@@ -205,17 +199,17 @@ public sealed class TopP5DeltaState
 
     // Network-replay constructor: reconstructs the fields TopP5DeltaAi reads. BeyondDefenseTarget
     // starts null -- not knowable at run start, set later via TopP5DeltaBeyondDefenseUpdateMessage
-    // (same pattern as Umad P2 Forsaken's P2LockonsUpdateMessage). Side/NorthSouth/ArmRotation are
+    // (same pattern as Umad P2 Forsaken's P2LockonsUpdateMessage). Side/ArmRotation are
     // carried as bools (two named static instances each, no delegate). ArmHandedness/
     // NearWorldTetherIndex/Beyond Defence requests are harmless placeholders -- only the scenario's own host-only resolution reads them.
     private TopP5DeltaState(
         PartyRole[] tetherOrder, uint[] fistColors, int playerMonitorIndex,
-        bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, bool eyeSpawnIsNorth,
+        bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, float eyeSpawnRadians,
         bool swivelCannonSideIsLeft, bool[] armRotatesClockwise, PartyRole farWorldRole,
         PartyRole nearWorldRole, int farWorldTetherIndex)
     {
         TetherOrder = tetherOrder;
-        EyeSpawn = eyeSpawnIsNorth ? NorthSouth.North : NorthSouth.South;
+        EyeSpawn = new Direction(eyeSpawnRadians);
         FistColors = fistColors;
         ArmHandedness = [];
         ArmRotations = armRotatesClockwise.Select(cw => cw ? ArmRotation.Clockwise : ArmRotation.CounterClockwise).ToList();
@@ -233,11 +227,11 @@ public sealed class TopP5DeltaState
 
     public static TopP5DeltaState FromNetworkReplay(
         PartyRole[] tetherOrder, uint[] fistColors, int playerMonitorIndex,
-        bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, bool eyeSpawnIsNorth,
+        bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, float eyeSpawnRadians,
         bool swivelCannonSideIsLeft, bool[] armRotatesClockwise, PartyRole farWorldRole,
         PartyRole nearWorldRole, int farWorldTetherIndex)
         => new(tetherOrder, fistColors, playerMonitorIndex, playerMonitorSideIsLeft, omegaMonitorSideIsLeft,
-               eyeSpawnIsNorth, swivelCannonSideIsLeft, armRotatesClockwise, farWorldRole, nearWorldRole,
+               eyeSpawnRadians, swivelCannonSideIsLeft, armRotatesClockwise, farWorldRole, nearWorldRole,
                farWorldTetherIndex);
 
     private static Side RandomSide(Rng rng) => rng.Next(2) == 0 ? Side.Left : Side.Right;

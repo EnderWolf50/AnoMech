@@ -18,7 +18,6 @@ public sealed class TopP5DeltaTwAi : IScenarioAi<TopP5DeltaState>
 
     private TopP5DeltaState state = null!;
 
-    private Direction EyeAsNorth => state.EyeSpawn == NorthSouth.North ? Direction.N : Direction.S;
     private int SafeFromFinalOmega => -state.OmegaMonitorSide.Mul;
     private int SafeFromBeetle => state.SwivelCannonSide.Mul;
 
@@ -64,7 +63,7 @@ public sealed class TopP5DeltaTwAi : IScenarioAi<TopP5DeltaState>
             new(-12.3f, 9.8f)
         )
         .Assignments(state.TetherOrder)
-        .ApplyPositions(EyeAsNorth.Apply);
+        .ApplyPositions(state.EyeSpawn.Apply);
 
     private IAiMove OuterPairsSwap()
         => AiMove.Create(
@@ -77,7 +76,7 @@ public sealed class TopP5DeltaTwAi : IScenarioAi<TopP5DeltaState>
         )
         .Assignments(state.TetherOrder)
         .ApplySwaps(OuterPairs)
-        .ApplyPositions(EyeAsNorth.Apply);
+        .ApplyPositions(state.EyeSpawn.Apply);
 
     private IAiMove GreenPairsMeet()
         => AiMove.Create(
@@ -89,7 +88,7 @@ public sealed class TopP5DeltaTwAi : IScenarioAi<TopP5DeltaState>
         )
         .Assignments(state.TetherOrder)
         .ApplySwaps(OuterPairs)
-        .ApplyPositions(EyeAsNorth.Apply);
+        .ApplyPositions(state.EyeSpawn.Apply);
 
     private IAiMove BluePairsMeet()
         => AiMove.Create(
@@ -101,19 +100,16 @@ public sealed class TopP5DeltaTwAi : IScenarioAi<TopP5DeltaState>
         )
         .Assignments(state.TetherOrder)
         .ApplySwaps(OuterPairs)
-        .ApplyPositions(EyeAsNorth.Apply);
+        .ApplyPositions(state.EyeSpawn.Apply);
 
     private IAiMove BaitArms()
         => AiMove.Create([new(2f, -3.4f), new(2f, 3.4f), .. ArmsByTether.Select(BesideArm)])
         .Assignments(state.TetherOrder)
         .ApplySwaps(OuterPairs)
-        .ApplyPositions(EyeAsNorth.Apply);
+        .ApplyPositions(state.EyeSpawn.Apply);
 
     private Vector2? BesideArm(int arm)
-        => ArmUnitPlacements[arm].MoveForward(0.5f).RotateAroundOrigin(0.15f * RotationOf(arm).Mul).Position2;
-
-    private ArmRotation RotationOf(int arm)
-        => state.ArmRotations[state.EyeSpawn == NorthSouth.North ? arm : arm ^ 1];
+        => ArmUnitPlacements[arm].MoveForward(0.5f).RotateAroundOrigin(0.15f * state.ArmRotations[arm].Mul).Position2;
 
     private IAiMove StackAndMonitors()
         => AiMove.Create(
@@ -128,11 +124,11 @@ public sealed class TopP5DeltaTwAi : IScenarioAi<TopP5DeltaState>
         )
         .Assignments(state.TetherOrder)
         .ApplySwaps(OuterPairs)
-        .ApplyPositions(FarthestOutWithTheMonitor, BesideFinalOmegaAfterBeyondDefense, EyeAsNorth.Apply);
+        .ApplyPositions(FarthestOutWithTheMonitor, BesideFinalOmegaAfterBeyondDefense, state.EyeSpawn.Apply);
 
     private IAiMove TurnMonitor()
         => AiMove.Single(state.PlayerMonitorRole, new(1.4f, 1.6f * SafeFromFinalOmega))
-            .ApplyPositions(FarthestOutWithTheMonitor, BesideFinalOmegaAfterBeyondDefense, MonitorTowardTheGreens, EyeAsNorth.Apply);
+            .ApplyPositions(FarthestOutWithTheMonitor, BesideFinalOmegaAfterBeyondDefense, MonitorTowardTheGreens, state.EyeSpawn.Apply);
 
     private void FarthestOutWithTheMonitor(IAiPositions move)
         => move.AddY(state.PlayerMonitorRole, 2.4f * SafeFromFinalOmega);
@@ -178,7 +174,7 @@ public sealed class TopP5DeltaTwAi : IScenarioAi<TopP5DeltaState>
     private IAiMove InTheSafeHalf(params Vector2?[] nearFarIdlesInnerGreensOuterGreens)
         => AiMove.Create(nearFarIdlesInnerGreensOuterGreens)
             .Assignments(WorldsIdlesThenGreensSafeFirst())
-            .ApplyPositions(move => move.MultiplyY(SafeFromBeetle), EyeAsNorth.Apply);
+            .ApplyPositions(move => move.MultiplyY(SafeFromBeetle), state.EyeSpawn.Apply);
 
     private List<PartyRole> WorldsIdlesThenGreensSafeFirst()
     {

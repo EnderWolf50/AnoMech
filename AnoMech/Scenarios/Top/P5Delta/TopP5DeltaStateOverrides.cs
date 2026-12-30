@@ -13,7 +13,7 @@ public enum HelloWorldOption { Auto, Near, Far, No }
 public sealed class TopP5DeltaStateOverrides
 {
     // --- Fight-wide: one roll the whole sim shares -------------------------------------
-    public NorthSouth? EyeSpawn { get; set; }
+    public Direction? EyeSpawn { get; set; }
     public Side? SwivelCannonSide { get; set; }
 
     // --- Per player: everyone has their own ---------------------------------------------

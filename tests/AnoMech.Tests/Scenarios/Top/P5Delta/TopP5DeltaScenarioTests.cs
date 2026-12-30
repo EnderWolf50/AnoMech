@@ -39,7 +39,7 @@ public class TopP5DeltaScenarioTests
         => Negative<TopP5DeltaScenario>(player)
             .Overrides<TopP5DeltaStateOverrides>(o =>
             {
-                o.EyeSpawn = NorthSouth.North;
+                o.EyeSpawn = Direction.N;
                 o.SwivelCannonSide = Side.Left;
                 o.OmegaMonitorSide = Side.Left;
                 o.PlayerMonitorSide = Side.Left;
@@ -209,21 +209,19 @@ public class TopP5DeltaScenarioTests
             .ShouldKill(ActionId.HwTetherBreak, AllBut(MainTank))
             .ShouldKill(ActionId.HelloWorldFail, MainTank);
 
-    // The safe side's sign is eye x cannon side; mirrored by the eye east to west as well.
-    [TestCase(true, true)]
-    [TestCase(true, false)]
-    [TestCase(false, true)]
-    [TestCase(false, false)]
-    public void DiesToSwivelCannon(bool eyeNorth, bool cannonLeft)
+    // The beetle, and its safe side with it, turns with the eye.
+    [Test]
+    public void DiesToSwivelCannon([Values(0, 2, 4, 6)] int eyeEighth, [Values] bool cannonLeft)
     {
-        var eye = eyeNorth ? NorthSouth.North : NorthSouth.South;
+        var eye = Direction.All[eyeEighth];
         var side = cannonLeft ? Side.Left : Side.Right;
+        var danger = eye.Apply(new Vector3(9.5f, 0, -5f * side.Mul));
         Delta(RegenHealer, o =>
             {
                 o.EyeSpawn = eye;
                 o.SwivelCannonSide = side;
             })
-            .TeleportAt(52f, to: new(9.5f * eye.Mul, -5f * eye.Mul * side.Mul))
+            .TeleportAt(52f, to: new(danger.X, danger.Z))
             .ShouldKill(side.SwivelCannonActionId, RegenHealer);
     }
 
