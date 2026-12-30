@@ -497,7 +497,8 @@ internal static unsafe class JobActions
         [7410]  = [AtLevel(15, Refund(15f, 2874)), AtLevel(50, Refund(15f, 2890))], // Heat Blast
         [36978] = [Refund(15f, 36979, 36980)],                  // Blazing Shot
         [16499] = [new DamageOverTimeEffect(1866, 15f)],
-        [16889] = [new TargetStatusEffect(1951, 15f, incompatible: 1934, secondIncompatible: 1826)],
+        [16889] = [BelowLevel(98, new TargetStatusEffect(1951, 15f, 10, incompatible: 1934, secondIncompatible: 1826)),
+            AtLevel(98, new TargetStatusEffect(1951, 15f, 15, incompatible: 1934, secondIncompatible: 1826))],   // Tactician
         [2887]  = [EnemyStatus(Mitigation.DismantleStatusId, 10f)],
         [2878]  = [Status(1946, 10f)],                                // Wildfire → self-status (enables Detonator)
 

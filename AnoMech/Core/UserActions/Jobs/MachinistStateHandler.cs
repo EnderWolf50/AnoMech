@@ -63,7 +63,7 @@ internal sealed unsafe class MachinistStateHandler : IUserActionHandler
                 {
                     if (edit.Gauge == null || edit.Gauge->Machinist.Battery < 50) return;
                     summonBattery = edit.Gauge->Machinist.Battery;
-                    summonRemaining = actionId == 16501 ? 12f : 10f;
+                    summonRemaining = actionId == 16501 ? 12f : 9f;
                     WriteSummon(edit.Gauge, summonRemaining, summonBattery);
                 }
                 SpawnSummon(Plugin.Game.World, player, actionId == 16501, (byte)PlayerJob.Level);

@@ -32,7 +32,7 @@ public readonly record struct Mitigation(
         [1193] = new(Damage: 0.10f),   // Reprisal (on the enemy)
         [194]  = new(Damage: 0.20f),   // Shield Wall (limit break 1)
         [1934] = new(Damage: 0.10f), // Troubadour
-        [1951] = new(Damage: 0.15f), // Tactician
+        [1951] = new(Damage: 0.10f), // Tactician
 
         // PLD
         [74] = new(Damage: 0.30f), // Sentinel
@@ -167,6 +167,7 @@ public readonly record struct Mitigation(
             2697 when param is >= 5 and <= 10 => new(ShieldHp: param / 100f),
             1826 when param == 15 => new(Damage: 0.15f),
             1934 when param == 15 => new(Damage: 0.15f),
+            1951 when param == 15 => new(Damage: 0.15f),
             1457 when param is 17 or 19 or 21 => new(ShieldHp: param / 100f),
             1174 when param == 20 => new(Damage: 0.20f),
             2675 when param == 10 => new(Damage: 0.10f),

@@ -17,7 +17,7 @@ internal readonly record struct StartingResourceRule(StartingResource Key, strin
         Polyglot => level < 80 ? 1 : level < 98 ? 2 : 3,
         RattlingCoils when level < 88 => 2,
         AnguineTribute when level < 96 => 4,
-        MachinistSummonSeconds when level < 80 => 10,
+        MachinistSummonSeconds when level < 80 => 9,
         _ => Max,
     };
 
