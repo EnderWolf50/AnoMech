@@ -82,6 +82,11 @@ public static class TeaConstants
         public const uint SuperBlasstyCharge = 19279;
         public const uint JKick = 18516;
 
+        // Temporal Stasis
+        public const uint TemporalStasis = 18522;
+        public const uint AlphaSwordStasis = 18539;
+        public const uint FlarethrowerStasis = 18540;
+
         // Wormhole's robots
         public const uint LinkUp = 18495;
         public const uint EyeOfTheChakram = 18517;
@@ -182,10 +187,15 @@ public static class TeaConstants
         public const ushort EnigmaCodex = 2146;
         public const ushort VulnerabilityUp = 444;
 
+        // Temporal Stasis
+        public const ushort TemporalDisplacement = 1119;
+        public const ushort AggravatedAssaultDecided = 1121;
+        public const ushort FireResistanceDownII = 2098;
+
         // The light or dark orb over a projection, by its param.
         public const ushort FateOrb = 2195;
 
-        // On both ends of β's tethers.
+        // On both ends of Temporal Stasis' and β's tethers.
         public const ushort HouseArrestDecided = 1123;
         public const ushort RestrainingOrderDecided = 1124;
 
@@ -222,6 +232,7 @@ public static class TeaConstants
     {
         public const uint DesignationBlassty = 24000;
         public const uint BruteJusticeArrives = 24001;
+        public const uint AlexanderPrimeArrives = 24005;
     }
 
     public static class Weather
@@ -230,6 +241,8 @@ public static class TeaConstants
         // Also named Fair Skies; the weather from J Kick on.
         public const byte FairSkiesP2 = 105;
         public const byte BeyondTime = 71;
+        // Also named Beyond Time.
+        public const byte BeyondTimeStopped = 72;
         public const byte BeyondTimeP4 = 108;
     }
 
@@ -237,6 +250,7 @@ public static class TeaConstants
     {
         public const ushort P1 = 706;
         public const ushort P2 = 723;
+        public const ushort TimeStop = 724;
         public const ushort P3 = 725;
         public const ushort P4 = 726;
     }

@@ -72,6 +72,15 @@ public sealed class SimStatus : ISimObject
         return this;
     }
 
+    // While it lasts, its holder's other statuses keep their remaining time (TEA's Temporal Displacement).
+    internal bool HoldsOtherTimers { get; private set; }
+
+    public SimStatus HoldingOtherTimers()
+    {
+        HoldsOtherTimers = true;
+        return this;
+    }
+
     internal void Reveal(bool announceGain = false)
     {
         if (!Hidden) return;
@@ -100,7 +109,7 @@ public sealed class SimStatus : ISimObject
 
     public void Tick(float deltaSeconds)
     {
-        if (!IsActive || duration <= 0f) return;
+        if (!IsActive || duration <= 0f || (target.StatusTimersHeld && !HoldsOtherTimers)) return;
         elapsed += deltaSeconds;
         if (elapsed >= duration) End(StatusLossReason.Expired);
     }

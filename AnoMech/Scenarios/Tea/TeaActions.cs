@@ -60,6 +60,59 @@ public static class TeaActions
         Timing = new() { ImpactDelay = 1.16f },
     };
 
+    // -- Temporal Stasis --
+
+    // UNVERIFIED: 90 degrees wide.
+    public static readonly EnemyAction AlphaSwordStasis = new(ActionId.AlphaSwordStasis)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Area = new() { Size = MathF.PI / 4f },
+        Effects =
+        [
+            Damage(PhysicallyVulnerable),
+            ApplyStatus(StatusId.MagicVulnerabilityUp, 5f),
+            ApplyStatus(StatusId.PhysicalVulnerabilityUp, 5f),
+        ],
+        Timing = new() { ImpactDelay = 0.31f },
+    };
+
+    // UNVERIFIED: 90 degrees wide.
+    public static readonly EnemyAction FlarethrowerStasis = new(ActionId.FlarethrowerStasis)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Area = new() { Size = MathF.PI / 4f },
+        Effects = [Damage(MagicallyVulnerable.VulnerableTo(StatusId.FireResistanceDownII)), ApplyStatus(StatusId.FireResistanceDownII, 6f)],
+        Timing = new() { ImpactDelay = 0.85f },
+    };
+
+    public static readonly EnemyAction PlaintOfSeverityStasis = new(ActionId.PlaintOfSeverity)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [Damage(), ApplyStatus(StatusId.MagicVulnerabilityUp, 4f), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 11f)],
+        Timing = new() { ImpactDelay = 0.62f },
+    };
+
+    public static readonly EnemyAction PlaintOfSuretyObeyed = PlaintOfSurety(Harmless);
+
+    public static readonly EnemyAction HouseArrestDisobeyed = PlaintOfSurety(Lethal) with
+    {
+        DeathExplanation = "too far from the red/green tether's partner",
+    };
+
+    public static readonly EnemyAction RestrainingOrderDisobeyed = PlaintOfSurety(Lethal) with
+    {
+        DeathExplanation = "too close to the blue tether's partner",
+    };
+
+    private static EnemyAction PlaintOfSurety(Severity severity) => new(ActionId.PlaintOfSurety)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [On(OnlyCastTarget, Damage(severity))],
+        Timing = new() { ImpactDelay = 0.66f },
+    };
+
+    // -- Wormhole --
+
     public static readonly EnemyAction EyeOfTheChakram = new(ActionId.EyeOfTheChakram)
     {
         Cast = new() { AnimationLock = 2.1f },
