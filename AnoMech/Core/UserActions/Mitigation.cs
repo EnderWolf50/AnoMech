@@ -63,7 +63,6 @@ public readonly record struct Mitigation(
         [863]  = new(Damage: 0.80f),   // Land Waker
 
         [1218] = new(ShieldPotency: 500f),
-        [1219] = new(Damage: 0.10f),
         [1873] = new(Damage: 0.10f),
         [2708] = new(Damage: 0.15f),
         [3903] = new(ShieldPotency: 400f),
