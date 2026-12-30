@@ -47,7 +47,7 @@ public sealed class DsrP6WrothFlamesSettingsWindow
     private void DrawMark()
     {
         var mine = Overrides.Mark.Mine;
-        SettingsGrid.PlayerRow(Loc.T("Mark (TW strat):"));
+        SettingsGrid.PlayerRow(Loc.T("Mark (TW strat; decides the debuff):"));
         if (ImGui.RadioButton(Loc.T("Auto##mark"), mine == null)) Overrides.Mark.Mine = null;
         foreach (var mark in Enum.GetValues<WrothMark>())
         {

@@ -21,7 +21,7 @@ public sealed class TopP3IntermissionSettingsWindow
             DrawChoices("hands", Overrides.Hands, TopP3IntermissionStateOverrides.Label, v => Overrides.Hands = v);
             SettingsGrid.PlayerRow(Loc.T("debuff:"));
             DrawChoices("debuff", Overrides.Debuff.Mine, TopP3IntermissionStateOverrides.Label, v => Overrides.Debuff.Mine = v);
-            SettingsGrid.PlayerRow(Loc.T("Mark (TW strat):"));
+            SettingsGrid.PlayerRow(Loc.T("Mark (TW strat; decides the debuff):"));
             DrawChoices("mark", Overrides.Mark.Mine, TopP3IntermissionStateOverrides.Label, v => Overrides.Mark.Mine = v);
             SettingsGrid.End();
         }

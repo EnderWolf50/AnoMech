@@ -24,7 +24,7 @@ public sealed class TopP3MonitorsSettingsWindow
             DrawMonitor();
             SettingsGrid.PlayerRow(Loc.T("monitor side:"));
             DrawChoices("side", Overrides.Side.Mine, TopP3MonitorsStateOverrides.Label, v => Overrides.Side.Mine = v);
-            SettingsGrid.PlayerRow(Loc.T("Mark (TW strat):"));
+            SettingsGrid.PlayerRow(Loc.T("Mark (TW strat; decides the debuff):"));
             DrawChoices("mark", Overrides.Mark.Mine, TopP3MonitorsStateOverrides.Label, v => Overrides.Mark.Mine = v);
             SettingsGrid.End();
         }

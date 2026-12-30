@@ -24,7 +24,7 @@ public sealed class DsrP5WrathOfTheHeavensSettingsWindow
             DrawChoices("pick", ["Ignasse's tether", "Vellguine's tether", "Blue marker", "Thunderstruck", "Cauterize marker", "Liquid Heaven", "Nothing"],
                 [WrathPick.IgnasseTether, WrathPick.VellguineTether, WrathPick.SkywardLeap, WrathPick.Thunderstruck, WrathPick.Cauterize, WrathPick.LiquidHeaven, WrathPick.Nothing],
                 Overrides.Pick.Mine, v => Overrides.Pick.Mine = v);
-            SettingsGrid.PlayerRow(Loc.T("Mark (TW strat):"));
+            SettingsGrid.PlayerRow(Loc.T("Mark (TW strat; decides the debuff):"));
             DrawChoices("mark", [Loc.T("Ignore 1"), Loc.T("Ignore 2")], [ThunderstruckMark.Ignore1, ThunderstruckMark.Ignore2],
                 Overrides.Mark.Mine, v => Overrides.Mark.Mine = v);
             SettingsGrid.End();
