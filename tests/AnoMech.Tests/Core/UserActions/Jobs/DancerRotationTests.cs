@@ -62,6 +62,8 @@ public class DancerRotationTests
         using var world = new SimWorld(new EventScheduler());
         var player = world.SpawnEnemy(new EnemySpawnConfig(8722u))!;
         DancerStateHandler.StartImprovisationStatuses(player);
+        Assert.That(player.HasStatus(2696), Is.False);   // the first Rising Rhythm comes after 3s
+        player.AddStatus(2696, 15f);
         player.AddStatus(2695, 15f);
         Assert.That(player.FindStatus(1827)?.RemainingTime, Is.EqualTo(15f));
         Assert.That(player.FindStatus(1827)?.StatusParam, Is.EqualTo(7001));

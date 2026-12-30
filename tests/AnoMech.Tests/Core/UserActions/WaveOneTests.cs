@@ -71,7 +71,7 @@ public class WaveOneTests
         Assert.That(rule.Duration, Is.EqualTo(15));
     }
 
-    [TestCase(70, "Vengeance", "Rook Autoturret", 10)]
+    [TestCase(70, "Vengeance", "Rook Autoturret", 9)]
     [TestCase(80, "Vengeance", "Automaton Queen", 12)]
     [TestCase(90, "Vengeance", "Automaton Queen", 12)]
     [TestCase(100, "Damnation", "Automaton Queen", 12)]

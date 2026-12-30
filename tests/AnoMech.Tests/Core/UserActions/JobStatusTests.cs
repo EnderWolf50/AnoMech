@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 using AnoMech.Core.Game;
+using AnoMech.Core.Game.Party;
 using AnoMech.Core.Native.Implementations.Pointers;
 using AnoMech.Core.Native.Interfaces;
 using AnoMech.Core.SimObjects;
@@ -20,6 +21,7 @@ public unsafe class JobStatusTests
     private static readonly JobGaugeManager* Gauge = (JobGaugeManager*)NativeMemory.AllocZeroed((nuint)sizeof(JobGaugeManager));
 
     private IObjectTable originalObjects = null!;
+    private Game? originalGame;
     private IPlayerState originalState = null!;
     private nint originalManager;
     private PacketDispatcherPointers.HandleActorGaugePacketDelegate originalHandler = null!;
@@ -31,6 +33,7 @@ public unsafe class JobStatusTests
     {
         FakeGame.Install().UserActions.Enable();
         originalObjects = Plugin.ObjectTable;
+        originalGame = Plugin.Game;
         originalState = Plugin.PlayerState;
         DalamudServices.Install(nameof(Plugin.PlayerState), DispatchProxy.Create<IPlayerState, DalamudServices.NullService>());
         originalManager = JobGaugeManager.Addresses.Instance.Value;
@@ -48,6 +51,7 @@ public unsafe class JobStatusTests
     public void Restore()
     {
         world.Dispose();
+        DalamudServices.Install(nameof(Plugin.Game), originalGame!);
         DalamudServices.Install(nameof(Plugin.ObjectTable), originalObjects);
         DalamudServices.Install(nameof(Plugin.PlayerState), originalState);
         JobGaugeManager.Addresses.Instance.Value = originalManager;
@@ -73,6 +77,9 @@ public unsafe class JobStatusTests
     [TestCase(80, 16164u, new int[0], new[] { 3840 })]
     [TestCase(100, 16164u, new[] { 3840 }, new int[0])]
     [TestCase(80, 16148u, new[] { 1834 }, new[] { 3838 })]
+    // RPR: Plentiful Harvest waits for Bloodsown Circle, 2972
+    [TestCase(80, 24405u, new[] { 2599 }, new[] { 2600, 2972 })]
+    [TestCase(90, 24405u, new[] { 2599, 2600, 2972 }, new[] { 2601 })]
     // SAM: a Tsubame-gaeshi of its own for each iaijutsu
     [TestCase(80, 7488u, new[] { 3852 }, new[] { 4216 })]
     [TestCase(80, 7487u, new[] { 4216 }, new[] { 3852 })]
@@ -225,6 +232,48 @@ public unsafe class JobStatusTests
         }
     }
 
+    // Strengths and times the sheet gives by level.
+    [TestCase(70, 24291u, 2607, 375, 30f)]
+    [TestCase(90, 24291u, 2607, 540, 30f)]
+    [TestCase(80, 24292u, 2609, 230, 30f)]
+    [TestCase(90, 24292u, 2609, 320, 30f)]
+    [TestCase(100, 37034u, 2609, 360, 30f)]
+    [TestCase(90, 16889u, 1951, 10, 15f)]
+    [TestCase(100, 16889u, 1951, 15, 15f)]
+    [TestCase(80, 7521u, 1971, 5, 30f)]
+    [TestCase(90, 7521u, 1971, 6, 30f)]
+    public void StatusesFollowTheLevel(int level, uint action, int status, int param, float seconds)
+    {
+        At(level);
+        TakeASeat();
+        Press(action);
+        var given = player.ActiveStatuses.FirstOrDefault(s => s.StatusId == status);
+        Assert.That(given?.StatusParam, Is.EqualTo(param));
+        Assert.That(given!.RemainingTime, Is.EqualTo(seconds));
+    }
+
+    [Test]
+    public void ZoeEnlargesTheNextBarrier()
+    {
+        At(90);
+        TakeASeat();
+        Press(24300);
+        Press(24291);
+        Assert.That(player.ActiveStatuses.Single(s => s.StatusId == 2607).StatusParam, Is.EqualTo(810));
+        Assert.That(player.HasStatus(2611), Is.False);
+    }
+
+    [Test]
+    public void TaurocholeReplacesKerachole()
+    {
+        At(90);
+        TakeASeat();
+        Press(24298);
+        Press(24303);
+        Assert.That(player.HasStatus(2619), Is.True);
+        Assert.That(player.HasStatus(2618), Is.False);
+    }
+
     // Stopped but not left, a press still lands; the player goes back to the inn without it.
     [Test]
     public void LeavingTakesStatusesAndSpentManaOffThePlayer()
@@ -300,6 +349,15 @@ public unsafe class JobStatusTests
     public void HagakureCountsEachSen(SenFlags sen, int count) => Assert.That(SamuraiStateHandler.SenCount(sen), Is.EqualTo(count));
 
     // As JobActionHandler resolves a press.
+    // What reaches the party looks for its members in the game's own world.
+    private void TakeASeat()
+    {
+        var game = new Game();
+        DalamudServices.Install(nameof(Plugin.Game), game);
+        game.World.SeatParty([new PlayerSlot(), null, null, null, null, null, null, null]);
+        player = game.World.Party.Player!;
+    }
+
     private void Press(uint action)
     {
         JobActions.ClearStatuses(player, action);
