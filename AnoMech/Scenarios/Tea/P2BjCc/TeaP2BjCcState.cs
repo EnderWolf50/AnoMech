@@ -52,7 +52,7 @@ public sealed class TeaP2BjCcState
             .Select(asked => asked.Resolve(player).ToDictionary(a => a.Role, a => a.Value)).ToArray();
         PartyRole[] healers = [PartyRole.RegenHealer, PartyRole.ShieldHealer];
         var waterAsked = healers.Any(r => compressedAsked[0].GetValueOrDefault(r) == Compressed.Water);
-        FirstWater = !waterAsked && overrides.FirstWaterHealer is { } healer ? healer : NextCompressed(Compressed.Water, 0, healers);
+        FirstWater = !waterAsked && overrides.FirstWaterHealer is { } healer && !compressedAsked[0].ContainsKey(healer) ? healer : NextCompressed(Compressed.Water, 0, healers);
         FirstLightning = NextCompressed(Compressed.Lightning, 0, Dps);
         ChakramBearing = 45f * (overrides.ChakramAxis ?? rng.NextInt(4));
         var askedEnumeration = overrides.Enumeration.Resolve(player).ToDictionary(a => a.Role, a => a.Value);

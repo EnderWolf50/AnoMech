@@ -132,6 +132,15 @@ public class TeaP2BjCcScenarioTests
     }
 
     [Test]
+    public void APlayersOwnRefusalBeatsThePartyWideFirstWater([Range(1, 5)] int seed)
+    {
+        PerRole.ForceSeats = true;
+        var overrides = new TeaP2BjCcStateOverrides { FirstWaterHealer = RegenHealer };
+        overrides.FirstCompressed[RegenHealer] = Compressed.Neither;
+        Assert.That(new TeaP2BjCcState(new Rng(seed), SimParty.Empty, overrides).FirstWater, Is.EqualTo(ShieldHealer));
+    }
+
+    [Test]
     public void ChoicesTheFightCannotMeetAreReported()
     {
         PerRole.ForceSeats = true;

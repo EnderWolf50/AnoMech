@@ -241,13 +241,15 @@ public sealed class TeaP2BjCcScenario : IScenario
         foreach (var (role, letter) in state.Nisi) Living(role)?.AddStatus(StatusId.FinalDecreeNisi[(int)letter], NisiSeconds);
     }
 
-    // The game sends them again and again until Gavel, so they never run out.
+    // The game sends the judgments again and again until Gavel, so they never run out, but the penalty
+    // once (combat log).
     private void GiveFinalJudgments()
     {
         foreach (var (role, letter) in state.Judgment)
         {
-            Living(role)?.AddStatus(StatusId.FinalJudgment[(int)letter], FinalJudgmentSeconds);
-            Living(role)?.AddStatus(StatusId.FinalJudgmentPenaltyIII);
+            if (Living(role) is not { } member) continue;
+            member.AddStatus(StatusId.FinalJudgment[(int)letter], FinalJudgmentSeconds);
+            if (!member.HasStatus(StatusId.FinalJudgmentPenaltyIII)) member.AddStatus(StatusId.FinalJudgmentPenaltyIII);
         }
     }
 
