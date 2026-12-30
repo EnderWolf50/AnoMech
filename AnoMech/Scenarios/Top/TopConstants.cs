@@ -76,6 +76,7 @@ public static class TopConstants
         public const uint RocketPunchBlue = 15710;    // 0x3D5E — RocketPunch2 (color 1)
         public const uint AlphaOmega = 15725;         // 0x3D6D — P6 Alpha Omega boss
         public const uint OmegaBeetle = 15708;        // 0x3D5C — P1 boss
+        public const uint OmegaFinal = 15717;         // 0x3D65 — P3 boss
     }
 
     public static class BNpcLayoutId
@@ -96,6 +97,7 @@ public static class TopConstants
         public const uint RocketPunchYellow = 0x91D1E8;
         public const uint RocketPunchBlue = 0x91D1E9;
         public const uint AlphaOmega = 0x91E4E6;
+        public const uint OmegaFinal = 0x91E420;
     }
 
     public static class BNpcNameId
@@ -122,6 +124,7 @@ public static class TopConstants
         public const uint AmplificationInconsistent = 35818;
         public const uint BeginHypothesis = 35819;
         public const uint InitiatingDirectAnalysis = 35800;
+        public const uint HelloWorld = 35809;
     }
 
     public static class EObjId
@@ -261,6 +264,19 @@ public static class TopConstants
         public const uint BlasterP1 = 31495;                        // 7.9s cast, the first set
         public const uint BlasterP1Repeat = 31496;                  // no cast, the second and third
         public const uint BlasterP1Last = 31497;                    // no cast, the fourth
+        // -- P3 Hello World --
+        public const uint HelloWorld = 31573;
+        public const uint CriticalUnderflowBug = 31578;             // Helper->player, no cast, range 5 circle — red rot runs out
+        public const uint CriticalPerformanceBug = 31579;           // Helper->player, no cast, range 5 circle — blue rot runs out
+        public const uint CascadingLatentDefectExpired = 31581;     // red tower debuff runs out before its rot
+        public const uint LatentPerformanceDefectExpired = 31582;   // blue tower debuff runs out before its rot
+        public const uint CascadingLatentDefect = 31583;            // Helper->self, 10s cast, range 6 circle — red tower
+        public const uint LatentPerformanceDefect = 31584;          // Helper->self, 10s cast, range 6 circle — blue tower
+        public const uint CascadingLatentDefectUnsoaked = 31585;
+        public const uint LatentPerformanceDefectUnsoaked = 31586;
+        public const uint CriticalError = 31588;
+        public const uint LatentDefect = 31599;                     // Final Omega's own bar while the towers are up
+        public const uint AutoAttackP3 = 31744;
 
         // -- P2 Party Synergy --
         public const uint Firewall = 31552;
@@ -324,6 +340,22 @@ public static class TopConstants
         public const ushort HPPenalty = 3401;
         public const ushort CodeMi = 3447;                          // 0xD77 — P6 Alpha Omega 'Code M/i' form
         public const ushort BrilliantDynamis = 3446;
+        public const ushort HWPrepStack = 3436;
+        public const ushort HWPrepDefamation = 3437;
+        public const ushort HWPrepRedRot = 3438;
+        public const ushort HWPrepBlueRot = 3439;
+        public const ushort HWStack = 3524;
+        public const ushort HWDefamation = 3525;
+        public const ushort HWRedRot = 3526;
+        public const ushort HWBlueRot = 3429;
+        public const ushort HWNeedStack = 3434;
+        public const ushort HWNeedDefamation = 3527;
+        public const ushort HWRedTower = 3528;
+        public const ushort HWBlueTower = 3435;
+        public const ushort HWImmuneStack = 3430;
+        public const ushort HWImmuneDefamation = 3431;
+        public const ushort HWImmuneRedRot = 3432;
+        public const ushort HWImmuneBlueRot = 3433;
     }
 
     // Transformation rows Omega's form statuses carry as their param.
@@ -376,7 +408,8 @@ public static class TopConstants
         public const float ArenaRadius = 20f;                       // TOP arena ring
         public const float PunchBackDistance = 2f;
         public const float HyperPulseStep = MathF.PI / 9f;          // 20° in radians
-        public const float HwTetherBreakDistance = 10f;             // remote (short) breaks above; local (long) breaks below
+        public const float HwTetherBreakDistance = 10f;             // UNVERIFIED; remote (short) breaks above; local (long) breaks below
+        public const float HwRotPassRadius = 1.5f;                  // UNVERIFIED
         public const float RocketPunchAoeRadius = 3f;
         public const float BeyondDefenseAoeRadius = 5f;
         public const float BeyondStrengthSafeRadius = 10f;          // donut inner safe radius (ffxiv_bossmod: range 10-40)
@@ -418,6 +451,7 @@ public static class TopConstants
         public const ushort TopP2 = 963;
         public const ushort TopP5 = 964; 
         public const ushort TopP6 = 951;
+        public const ushort TopP3 = 950;
     }
 
     public static class Duration

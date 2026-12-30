@@ -15,6 +15,7 @@ using AnoMech.Scenarios.Fru.P5FulgentBlade;
 using AnoMech.Scenarios.Fru.P5ParadiseRegained;
 using AnoMech.Scenarios.Top.P1ProgramLoop;
 using AnoMech.Scenarios.Top.P2PartySynergy;
+using AnoMech.Scenarios.Top.P3HelloWorld;
 using AnoMech.Scenarios.Top.P5Delta;
 using AnoMech.Scenarios.Top.P5Omega;
 using AnoMech.Scenarios.Top.P5Sigma;
@@ -104,6 +105,7 @@ public sealed class ScenarioCatalog
         new FruP5ParadiseRegainedScenario(),
         new TopP1ProgramLoopScenario(),
         new TopP2PartySynergyScenario(),
+        new TopP3HelloWorldScenario(),
         new TopP5DeltaScenario(),
         new TopP5SigmaScenario(),
         new TopP5OmegaScenario(),

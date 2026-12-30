@@ -392,4 +392,99 @@ public static class TopActions
         Timing = new() { ImpactDelay = 0.78f },
         Effects = [Damage(MagicVulns, split: WildCharge(front: 2, min: 8, frontHit: TankBuster))],
     };
+
+    // -- P3 Hello World --
+    public static readonly EnemyAction AutoAttackP3 = new(ActionId.AutoAttackP3)
+    {
+        Cast = new() { AnimationLock = 0.1f },
+        Timing = new() { DamageDelay = 0.8f },
+        Effects = [Damage()],
+    };
+
+    public static readonly EnemyAction HelloWorld = new(ActionId.HelloWorld)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Timing = new() { DamageDelay = 1.26f },
+        Effects = [Damage(MagicVulns)],
+    };
+
+    public static readonly EnemyAction CriticalError = new(ActionId.CriticalError)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Timing = new() { DamageDelay = 1.26f },
+        Effects =
+        [
+            Damage(ProtectedBy(StatusId.HWImmuneDefamation), Lethal),
+            RemoveStatus(StatusId.HWImmuneDefamation),
+            ApplyStatus(StatusId.MagicVulnerabilityUp, 1f),
+        ],
+    };
+
+    public static readonly EnemyAction CascadingLatentDefect = HelloWorldTower(ActionId.CascadingLatentDefect, StatusId.HWRedTower);
+    public static readonly EnemyAction LatentPerformanceDefect = HelloWorldTower(ActionId.LatentPerformanceDefect, StatusId.HWBlueTower);
+
+    private static EnemyAction HelloWorldTower(uint actionId, ushort debuff) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.92f },
+        Effects = [Damage(Harmless), ApplyStatus(debuff, 10f, delayToEffectResult: true)],
+    };
+
+    // UNVERIFIED: never seen cast.
+    public static readonly EnemyAction CascadingLatentDefectUnsoaked = HelloWorldWipe(ActionId.CascadingLatentDefectUnsoaked, 1f, "a tower went unsoaked");
+    public static readonly EnemyAction LatentPerformanceDefectUnsoaked = HelloWorldWipe(ActionId.LatentPerformanceDefectUnsoaked, 1f, "a tower went unsoaked");
+
+    // UNVERIFIED: the red one's damage delay, taken from the blue one's.
+    public static readonly EnemyAction CascadingLatentDefectExpired = HelloWorldWipe(ActionId.CascadingLatentDefectExpired, 0.78f, "a tower debuff ran out before its rot");
+    public static readonly EnemyAction LatentPerformanceDefectExpired = HelloWorldWipe(ActionId.LatentPerformanceDefectExpired, 0.78f, "a tower debuff ran out before its rot");
+
+    private static EnemyAction HelloWorldWipe(uint actionId, float damageDelay, string explanation) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = damageDelay },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = explanation,
+    };
+
+    public static readonly EnemyAction CriticalSynchronizationBug = new(ActionId.CriticalSynchronizationBug)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.67f },
+        Effects =
+        [
+            Damage(MagicVulns, split: Stack(2)),
+            ApplyStatus(StatusId.MagicVulnerabilityUp, 0.96f),
+            RemoveStatus(StatusId.HWNeedStack),
+        ],
+    };
+
+    public static readonly EnemyAction CriticalOverflowBug = new(ActionId.CriticalOverflowBug)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.65f },
+        Effects =
+        [
+            Damage(MagicVulns),
+            ApplyStatus(StatusId.MagicVulnerabilityUp, 0.96f),
+            OnOthers(RemoveStatus(StatusId.HWNeedDefamation)),
+        ],
+    };
+
+    public static readonly EnemyAction CriticalUnderflowBug = RotBurst(ActionId.CriticalUnderflowBug, StatusId.HWRedTower);
+    public static readonly EnemyAction CriticalPerformanceBug = RotBurst(ActionId.CriticalPerformanceBug, StatusId.HWBlueTower);
+
+    // Its holder takes nothing while carrying that colour's tower debuff, which the burst spends.
+    // UNVERIFIED: that it kills a holder without one.
+    private static EnemyAction RotBurst(uint actionId, ushort towerDebuff) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.63f },
+        Effects =
+        [
+            OnTarget(OnHavingStatus(towerDebuff, Damage(Harmless))),
+            OnTarget(OnLackingStatus(towerDebuff, Damage(Lethal))),
+            OnOthers(Damage(Lethal)),
+            OnTarget(RemoveStatus(towerDebuff)),
+        ],
+    };
 }
