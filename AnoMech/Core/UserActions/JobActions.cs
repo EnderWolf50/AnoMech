@@ -388,28 +388,29 @@ internal static unsafe class JobActions
         [36930] = [Gauge(DrkDeliriumStep, -2)],   // Torcleaver → ends route
 
         // DRG
-        [16479] = [Gauge(DrgFocus, 1)],   // Raiden Thrust
-        [25770] = [Gauge(DrgFocus, 1)],   // Draconian Fury
+        [16479] = [Unlocks(25773, Gauge(DrgFocus, 1))],   // Raiden Thrust
+        [25770] = [Unlocks(25773, Gauge(DrgFocus, 1))],   // Draconian Fury
         [85]    = [Status(1864, 20f)],   // Lance Charge
         [3557]  = [Status(786, 20f)],    // Battle Litany
         [83]    = [Status(116, 5f)],     // Life Surge
         [36955] = [Combo(Status(2720, 30f))], [87] = [Combo(Status(2720, 30f))], [7397] = [Combo(Status(2720, 30f))], // Spiral Blow/Disembowel/Sonic Thrust → Power Surge (combo bonus)
-        [36952] = [Combo(Status(1863, 30f))], [16477] = [Combo(Status(1863, 30f))],  // Drakesbane/Coerthan Torment → Draconian Fire (combo bonus)
-        [16478] = [Status(1243, 15f)], [92] = [Status(1243, 15f)],     // High Jump/Jump → Dive Ready
+        [36952] = [Combo(Unlocks(16479, Status(1863, 30f)))], [16477] = [Combo(Unlocks(25770, Status(1863, 30f)))],  // Drakesbane/Coerthan Torment → Draconian Fire (combo bonus)
+        [16478] = [Status(1243, 15f)], [92] = [Unlocks(7399, Status(1243, 15f))],     // High Jump/Jump → Dive Ready
         [94]    = [Status(1870, 15f)],   // Elusive Jump → Enhanced Piercing Talon
-        [96]    = [Status(3845, 30f)],   // Dragonfire Dive → Dragon's Flight
-        [3555]  = [Status(3177, 20f), Status(3844, 20f)],  // Geirskogul → Life of the Dragon + Nastrond Ready
-        [16480] = [Status(3846, 20f)],   // Stardiver → Starcross Ready
+        [96]    = [Unlocks(36953, Status(3845, 30f))],   // Dragonfire Dive → Dragon's Flight
+        [3555]  = [Unlocks(7400, Status(3177, 20f), Status(3844, 20f))],  // Geirskogul → Life of the Dragon + Nastrond Ready
+        [16480] = [Unlocks(36956, Status(3846, 20f))],   // Stardiver → Starcross Ready
 
         // NIN
         [2240]  = [Gauge(NinNinki, 5)],          // Spinning Edge
         [2242]  = [Combo(Gauge(NinNinki, 5))],   // Gust Slash
         [2247]  = [Gauge(NinNinki, 5)],          // Throwing Dagger
         [2254]  = [Gauge(NinNinki, 5)],          // Death Blossom
-        [2255]  = [Combo(Gauge(NinNinki, 15)), Gauge(NinKazematoi, -1)],  // Aeolian Edge (spends 1 Kazematoi)
-        [3563]  = [Combo(Gauge(NinNinki, 15), Gauge(NinKazematoi, 2))],   // Armor Crush (+2 Kazematoi, combo)
+        [2255]  = [NinkiFinisher(), Gauge(NinKazematoi, -1)],  // Aeolian Edge (spends 1 Kazematoi)
+        [3563]  = [NinkiFinisher(), Combo(Gauge(NinKazematoi, 2))],   // Armor Crush (+2 Kazematoi, combo)
         [16488] = [Combo(Gauge(NinNinki, 5))],   // Hakke Mujinsatsu
-        [16489] = [Gauge(NinNinki, 50), Status(2689, 30f)], // Meisui (+ Meisui status)
+        [2241]  = [Status(488, 20f)],            // Shade Shift
+        [16489] = [Gauge(NinNinki, 50), AtLevel(88, Status(2689, 30f))], // Meisui (+ Meisui status)
         [25774] = [Gauge(NinNinki, 10)],         // Phantom Kamaitachi
         [25777] = [Gauge(NinNinki, 5)],          // Forked Raiju
         [25778] = [Gauge(NinNinki, 5)],          // Fleeting Raiju
@@ -766,7 +767,7 @@ internal static unsafe class JobActions
         [3836] = [ActionId(36928), ActionId(36929), ActionId(36930), ActionId(36931)], [742] = [AnyGcd()],
         [3837] = [ActionId(36932)],
         // DRG
-        [116] = [AnyWeaponskill()], [1863] = [ActionId(16479), ActionId(25770)], [1243] = [ActionId(7399)],
+        [116] = [AnyWeaponskill()], [1863] = [new AnyWeaponskillPredicate(90)], [1243] = [ActionId(7399)],
         [1870] = [ActionId(90)], [3845] = [ActionId(36953)], [3844] = [ActionId(7400)], [3846] = [ActionId(36956)],
         // MNK
         [2513] = [AnyWeaponskill()], [3843] = [ActionId(36950)], [3842] = [ActionId(36949)], [3841] = [ActionId(36944)],
@@ -1070,6 +1071,9 @@ internal static unsafe class JobActions
                 ctx.Caster.AddStatus(statusId, 30f);
         }
     }
+    // Aeolian Edge and Armor Crush, whose Ninki Shukiho II and III raise.
+    private static IActionEffect NinkiFinisher() => Combo(
+        BelowLevel(78, Gauge(NinNinki, 5)), AtLevel(78, BelowLevel(84, Gauge(NinNinki, 10))), AtLevel(84, Gauge(NinNinki, 15)));
     private static IActionEffect ViperFinisher(ushort venom) => Combo(AtLevel(90, Gauge(VprSerpentOffering, 10)), Status(venom, 60f));
     private sealed class BlmAmplifierEffect(ResourceGauge gauge) : IActionEffect
     {

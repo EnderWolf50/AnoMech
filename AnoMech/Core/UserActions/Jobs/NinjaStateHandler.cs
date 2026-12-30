@@ -36,6 +36,7 @@ internal sealed unsafe class NinjaStateHandler : IUserActionHandler
     private const ushort HigiStatus = 3850;
     private const int HigiFormNinki = 50;
     private const ushort RaijuReadyStatus = 2690;
+    private const int RaijuLevel = 90;
     private const float MudraSeconds = 6f;
     private const float RaijuReadySeconds = 30f;
 
@@ -159,7 +160,10 @@ internal sealed unsafe class NinjaStateHandler : IUserActionHandler
         return jutsu;
     }
 
-    private static void GrantRaijuReady(SimCharacter player) => player.AddStatus(RaijuReadyStatus, RaijuReadySeconds);
+    private static void GrantRaijuReady(SimCharacter player)
+    {
+        if (PlayerJob.Level >= RaijuLevel) player.AddStatus(RaijuReadyStatus, RaijuReadySeconds);
+    }
 
     private static int? Mudra(uint actionId) => actionId switch
     {

@@ -102,6 +102,9 @@ public readonly record struct Mitigation(
         [3686] = new(ShieldHp: 0.20f), // Tempera Coat
         [3687] = new(ShieldHp: 0.10f), // Tempera Grassa
 
+        // NIN
+        [488]  = new(ShieldHp: 0.20f), // Shade Shift
+
         // MNK
         [1179] = new(Damage: 0.20f),   // Riddle of Earth
 

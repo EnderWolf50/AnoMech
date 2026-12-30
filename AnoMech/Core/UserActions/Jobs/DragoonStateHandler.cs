@@ -10,19 +10,25 @@ internal sealed unsafe class DragoonStateHandler : IUserActionHandler
 {
     private const uint Geirskogul = 3555;
     private const ushort LifeOfTheDragon = 3177;
+    private const ushort StarcrossReady = 3846;
     private const byte LotdActive = 2;
     private const short LotdMs = 20000;
 
     public void OnAction(ActionType actionType, uint actionId)
     {
-        if (actionType == ActionType.Action && actionId == Geirskogul && PlayerJob.Current == JobId.Dragoon) SetLotd(LotdMs, LotdActive);
+        if (actionType == ActionType.Action && actionId == Geirskogul && PlayerJob.Current == JobId.Dragoon
+            && Plugin.Game?.Player?.HasStatus(LifeOfTheDragon) == true) SetLotd(LotdMs, LotdActive);
     }
 
     public void OnTick(float deltaSeconds)
     {
         if (PlayerJob.Current != JobId.Dragoon || Plugin.Game?.Player is not { } player) return;
         var jgm = JobGaugeManager.Instance();
-        if (jgm != null && jgm->Dragoon.LotdState != 0 && !player.HasStatus(LifeOfTheDragon)) SetLotd(0, 0);
+        if (jgm != null && jgm->Dragoon.LotdState != 0 && !player.HasStatus(LifeOfTheDragon))
+        {
+            SetLotd(0, 0);
+            player.RemoveStatus(StarcrossReady);
+        }
     }
 
     private static void SetLotd(short timer, byte state)
