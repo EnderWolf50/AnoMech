@@ -13,11 +13,10 @@ public class FruP2LightRampantTwAiTests
     private const float SecondPuddle = 16.4f;
     private const float LastPuddleDropped = 24.9f;
 
-    private static readonly int[] Taiwan = new FruP2LightRampantScenario().AiStrats
+    private static readonly int Taiwan = new FruP2LightRampantScenario().AiStrats
         .Select((ai, index) => (ai, index))
-        .Where(s => s.ai is FruP2LightRampantTwAi)
-        .Select(s => s.index)
-        .ToArray();
+        .Single(s => s.ai is FruP2LightRampantTwAi)
+        .index;
 
     private static readonly PartyRole[] Priority =
         [RegenHealer, ShieldHealer, MainTank, OffTank, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
@@ -26,32 +25,6 @@ public class FruP2LightRampantTwAiTests
         => from first in Enumerable.Range(0, 8)
            from second in Enumerable.Range(first + 1, 7 - first)
            select new TestCaseData(Priority[first], Priority[second]).SetArgDisplayNames($"{Priority[first]}-{Priority[second]}");
-
-    // Clockwise from north, between the waymarks. The second strat shows the ring before the player has to join it.
-    [Test]
-    public void SecondStratLinesUpFromTheStart()
-    {
-        PartyRole[] ring = [MainTank, OffTank, CasterDps, PhysRangedDps, MeleeDpsB, MeleeDpsA, RegenHealer, ShieldHealer];
-        var spots = Taiwan.Select(strat =>
-        {
-            var at = new Dictionary<PartyRole, Vector3>();
-            ScenarioRun.Execute(typeof(FruP2LightRampantScenario), strat, seed: 1, new ScenarioRunOptions
-            {
-                StopAt = 2.6f,
-                Probe = p => { if (p.Crossed(2.5f)) Capture(p, at); },
-            });
-            return at;
-        }).ToArray();
-        Assert.Multiple(() =>
-        {
-            Assert.That(spots[0].Values.Count(p => p.Length() < 3f), Is.EqualTo(7), "all but the player wait in the middle");
-            for (var i = 0; i < 8; i++)
-            {
-                var angle = (i + 0.5f) * MathF.PI / 4f;
-                Assert.That(Vector3.Distance(spots[1][ring[i]], new(MathF.Sin(angle) * 8f, 0f, -MathF.Cos(angle) * 8f)), Is.LessThan(0.7f), $"{ring[i]} at {spots[1][ring[i]]}");
-            }
-        });
-    }
 
     [TestCaseSource(nameof(Pairs))]
     public void TheEarlierBaiterStartsNortheast(PartyRole northeast, PartyRole southwest)
@@ -73,7 +46,7 @@ public class FruP2LightRampantTwAiTests
                 if (p.Crossed(LastPuddleDropped)) Capture(p, last);
             },
         };
-        var run = ScenarioRun.Execute(typeof(FruP2LightRampantScenario), Taiwan[0], seed: 1, options);
+        var run = ScenarioRun.Execute(typeof(FruP2LightRampantScenario), Taiwan, seed: 1, options);
         Assert.That(run.Passed, Is.True, run.ToString);
         Assert.Multiple(() =>
         {

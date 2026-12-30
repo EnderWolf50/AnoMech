@@ -40,8 +40,7 @@ public class FruP2LightRampantJpAi : IScenarioAi<FruP2LightRampantState>, IFruP2
         state = stateParam;
         world = worldParam;
         var ai = new AiManager(world);
-        if (LinesUpAtOnce) ai.Move(0.1f, () => ByRole(RingAroundTheBoss));
-        else ai.Move(3f, () => ByRole(RingAroundTheBoss), arrivalTime: 8.75f);
+        ai.Move(3f, () => ByRole(RingAroundTheBoss), arrivalTime: 8.75f);
         ai.Move(9.75f, () => ByRole(role => state.BaitsHammer(role) ? PuddleDrop(role, 0) : null), arrivalTime: HammerSnapshotAt(0));
         ai.Move(10.75f, () => ByRole(role => state.BaitsHammer(role) ? null : TowerAtTheArenaEdge(role)), jitter: 0f);
         for (var wave = 0; wave < HammerWaves - 1; wave++)
@@ -87,8 +86,6 @@ public class FruP2LightRampantJpAi : IScenarioAi<FruP2LightRampantState>, IFruP2
 
     private Vector3? PuddleDrop(PartyRole role, int drop)
         => ClockwisePuddlesFromNortheast[drop] * (StartsPuddlesSouthwest(role) ? -1 : 1);
-
-    protected virtual bool LinesUpAtOnce => false;
 
     protected virtual bool StartsPuddlesSouthwest(PartyRole baiter) => state.Index(baiter) == 6;
 
