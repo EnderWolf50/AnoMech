@@ -9,6 +9,7 @@ using AnoMech.Scenarios.Fru.P1FallOfFaith;
 using AnoMech.Scenarios.Fru.P1UtopianSky;
 using AnoMech.Scenarios.Fru.P2DiamondDust;
 using AnoMech.Scenarios.Fru.P2LightRampant;
+using AnoMech.Scenarios.Fru.P2MirrorMirror;
 using AnoMech.Scenarios.Fru.P3Apocalypse;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
 using AnoMech.Scenarios.Fru.P4CrystallizeTime;
@@ -103,6 +104,7 @@ public sealed class ScenarioCatalog
         new FruP1UtopianSkyScenario(),
         new FruP1FallOfFaithScenario(),
         new FruP2DiamondDustScenario(),
+        new FruP2MirrorMirrorScenario(),
         new FruP2LightRampantScenario(),
         new FruP3UltimateRelativityScenario(),
         new FruP3ApocalypseScenario(),

@@ -187,6 +187,12 @@ public static class FruActions
     public static readonly EnemyAction TwinSilenceFirst = TwinBack(ActionId.TwinSilenceFirst, 2.1f, 1.1f);
     public static readonly EnemyAction TwinSilenceSecond = TwinFront(ActionId.TwinSilenceSecond, 3.1f, 0.81f);
 
+    // -- P2 Mirror, Mirror --
+    // UNVERIFIED: the mirrors' AnimationLock and DamageDelay, taken from Scythe Kick's.
+
+    public static readonly EnemyAction ReflectedScytheKickWhite = ScytheKick with { ActionId = ActionId.ReflectedScytheKickWhite };
+    public static readonly EnemyAction ReflectedScytheKickRed = ScytheKick with { ActionId = ActionId.ReflectedScytheKickRed };
+
     // -- P2 Light Rampant --
 
     public static readonly EnemyAction LightRampant = new(ActionId.LightRampant)
