@@ -1,6 +1,5 @@
 using System;
 using System.Diagnostics;
-using System.Threading;
 using System.Threading.Tasks;
 using AnoMech.Core;
 using AnoMech.Core.Game;
@@ -10,8 +9,9 @@ using AnoMech.Core.Native.Implementations.Pointers;
 using AnoMech.Core.Native.Interfaces;
 using AnoMech.Multiplayer;
 using AnoMech.Windows;
+using Dalamud.Game;
+using Dalamud.Game.ClientState.Objects;
 using Dalamud.Game.Command;
-using Dalamud.Game.DutyState;
 using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
 using Dalamud.Plugin;
@@ -21,7 +21,7 @@ using CSFramework = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework;
 
 namespace AnoMech;
 
-public sealed class Plugin : IAsyncDalamudPlugin
+public sealed class Plugin : IDalamudPlugin
 {
     [PluginService] internal static IDalamudPluginInterface PluginInterface { get; private set; } = null!;
     [PluginService] internal static ITextureProvider TextureProvider { get; private set; } = null!;
@@ -152,11 +152,17 @@ public sealed class Plugin : IAsyncDalamudPlugin
         }
     }
 
-    public Task LoadAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+    // The manifest's CanUnloadAsync has Dalamud call this off the framework thread, where it can wait
+    // for the frames the stay's lift needs. On the framework thread no frame would come.
+    void IDisposable.Dispose()
+    {
+        if (Framework.IsInFrameworkUpdateThread) Dispose();
+        else DisposeAsync().AsTask().GetAwaiter().GetResult();
+    }
 
     // Dalamud keeps this plugin's services and hooks until this completes, so an unload during a
     // stay leaves it as the Leave button does and frames tick on until the guarded lift is done.
-    public async ValueTask DisposeAsync()
+    private async ValueTask DisposeAsync()
     {
         var since = Stopwatch.GetTimestamp();
         try
@@ -278,7 +284,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         catch (Exception e) { DiagnosticLog.Warn($"[Plugin] Multiplayer.Tick threw: {e}"); }
     }
 
-    private void OnTerritoryChanged(uint territory)
+    private void OnTerritoryChanged(ushort territory)
     {
         ZoneControl.NoteTerritoryChanged(territory);
         var row = DataManager.GetExcelSheet<TerritoryType>()?.GetRowOrDefault(territory);
@@ -300,14 +306,14 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
     private void OnLogout(int type, int code) => ZoneControl.NoteLogout(type, code);
 
-    private void OnDutyStarted(IDutyStateEventArgs args)
-        => LogManager.LogCombatStart(args.TerritoryType.RowId);
+    private void OnDutyStarted(object? sender, ushort territory)
+        => LogManager.LogCombatStart(territory);
 
-    private void OnDutyWiped(IDutyStateEventArgs args)
-        => LogManager.LogCombatEnd(args.TerritoryType.RowId, wipe: true);
+    private void OnDutyWiped(object? sender, ushort territory)
+        => LogManager.LogCombatEnd(territory, wipe: true);
 
-    private void OnDutyCompleted(IDutyStateEventArgs args)
-        => LogManager.LogCombatEnd(args.TerritoryType.RowId, wipe: false);
+    private void OnDutyCompleted(object? sender, ushort territory)
+        => LogManager.LogCombatEnd(territory, wipe: false);
 
     private void OnCommand(string command, string args)
     {
