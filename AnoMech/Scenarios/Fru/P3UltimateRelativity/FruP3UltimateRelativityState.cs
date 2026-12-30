@@ -11,6 +11,10 @@ namespace AnoMech.Scenarios.Fru.P3UltimateRelativity;
 // Either the long DPS or the short support holds Dark Blizzard instead of fire.
 public enum RelativityDebuff { ShortDps, ShortSupport, MediumDps, MediumSupport, LongSupport, LongDps }
 
+// Attack 1-2 the short DPS, Attack 3 the short support; Ignore 1 the medium support, Ignore 2 the
+// medium DPS; Bind 1-2 the long supports, Bind 3 the long DPS.
+public enum RelativityMark { Attack1, Attack2, Attack3, Ignore1, Ignore2, Bind1, Bind2, Bind3 }
+
 // Three waves of fire and Unholy Darkness, each followed by the hourglasses of that wave
 // lasering their nearest player and sweeping. Short and medium players save their Return after
 // the first sweep, long players after the second; everyone is then stunned, rewound, and resolves
@@ -37,8 +41,10 @@ public sealed class FruP3UltimateRelativityState
     public int North { get; }
     public int ClockwiseMask { get; }
     public PartyRole ShellCrusherTarget { get; }
+    // Which of the two marks its debuff shares the player takes; null = whichever is left.
+    public bool? PlayerMarksFirst { get; }
 
-    public FruP3UltimateRelativityState(Rng rng, FruP3UltimateRelativityStateOverrides overrides)
+    public FruP3UltimateRelativityState(Rng rng, PartyRole playerRole, FruP3UltimateRelativityStateOverrides overrides)
     {
         var dps = rng.Shuffle(PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps);
         var supports = rng.Shuffle(PartyRole.MainTank, PartyRole.OffTank, PartyRole.RegenHealer, PartyRole.ShieldHealer);
@@ -50,6 +56,17 @@ public sealed class FruP3UltimateRelativityState
         debuffs[supports[1]] = RelativityDebuff.MediumSupport;
         debuffs[supports[2]] = RelativityDebuff.LongSupport;
         debuffs[supports[3]] = RelativityDebuff.LongSupport;
+        if (overrides.PlayerMark is { } mark && IsDps(MarkedDebuff(mark)) == playerRole.IsDps() && debuffs[playerRole] is var rolled)
+        {
+            var wanted = MarkedDebuff(mark);
+            if (rolled != wanted) (debuffs[debuffs.First(d => d.Value == wanted).Key], debuffs[playerRole]) = (rolled, wanted);
+            PlayerMarksFirst = mark switch
+            {
+                RelativityMark.Attack1 or RelativityMark.Bind1 => true,
+                RelativityMark.Attack2 or RelativityMark.Bind2 => false,
+                _ => null,
+            };
+        }
         if (overrides.Debuffs is { } forced)
             foreach (var (role, debuff) in forced) debuffs[role] = debuff;
         DpsIce = overrides.DpsIce ?? rng.NextBool();
@@ -63,6 +80,18 @@ public sealed class FruP3UltimateRelativityState
         }
         ShellCrusherTarget = overrides.ShellCrusherTarget ?? rng.NextRole();
     }
+
+    public static RelativityDebuff MarkedDebuff(RelativityMark mark) => mark switch
+    {
+        RelativityMark.Attack1 or RelativityMark.Attack2 => RelativityDebuff.ShortDps,
+        RelativityMark.Attack3 => RelativityDebuff.ShortSupport,
+        RelativityMark.Ignore1 => RelativityDebuff.MediumSupport,
+        RelativityMark.Ignore2 => RelativityDebuff.MediumDps,
+        RelativityMark.Bind1 or RelativityMark.Bind2 => RelativityDebuff.LongSupport,
+        _ => RelativityDebuff.LongDps,
+    };
+
+    private static bool IsDps(RelativityDebuff debuff) => debuff is RelativityDebuff.ShortDps or RelativityDebuff.MediumDps or RelativityDebuff.LongDps;
 
     public RelativityDebuff Debuff(PartyRole role) => debuffs[role];
 

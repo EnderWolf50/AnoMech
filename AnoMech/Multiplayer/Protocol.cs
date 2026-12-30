@@ -322,7 +322,7 @@ public sealed record TopP2PartySynergyAiReplayStateMessage(
 // static instance (see TopP5SigmaState.FromNetworkReplay).
 public sealed record TopP5SigmaAiReplayStateMessage(
     PartyRole[] Order, PartyRole[] DynamisTargets, PartyRole[] HelloWorldTargets, PartyRole[] HandBait,
-    PartyRole[] HelloWorldJumpOrder,
+    PartyRole[] HelloWorldJumpOrder, PartyRole[] HelloWorldMarks,
     float NewNorthARadians, float NewNorthBRadians, bool TowerNorthFlipped, bool GlitchIsFar,
     bool SpinnerIsClockwise, bool OmegaFIsStaff, int FirstMissing, int SecondMissing) : MpMessage, IScenarioReplayStateMessage;
 

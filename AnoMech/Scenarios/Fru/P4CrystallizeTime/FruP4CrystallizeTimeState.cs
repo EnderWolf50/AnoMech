@@ -33,16 +33,21 @@ public sealed class FruP4CrystallizeTimeState
     private readonly Dictionary<PartyRole, CrystallizeDebuff> debuffs = new();
     private readonly Dictionary<PartyRole, Vector3> dragonPuddles = new();
 
+    private static readonly CrystallizeDebuff[] Blue =
+        [CrystallizeDebuff.BlueEruption, CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueDarkness, CrystallizeDebuff.BlueWater];
+
     public bool SlowNorthwest { get; }
     public CrystallizeCorner Corner { get; }
     public IReadOnlyList<PartyRole> Quietus { get; }
     public PartyRole SpiritTakerTarget { get; }
+    // The four blue players, in the order they mark themselves Attack 1-4.
+    public IReadOnlyList<PartyRole> BlueMarks { get; }
 
     public FruP4CrystallizeTimeState(Rng rng, PartyRole playerRole, FruP4CrystallizeTimeStateOverrides overrides)
     {
         var deck = rng.Shuffle(CrystallizeDebuff.RedAero, CrystallizeDebuff.RedAero, CrystallizeDebuff.RedIce, CrystallizeDebuff.RedIce,
             CrystallizeDebuff.BlueEruption, CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueDarkness, CrystallizeDebuff.BlueWater).ToArray();
-        if (overrides.PlayerDebuffs is { } wanted)
+        if ((overrides.PlayerDebuffs ?? (overrides.PlayerMark is null ? null : Blue)) is { } wanted)
         {
             var choices = Enumerable.Range(0, 8).Where(i => wanted.Contains(deck[i])).ToArray();
             var chosen = choices[rng.Next(choices.Length)];
@@ -55,6 +60,11 @@ public sealed class FruP4CrystallizeTimeState
         if (overrides.Corner is { } corner) Corner = corner;
         Quietus = overrides.Quietus ?? rng.Shuffle(Enum.GetValues<PartyRole>()).Take(3).ToList();
         SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
+        var blueMarks = rng.Shuffle(Enum.GetValues<PartyRole>().Where(role => !IsRed(debuffs[role]))).ToArray();
+        var playerAt = Array.IndexOf(blueMarks, playerRole);
+        if (overrides.PlayerMark is { } mark && playerAt >= 0)
+            (blueMarks[playerAt], blueMarks[mark - 1]) = (blueMarks[mark - 1], blueMarks[playerAt]);
+        BlueMarks = blueMarks;
     }
 
     public CrystallizeDebuff Debuff(PartyRole role) => debuffs[role];

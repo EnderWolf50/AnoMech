@@ -57,6 +57,36 @@ public class FruP3UltimateRelativityJpAiTests
             "across seeds, D1 should sometimes mark first (NW) and sometimes second (NE)");
     }
 
+    // Clocks from the lone yellow tether's hourglass, which clock 4 of the layout is.
+    [TestCase(RelativityMark.Attack1, MeleeDpsB, 7)]
+    [TestCase(RelativityMark.Attack2, MeleeDpsB, 1)]
+    [TestCase(RelativityMark.Ignore2, MeleeDpsB, 2)]
+    [TestCase(RelativityMark.Bind3, MeleeDpsB, 0)]
+    [TestCase(RelativityMark.Attack3, OffTank, 4)]
+    [TestCase(RelativityMark.Ignore1, OffTank, 6)]
+    [TestCase(RelativityMark.Bind1, OffTank, 5)]
+    [TestCase(RelativityMark.Bind2, OffTank, 3)]
+    public void AChosenMarkPutsThePlayerAtItsHourglass(RelativityMark mark, PartyRole player, int clock)
+    {
+        for (var seed = 1; seed <= 4; seed++)
+        {
+            var at = Vector3.Zero;
+            var run = ScenarioRun.Execute(typeof(FruP3UltimateRelativityScenario), Mana, seed, new ScenarioRunOptions
+            {
+                PlayerRole = player,
+                Overrides = o =>
+                {
+                    ((FruP3UltimateRelativityStateOverrides)o).PlayerMark = mark;
+                    ((FruP3UltimateRelativityStateOverrides)o).North = 4;
+                },
+                StopAt = 51.6f,
+                Probe = p => { if (p.Crossed(51.5f)) at = p.Member(player)!.Position; },
+            });
+            Assert.That(run.Passed, Is.True, run.ToString);
+            Assert.That(Clock(at), Is.EqualTo(clock), $"seed {seed}: {at}");
+        }
+    }
+
     private static void ExpectPairSplit(Dictionary<PartyRole, Vector3> positions, PartyRole a, PartyRole b, int clockA, int clockB)
     {
         var clocks = new[] { Clock(positions[a]), Clock(positions[b]) }.OrderBy(c => c).ToArray();

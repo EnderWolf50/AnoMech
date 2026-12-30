@@ -44,6 +44,34 @@ public class FruP4CrystallizeTimeTwAiTests
         });
     }
 
+    // Attack 1 east, 2 south-east, 3 south-west, 4 west: the puddle beside the waymark of that number.
+    [Test]
+    public void ABluePlayerCleansesInThePuddleOfTheirMark([Range(1, 4)] int mark, [Values] CrystallizeCorner corner)
+    {
+        Vector3? cleansedAt = null;
+        var carried = false;
+        var run = ScenarioRun.Execute(typeof(FruP4CrystallizeTimeScenario), Y, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsB,
+            Overrides = o =>
+            {
+                ((FruP4CrystallizeTimeStateOverrides)o).PlayerMark = mark;
+                ((FruP4CrystallizeTimeStateOverrides)o).Corner = corner;
+            },
+            Probe = p =>
+            {
+                if (p.Member(MeleeDpsB) is not { } player) return;
+                var carries = player.HasStatus(AnoMech.Scenarios.Fru.FruConstants.StatusId.Wyrmfang);
+                if (carried && !carries) cleansedAt ??= player.Position;
+                carried = carries;
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        Assert.That(cleansedAt, Is.Not.Null);
+        Assert.That(cleansedAt!.Value.X > 0, Is.EqualTo(mark <= 2), $"{cleansedAt}");
+        Assert.That(cleansedAt.Value.Z > 5f, Is.EqualTo(mark is 2 or 3), $"{cleansedAt}");
+    }
+
     [Test]
     public void TheTankDownwindDiesToTheFirstWingWithoutImmunity()
     {

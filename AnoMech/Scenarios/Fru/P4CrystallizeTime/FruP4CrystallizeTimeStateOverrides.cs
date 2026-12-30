@@ -12,6 +12,10 @@ public sealed class FruP4CrystallizeTimeStateOverrides
     public bool? SlowNorthwest { get; set; }
     public CrystallizeCorner? Corner { get; set; }
 
+    // The Attack mark 1-4 the player takes with a blue debuff; it brings one unless PlayerDebuffs
+    // asks for red.
+    public int? PlayerMark { get; set; }
+
     // Every role's debuff, overriding PlayerDebuffs: two of each red, one of each blue.
     public IReadOnlyDictionary<PartyRole, CrystallizeDebuff>? Debuffs { get; set; }
     public IReadOnlyList<PartyRole>? Quietus { get; set; }

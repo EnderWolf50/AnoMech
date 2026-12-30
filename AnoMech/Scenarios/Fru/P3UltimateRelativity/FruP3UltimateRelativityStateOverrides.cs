@@ -10,6 +10,8 @@ public sealed class FruP3UltimateRelativityStateOverrides
     public bool? DpsIce { get; set; }
     // Every role's debuff; two short DPS, a short, medium and two long supports, a medium and a long DPS.
     public IReadOnlyDictionary<PartyRole, RelativityDebuff>? Debuffs { get; set; }
+    // The mark the player takes, bringing its debuff; ignored for a mark the other role group takes.
+    public RelativityMark? PlayerMark { get; set; }
     // Eighths of a turn the hourglass layout is turned.
     public int? North { get; set; }
     // Bit n: hourglass clock n sweeps clockwise.

@@ -48,13 +48,19 @@ public sealed class FruP3UltimateRelativityJpAi : IScenarioAi<FruP3UltimateRelat
         selfMarks.Clear();
         var reactions = world.Stream("relativity-self-marks");
         var pressedAfter = Between(reactions, FirstPressEarliest, FirstPressLatest);
-        foreach (var role in reactions.Shuffle(Enum.GetValues<PartyRole>()))
+        var pressOrder = reactions.Shuffle(Enum.GetValues<PartyRole>()).ToList();
+        if (state.PlayerMarksFirst is { } first)
+        {
+            pressOrder.Remove(world.Party.PlayerRole);
+            pressOrder.Insert(first ? 0 : pressOrder.Count, world.Party.PlayerRole);
+        }
+        foreach (var role in pressOrder)
         {
             var sign = MacroMark(role);
             selfMarks[role] = sign;
             world.Events.Add(AssignAt + pressedAfter, () =>
             {
-                if (world.Party.Get(role) is { } member && member.IsAlive() && world.Party.IsBotDriven(member))
+                if (world.Party.Get(role) is { } member && member.IsAlive())
                     world.Party.Mark(sign, member);
             });
             pressedAfter += Between(reactions, GapBetweenPressesShortest, GapBetweenPressesLongest);

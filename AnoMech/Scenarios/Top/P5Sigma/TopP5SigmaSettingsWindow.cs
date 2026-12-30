@@ -1,3 +1,4 @@
+using System;
 using AnoMech.Core.Game.Party;
 using Dalamud.Bindings.ImGui;
 
@@ -36,6 +37,7 @@ public sealed class TopP5SigmaSettingsWindow
             {
                 DrawHelloWorld();
                 DrawDynamis();
+                DrawMark();
             }
             SettingsGrid.End();
         }
@@ -49,8 +51,10 @@ public sealed class TopP5SigmaSettingsWindow
             editingSeat = SettingsGrid.SeatRow("##sigmaseat", editingSeat);
             DrawHelloWorld();
             DrawDynamis();
+            DrawMark();
             SettingsGrid.ForcedRecapRow(Loc.T("Hello World set:"), Overrides.HelloWorld);
             SettingsGrid.ForcedRecapRow(Loc.T("Dynamis set:"), Overrides.Dynamis);
+            SettingsGrid.ForcedRecapRow(Loc.T("Marks set:"), Overrides.Mark);
             SettingsGrid.End();
         }
         SettingsGrid.ConflictRows(Overrides.Validate());
@@ -72,6 +76,7 @@ public sealed class TopP5SigmaSettingsWindow
     {
         Overrides.HelloWorld.Clear();
         Overrides.Dynamis.Clear();
+        Overrides.Mark.Clear();
     }
 
     // Solo's own picks only: a host's seat assignments are kept apart.
@@ -79,6 +84,7 @@ public sealed class TopP5SigmaSettingsWindow
     {
         Overrides.HelloWorld.Mine = null;
         Overrides.Dynamis.Mine = null;
+        Overrides.Mark.Mine = null;
     }
 
 #if DEBUG
@@ -162,6 +168,18 @@ public sealed class TopP5SigmaSettingsWindow
         if (ImGui.RadioButton(Loc.T("Far##hw"),  h == HelloWorldOption.Far))  Overrides.HelloWorld.Set(editingSeat, HelloWorldOption.Far);
         ImGui.SameLine();
         if (ImGui.RadioButton(Loc.T("None##hw"), h == HelloWorldOption.No))   Overrides.HelloWorld.Set(editingSeat, HelloWorldOption.No);
+    }
+
+    private void DrawMark()
+    {
+        var m = Overrides.Mark.Effective(editingSeat);
+        SettingsGrid.PlayerRow(Loc.T("Mark (TW strat):"));
+        if (ImGui.RadioButton(Loc.T("Auto##mark"), m == null)) Overrides.Mark.Set(editingSeat, null);
+        foreach (var mark in Enum.GetValues<SigmaMark>())
+        {
+            ImGui.SameLine();
+            if (ImGui.RadioButton($"{TopP5SigmaStateOverrides.Label(mark)}##mark", m == mark)) Overrides.Mark.Set(editingSeat, mark);
+        }
     }
 
     private void DrawDynamis()

@@ -35,7 +35,7 @@ public sealed class FruP3UltimateRelativityScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        state = new FruP3UltimateRelativityState(world.Rng, settingsWindow.Overrides);
+        state = new FruP3UltimateRelativityState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
         speedTethers.Clear();
         returns.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)

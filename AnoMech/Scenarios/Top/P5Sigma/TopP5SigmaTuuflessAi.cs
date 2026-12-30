@@ -8,7 +8,7 @@ using AnoMech.Core.SimObjects;
 
 namespace AnoMech.Scenarios.Top.P5Sigma;
 
-public sealed class TopP5SigmaTuuflessAi : TopP5SigmaAi
+public class TopP5SigmaTuuflessAi : TopP5SigmaAi
 {
     private static readonly PartyRole[] Priority =
     [
@@ -20,6 +20,7 @@ public sealed class TopP5SigmaTuuflessAi : TopP5SigmaAi
     private static readonly int[] LineupPairs = [2, 0, 3, 1];
 
     public override string Name => "Tuufless (Elemental)";
+    public override string Group => "EU";
 
     private IReadOnlyList<PartyRole> omegaFGroup = [];
 

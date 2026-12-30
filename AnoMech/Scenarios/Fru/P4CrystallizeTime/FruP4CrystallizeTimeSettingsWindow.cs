@@ -29,6 +29,15 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
             var labels = Array.ConvertAll(PlayerChoices, c => c.Label);
             if (ImGui.Combo("##ctplayer", ref selected, labels, labels.Length)) Select(selected);
 
+            var mark = Overrides.PlayerMark;
+            SettingsGrid.Row(Loc.T("Your Attack mark with blue (TW strat):"));
+            if (ImGui.RadioButton(Loc.T("Auto##ctmark"), mark == null)) Overrides.PlayerMark = null;
+            for (var number = 1; number <= 4; number++)
+            {
+                ImGui.SameLine();
+                if (ImGui.RadioButton($"{number}##ctmark", mark == number)) Overrides.PlayerMark = number;
+            }
+
             var slow = Overrides.SlowNorthwest;
             SettingsGrid.Row(Loc.T("Slowed hourglasses:"));
             if (ImGui.RadioButton(Loc.T("Auto##ctslow"), slow == null)) Overrides.SlowNorthwest = null;
@@ -66,6 +75,7 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
     private void Reset()
     {
         Select(0);
+        Overrides.PlayerMark = null;
         Overrides.SlowNorthwest = null;
         Overrides.Corner = null;
     }

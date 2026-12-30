@@ -19,7 +19,7 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
     private const float RunSpeed = 6f;
     private const float ReferenceScale = 10f / 23.74f;
     private const float AeroKnockbackEndsAt = 27.45f;
-    private const float StopCleansingAt = 41.1f;
+    protected const float StopCleansingAt = 41.1f;
     private const float ArrivalMargin = 0.25f;
     private const float SpiritTakerSpreadAt = 44.9f;
     private const float SpiritTakerLandsAt = 48.3f;
@@ -31,7 +31,7 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
 
     protected FruP4CrystallizeTimeState state = null!;
     private SimWorld world = null!;
-    private readonly Dictionary<PartyRole, CrystallizeTimeAssignment> assignments = new();
+    private protected readonly Dictionary<PartyRole, CrystallizeTimeAssignment> assignments = new();
     private readonly Dictionary<PartyRole, CrystallizeTimeAssignment> puddleTargets = new();
     private readonly HashSet<PartyRole> knockedByAero = [];
     private readonly HashSet<PartyRole> holdingClaw = [];
