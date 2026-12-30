@@ -41,7 +41,7 @@ public class DsrP6Wyrmsbreath2TwAiTests
     }
 
     [Test]
-    public void IceStandsBehindMtOnNidhoggsHalf([Values] bool nidhoggEast)
+    public void IceStandsOnNidhoggsHalfBehindMtWestOrOtEast([Values] bool nidhoggEast)
     {
         foreach (var fire in ThreesOf(NonTanks))
         {
@@ -53,13 +53,13 @@ public class DsrP6Wyrmsbreath2TwAiTests
             var nidhoggsSide = nidhoggEast ? 1 : -1;
             Assert.Multiple(() =>
             {
-                Assert.That(MathF.Sign(at[MainTank].X), Is.EqualTo(nidhoggsSide));
-                Assert.That(MathF.Sign(at[OffTank].X), Is.EqualTo(-nidhoggsSide));
+                Assert.That(MathF.Sign(at[MainTank].X), Is.EqualTo(-1));
+                Assert.That(MathF.Sign(at[OffTank].X), Is.EqualTo(1));
                 foreach (var role in NonTanks)
                 {
                     var side = fire.Contains(role) ? -nidhoggsSide : nidhoggsSide;
                     Assert.That(MathF.Sign(at[role].X), Is.EqualTo(side), $"{role} at {at[role]}");
-                    Assert.That(at[role].Y, Is.GreaterThan(at[side == nidhoggsSide ? MainTank : OffTank].Y + 3f), $"{role} at {at[role]}");
+                    Assert.That(at[role].Y, Is.GreaterThan(at[side < 0 ? MainTank : OffTank].Y + 3f), $"{role} at {at[role]}");
                 }
             });
         }

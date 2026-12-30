@@ -618,13 +618,14 @@ public static class DsrActions
     public static readonly EnemyAction AkhAfahHraesvelgr = AkhAfahNidhogg with { ActionId = ActionId.AkhAfahHraesvelgrHit };
 
     // After the second Wyrmsbreath, both at once: the front takes the brunt, and the fire thaws Deep Freeze.
+    // UNVERIFIED: the front's mitigation, about Rampart, the 30% one and a short one together.
     public static readonly EnemyAction NidhoggCauterize = new(ActionId.NidhoggCauterize)
     {
         Cast = new() { AnimationLock = 3.1f },
         Effects =
         [
-            Damage(VulnerableTo(StatusId.Boiling).VulnerableTo(StatusId.Pyretic), split: WildCharge(1, frontHit: TankBuster)),
-            RemoveStatus(StatusId.DeepFreeze),
+            Damage(VulnerableTo(StatusId.Boiling).VulnerableTo(StatusId.Pyretic), split: WildCharge(1, frontHit: TankBuster.MinMit(0.5f))),
+            RemoveStatus(StatusId.DeepFreeze, atImpact: true),
         ],
         Timing = new() { DamageDelay = 1.18f },
         DeathExplanation = "in Nidhogg's Cauterize; a tank takes the front, and only Deep Freeze belongs behind them",
@@ -635,8 +636,8 @@ public static class DsrActions
         ActionId = ActionId.HraesvelgrCauterize,
         Effects =
         [
-            Damage(VulnerableTo(StatusId.Freezing).VulnerableTo(StatusId.DeepFreeze), split: WildCharge(1, frontHit: TankBuster)),
-            RemoveStatus(StatusId.Pyretic),
+            Damage(VulnerableTo(StatusId.Freezing).VulnerableTo(StatusId.DeepFreeze), split: WildCharge(1, frontHit: TankBuster.MinMit(0.5f))),
+            RemoveStatus(StatusId.Pyretic, atImpact: true),
         ],
         DeathExplanation = "in Hraesvelgr's Cauterize; a tank takes the front, and only Pyretic belongs behind them",
     };

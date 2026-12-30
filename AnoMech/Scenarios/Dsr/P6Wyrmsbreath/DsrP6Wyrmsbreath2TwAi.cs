@@ -9,15 +9,15 @@ namespace AnoMech.Scenarios.Dsr.P6Wyrmsbreath;
 
 public sealed class DsrP6Wyrmsbreath2TwAi : IScenarioAi<DsrP6WyrmsbreathState>
 {
-    public string Name => "Fixed spots: H1 R2 M2 north, H2 R1 M1 south, tanks apart or both in the middle; Cauterize with each dragon's tank in front, ice on Nidhogg's half, fire on Hraesvelgr's";
+    public string Name => "Fixed spots: H1 R2 M2 north, H2 R1 M1 south, tanks apart or both in the middle; Cauterize with MT in front west and OT east, ice on Nidhogg's half, fire on Hraesvelgr's";
     public string Group => "TW";
 
     private const float Jitter = 0.05f;
 
     private static readonly Vector2[] OnNidhoggsHalf = [new(-10.6f, -13.2f), new(-5.9f, -11.7f), new(-7.9f, -8.5f)];
     private static readonly Vector2[] OnHraesvelgrsHalf = [new(8.5f, -15f), new(2.4f, -11.6f), new(5.3f, -10.5f)];
-    private static readonly Vector2 NidhoggsTank = new(-7.9f, -19.1f);
-    private static readonly Vector2 HraesvelgrsTank = new(6f, -18.7f);
+    private static readonly Vector2 WestTank = new(-7.9f, -19.1f);
+    private static readonly Vector2 EastTank = new(6f, -18.7f);
 
     private DsrP6WyrmsbreathState state = null!;
 
@@ -44,12 +44,9 @@ public sealed class DsrP6Wyrmsbreath2TwAi : IScenarioAi<DsrP6WyrmsbreathState>
 
     private Vector2? CauterizeSpot(PartyRole role)
     {
-        var spot = role switch
-        {
-            MainTank => NidhoggsTank,
-            OffTank => HraesvelgrsTank,
-            _ => (state.Lines[role] == BreathLine.Ice ? OnNidhoggsHalf : OnHraesvelgrsHalf)[PlaceAmongLikeLines(role)],
-        };
+        if (role == MainTank) return WestTank;
+        if (role == OffTank) return EastTank;
+        var spot = (state.Lines[role] == BreathLine.Ice ? OnNidhoggsHalf : OnHraesvelgrsHalf)[PlaceAmongLikeLines(role)];
         return state.NidhoggDivesEast ? spot with { X = -spot.X } : spot;
     }
 

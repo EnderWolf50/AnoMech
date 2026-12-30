@@ -51,6 +51,49 @@ public class DsrP6Wyrmsbreath2ScenarioTests
             .At(23.5f, p => p.Member(CasterDps)!.MoveTo(new(6f, 0f, -12f), 6f))
             .ShouldDieOfStatus(StatusId.Pyretic, CasterDps);
 
+    // The dive takes it away as it lands, 1.2s after its snapshot.
+    [Test]
+    public void PyreticStillBurnsWhileTheDiveIsInTheAir()
+        => Wyrmsbreath(CasterDps)
+            .At(25f, p => p.Member(CasterDps)!.MoveTo(new(6f, 0f, -12f), 6f))
+            .ShouldDieOfStatus(StatusId.Pyretic, CasterDps);
+
+    // R2 stands in M2's ice breath as at the first Wyrmsbreath, and both lose their element.
+    [Test]
+    public void CancellingTheSecondBreathFails()
+    {
+        var run = ScenarioRun.Execute(typeof(DsrP6Wyrmsbreath2Scenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            Overrides = o => Pin((DsrP6WyrmsbreathStateOverrides)o),
+            Takeovers = [new Takeover(12f, new(3.87f, -10.4f)), new Takeover(21f, new(6f, -11f))],
+        });
+        Assert.That(run.MechanicFailures, Has.Count.EqualTo(2), run.ToString);
+    }
+
+    [TestCase(MainTank, ActionId.NidhoggCauterize)]
+    [TestCase(OffTank, ActionId.HraesvelgrCauterize)]
+    public void ATankTakingTheDiveWithNothingDies(PartyRole tank, uint cauterize)
+    {
+        var run = Dive(tank, _ => { });
+        Assert.That(run.Deaths.Select(d => (d.Role, d.ActionId)), Does.Contain((tank, (uint?)cauterize)), run.ToString);
+    }
+
+    // Hallowed Ground.
+    [Test]
+    public void ATankTakingTheDiveInvulnerableLives([Values(MainTank, OffTank)] PartyRole tank)
+        => Assert.That(Dive(tank, p => p.Member(tank)!.AddStatus(82, 10f)).Deaths, Is.Empty);
+
+    private static ScenarioRun Dive(PartyRole tank, Action<ScenarioProbe> before)
+        => ScenarioRun.Execute(typeof(DsrP6Wyrmsbreath2Scenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = tank,
+            UserActionsEnabled = true,
+            Overrides = o => Pin((DsrP6WyrmsbreathStateOverrides)o),
+            Takeovers = [new Takeover(22.8f, null)],
+            Probe = p => { if (p.Crossed(23f)) before(p); },
+        });
+
     [Test]
     public void FireOnNidhoggsHalfDies()
         => Wyrmsbreath(CasterDps)

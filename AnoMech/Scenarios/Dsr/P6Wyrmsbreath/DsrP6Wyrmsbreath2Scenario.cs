@@ -1,7 +1,10 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using AnoMech.Core.Game;
+using AnoMech.Core.EnemyActions;
 using AnoMech.Core.Game.Ai;
+using AnoMech.Core.Game.Party;
 using AnoMech.Core.SimObjects;
 using static AnoMech.Scenarios.Dsr.DsrConstants;
 using Actions = AnoMech.Scenarios.Dsr.DsrActions;
@@ -25,6 +28,20 @@ public sealed class DsrP6Wyrmsbreath2Scenario() : DsrP6WyrmsbreathScenario(secon
         world.Events.Add(19.70f, () => nidhogg?.Cast(Actions.NidhoggCauterize));
         world.Events.Add(19.70f, () => hraesvelgr?.Cast(Actions.HraesvelgrCauterizeCancelsPyretic));
         world.Events.Add(24.70f, HideDragons);
+    }
+
+    // Whoever cancelled their element at the breaths has nothing left against the dive, whose burn or frostbite then stays.
+    public override void OnActionResolved(ActionResolved resolved)
+    {
+        ushort? keeps = resolved.Action.ActionId switch
+        {
+            ActionId.NidhoggCauterize => StatusId.DeepFreeze,
+            ActionId.HraesvelgrCauterize => StatusId.Pyretic,
+            _ => null,
+        };
+        if (keeps is not { } element) return;
+        foreach (var member in resolved.Hits.Except(resolved.Killed).Where(m => !((ISimPartyMember)m).Role.IsTank() && !m.HasStatus(element)))
+            world.Fail(Loc.F("{0} met Cauterize without Pyretic or Deep Freeze; don't cancel the second breath", SettingsGrid.RoleLabel(((ISimPartyMember)member).Role)));
     }
 
     private void DragonsTakeOff()
