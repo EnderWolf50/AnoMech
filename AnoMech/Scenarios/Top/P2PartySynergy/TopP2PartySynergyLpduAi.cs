@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using AnoMech.Core.Game.Ai;
 using AnoMech.Core.Game.Party;
 using AnoMech.Core.SimObjects;
@@ -7,22 +9,38 @@ namespace AnoMech.Scenarios.Top.P2PartySynergy;
 
 public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
 {
-    public string Name => "LPDU";
+    public virtual string Name => "LPDU";
+    public virtual string Group => "EU";
 
-    private TopP2PartySynergyState state = null!;
+    protected virtual IReadOnlyList<PlaystationSymbol> SymbolsFromTheEye =>
+        [PlaystationSymbol.Cross, PlaystationSymbol.Square, PlaystationSymbol.Circle, PlaystationSymbol.Triangle];
+
+    protected virtual IReadOnlyList<PartyRole> WestPriorityOrder =>
+    [
+        PartyRole.MainTank,
+        PartyRole.RegenHealer,
+        PartyRole.MeleeDpsA,
+        PartyRole.PhysRangedDps,
+        PartyRole.CasterDps,
+        PartyRole.MeleeDpsB,
+        PartyRole.ShieldHealer,
+        PartyRole.OffTank,
+    ];
+
+    protected TopP2PartySynergyState state = null!;
 
     public void Run(TopP2PartySynergyState s, SimWorld world)
     {
         state = s;
         var ai = new AiManager(world);
-        ai.Move(1f, LightPartyColumns, jitter: 0.7f);
+        ai.Move(1f, Opening, jitter: 0.7f);
         ai.Move(11f, AttackDodge, arrivalTime: 14.8f);
         ai.Move(16f, SpreadPositions, arrivalTime: 21.5f);
         ai.Move(23f, KnockbackPositions, arrivalTime: 28.4f);
         ai.Move(30f, StackPositions, arrivalTime: 33f);
     }
 
-    private IAiMove LightPartyColumns()
+    protected virtual IAiMove Opening()
     {
         return AiMove.Create(
             new(-4, -3.6f),
@@ -36,7 +54,7 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
         ).NaturalOrder();
     }
 
-    private IAiMove AttackDodge()
+    protected virtual IAiMove AttackDodge()
     {
         return AiMove.All(new(0, -1f))
                      .ApplyPositions(
@@ -57,7 +75,7 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
                          new(-11, 16),
                          new(11, 16)
                      )
-                     .Assignments(state.Order.List)
+                     .Assignments(PairsFromTheEye())
                      .ApplySwaps(SwapForWestPriority, FullCrossOnFarGlitch)
                      .ApplyPositions(GlitchGeometry, state.NewNorthA.Apply);
     }
@@ -74,7 +92,7 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
                          new(-2, 0),
                          new(2, 0)
                      )
-                     .Assignments(state.Order.List)
+                     .Assignments(PairsFromTheEye())
                      .ApplySwaps(SwapForWestPriority, FullCrossOnFarGlitch, SplitSameSideStacks)
                      .ApplyPositions(AdjustKbForFarGlitch, state.NewNorthB.Apply);
     }
@@ -91,7 +109,7 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
                          new(-15, 0),
                          new(15, 0)
                      )
-                     .Assignments(state.Order.List)
+                     .Assignments(PairsFromTheEye())
                      .ApplySwaps(SwapForWestPriority, FullCrossOnFarGlitch, SplitSameSideStacks)
                      .ApplyPositions(AdjustKbForFarGlitch, state.NewNorthB.Apply);
     }
@@ -111,7 +129,10 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
         move.Multiply(mul);
     }
 
-    private void SwapForWestPriority(IAiRoles s)
+    protected PartyRole[] PairsFromTheEye() =>
+        SymbolsFromTheEye.SelectMany(symbol => state.Order.List.Skip(2 * (int)symbol).Take(2)).ToArray();
+
+    protected void SwapForWestPriority(IAiRoles s)
     {
         for (int i = 0; i < 4; i++)
         {
@@ -166,17 +187,5 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
             move.Multiply(19f / 15);
     }
 
-    private static readonly PartyRole[] WestPriorityOrder =
-    [
-        PartyRole.MainTank,
-        PartyRole.RegenHealer,
-        PartyRole.MeleeDpsA,
-        PartyRole.PhysRangedDps,
-        PartyRole.CasterDps,
-        PartyRole.MeleeDpsB,
-        PartyRole.ShieldHealer,
-        PartyRole.OffTank,
-    ];
-
-    private static int WestPriority(PartyRole role) => Array.IndexOf(WestPriorityOrder, role);
+    private int WestPriority(PartyRole role) => Array.IndexOf(WestPriorityOrder.ToArray(), role);
 }
