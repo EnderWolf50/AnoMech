@@ -47,6 +47,7 @@ public class UltimateSuppressionScenario : IMultiplayerReplayable
 
     // Seconds into the plumes' circling; null while it isn't running.
     private float? razorPlumesCircling;
+    private bool limitBreakRefilled;
     private Dictionary<SimEnemy, Placement> razorPlumes = new();
     private bool razorPlumesDamage;
     private readonly HashSet<SimEnemy> razorPlumesFired = [];
@@ -75,6 +76,7 @@ public class UltimateSuppressionScenario : IMultiplayerReplayable
         razorPlumesDamage = false;
         razorPlumesFired.Clear();
         razorPlumesCircling = null;
+        limitBreakRefilled = false;
         DespawnRazorPlumes();
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
@@ -407,7 +409,7 @@ public class UltimateSuppressionScenario : IMultiplayerReplayable
 
         world.Events.Add(40.88f, () => garuda?.PlayActionTimeline(ActionTimelineId.WarpStart2));
 
-        utils.FeatherRain(() => garuda, 40.88f, 42.38f, state.FeatherRainTargets, action: CoveredByLimitBreak(Actions.FeatherRain));
+        utils.FeatherRain(() => garuda, 40.88f, 42.38f, state.FeatherRainTargets);
 
         world.Events.Add(42.97f, () => razorPlumesDamage = false);
 
@@ -554,8 +556,13 @@ public class UltimateSuppressionScenario : IMultiplayerReplayable
         });
     }
 
+    // The limit break has run out by the second.
     private void AetherochemicalLaser(int index, float castOffset)
-        => world.Events.Add(castOffset, () => ultima?.Cast(CoveredByLimitBreak(Actions.AetherochemicalLaserById(state.AetherochemicalLasers[index]))));
+        => world.Events.Add(castOffset, () =>
+        {
+            var laser = Actions.AetherochemicalLaserById(state.AetherochemicalLasers[index]);
+            ultima?.Cast(index == 0 ? CoveredByLimitBreak(laser) : laser);
+        });
 
     private SimEnemy? RazorPlume(Placement placement)
     {
@@ -590,11 +597,13 @@ public class UltimateSuppressionScenario : IMultiplayerReplayable
         => state.LivesUnderTankLimitBreak3 ? Actions.SurvivedUnderTankLimitBreak3(action) : action;
 
     // Living through big hits is what fills the gauge again in time for the second limit break.
-    // UNVERIFIED: how much each hit gives; here one Eruption fills it.
+    // UNVERIFIED: how much each hit gives; here one Eruption fills it, once.
     private void RefillLimitBreakFromEruptions(ActionResolved resolved)
     {
         if (!state.LivesUnderTankLimitBreak3 || resolved.Action.ActionId != ActionId.EruptionPuddle || resolved.Hits.Count == 0) return;
-        if (party.LimitBreak.FilledBars < 3) party.LimitBreak.Set(3f);
+        if (limitBreakRefilled || party.LimitBreak.FilledBars >= 3) return;
+        party.LimitBreak.Set(3f);
+        limitBreakRefilled = true;
     }
 
     private void DespawnRazorPlumes()

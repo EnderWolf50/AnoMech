@@ -137,6 +137,15 @@ public class UltimateSuppressionTwAiTests
         Assert.That(barsBetweenPresses, Is.EqualTo(3), "the Eruptions fill the gauge again");
     }
 
+    [Test]
+    public void TheEruptionsFillTheGaugeOnlyOnce()
+    {
+        int? barsAfterBoth = null;
+        var run = Run(CasterDps, new ScenarioRunOptions { Probe = p => { if (p.Crossed(25f)) barsAfterBoth = p.World.Party.LimitBreak.FilledBars; } });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(barsAfterBoth, Is.Zero);
+    }
+
     private static void Press(ScenarioProbe p)
     {
         var tank = p.Member(MainTank)!;
