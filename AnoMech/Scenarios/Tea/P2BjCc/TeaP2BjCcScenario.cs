@@ -54,7 +54,7 @@ public sealed class TeaP2BjCcScenario : IScenario
 
     public string Name => "Judgment Nisi";
     public IPhase Phase => TeaZone.P2;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP2BjCcAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP2BjCcAi(), new TeaP2BjCcTwAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
