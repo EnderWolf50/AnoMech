@@ -509,4 +509,11 @@ public static class DsrActions
         Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "outside Ice of Ascalon; a blue sword means get under Thordan",
     };
+
+    // The second hit lands on the first one's vulnerability.
+    public static readonly EnemyAction SoulTetherOnStackedTanks = SoulTether with
+    {
+        Effects = [Damage(VulnerableTo(StatusId.SoulTetherVuln, requiredMitigation: 1f), TankBuster), ApplyStatus(StatusId.SoulTetherVuln, 1f)],
+        DeathExplanation = "Soul Tether hits both stacked tanks twice; each needs their invulnerability",
+    };
 }

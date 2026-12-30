@@ -254,6 +254,15 @@ internal static unsafe class JobActions
     ];
 
     public const uint Sprint = 3, ArmsLength = 7548, Surecast = 7559, Provoke = 7533;
+
+    public static uint? InvulnerabilityOf(byte classJob) => (JobId)classJob switch
+    {
+        JobId.Paladin => 30,
+        JobId.Warrior => 43,
+        JobId.DarkKnight => 3638,
+        JobId.Gunbreaker => 16152,
+        _ => null,
+    };
     public const ushort SprintStatus = 50;
 
     // Resolved even with the module off: they change how a mechanic plays out, not just a rotation.
