@@ -130,6 +130,7 @@ public static class TopConstants
         public const uint ReconfigurationSequence = 35806;
         public const uint BlipBloopBleep = 35807;
         public const uint ExperimentConcluded = 35808;
+        public const uint CriticalDamageDetected = 35810;
     }
 
     public static class EObjId
@@ -306,6 +307,13 @@ public static class TopConstants
         public const uint WaveRepeater2 = 31568;                    // 6-12 donut
         public const uint WaveRepeater3 = 31569;                    // 12-18 donut
         public const uint WaveRepeater4 = 31570;                    // 18-24 donut
+
+        // -- P3 Monitors --
+        public const uint P4Teleport = 31558;                       // to the arena centre, in P3 too
+        public const uint P3End = 31559;                            // the boss's own exit as P3 ends
+        public const uint IonEfflux = 31560;                        // 10s cast, P3's enrage
+        public const uint FinalOmegaMonitorRight = 31595;           // 10s cast, visual
+        public const uint FinalOmegaMonitorLeft = 31596;
 
         // -- P6 Wave Cannon 2 / Cosmo (Alpha Omega) --
         public const uint CosmoMemory = 31649;                      // 0x7BA1

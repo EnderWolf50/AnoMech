@@ -93,6 +93,8 @@ public static class ScenarioSettingsSummary
         ("FirstHands", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.FirstHands)e),
         ("SniperDebuff", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.SniperDebuff)e),
         ("IntermissionMark", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.IntermissionMark)e),
+        ("MonitorSide", _) => Top.P3Monitors.TopP3MonitorsStateOverrides.Label((Top.P3Monitors.MonitorSide)e),
+        ("MonitorMark", _) => Top.P3Monitors.TopP3MonitorsStateOverrides.Label((Top.P3Monitors.MonitorMark)e),
         _ => e.ToString(),
     };
 
