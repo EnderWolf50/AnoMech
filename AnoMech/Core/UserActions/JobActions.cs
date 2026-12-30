@@ -127,12 +127,14 @@ internal static unsafe class JobActions
         Max = 100,
     };
 
-    private static readonly ResourceGauge SamKenki = new()
+    internal static readonly ResourceGauge SamKenki = new()
     {
         Read = jgm => jgm->Samurai.Kenki,
         Write = (jgm, v) => jgm->Samurai.Kenki = (byte)v,
         Max = 100,
     };
+
+    private const ushort TsubameGoken = 3852, TsubameSetsugekka = 4216, TsubameTendoGoken = 4217, TsubameTendoSetsugekka = 4218;
 
     private static readonly ResourceGauge MchHeat = new()
     {
@@ -238,7 +240,7 @@ internal static unsafe class JobActions
     private static readonly ResourceGauge MnkChakra = new() { Read = jgm => jgm->Monk.Chakra, Write = (jgm, v) => jgm->Monk.Chakra = (byte)v, Max = 5 };
     internal static readonly ResourceGauge DncEsprit = new() { Read = jgm => jgm->Dancer.Esprit, Write = (jgm, v) => jgm->Dancer.Esprit = (byte)v, Max = 100 };
     private static readonly ResourceGauge BrdSoulVoice = new() { Read = jgm => jgm->Bard.SoulVoice, Write = (jgm, v) => jgm->Bard.SoulVoice = (byte)v, Max = 100 };
-    private static readonly ResourceGauge SamMeditation = new() { Read = jgm => jgm->Samurai.MeditationStacks, Write = (jgm, v) => jgm->Samurai.MeditationStacks = (byte)v, Max = 3 };
+    internal static readonly ResourceGauge SamMeditation = new() { Read = jgm => jgm->Samurai.MeditationStacks, Write = (jgm, v) => jgm->Samurai.MeditationStacks = (byte)v, Max = 3, CapacityAtLevel = level => level < 80 ? 0 : 3 };
     private static readonly ResourceGauge RprLemureShroud = new() { Read = jgm => jgm->Reaper.LemureShroud, Write = (jgm, v) => jgm->Reaper.LemureShroud = (byte)v, Max = 5 };
     private static readonly ResourceGauge RprVoidShroud = new() { Read = jgm => jgm->Reaper.VoidShroud, Write = (jgm, v) => jgm->Reaper.VoidShroud = (byte)v, Max = 8 };
     private static readonly ResourceGauge SgeAddersting = new() { Read = jgm => jgm->Sage.Addersting, Write = (jgm, v) => jgm->Sage.Addersting = (byte)v, Max = 3 };
@@ -454,10 +456,17 @@ internal static unsafe class JobActions
         [7484]  = [Combo(Gauge(SamKenki, 10), Status(1298, 40f))],  // Mangetsu (+ Fugetsu)
         [7485]  = [Combo(Gauge(SamKenki, 10), Status(1299, 40f))],  // Oka (+ Fuka)
         [7486]  = [Gauge(SamKenki, 10)],         // Enpi
-        [16482] = [Gauge(SamKenki, 50), Status(2959, 30f), Status(3855, 30f)], // Ikishoten (+ Ogi Namikiri Ready + Zanshin Ready)
+        [16482] = [Gauge(SamKenki, 50), Unlocks(25781, Status(2959, 30f)), Unlocks(36964, Status(3855, 30f))], // Ikishoten (+ Ogi Namikiri Ready + Zanshin Ready)
         [7493]  = [Status(1236, 15f)],           // Hissatsu: Yaten → Enhanced Enpi
-        [7499]  = [Status(1233, 20f, 3), Status(3856, 30f)], // Meikyo Shisui (3 stk) + Tendo
-        [7488]  = [Status(3852, 30f), Gauge(SamMeditation, 1)], [7487] = [Status(3852, 30f), Gauge(SamMeditation, 1)], [36965] = [Status(3852, 30f), Gauge(SamMeditation, 1)], [36966] = [Status(3852, 30f), Gauge(SamMeditation, 1)], // iaijutsu → Tsubame-gaeshi Ready + Meditation
+        [7499]  = [Status(1233, 20f, 3), Unlocks(36966, Status(3856, 30f))], // Meikyo Shisui (3 stk) + Tendo
+        // Each iaijutsu readies its own Tsubame-gaeshi: the client picks the repeat, and allows it, by status id.
+        [7488]  = [Unlocks(16483, Status(TsubameGoken, 30f)), Gauge(SamMeditation, 1)],
+        [7487]  = [Unlocks(16483, Status(TsubameSetsugekka, 30f)), Gauge(SamMeditation, 1)],
+        [36965] = [Status(TsubameTendoGoken, 30f), Gauge(SamMeditation, 1)],
+        [36966] = [Status(TsubameTendoSetsugekka, 30f), Gauge(SamMeditation, 1)],
+        [7497]  = [Status(Jobs.SamuraiStateHandler.Meditate, 15f)],   // Meditate
+        [7498]  = [Status(Jobs.SamuraiStateHandler.ThirdEye, 4f)],    // Third Eye
+        [36962] = [Status(Jobs.SamuraiStateHandler.Tengentsu, 4f)],   // Tengentsu
         [7489]  = [Gauge(SamMeditation, 1)], [25781] = [Gauge(SamMeditation, 1)], // Higanbana / Ogi Namikiri → +1 Meditation
 
         // MCH — max-level (Heated) ids; combo prereqs upgrade, resolved via PlayerCombo
@@ -754,7 +763,9 @@ internal static unsafe class JobActions
         [2723] = [ActionId(25774)], [3850] = [ActionId(36959), ActionId(36960)], [3848] = [ActionId(36958), ActionId(2258), ActionId(16489)],
         // SAM
         [1236] = [ActionId(7486)], [2959] = [ActionId(25781)], [3855] = [ActionId(36964)], [3856] = [ActionId(36966), ActionId(36965)],
-        [1233] = [AnyWeaponskill()], [3852] = [ActionId(16483)],
+        [1233] = [new SamuraiComboPredicate()],
+        [TsubameGoken] = [ActionId(16485), new IaijutsuPredicate()], [TsubameSetsugekka] = [ActionId(16486), new IaijutsuPredicate()],
+        [TsubameTendoGoken] = [ActionId(36967), new IaijutsuPredicate()], [TsubameTendoSetsugekka] = [ActionId(36968), new IaijutsuPredicate()],
         // RPR
         [2587] = [ActionId(24382), ActionId(24383), ActionId(24384)], [2588] = [ActionId(24382), ActionId(36970)],
         [2589] = [ActionId(24383), ActionId(36971)], [2590] = [ActionId(24395)], [2591] = [ActionId(24396)],
@@ -1011,6 +1022,16 @@ internal static unsafe class JobActions
     private sealed class ViperFinisherPredicate : IActionPredicate
     {
         public bool Matches(uint actionId) => Jobs.ViperBasicCombo.IsFinisher(actionId) && PlayerCombo.IsActiveContinuation(actionId);
+    }
+    // Only the combo weaponskills spend Meikyo Shisui; Enpi, the iaijutsu and Ogi Namikiri leave it.
+    private sealed class SamuraiComboPredicate : IActionPredicate
+    {
+        public bool Matches(uint actionId) => Jobs.SamuraiStateHandler.IsComboWeaponskill(actionId);
+    }
+    // Every iaijutsu that readies a Tsubame-gaeshi replaces the one ready before it.
+    private sealed class IaijutsuPredicate : IActionPredicate
+    {
+        public bool Matches(uint actionId) => actionId is 7487 or 7488 or 36965 or 36966;
     }
     private static IActionEffect ViperFinisher(ushort venom) => Combo(AtLevel(90, Gauge(VprSerpentOffering, 10)), Status(venom, 60f));
     private sealed class BlmAmplifierEffect(ResourceGauge gauge) : IActionEffect

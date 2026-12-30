@@ -16,6 +16,10 @@ internal sealed class HasteHandler : IUserActionHandler
         (JobId.Viper, 3669, new(85, 85)),        // Swiftscaled
     ];
 
+    private const ushort Fuka = 1299;
+
+    internal static AttackTiming FukaTiming(int level) => level >= 78 ? new(87, 87) : new(90, 90);
+
     private (uint PlayerId, AttackTiming Baseline, AttackTiming Applied)? adjustment;
 
     public float? AutoAttackDelay => adjustment is { } active ? active.Applied.Delay / 1000f : null;
@@ -29,6 +33,8 @@ internal sealed class HasteHandler : IUserActionHandler
             foreach (var rule in StatusHaste)
                 if (rule.Job == job && player.HasStatus(rule.Status))
                     percent = Scale(percent, rule.Percent);
+            if (job == JobId.Samurai && player.HasStatus(Fuka))
+                percent = Scale(percent, FukaTiming(PlayerJob.Level));
             if (job == JobId.Bard)
             {
                 var timing = 100 - BardStateHandler.HasteReduction(player);

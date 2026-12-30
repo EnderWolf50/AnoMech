@@ -113,7 +113,9 @@ public sealed unsafe class UserActions : IUserActions
 
     public void OnDamageTaken(AnoMech.Core.SimObjects.SimCharacter target)
     {
-        if (Enabled && SimActive) handlers.OfType<WhiteMageStateHandler>().Single().OnDamageTaken(target);
+        if (!Enabled || !SimActive) return;
+        handlers.OfType<WhiteMageStateHandler>().Single().OnDamageTaken(target);
+        SamuraiStateHandler.OnDamageTaken(target);
     }
 
     public void OnStatusLost(AnoMech.Core.SimObjects.SimCharacter target, AnoMech.Core.SimObjects.SimStatus status, AnoMech.Core.Game.StatusLossReason reason)

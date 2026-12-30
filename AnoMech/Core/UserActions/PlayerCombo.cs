@@ -77,6 +77,8 @@ internal static unsafe class PlayerCombo
         if (Jobs.PaladinStateHandler.IsConfiteorCombo(actionId)) return ComboRole.None;
         actionId = ComboId(actionId);
         var prereq = PrerequisiteOf(actionId);
+        if (prereq != 0 && PlayerJob.Current == JobId.Samurai && Jobs.SamuraiStateHandler.IgnoresComboOrder(actionId))
+            return ComboRole.Continuation;
         if (prereq != 0)
             return am->Combo.Timer > 0f && Same(am, am->Combo.Action, prereq)
                 ? ComboRole.Continuation : ComboRole.None;

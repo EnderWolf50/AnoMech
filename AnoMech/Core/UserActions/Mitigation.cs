@@ -96,6 +96,11 @@ public readonly record struct Mitigation(
         [168] = new(ShieldHp: 0.30f), // Manaward
         [2596] = new(ShieldHp: 0.10f), // Crest of Time Borrowed
 
+        // SAM
+        [1232] = new(Damage: 0.10f),   // Third Eye
+        [3853] = new(Damage: 0.10f),   // Tengentsu
+        [3854] = new(Damage: 0.10f),   // Tengentsu's Foresight
+
         // DRK
         [810]  = new(Damage: Invulnerable),   // Living Dead
         [3835] = new(Damage: 0.40f),   // Shadowed Vigil
