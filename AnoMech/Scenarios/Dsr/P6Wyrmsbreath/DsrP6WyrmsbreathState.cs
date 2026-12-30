@@ -21,9 +21,13 @@ public enum GlowingDragons
 }
 
 // Each dragon is tethered to three of the six non-tanks. One of the dragons glows, or both. After
-// the first Wyrmsbreath a DPS takes Mortal Vow, and each dragon aims Akh Afah at one healer.
+// the first Wyrmsbreath a DPS takes Mortal Vow, and each dragon aims Akh Afah at one healer. After
+// the second both dive side by side, either on either half.
 public sealed class DsrP6WyrmsbreathState
 {
+    // The centre of each half.
+    public const float CauterizeLane = 11f;
+
     public IReadOnlyDictionary<PartyRole, BreathLine> Lines { get; }
     public GlowingDragons Glowing { get; }
     public bool NidhoggGlows => Glowing != GlowingDragons.Hraesvelgr;
@@ -31,6 +35,7 @@ public sealed class DsrP6WyrmsbreathState
     public PartyRole MortalVow { get; }
     public PartyRole NidhoggAkhAfah { get; }
     public PartyRole HraesvelgrAkhAfah => NidhoggAkhAfah == PartyRole.RegenHealer ? PartyRole.ShieldHealer : PartyRole.RegenHealer;
+    public bool NidhoggDivesEast { get; }
 
     public DsrP6WyrmsbreathState(Rng rng, PartyRole playerRole, DsrP6WyrmsbreathStateOverrides overrides)
     {
@@ -38,6 +43,7 @@ public sealed class DsrP6WyrmsbreathState
         Glowing = overrides.Glowing ?? rng.NextObj(Enum.GetValues<GlowingDragons>());
         MortalVow = overrides.MortalVow ?? rng.NextDpsRole();
         NidhoggAkhAfah = rng.NextHealerRole();
+        NidhoggDivesEast = overrides.NidhoggDivesEast ?? rng.NextBool();
     }
 
     private static IReadOnlyDictionary<PartyRole, BreathLine> DealLines(Rng rng, IReadOnlyList<(PartyRole Role, BreathLine Line)> forced)

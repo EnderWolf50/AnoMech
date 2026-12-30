@@ -15,7 +15,7 @@ namespace AnoMech.Scenarios.Dsr.P6Wyrmsbreath;
 // What DSR P6's two Wyrmsbreaths share: the six tethers, the glow, Swirling Blizzard around the
 // middle, then each tether's breath and the tank busters the glow decides. The dragons' autos and
 // the tethers' share of HP are left out.
-public abstract class DsrP6WyrmsbreathScenario : IScenario
+public abstract class DsrP6WyrmsbreathScenario(bool second) : IScenario
 {
     public abstract string Name { get; }
     public IPhase Phase => DsrZone.P6;
@@ -25,7 +25,7 @@ public abstract class DsrP6WyrmsbreathScenario : IScenario
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
-    private readonly DsrP6WyrmsbreathSettingsWindow settingsWindow = new();
+    private readonly DsrP6WyrmsbreathSettingsWindow settingsWindow = new(second);
 
     private const float TetherTautFrom = 23f;
     private const float ElementTurnsInto = 30f;

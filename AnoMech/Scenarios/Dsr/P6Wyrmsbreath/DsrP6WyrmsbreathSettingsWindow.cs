@@ -5,7 +5,7 @@ using Dalamud.Bindings.ImGui;
 
 namespace AnoMech.Scenarios.Dsr.P6Wyrmsbreath;
 
-public sealed class DsrP6WyrmsbreathSettingsWindow
+public sealed class DsrP6WyrmsbreathSettingsWindow(bool second)
 {
     public DsrP6WyrmsbreathStateOverrides Overrides { get; } = new();
 
@@ -19,8 +19,16 @@ public sealed class DsrP6WyrmsbreathSettingsWindow
             SettingsGrid.Row(Loc.T("Glowing:"));
             DrawChoices("glow", [Loc.T("Nidhogg"), Loc.T("Hraesvelgr"), Loc.T("Both")], [GlowingDragons.Nidhogg, GlowingDragons.Hraesvelgr, GlowingDragons.Both],
                 Overrides.Glowing, v => Overrides.Glowing = v);
-            SettingsGrid.Row(Loc.T("Mortal Vow on:"));
-            DrawChoices("vow", DpsRoles.Select(SettingsGrid.RoleLabel).ToArray(), DpsRoles, Overrides.MortalVow, v => Overrides.MortalVow = v);
+            if (second)
+            {
+                SettingsGrid.Row(Loc.T("Nidhogg dives:"));
+                DrawChoices("dive", [Loc.T("West"), Loc.T("East")], [false, true], Overrides.NidhoggDivesEast, v => Overrides.NidhoggDivesEast = v);
+            }
+            else
+            {
+                SettingsGrid.Row(Loc.T("Mortal Vow on:"));
+                DrawChoices("vow", DpsRoles.Select(SettingsGrid.RoleLabel).ToArray(), DpsRoles, Overrides.MortalVow, v => Overrides.MortalVow = v);
+            }
             SettingsGrid.PlayerRow(Loc.T("Line (not tanks):"));
             DrawChoices("line", [Loc.T("Fire (Nidhogg)"), Loc.T("Ice (Hraesvelgr)")], [BreathLine.Fire, BreathLine.Ice],
                 Overrides.Line.Mine, v => Overrides.Line.Mine = v);
@@ -32,6 +40,7 @@ public sealed class DsrP6WyrmsbreathSettingsWindow
     {
         Overrides.Glowing = null;
         Overrides.MortalVow = null;
+        Overrides.NidhoggDivesEast = null;
         Overrides.Line.Clear();
     }
 

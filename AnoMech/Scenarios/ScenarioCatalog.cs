@@ -132,6 +132,7 @@ public sealed class ScenarioCatalog
         new DsrP5DeathOfTheHeavensScenario(),
         new DsrP6Wyrmsbreath1Scenario(),
         new DsrP6WrothFlamesScenario(),
+        new DsrP6Wyrmsbreath2Scenario(),
         new DsrP7ExaflaresEdgeScenario(),
         new TeaI1LimitCutScenario(),
         new TeaP3WormholeScenario(),

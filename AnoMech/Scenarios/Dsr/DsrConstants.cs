@@ -245,6 +245,7 @@ public static class DsrConstants
         public const uint DarkBreath = 0x6D3B;
         public const uint HolyBreath = 0x6D3C;
         public const uint StaggeringBreath = 0x6D3D;
+        public const uint NidhoggCauterize = 0x6D3E;
         public const uint AkhAfahHraesvelgr = 0x6D41;
         public const uint AkhAfahHraesvelgrHit = 0x6D42;
         public const uint AkhAfahNidhogg = 0x6D43;

@@ -9,7 +9,7 @@ namespace AnoMech.Scenarios.Dsr.P6Wyrmsbreath;
 
 // DSR P6's first Wyrmsbreath, then the first Mortal Vow and Akh Afah's two stacks. Akh Afah's check
 // that both dragons' HP stay close is left out.
-public sealed class DsrP6Wyrmsbreath1Scenario : DsrP6WyrmsbreathScenario
+public sealed class DsrP6Wyrmsbreath1Scenario() : DsrP6WyrmsbreathScenario(second: false)
 {
     public override string Name => "Wyrmsbreath 1";
     public override float BgmSecondsAtStart => 6.6f;
