@@ -5,6 +5,7 @@ using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using AnoMech.Core;
+using AnoMech.Core.Native.Implementations.Client73;
 using AnoMech.Core.Native.Implementations.Interop;
 using AnoMech.Core.Native.Implementations.Pointers;
 using Dalamud.Bindings.ImGui;
@@ -13,7 +14,6 @@ using Dalamud.Utility.Signatures;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
-using FFXIVClientStructs.FFXIV.Client.Network;
 using Condition = Lumina.Excel.Sheets.Condition;
 
 namespace AnoMech.Windows;
@@ -242,7 +242,7 @@ internal sealed unsafe class LockReplayDebug
             BallistaEntityId = NoTarget,
             RotationInt = 0x7FFF,
             SpellId = (ushort)DivineJudgment,
-            ActionType = (byte)ActionType.Action,
+            ActionType = ActionType.Action,
             NumTargets = 1,
         };
         var targetEffects = stackalloc ActionEffectHandler.TargetEffects[1];
@@ -328,7 +328,7 @@ internal sealed unsafe class LockReplayDebug
     {
         var player = LocalPlayer();
         if (player == null) return;
-        PacketDispatcher.HandleActorControlPacket(((GameObject*)player)->EntityId, category, arg1, arg2, arg3, arg4, 0, 0, 0, 0, NoTarget, false);
+        PacketHandlers.HandleActorControlPacket(((GameObject*)player)->EntityId, category, arg1, arg2, arg3, arg4, 0, 0, 0, 0, NoTarget, false);
     }
 
     private void SendPlayerStateFlags()
