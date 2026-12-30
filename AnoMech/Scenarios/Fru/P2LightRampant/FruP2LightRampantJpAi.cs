@@ -40,7 +40,7 @@ public class FruP2LightRampantJpAi : IScenarioAi<FruP2LightRampantState>, IFruP2
         state = stateParam;
         world = worldParam;
         var ai = new AiManager(world);
-        ai.Move(3f, () => ByRole(RingAroundTheBoss), arrivalTime: 8.75f);
+        ai.Move(3f, () => ByRole(RingAroundTheBoss), arrivalTime: 6.5f);
         ai.Move(9.75f, () => ByRole(role => state.BaitsHammer(role) ? PuddleDrop(role, 0) : null), arrivalTime: HammerSnapshotAt(0));
         ai.Move(10.75f, () => ByRole(role => state.BaitsHammer(role) ? null : TowerAtTheArenaEdge(role)), jitter: 0f);
         for (var wave = 0; wave < HammerWaves - 1; wave++)
