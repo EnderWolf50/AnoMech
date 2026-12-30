@@ -45,6 +45,34 @@ public class FruP4CrystallizeTimeTwAiTests
         });
     }
 
+    // The red ice with no Eruption north of them sprints past the unlinked hourglass before it goes off,
+    // where JP · Mana waits it out in the east or west.
+    [Test]
+    public void TheLoneRedIceIsNorthBeforeTheSecondHourglasses([Values] bool slowNorthwest)
+    {
+        var at = new List<Vector3>();
+        var run = ScenarioRun.Execute(typeof(FruP4CrystallizeTimeScenario), Y, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = RegenHealer,
+            Overrides = o =>
+            {
+                var overrides = (FruP4CrystallizeTimeStateOverrides)o;
+                overrides.SlowNorthwest = slowNorthwest;
+                overrides.Debuffs = new Dictionary<PartyRole, CrystallizeDebuff>
+                {
+                    [RegenHealer] = CrystallizeDebuff.RedAero, [ShieldHealer] = CrystallizeDebuff.RedAero,
+                    [MainTank] = CrystallizeDebuff.RedIce, [OffTank] = CrystallizeDebuff.RedIce,
+                    [MeleeDpsA] = CrystallizeDebuff.BlueEruption, [MeleeDpsB] = CrystallizeDebuff.BlueIce,
+                    [PhysRangedDps] = CrystallizeDebuff.BlueDarkness, [CasterDps] = CrystallizeDebuff.BlueWater,
+                };
+            },
+            Probe = p => { if (p.Crossed(28.2f)) at.Add(p.Member(slowNorthwest ? OffTank : MainTank)!.Position); },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        Assert.That(at.Single().Z, Is.LessThan(-16f), $"{at.Single()}");
+        Assert.That(at.Single().X > 0, Is.EqualTo(slowNorthwest), $"{at.Single()}");
+    }
+
     // Attack 1 east, 2 south-east, 3 south-west, 4 west: the puddle beside the waymark of that number.
     [Test]
     public void ABluePlayerCleansesInThePuddleOfTheirMark([Range(1, 4)] int mark, [Values] CrystallizeCorner corner)

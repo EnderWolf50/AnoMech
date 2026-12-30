@@ -16,7 +16,7 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
     public virtual string Name => "JP · Mana";
     public virtual string Group => "JP";
 
-    private const float RunSpeed = 6f;
+    protected const float RunSpeed = 6f;
     private const float ReferenceScale = 10f / 23.74f;
     private const float AeroKnockbackEndsAt = 27.45f;
     protected const float StopCleansingAt = 41.1f;
@@ -30,14 +30,14 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
          PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.ShieldHealer];
 
     protected FruP4CrystallizeTimeState state = null!;
-    private SimWorld world = null!;
+    protected SimWorld world = null!;
     private protected readonly Dictionary<PartyRole, CrystallizeTimeAssignment> assignments = new();
     private readonly Dictionary<PartyRole, CrystallizeTimeAssignment> puddleTargets = new();
     private readonly HashSet<PartyRole> knockedByAero = [];
     private readonly HashSet<PartyRole> holdingClaw = [];
     private readonly HashSet<PartyRole> holdingFang = [];
     private readonly Dictionary<PartyRole, int> moveOrders = new();
-    private float elapsed;
+    protected float elapsed;
 
     public virtual void Run(FruP4CrystallizeTimeState stateParam, SimWorld worldParam)
     {
@@ -109,7 +109,9 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
 
     private bool IsWestOfPair(PartyRole role) => WestToEast.First(r => state.Debuff(r) == state.Debuff(role)) == role;
 
-    private PartyRole RoleOf(CrystallizeTimeAssignment assignment) => assignments.First(a => a.Value == assignment).Key;
+    private protected virtual bool LeavesTheRoute(CrystallizeTimeAssignment assignment) => false;
+
+    private protected PartyRole RoleOf(CrystallizeTimeAssignment assignment) => assignments.First(a => a.Value == assignment).Key;
 
     private IEnumerable<SimCharacter> Bots() => world.Party.ActiveMembers().Where(world.Party.IsBotDriven).ToList();
 
@@ -117,6 +119,7 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
     {
         foreach (var (assignment, destination) in route)
         {
+            if (LeavesTheRoute(assignment)) continue;
             var role = RoleOf(assignment);
             puddleTargets.Remove(role);
             if (world.Party.Get(role) is not { } bot || !bot.IsAlive() || !world.Party.IsBotDriven(bot)) continue;
