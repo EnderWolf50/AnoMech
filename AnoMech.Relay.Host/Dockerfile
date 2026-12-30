@@ -16,7 +16,7 @@ RUN dotnet publish AnoMech.Relay.Host/AnoMech.Relay.Host.csproj \
     -p:UseAppHost=false \
     -p:Version=${VERSION}
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0 AS final
+FROM mcr.microsoft.com/dotnet/runtime:9.0 AS final
 
 WORKDIR /app
 COPY --from=build --chown=app:app /app/publish .
