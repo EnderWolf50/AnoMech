@@ -22,7 +22,7 @@ public sealed class TeaI2TemporalStasisScenario : IScenario
 
     public string Name => "Temporal Stasis";
     public IPhase Phase => TeaZone.I2;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaI2TemporalStasisAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaI2TemporalStasisAi(), new TeaI2TemporalStasisTwAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();

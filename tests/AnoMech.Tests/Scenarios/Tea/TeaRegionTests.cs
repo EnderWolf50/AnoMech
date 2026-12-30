@@ -14,7 +14,7 @@ public class TeaRegionTests
     private static IEnumerable<TestCaseData> Strats()
     {
         yield return new TestCaseData(new TeaI1LimitCutScenario(), new[] { "NA: 1256", "TW: 1211" }).SetArgDisplayNames("I1");
-        yield return new TestCaseData(new TeaI2TemporalStasisScenario(), new[] { "NA: NAUR" }).SetArgDisplayNames("I2");
+        yield return new TestCaseData(new TeaI2TemporalStasisScenario(), new[] { "NA: NAUR", "TW: Caviar" }).SetArgDisplayNames("I2");
         yield return new TestCaseData(new TeaP3WormholeScenario(), new[] { "NA: NAUR", "TW: 3 and 4 fixed (Nukemaru)" }).SetArgDisplayNames("P3");
         yield return new TestCaseData(new TeaP4FinalWordScenario(), new[] { "TW: Caviar" }).SetArgDisplayNames("P4 Final Word");
         yield return new TestCaseData(new TeaP4FateCalibrationAlphaScenario(), new[] { "JP: Tuufless", "TW: Caviar" }).SetArgDisplayNames("P4 alpha");
