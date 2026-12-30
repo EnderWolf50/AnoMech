@@ -46,7 +46,6 @@ public unsafe class MainWindow : Window, IDisposable
     private IZone? _openZone;
     internal ScenarioPanelWindow ScenarioPanel { get; }
     internal PartyPanelWindow PartyPanel { get; }
-    internal JobSettingsWindow JobSettings { get; }
     private readonly MultiplayerUi multiplayerUi;
     internal Vector2 ScenarioPanelAnchor { get; private set; }
     internal Vector2 RightPanelAnchor { get; private set; }
@@ -133,7 +132,6 @@ public unsafe class MainWindow : Window, IDisposable
         this.plugin = plugin;
         ScenarioPanel = new ScenarioPanelWindow(this);
         PartyPanel = new PartyPanelWindow(this, Plugin.Multiplayer);
-        JobSettings = new JobSettingsWindow(this);
         multiplayerUi = new MultiplayerUi(plugin);
         IsOpen = false;
         RestoreSelectedScenario();
@@ -790,12 +788,6 @@ public unsafe class MainWindow : Window, IDisposable
         {
             DrawMultiplayerButton(actionSize);
         }
-
-        if (JobSettings.IsOpen
-            ? DrawSemanticButton("Job Settings", actionSize, SelectionColor)
-            : ImGui.Button("Job Settings", actionSize))
-            JobSettings.IsOpen = !JobSettings.IsOpen;
-        JobPresetHelp.Tooltip("Edit starting presets for the equipped job and selected scenario's synced level.");
     }
 
     private void DrawSession()
