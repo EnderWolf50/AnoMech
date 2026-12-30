@@ -28,6 +28,7 @@ public sealed class DsrP6WrothFlamesSettingsWindow
             SettingsGrid.PlayerRow("Flames:");
             DrawChoices("flame", ["Spreading", "Entangled", "None"], [WrothFlame.Spreading, WrothFlame.Entangled, WrothFlame.None],
                 Overrides.Flame.Mine, v => Overrides.Flame.Mine = v);
+            DrawMark();
             SettingsGrid.End();
         }
     }
@@ -40,6 +41,19 @@ public sealed class DsrP6WrothFlamesSettingsWindow
         Overrides.CauterizeLane = null;
         Overrides.Atonement = null;
         Overrides.Flame.Clear();
+        Overrides.Mark.Clear();
+    }
+
+    private void DrawMark()
+    {
+        var mine = Overrides.Mark.Mine;
+        SettingsGrid.PlayerRow(Loc.T("Mark (TW strat):"));
+        if (ImGui.RadioButton(Loc.T("Auto##mark"), mine == null)) Overrides.Mark.Mine = null;
+        foreach (var mark in Enum.GetValues<WrothMark>())
+        {
+            if (mark != WrothMark.Bind1) ImGui.SameLine();
+            if (ImGui.RadioButton($"{DsrP6WrothFlamesStateOverrides.Label(mark)}##mark", mine == mark)) Overrides.Mark.Mine = mark;
+        }
     }
 
     private static void DrawDirections(string id, IReadOnlyList<Direction> directions, Direction? current, Action<Direction?> set)
