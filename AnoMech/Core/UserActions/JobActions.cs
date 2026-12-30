@@ -609,7 +609,7 @@ internal static unsafe class JobActions
         [16460] = [Status(3827, 30f)],                       // Atonement → Supplication Ready
         [36918] = [Status(3828, 30f)],                       // Supplication → Sepulchre Ready
         // Confiteor route: step drives the Confiteor→Blade of Faith→Truth→Valor button swap.
-        [16459] = [Gauge(PldConfiteorStep, 1)],              // Confiteor → step 1 (Blade of Faith)
+        [16459] = [Unlocks(25748, Gauge(PldConfiteorStep, 1))],              // Confiteor → step 1 (Blade of Faith)
         [25748] = [Gauge(PldConfiteorStep, 1)],              // Blade of Faith → step 2 (Blade of Truth)
         [25749] = [Gauge(PldConfiteorStep, 1)],              // Blade of Truth → step 3 (Blade of Valor)
         [25750] = [AtLevel(100, Status(3831, 30f)), Gauge(PldConfiteorStep, -3)], // Blade of Valor → Blade of Honor Ready (+ ends route)
