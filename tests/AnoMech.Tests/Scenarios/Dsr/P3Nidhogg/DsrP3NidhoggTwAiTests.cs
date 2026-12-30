@@ -42,6 +42,42 @@ public class DsrP3NidhoggTwAiTests
         });
     }
 
+    // H1 high, D1 up arrow, D4 down arrow.
+    [Test]
+    public void TheFirstJumpGoesCircleSouthUpWestDownEast()
+    {
+        var at = new Dictionary<PartyRole, Vector3>();
+        var run = ScenarioRun.Execute(typeof(DsrP3NidhoggScenario), Taiwan, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            UserActionsEnabled = true,
+            Overrides = o => DsrP3NidhoggScenarioTests.Pin((DsrP3NidhoggStateOverrides)o),
+            Probe = p => { if (p.Crossed(33.2f)) Capture(p, at); },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        Assert.Multiple(() =>
+        {
+            Assert.That(at[RegenHealer].Z, Is.GreaterThan(5f), "circle south");
+            Assert.That(at[MeleeDpsA].X, Is.LessThan(-5f), "up arrow west");
+            Assert.That(at[CasterDps].X, Is.GreaterThan(5f), "down arrow east");
+            Assert.That(at[OffTank].Z, Is.LessThan(-5f), "the rest stacked north");
+        });
+    }
+
+    [Test]
+    public void AMeleeWhoFilledATowerLeavesItsBaitToTheHealerOrRanged([Range(0, 3)] int shape, [Range(0, 3)] int tetherTower)
+    {
+        var at = new Dictionary<PartyRole, Vector3>();
+        Run(shape, tetherTower, p => { if (p.Crossed(81.7f)) Capture(p, at); });
+        foreach (var tower in PerRole.All.Where(r => !r.IsTank()).GroupBy(r => (at[r].X > 0, at[r].Z > 0) switch
+                 {
+                     (true, false) => 0, (true, true) => 1, (false, true) => 2, _ => 3,
+                 }).Where(t => t.Key != tetherTower && t.Any(IsMelee) && !t.All(IsMelee)))
+            Assert.That(IsMelee(tower.MaxBy(r => Flat(at[r]))), Is.False, $"tower {tower.Key}: {string.Join(", ", tower.Select(r => $"{r} {at[r]}"))}");
+    }
+
+    private static bool IsMelee(PartyRole role) => role is MeleeDpsA or MeleeDpsB;
+
     [Test]
     public void TheTanksTakeSoulTetherTogetherAndInvulnerable([Range(0, 3)] int tetherTower, [Values(MainTank, OffTank, RegenHealer)] PartyRole player)
     {
@@ -53,13 +89,15 @@ public class DsrP3NidhoggTwAiTests
             if (!p.Crossed(SoulTether)) return;
             Capture(p, positions);
             holders = p.World.Children.OfType<SimTether>().Where(t => t.IsActive && t.B is ISimPartyMember)
+                .OrderBy(t => Flat(t.A!.Position))
                 .Select(t => ((ISimPartyMember)t.B!).Role).ToList();
             invulnerable = PerRole.All.Where(r => p.Member(r)!.ActiveStatusSnapshot
                 .Any(s => Mitigation.ByStatusId.TryGetValue(s.StatusId, out var m) && m.Damage >= 1f)).ToList();
         }, player);
         Assert.Multiple(() =>
         {
-            Assert.That(holders, Is.EquivalentTo(new[] { MainTank, OffTank }));
+            Assert.That(holders, Is.EqualTo(new[] { MainTank, OffTank }), "Nidhogg's tether on MT, the clone's on ST");
+            Assert.That(positions[MainTank] is { Z: < -1f and > -6f } mt && MathF.Abs(mt.X) < 1f, Is.True, $"MT at {positions[MainTank]}");
             Assert.That(invulnerable, Is.SupersetOf(new[] { MainTank, OffTank }.Where(r => r != player)));
             Assert.That(Flat(positions[MainTank] - positions[OffTank]), Is.LessThan(3f));
             foreach (var role in PerRole.All.Where(r => r is not (MainTank or OffTank)))

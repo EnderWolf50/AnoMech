@@ -28,6 +28,8 @@ public sealed class DsrP3NidhoggTwAi() : DsrP3NidhoggAi(ArrowFacing.East)
         new AiManager(worldParam).Invulnerability(InvulnerabilityAt, [PartyRole.MainTank, PartyRole.OffTank]);
     }
 
+    protected override bool LeavesTheBaitToOthers(PartyRole role) => IsMelee(role);
+
     protected override float HolderIsOnTheSourceWithin => 1f;
 
     protected override Vector3 OffTankTetherSpot(SimEnemy source)

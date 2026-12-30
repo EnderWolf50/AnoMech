@@ -363,7 +363,9 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
         }
     }
 
-    private static bool IsMelee(PartyRole role) => role is PartyRole.MeleeDpsA or PartyRole.MeleeDpsB;
+    protected virtual bool LeavesTheBaitToOthers(PartyRole role) => false;
+
+    protected static bool IsMelee(PartyRole role) => role is PartyRole.MeleeDpsA or PartyRole.MeleeDpsB;
 
     private static int FlexPreference(int clockwiseSteps) => clockwiseSteps switch { 1 => 0, 3 => 1, _ => 2 };
 
@@ -402,7 +404,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
             .Select(t => At(Compass.BearingOf(DsrP3NidhoggState.CounterTower(t)), DsrP3NidhoggState.CounterTowerRadius + CounterBaitBeyondTower)).ToList();
         var candidates = Enum.GetValues<PartyRole>().Where(r => !IsTank(r) && world.Party.Get(r) is { } m && m.IsAlive()).ToList();
         var pairs = spots.SelectMany(spot => candidates.Select(role => (spot, role, distance: Vector3.Distance(SoakingAt(role), spot))))
-            .OrderBy(p => p.distance).ThenBy(p => p.role);
+            .OrderBy(p => p.distance).ThenBy(p => LeavesTheBaitToOthers(p.role)).ThenBy(p => p.role);
         foreach (var (spot, role, _) in pairs)
             if (!counterBait.ContainsKey(role) && !counterBait.ContainsValue(spot))
                 counterBait[role] = spot;
