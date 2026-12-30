@@ -25,6 +25,9 @@ public sealed class TopP5OmegaState
     public RoleList HelloWorld1JumpOrder { get; }
     public RoleList BlasterTetherTargets { get; }
 
+    // The six not first in line, shuffled; each marks themselves with the next number of their kind.
+    public RoleList HelloWorldMarks { get; }
+
     public IReadOnlyList<Direction> AttackDirections { get; }
     public IReadOnlyList<OmegaAttack> OmegaAttacks { get; } 
     public Direction BettleSpawnDirection { get; }
@@ -39,17 +42,24 @@ public sealed class TopP5OmegaState
         var secondAttackDirection = overrides.SecondAttackDirection ?? firstAttackDirection.Rotate(rng.NextSign() * 2);
         AttackDirections = [firstAttackDirection, firstAttackDirection.Flip(), secondAttackDirection, secondAttackDirection.Flip()];
         var (helloSlots, helloMembership) = overrides.ResolveHelloWorld(party.PlayerRole);
-        HelloWorldTargets = new RoleListBuilder
+        var extraDynamis = overrides.ResolveExtraDynamis(party.PlayerRole);
+        var attempts = 0;
+        do
         {
-            Size = 4,
-            Slots = helloSlots,
-            Membership = helloMembership,
-        }.Build(rng, party);
-        DoubleDynamicTargets = new RoleListBuilder
-        {
-            Size = 4,
-            Membership = overrides.ResolveExtraDynamis(party.PlayerRole),
-        }.Build(rng, party);
+            HelloWorldTargets = new RoleListBuilder
+            {
+                Size = 4,
+                Slots = helloSlots,
+                Membership = helloMembership,
+            }.Build(rng, party);
+            DoubleDynamicTargets = new RoleListBuilder
+            {
+                Size = 4,
+                Membership = extraDynamis,
+            }.Build(rng, party);
+            HelloWorldMarks = RollMarks(party, overrides);
+        }
+        while (!HasChosenMarks(party, overrides) && ++attempts < MaxMarkAttempts);
         MonitorTargets = new RoleList(party, overrides.MonitorTargets ?? ResolveMonitorTargets());
         BettleSpawnDirection = overrides.BettleSpawnDirection ?? rng.NextCardinal();
         MonitorSide = overrides.MonitorSide ?? rng.NextObj(MonitorSide.Left, MonitorSide.Right);
@@ -76,6 +86,46 @@ public sealed class TopP5OmegaState
             : RoleList.Random(rng, party, 2);
         HelloWorld2 = overrides.HelloWorld2?.ToArray();
     }
+
+    // How high a mark's number can go depends on the others' debuffs, so a roll without room for a
+    // chosen mark is thrown again.
+    private const int MaxMarkAttempts = 500;
+
+    private RoleList RollMarks(SimParty party, TopP5OmegaStateOverrides overrides)
+    {
+        var marks = rng.Shuffle(PerRole.All.Where(r => r != HelloWorldTargets[0] && r != HelloWorldTargets[1])).ToList();
+        foreach (var (role, mark) in overrides.FirstMark.Resolve(party.PlayerRole))
+        {
+            var group = marks.Where(r => KindOf(r) == mark.Kind()).ToList();
+            if (!group.Contains(role) || mark.Number() >= group.Count) continue;
+            var from = marks.IndexOf(role);
+            var to = marks.IndexOf(group[mark.Number()]);
+            (marks[from], marks[to]) = (marks[to], marks[from]);
+        }
+        return new RoleList(party, marks);
+    }
+
+    private bool HasChosenMarks(SimParty party, TopP5OmegaStateOverrides overrides)
+        => overrides.FirstMark.Resolve(party.PlayerRole).All(x => Array.IndexOf(Marked(x.Value.Kind()), x.Role) == x.Value.Number())
+           && overrides.SecondMark.Resolve(party.PlayerRole).All(x => !IsSecondInLine(x.Role) && SecondKindOf(x.Role) == x.Value.Kind());
+
+    // The first Hello World's marks of one kind, by number: Attack without the extra Dynamis, Ignore
+    // with it and second in line, Bind with it alone.
+    public PartyRole[] Marked(OmegaMarkKind kind) => HelloWorldMarks.List.Where(r => KindOf(r) == kind).ToArray();
+
+    public PartyRole[] MarkedForMonitors => Marked(OmegaMarkKind.Ignore).Concat(Marked(OmegaMarkKind.Bind)).Take(2).ToArray();
+
+    private OmegaMarkKind KindOf(PartyRole role)
+        => !DoubleDynamicTargets.Contains(role) ? OmegaMarkKind.Attack
+            : IsSecondInLine(role) ? OmegaMarkKind.Ignore
+            : OmegaMarkKind.Bind;
+
+    private bool IsSecondInLine(PartyRole role) => role == HelloWorldTargets[2] || role == HelloWorldTargets[3];
+
+    // Everyone but the two under the monitors gains a stack from the first Hello World, so those who
+    // started with the extra one have three.
+    private OmegaMarkKind SecondKindOf(PartyRole role)
+        => DoubleDynamicTargets.Contains(role) && !MarkedForMonitors.Contains(role) ? OmegaMarkKind.Ignore : OmegaMarkKind.Attack;
 
     private OmegaAttack RandomFAttack() => rng.NextObj(OmegaAttack.Legs, OmegaAttack.Staff);
     private OmegaAttack RandomMAttack() => rng.NextObj(OmegaAttack.Shield, OmegaAttack.Sword);
@@ -107,12 +157,13 @@ public sealed class TopP5OmegaState
     private TopP5OmegaState(
         SimParty party, PartyRole[] helloWorldTargets, PartyRole[] doubleDynamicTargets, PartyRole[] monitorTargets,
         PartyRole[] helloWorld1JumpOrder, float[] attackDirectionsRadians, OmegaAttack[] omegaAttacks,
-        float bettleSpawnDirectionRadians, bool firstWaveCannonFront, bool monitorIsLeft)
+        float bettleSpawnDirectionRadians, bool firstWaveCannonFront, bool monitorIsLeft, PartyRole[] helloWorldMarks)
     {
         HelloWorldTargets = new RoleList(party, helloWorldTargets);
         DoubleDynamicTargets = new RoleList(party, doubleDynamicTargets);
         MonitorTargets = new RoleList(party, monitorTargets);
         HelloWorld1JumpOrder = new RoleList(party, helloWorld1JumpOrder);
+        HelloWorldMarks = new RoleList(party, helloWorldMarks);
         BlasterTetherTargets = RoleList.Empty();
         AttackDirections = attackDirectionsRadians.Select(r => new Direction(r)).ToList();
         OmegaAttacks = omegaAttacks;
@@ -124,9 +175,9 @@ public sealed class TopP5OmegaState
     public static TopP5OmegaState FromNetworkReplay(
         SimParty party, PartyRole[] helloWorldTargets, PartyRole[] doubleDynamicTargets, PartyRole[] monitorTargets,
         PartyRole[] helloWorld1JumpOrder, float[] attackDirectionsRadians, OmegaAttack[] omegaAttacks,
-        float bettleSpawnDirectionRadians, bool firstWaveCannonFront, bool monitorIsLeft)
+        float bettleSpawnDirectionRadians, bool firstWaveCannonFront, bool monitorIsLeft, PartyRole[] helloWorldMarks)
         => new(party, helloWorldTargets, doubleDynamicTargets, monitorTargets, helloWorld1JumpOrder,
-               attackDirectionsRadians, omegaAttacks, bettleSpawnDirectionRadians, firstWaveCannonFront, monitorIsLeft);
+               attackDirectionsRadians, omegaAttacks, bettleSpawnDirectionRadians, firstWaveCannonFront, monitorIsLeft, helloWorldMarks);
 
     // Resolved live at t=46s and broadcast via TopP5OmegaHelloWorld2UpdateMessage.
     public PartyRole[]? HelloWorld2;

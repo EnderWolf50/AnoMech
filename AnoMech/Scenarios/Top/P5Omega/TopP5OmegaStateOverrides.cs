@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using AnoMech.Core.Game.Party;
@@ -7,6 +8,26 @@ namespace AnoMech.Scenarios.Top.P5Omega;
 public enum HelloWorldOrderOption { Auto, Any, First, Second, None }
 
 public enum HelloWorldTypeOption { Auto, Near, Far }
+
+public enum OmegaMarkKind { Attack, Ignore, Bind }
+
+// The game has three Bind signs. UNVERIFIED: a fourth player of that kind goes unmarked and passes last.
+public enum OmegaMark { Attack1, Attack2, Attack3, Attack4, Ignore1, Ignore2, Bind1, Bind2, Bind3 }
+
+public static class OmegaMarkExtensions
+{
+    public static OmegaMarkKind Kind(this OmegaMark mark)
+        => mark < OmegaMark.Ignore1 ? OmegaMarkKind.Attack : mark < OmegaMark.Bind1 ? OmegaMarkKind.Ignore : OmegaMarkKind.Bind;
+
+    // From 0.
+    public static int Number(this OmegaMark mark)
+        => mark - mark.Kind() switch
+        {
+            OmegaMarkKind.Attack => OmegaMark.Attack1,
+            OmegaMarkKind.Ignore => OmegaMark.Ignore1,
+            _ => OmegaMark.Bind1,
+        };
+}
 
 // User-controlled overrides for TopP5OmegaState's randomized fields. Bound by the scenario's
 // settings UI; null values leave the field randomized at scenario start. The state ctor consumes
@@ -26,6 +47,10 @@ public sealed class TopP5OmegaStateOverrides
     public PerRoleSetting<HelloWorldOrderOption> HelloWorldOrder { get; set; } = new();
     public PerRoleSetting<HelloWorldTypeOption> HelloWorldType { get; set; } = new();
     public PerRoleSetting<bool> ExtraDynamis { get; set; } = new();
+    // The marks this seat takes for the two Hello Worlds. They overrule the settings above where those
+    // would not give it that mark. The second is an Attack or an Ignore.
+    public PerRoleSetting<OmegaMark> FirstMark { get; set; } = new();
+    public PerRoleSetting<OmegaMark> SecondMark { get; set; } = new();
 
     // Headless runs pin the rest of the roll. Internal, so settings sync and the summary skip them.
     internal Direction? FirstAttackDirection { get; set; }
@@ -40,13 +65,15 @@ public sealed class TopP5OmegaStateOverrides
     // None keeps it out. Two seats wanting the same slot: the earlier one takes it.
     public (Dictionary<PartyRole, int[]> Slots, Dictionary<PartyRole, bool> Membership) ResolveHelloWorld(PartyRole localPlayerRole)
     {
+        var firstMarks = FirstMark.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value.Kind());
+        var secondMarks = SecondMark.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value.Kind());
         var orders = HelloWorldOrder.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
         var types = HelloWorldType.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
         var slots = new Dictionary<PartyRole, int[]>();
         var membership = new Dictionary<PartyRole, bool>();
         foreach (var role in PerRole.All)
         {
-            var order = orders.GetValueOrDefault(role, HelloWorldOrderOption.Auto);
+            var order = OrderFor(Chosen(firstMarks, role), Chosen(secondMarks, role), orders.GetValueOrDefault(role, HelloWorldOrderOption.Auto));
             var type = types.GetValueOrDefault(role, HelloWorldTypeOption.Auto);
             if (order == HelloWorldOrderOption.None) { membership[role] = false; continue; }
             int[] indices = (order, type) switch
@@ -70,7 +97,45 @@ public sealed class TopP5OmegaStateOverrides
     }
 
     public Dictionary<PartyRole, bool> ResolveExtraDynamis(PartyRole localPlayerRole)
-        => ExtraDynamis.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
+    {
+        var extra = ExtraDynamis.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
+        var orders = HelloWorldOrder.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
+        // Three stacks at the second Hello World take the extra one; two stacks after going first take none.
+        foreach (var (role, mark) in SecondMark.Resolve(localPlayerRole))
+            if (mark.Kind() == OmegaMarkKind.Ignore)
+                extra[role] = true;
+            else if (orders.GetValueOrDefault(role) is HelloWorldOrderOption.First or HelloWorldOrderOption.Any)
+                extra[role] = false;
+        foreach (var (role, mark) in FirstMark.Resolve(localPlayerRole))
+            extra[role] = mark.Kind() != OmegaMarkKind.Attack;
+        return extra;
+    }
+
+    private static OmegaMarkKind? Chosen(Dictionary<PartyRole, OmegaMarkKind> marks, PartyRole role)
+        => marks.TryGetValue(role, out var kind) ? kind : null;
+
+    // Ignore is second in line and Bind not in line, an Attack in the first Hello World is not first in
+    // line, and a mark in the second is not second in line.
+    private static HelloWorldOrderOption OrderFor(OmegaMarkKind? first, OmegaMarkKind? second, HelloWorldOrderOption order)
+        => (first, second, order) switch
+        {
+            (OmegaMarkKind.Bind, _, _) => HelloWorldOrderOption.None,
+            (OmegaMarkKind.Ignore, _, _) => HelloWorldOrderOption.Second,
+            (OmegaMarkKind.Attack, not null, _) => HelloWorldOrderOption.None,
+            (OmegaMarkKind.Attack, null, HelloWorldOrderOption.First) => HelloWorldOrderOption.Auto,
+            (null, not null, HelloWorldOrderOption.Second) => HelloWorldOrderOption.Auto,
+            _ => order,
+        };
+
+    // An Attack in the first Hello World ends it on two stacks, a Bind 3 (never under a monitor) on three,
+    // and an Ignore holds the second one.
+    public static bool CanFollow(OmegaMark first, OmegaMark second)
+        => first.Kind() switch
+        {
+            OmegaMarkKind.Attack => second.Kind() == OmegaMarkKind.Attack,
+            OmegaMarkKind.Bind => first != OmegaMark.Bind3 || second.Kind() == OmegaMarkKind.Ignore,
+            _ => false,
+        };
 
     // Four Hello World slots (first near, first far, second near, second far) and four extra
     // dynamis stacks. Order and type together can pin a seat to one slot, so two seats pinned
@@ -86,8 +151,39 @@ public sealed class TopP5OmegaStateOverrides
         if (!conflicts.Any && !SettingsConflicts.CanPlaceAll(slots, 4))
             conflicts.Add(Loc.F("{0} can't all get the Hello World order and type they asked for.", SettingsConflicts.Seats(slots.Keys)));
 
-        conflicts.AtMost(4, PerRole.All.Where(r => ExtraDynamis[r] == true).ToList(), Loc.T("an extra dynamis stack"));
-        conflicts.AtLeast(4, PerRole.All.Where(r => ExtraDynamis[r] == false).ToList(), 8, Loc.T("an extra dynamis stack"));
+        var extra = ResolveExtraDynamis(PartyRole.MainTank);
+        conflicts.AtMost(4, extra.Where(e => e.Value).Select(e => e.Key).ToList(), Loc.T("an extra dynamis stack"));
+        conflicts.AtLeast(4, extra.Where(e => !e.Value).Select(e => e.Key).ToList(), 8, Loc.T("an extra dynamis stack"));
+        ValidateMarks(conflicts);
         return conflicts;
     }
+
+    private void ValidateMarks(SettingsConflicts conflicts)
+    {
+        foreach (var mark in Enum.GetValues<OmegaMark>())
+        {
+            conflicts.AtMost(1, PerRole.All.Where(r => FirstMark[r] == mark).ToList(), Label(mark));
+            conflicts.AtMost(1, PerRole.All.Where(r => SecondMark[r] == mark).ToList(), Label(mark));
+        }
+        // Four extra stacks: every Attack past the second one needs a first in line to hold one.
+        var needed = Math.Max(0, Highest(OmegaMarkKind.Attack) - 2) + Highest(OmegaMarkKind.Ignore) + Highest(OmegaMarkKind.Bind);
+        if (needed > 4)
+            conflicts.Add(Loc.F("{0} can't all get the marks they asked for.", SettingsConflicts.Seats(PerRole.All.Where(r => FirstMark[r] != null))));
+    }
+
+    private int Highest(OmegaMarkKind kind)
+        => PerRole.All.Select(r => FirstMark[r]).OfType<OmegaMark>().Where(m => m.Kind() == kind).Select(m => m.Number() + 1).DefaultIfEmpty().Max();
+
+    public static string Label(OmegaMark mark) => mark switch
+    {
+        OmegaMark.Attack1 => Loc.T("Attack 1"),
+        OmegaMark.Attack2 => Loc.T("Attack 2"),
+        OmegaMark.Attack3 => Loc.T("Attack 3"),
+        OmegaMark.Attack4 => Loc.T("Attack 4"),
+        OmegaMark.Ignore1 => Loc.T("Ignore 1"),
+        OmegaMark.Ignore2 => Loc.T("Ignore 2"),
+        OmegaMark.Bind1 => Loc.T("Bind 1"),
+        OmegaMark.Bind2 => Loc.T("Bind 2"),
+        _ => Loc.T("Bind 3"),
+    };
 }
