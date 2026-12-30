@@ -6,6 +6,7 @@ using AnoMech.Scenarios.Dsr.P5WrathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P6WrothFlames;
 using AnoMech.Scenarios.Dsr.P6Wyrmsbreath;
 using AnoMech.Scenarios.Dsr.P7ExaflaresEdge;
+using AnoMech.Scenarios.Dsr.P7AkhMornsEdge;
 using AnoMech.Scenarios.Fru.P1FallOfFaith;
 using AnoMech.Scenarios.Fru.P1TurnOfTheHeavens;
 using AnoMech.Scenarios.Fru.P1UtopianSky;
@@ -134,6 +135,7 @@ public sealed class ScenarioCatalog
         new DsrP6WrothFlamesScenario(),
         new DsrP6Wyrmsbreath2Scenario(),
         new DsrP7ExaflaresEdgeScenario(),
+        new DsrP7AkhMornsEdgeScenario(),
         new TeaI1LimitCutScenario(),
         new TeaP3WormholeScenario(),
         new TeaP4FinalWordScenario(),

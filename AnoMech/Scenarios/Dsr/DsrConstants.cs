@@ -250,6 +250,13 @@ public static class DsrConstants
         public const uint AkhAfahHraesvelgrHit = 0x6D42;
         public const uint AkhAfahNidhogg = 0x6D43;
         public const uint AkhAfahNidhoggHit = 0x6D44;
+        public const uint AkhMornsEdge = 0x6D93;
+        public const uint AkhMornsEdgeFrontRight = 0x730C;
+        public const uint AkhMornsEdgeFrontLeft = 0x730D;
+        public const uint AkhMornsEdgeBack = 0x730E;
+        public const uint AkhMornsEdgeFollowUp = 0x6D96;
+        public const uint AkhMornsEdgeBackFollowUp = 0x6D97;
+        public const uint AkhMornsEdgeFail = 0x6D98;
     }
 
     public static class StatusId

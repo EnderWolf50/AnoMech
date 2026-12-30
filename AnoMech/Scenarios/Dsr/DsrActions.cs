@@ -640,4 +640,46 @@ public static class DsrActions
         ],
         DeathExplanation = "in Hraesvelgr's Cauterize; a tank takes the front, and only Pyretic belongs behind them",
     };
+
+    // UNVERIFIED: how few live through it, and the mitigation a tank alone in it needs.
+    public static readonly EnemyAction AkhMornsEdgeFollowUp = new(ActionId.AkhMornsEdgeFollowUp)
+    {
+        Effects = [Damage(split: Stack(3, understacked: TankBuster.MinMit(0.2f)))],
+        Timing = new() { DamageDelay = 0.22f },
+        DeathExplanation = "Akh Morn's Edge: a front tower takes three or more, or one tank with mitigation",
+    };
+
+    public static readonly EnemyAction AkhMornsEdgeFrontRight = AkhMornsEdgeFollowUp with
+    {
+        ActionId = ActionId.AkhMornsEdgeFrontRight,
+        Cast = new() { OmenDelay = 0.9f },
+        Timing = new() { DamageDelay = 0.52f },
+    };
+
+    public static readonly EnemyAction AkhMornsEdgeFrontLeft = AkhMornsEdgeFrontRight with
+    {
+        ActionId = ActionId.AkhMornsEdgeFrontLeft,
+        Cast = new() { OmenDelay = 1.9f },
+    };
+
+    public static readonly EnemyAction AkhMornsEdgeBackFollowUp = new(ActionId.AkhMornsEdgeBackFollowUp)
+    {
+        Effects = [Damage(TankBuster, split: Stack(2, understacked: TankBuster.MinMit(1f)))],
+        Timing = new() { DamageDelay = 0.18f },
+        DeathExplanation = "Akh Morn's Edge: the tower behind Thordan takes both tanks, or one with their invulnerability",
+    };
+
+    public static readonly EnemyAction AkhMornsEdgeBack = AkhMornsEdgeBackFollowUp with
+    {
+        ActionId = ActionId.AkhMornsEdgeBack,
+        Cast = new() { OmenDelay = 2.9f },
+        Timing = new() { DamageDelay = 0.48f },
+    };
+
+    public static readonly EnemyAction AkhMornsEdgeFail = new(ActionId.AkhMornsEdgeFail)
+    {
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.5f },
+        DeathExplanation = "an Akh Morn's Edge tower was left empty",
+    };
 }
