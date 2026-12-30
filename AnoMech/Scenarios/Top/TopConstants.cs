@@ -76,6 +76,8 @@ public static class TopConstants
         public const uint RocketPunchYellow = 15709;  // 0x3D5D — RocketPunch1 (color 0)
         public const uint RocketPunchBlue = 15710;    // 0x3D5E — RocketPunch2 (color 1)
         public const uint AlphaOmega = 15725;         // 0x3D6D — P6 Alpha Omega boss
+        public const uint CosmoMeteor = 15726;
+        public const uint CosmoComet = 15727;
         public const uint OmegaBeetle = 15708;        // 0x3D5C — P1 boss
     }
 
@@ -116,6 +118,8 @@ public static class TopConstants
         public const uint RocketPunch = 7696;
         public const uint RearPowerUnit = 7639;
         public const uint AlphaOmega = 12256;
+        public const uint CosmoMeteor = 12259;
+        public const uint CosmoComet = 12260;
     }
 
     public static class BattleTalkId
@@ -132,6 +136,18 @@ public static class TopConstants
         public const uint BlipBloopBleep = 35807;
         public const uint ExperimentConcluded = 35808;
         public const uint CriticalDamageDetected = 35810;
+
+        public const uint IAmTheOmega = 35821;
+        public const uint PathThroughTheExpanse = 35828;
+        public const uint TenMillionSuns = 35829;
+        public const uint FlamesOfTheDragonstar = 35830;
+        public const uint VelocityOfAWyrm = 35831;
+        public const uint TestNearsItsConclusion = 35832;
+        public const uint ImpactInvitingExtinction = 35833;
+        public const uint MostFeebleOfSpecies = 35834;
+        public const uint IncomprehensibleStrength = 35835;
+        public const uint UnmeasurableMight = 35836;
+        public const uint ClaimingThisVictory = 35837;
     }
 
     public static class EObjId
@@ -347,6 +363,18 @@ public static class TopConstants
         public const uint WaveCannon_7BAF = 31663;                  // 0x7BAF
         public const uint AlphaOmegaAutoAttack = 31747;            // 0x7C03
         public const uint Unknown7ddf = 32223;                      // 0x7DDF
+
+        // -- P6 Alpha Omega --
+        public const uint RunMi = 31648;                            // the enrage
+        public const uint CosmoMeteor = 31664;
+        public const uint CosmoMeteorEnd = 31665;
+        public const uint CosmoMeteorPuddle = 31666;
+        public const uint CosmoMeteorStack = 31667;
+        public const uint CosmoMeteorFlare = 31668;
+        public const uint CosmoMeteorEnrage = 31669;                // the comets' and meteors'
+        public const uint MagicNumber = 31670;
+        public const uint CosmoMeteorSpread = 32699;
+        public const uint FlashGale = Unknown7ddf;
         public const uint Inhale = 32337;                           // 0x7E51
     }
 
@@ -389,6 +417,14 @@ public static class TopConstants
         public const ushort HPPenalty = 3401;
         public const ushort CodeMi = 3447;                          // 0xD77 — P6 Alpha Omega 'Code M/i' form
         public const ushort BrilliantDynamis = 3446;
+        public const ushort SparkOfDynamis = 3448;                  // a spent Brilliant Dynamis
+        public const ushort MagicNumber = 3532;
+        public const ushort CosmoMeteorForm = 2056;                 // on Alpha Omega
+        // Tank limit break 3, one per job.
+        public const ushort LastBastion = 196;
+        public const ushort LandWaker = 863;
+        public const ushort DarkForce = 864;
+        public const ushort GunmetalSoul = 1931;
         public const ushort HWPrepStack = 3436;
         public const ushort HWPrepDefamation = 3437;
         public const ushort HWPrepRedRot = 3438;
@@ -444,6 +480,7 @@ public static class TopConstants
         public const uint PlaystationTr = 417;
         public const uint WaveCannon = 244;
         public const uint WaveCannonKyrios = 23;
+        public const uint CosmoMeteorFlare = 346;
 
         public static readonly IReadOnlyList<uint> Playstation = [PlaystationX, PlaystationSq, PlaystationO, PlaystationTr];
     }

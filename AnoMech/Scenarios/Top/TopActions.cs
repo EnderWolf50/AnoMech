@@ -503,6 +503,116 @@ public static class TopActions
         Effects = [Damage(MagicVulns, split: WildCharge(front: 2, min: 8, frontHit: TankBuster))],
     };
 
+    // -- P6 Alpha Omega --
+    // How much of the hit the tank's own mitigation has to take off, by cast.
+    private static readonly float[] CosmoDiveMitigation = [0.36f, 0.43f];
+    private static readonly float[] WildChargeMitigation = [0.51f, 0.43f];
+
+    private static readonly VulnSpec UnderTankLimitBreak3 = ProtectedBy(StatusId.LastBastion)
+        .ProtectedBy(StatusId.LandWaker).ProtectedBy(StatusId.DarkForce).ProtectedBy(StatusId.GunmetalSoul);
+
+    public static readonly EnemyAction CosmoMemory = new(ActionId.CosmoMemory)
+    {
+        Cast = new() { AnimationLock = 4.1f },
+        Timing = new() { DamageDelay = 1.96f },
+        Effects = [Damage(UnderTankLimitBreak3, Lethal)],
+    };
+
+    public static readonly EnemyAction MagicNumber = new(ActionId.MagicNumber)
+    {
+        Cast = new() { AnimationLock = 5.1f },
+        Timing = new() { DamageDelay = 1.96f },
+        Effects = [Damage(UnderTankLimitBreak3, Lethal), ApplyStatus(StatusId.MagicNumber, 6f, delayToEffectResult: true)],
+    };
+
+    public static readonly EnemyAction RunMi = new(ActionId.RunMi)
+    {
+        Cast = new() { AnimationLock = 16.1f },
+        Effects = [Damage()],
+    };
+
+    public static readonly EnemyAction FlashGale = new(ActionId.FlashGale)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.62f },
+        Effects = [Damage(MagicVulns, TankBuster), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction CosmoDive = new(ActionId.CosmoDive)
+    {
+        Cast = new() { AnimationLock = 9.1f },
+    };
+
+    public static readonly EnemyAction[] CosmoDiveTankbusters = [.. CosmoDiveMitigation.Select(mitigation => new EnemyAction(ActionId.CosmoDive_7BA7)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.62f },
+        Effects = [Damage(MagicVulns, TankBuster.MinMit(mitigation)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    })];
+
+    public static readonly EnemyAction CosmoDiveStack = new(ActionId.CosmoDive_7BA8)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.62f },
+        Effects = [Damage(MagicVulns, split: Stack(6)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction[] WildCharges = [.. WildChargeMitigation.Select(mitigation => WaveCannonWildCharge with
+    {
+        Effects = [Damage(MagicVulns, split: WildCharge(front: 2, min: 8, frontHit: TankBuster.MinMit(mitigation)))],
+    })];
+
+    public static readonly EnemyAction UnlimitedWaveCannon = new(ActionId.UnlimitedWaveCannon)
+    {
+        Cast = new() { AnimationLock = 5.1f },
+    };
+
+    public static readonly EnemyAction ExaflareFirst = LethalCircle(ActionId.WaveCannon_7BAD);
+    public static readonly EnemyAction ExaflareRest = LethalCircle(ActionId.WaveCannon_7BAE);
+    public static readonly EnemyAction UnlimitedWaveCannonPuddle = LethalCircle(ActionId.WaveCannon_7BAF);
+    public static readonly EnemyAction CosmoMeteorPuddle = LethalCircle(ActionId.CosmoMeteorPuddle);
+
+    private static EnemyAction LethalCircle(uint actionId) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.62f },
+        Effects = [Damage(MagicVulns, Lethal)],
+    };
+
+    public static readonly EnemyAction CosmoMeteor = new(ActionId.CosmoMeteor)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+    };
+
+    public static readonly EnemyAction CosmoMeteorSpread = new(ActionId.CosmoMeteorSpread)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.62f },
+        Effects = [Damage(MagicVulns), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction CosmoMeteorStack = new(ActionId.CosmoMeteorStack)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.62f },
+        Effects = [Damage(MagicVulns, split: Stack(5))],
+    };
+
+    // UNVERIFIED: how close is lethal; no replay shows anyone inside 20y.
+    public static readonly EnemyAction CosmoMeteorFlare = new(ActionId.CosmoMeteorFlare)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.62f },
+        Effects = [OnTarget(Damage(MagicVulns)), OnOthers(Damage(MagicVulns, split: Falloff(20f)))],
+    };
+
+    public static readonly EnemyAction CosmoMeteorEnrage = new(ActionId.CosmoMeteorEnrage)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the limit break that clears them never came",
+    };
+
     // -- P3 Hello World --
     public static readonly EnemyAction AutoAttackP3 = new(ActionId.AutoAttackP3)
     {
