@@ -30,6 +30,10 @@ public interface IScenario : IWorldEventListener
     void Run(SimWorld world, int? selectedAi);
     void Tick(float delta, float elapsed) { }
 
+    // The strat picked in the menu, every frame before DrawSettings, for a panel whose rows depend
+    // on it. Null when none is.
+    void StratShown(IScenarioAi? strat) { }
+
     // The fight-wide rolls only: one setting the whole sim shares.
     void DrawSettings() { }
 

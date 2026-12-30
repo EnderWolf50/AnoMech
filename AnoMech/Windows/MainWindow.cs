@@ -585,6 +585,7 @@ public unsafe class MainWindow : Window, IDisposable
 
     private void DrawSections(IScenario scenario, bool inSession, bool mpGuest)
     {
+        scenario.StratShown(_selectedStrat >= 0 && _selectedStrat < scenario.AiStrats.Count ? scenario.AiStrats[_selectedStrat] : null);
         // In a session the seat comes from the Party panel, so Setup can be left with nothing.
         var hasSetup = !inSession || HasStratChoice(scenario) || HasWaymarkChoice(scenario);
         if (hasSetup)

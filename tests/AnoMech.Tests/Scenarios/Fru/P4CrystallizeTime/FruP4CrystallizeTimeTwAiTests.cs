@@ -21,6 +21,16 @@ public class FruP4CrystallizeTimeTwAiTests
         .Single(s => s.ai is FruP4CrystallizeTimeTwAi)
         .index;
 
+    [Test]
+    public void ARowTheRegionDoesNotShowForcesNothing()
+    {
+        var window = new FruP4CrystallizeTimeSettingsWindow { Overrides = { PlayerMark = 2, Corner = CrystallizeCorner.SE } };
+        window.ShowRegion("TW");
+        Assert.That((window.Overrides.PlayerMark, window.Overrides.Corner), Is.EqualTo(((int?)2, (CrystallizeCorner?)null)));
+        window.ShowRegion("JP");
+        Assert.That(window.Overrides.PlayerMark, Is.Null);
+    }
+
     [TestCase(CrystallizeCorner.NW, 1)]
     [TestCase(CrystallizeCorner.NE, 1)]
     [TestCase(CrystallizeCorner.SE, -1)]
