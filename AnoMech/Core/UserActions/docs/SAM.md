@@ -1,5 +1,13 @@
 # Samurai (SAM)
 
+## Now
+
+Each iaijutsu readies its own Tsubame-gaeshi: 3852 Kaeshi: Goken, 4216 Kaeshi: Setsugekka, 4217 and 4218 the Tendo ones. The client picks the repeat, and allows it, by those ids. Meikyo Shisui meets every combo condition and is spent by combo weaponskills and Enpi; that Ogi Namikiri leaves it is from memory. Under it Gekko gives Fugetsu and Kasha Fuka. Hagakure pays 10 Kenki per Sen; Third Eye and Tengentsu 10 on the hit they soften. Fuka shortens the recast by 10%, 13% from 78.
+
+Meditate gives 10 Kenki every 3s, and a Meditation stack in combat; that rate is from memory.
+
+The tables below are from before this and are not kept up; where they differ, this section is right.
+
 _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pure damage/heal/mitigation, or a native game button-swap)._
 
 ## Actions
@@ -50,9 +58,3 @@ All potency or native button-swaps → ➖.
 
 ## Role actions
 Second Wind, Leg Sweep, Bloodbath, Feint, Arm's Length, True North — all ➖.
-
-## Not simulated
-- **Meditate (7497)** — its channeled Meditation-stack build and gradual Kenki gain aren't ticked. (Every Iaijutsu + Ogi Namikiri now grant their Meditation stack, so Shoha's 3-stack gate fills.)
-- **Hagakure Sen→Kenki** — clears Sen but doesn't add the +10 Kenki per Sen converted.
-- **Meikyo Shisui** — the combo model reads live combo state (`PlayerCombo`) and ignores the Meikyo status, so a Meikyo'd weaponskill used out of combo grants no Kenki/Fugetsu/Fuka/Sen. Its stack consumer (`StatusClearedOnAction[1233]=AnyWeaponskill`) also over-broadly decrements on Enpi/Iaijutsu/Ogi, which don't consume Meikyo in-game.
-- **Sen-count / Kaeshi swap unconfirmed** — the Sen bitfield and Kaeshi gauge are written directly, but the in-game `GetAdjustedActionId` swap read (Iaijutsu→Higanbana/Tenka/Midare by Sen count; Tsubame-gaeshi→Kaeshi mirror) is not yet confirmed in-game.

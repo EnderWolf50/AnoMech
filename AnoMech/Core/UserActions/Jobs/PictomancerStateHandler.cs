@@ -1,4 +1,5 @@
 using AnoMech.Core.Native.Implementations;
+using AnoMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
 
@@ -14,10 +15,35 @@ namespace AnoMech.Core.UserActions.Jobs;
 // Creature/Living Muse press arrives as the concrete Pom/Wing/Claw/Maw variant.
 internal sealed unsafe class PictomancerStateHandler : IUserActionHandler
 {
+    internal const ushort Hyperphantasia = 3688, Inspiration = 3689, RainbowBright = 3679;
+    private const ushort TemperaCoat = 3686, TemperaGrassa = 3687;
+    private const uint TemperaCoatAction = 34685;
+    private const int RainbowBrightLevel = 92;
+
+    // The hue spells, Holy in White, Comet in Black and Star Prism; hammers, motifs and Rainbow Drip don't.
+    internal static bool SpendsHyperphantasia(uint actionId) => actionId is >= 34650 and <= 34663 or 34681;
+
+    // The last stack ends Inspiration and readies Rainbow Drip.
+    private static void OnHyperphantasiaSpent(SimPlayer player)
+    {
+        player.RemoveStatus(Inspiration);
+        if (PlayerJob.Level >= RainbowBrightLevel) player.AddStatus(RainbowBright, 30f);
+    }
+
+    // The player's own Tempera barrier used up by a hit brings Tempera Coat back sooner.
+    internal static void OnShieldSpent(SimCharacter target, SimStatus status)
+    {
+        if (target is not SimPlayer || PlayerJob.Current != JobId.Pictomancer) return;
+        if (status.StatusId == TemperaCoat) RecastTimes.Advance(TemperaCoatAction, 60f);
+        else if (status.StatusId == TemperaGrassa) RecastTimes.Advance(TemperaCoatAction, 30f);
+    }
+
     public void OnAction(ActionType actionType, uint actionId)
     {
         if (actionType != ActionType.Action) return;
         if (PlayerJob.Current != JobId.Pictomancer) return;
+        if (Plugin.Game?.Player is { } player && SpendsHyperphantasia(actionId)
+            && JobActions.HeldAtPress(Hyperphantasia) && !player.HasStatus(Hyperphantasia)) OnHyperphantasiaSpent(player);
         using var edit = JobGaugeEdit.Begin();
         var jgm = edit.Gauge;
         if (jgm == null) return;

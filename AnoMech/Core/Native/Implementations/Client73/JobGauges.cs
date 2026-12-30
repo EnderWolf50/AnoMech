@@ -11,6 +11,7 @@ public struct BlackMageGauge
     [FieldOffset(0x08)] public short EnochianTimer;
     [FieldOffset(0x0A)] public sbyte ElementStance;
     [FieldOffset(0x0B)] public byte UmbralHearts;
+    [FieldOffset(0x0C)] public byte PolyglotStacks;
     [FieldOffset(0x0D)] private byte bits;
 
     public bool EnochianActive
@@ -37,6 +38,7 @@ public struct SummonerGauge
 {
     [FieldOffset(0x08)] public ushort SummonTimer;
     [FieldOffset(0x0A)] public ushort AttunementTimer;
+    [FieldOffset(0x0C)] public byte ReturnSummon;
     [FieldOffset(0x0E)] private byte attunement;
     [FieldOffset(0x0F)] public AetherFlags AetherFlags;
 
@@ -63,4 +65,7 @@ public enum AetherFlags : byte
     PhoenixPrimed = 0x4,
     SolarBahamutFirstPrimed = 0x8,
     SolarBahamutSecondPrimed = PhoenixPrimed | SolarBahamutFirstPrimed,
+    IfritReady = 0x20,
+    TitanReady = 0x40,
+    GarudaReady = 0x80,
 }

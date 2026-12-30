@@ -92,6 +92,17 @@ Eight commits, `e2147282` to `225b9853`; the first seven don't build one by one.
   - `P2MirrorMirror`, through the Banish after it: the melee group on the boss and then the nearer red mirror, clockwise when equal, from [the P2 video](https://youtu.be/u7yy2BMyaIU) at 5:19. The Banish pairs go on the DPS, which sources dispute and the spots don't depend on; for both, healers come in from the mirror and tanks stay at the edge, for the spread with D3 and D4 beside them there ([Tuufless's Mana page](https://ffxiv.tuufless.com/mana/fru/02_usurper_of_frost/)); up to `8abe720` the healers spread at the edge. The exact spots are ours, that page's order kept. The mirrors' effects come from one Simulant fork.
   - `P1FallOfFaith`: row south of the boss, H1 H2 MT ST D1 D2 D3 D4 from the west; odd tethers west, even ones east, two of the rest each side by the row. MT holds the boss north until the cast, then joins the row. Spots from [a guide of the Hino set](https://www.bilibili.com/video/BV1DwAEeNE12/), measured against its waymarks at 10y: the tether about to hit 5.5 out, the other 7.3 with the fire stack on them, lightning 1.8 north and south; the gaps are one body wide in the recorded views at 12:46-12:54, scaled by the boss's 5y ring, where the diagrams at 11:23-16:45 draw them wider. Sinblaze is cast on its own caster and aimed by facing, since its effect is drawn on the target. The free players leave as soon as the last tether shows, as its recorded views do. A fire stack one short kills, where the fight gives a three-minute damage down.
   - `GameData.Status` counts the sheet's bind column (`Unknown3`) as locking movement, which Floating Fetters needs; no other status the scenarios use has it.
+- Job actions, for all 21 jobs. The client allows an action, and picks what a button becomes, by exact status ids, params and gauge bytes, and the plugin gave many of them wrong or not at all:
+  - 13 jobs (WAR PLD RPR MCH VPR BLM WHM SGE BRD SCH AST SMN DNC) come from upstream's open [PR 96](https://github.com/anomek/AnoMech/pull/96) at `87a316e`: its 43 commits, by chrono414, each kept with its author and source hash. It is not merged upstream and may still change. Upstream's unreleased commits on `master` that it was written on top of are not here. Adapted: the Black Mage and Summoner gauges go through `Client73/JobGauges.cs`, and the shared code only our UCOB, UWU, DSR and TOP work uses stays out. Left out: its Job Settings window, a new option (the commit that removes it can be reverted); the starting gauges it edits stay at their defaults. Its two signatures each match once in the 7.3 executable.
+  - 8 jobs are ours, the conditions read off the 7.3 Action, Status and Trait sheets and `ffxiv_dx11.exe`; the documents in `AnoMech/Core/UserActions/docs` say what each covers. What did nothing before: Stardiver and Starcross (gauge `LotdState` 2); Salt and Darkness (status 749), Shadowbringer (gauge `DarksideTimer`) and Bloodspiller under Delirium below 96 (status 1972); Noble Blood and Lion Heart (gauge step 3 and 4, rva `0x8b22d0`); Kaeshi: Setsugekka and both Tendo repeats (statuses 4216 to 4218, rva `0x8b1067`); every combo bonus under Meikyo Shisui; Monk's Chakra beyond Meditation; Rainbow Drip's instant cast. Effects a trait unlocks now wait for its level, which the ultimates' sync needs.
+  - Not modelled: damage, healing and HP; MP for Dark Knight, Red Mage and Pictomancer. Approximated: Monk's crit rate and the party's part in Brotherhood. From memory: Meditate's rate.
+  - PR 96's own code was read through for this branch (2026-12-31): its native calls, struct offsets and packets against the 7.3 executable and FFXIVClientStructs; its ids, times, strengths and level gates against the 7.3 sheets, whose texts keep their level conditions; what is left behind on leaving, on death and on switching job actions off; and any way for a press to reach the server. No wrong offset and no such way was found. Fixed, each in its own commit after the 43:
+    - On leaving after a stop, permanent statuses and spent MP stayed on the player; switching job actions off left Machinist, Reaper and Paladin state behind; one handler that threw kept the return to the inn from running; the Summoner gauge's detour let exceptions into the client.
+    - Reaper: Bloodsown Circle is 2972 (the client tests it at rva `0x89e6ae`), so Plentiful Harvest no longer opens 6s early; Blood Stalk and its forms set Soul Reaver to one, Gluttony to two; no Shroud below 80.
+    - Bard: bite and Iron Jaws procs from 76 only, Heavy Shot and Quick Nock at 20%, Radiant Finale's buff (2964) for the party. Machinist: Tactician 10% below 98, Rook Autoturret 9s. Paladin: Intervention 6s below 82, no blade route below 90. Dancer: the first Rising Rhythm after 3s.
+    - Sage: barriers by level (375 and 230 potency below 85, 360 for Prognosis II), raised by Zoe and Philosophia. Scholar: Succor 230 below 85, raised by Dissipation; the Faerie Gauge clears on death. Astrologian: Collective Unconscious 5s, kept up inside the wheel. White Mage: Plenary Indulgence has no mitigation in 7.3. Summoner: Everlasting Flight 15y.
+    - Kerachole and Taurochole replace each other: the sheet puts them in one exclusion group and says only that they don't stack, so that the later one wins is UNVERIFIED.
+    - Known and left: haste could stay if the player's object were missing at the very moment of leaving; Aetherpact at exactly 10 gauge shows no Fey Union; the order Swiftcast and Triplecast are spent in is not in the sheets.
 - FRU marks for the player, asked for by players of 0.5.2.10:
   - `P3UltimateRelativity`, `JP · Mana`: the player is marked too, no longer the bots alone, and a setting picks it by the fire it goes with, showing only the four of the player's own role group: early 1 and 2 (Attack 1-2), mid (Ignore 2) and late (Bind 3) for a damage dealer; early (Attack 3), mid (Ignore 1), late 1 and 2 (Bind 1-2) for a tank or healer. Each names its mark in a tooltip. `NA` places no marks, so there the numbers are left out.
   - `P4CrystallizeTime`, `TW`: the four blue players get Attack 1-4 and take the puddle beside the waymark of that number, 1 east, 2 south-east, 3 south-west, 4 west ([Nukemaru's P4 guide](https://www.youtube.com/watch?v=nX2kfaMnCiU), 11:25), where `JP · Mana` goes by debuff. A setting picks the player's number. They change over at 29.7s, when all four stand together in the north.
@@ -102,7 +113,6 @@ Eight commits, `e2147282` to `225b9853`; the first seven don't build one by one.
 
 Carried by the releases up to 0.5.2.11 or their branch, and not here:
 
-- The job action fixes (Stardiver, Lightspeed, Salted Earth, Primal Wrath): redone on the branch `job-simulation`, which builds on upstream's open [PR 96](https://github.com/anomek/AnoMech/pull/96) and waits for the same.
 - Our own UCOB, UWU, DSR and TOP scenarios, `TW` strats and waymarks, and the shared code only they use, at the user's word of 2026-12-31. One commit takes them out, "Leave out the UCOB, UWU, DSR and TOP scenarios and strats of our own"; the branch `tw-rebuild` has them whole, with their notes in this file. Upstream's own scenarios of the four stay.
 - The string audit `docs/zh-TW-inventory.tsv`: its line numbers go stale with every commit. The catalog is checked against the source instead.
 
@@ -120,12 +130,12 @@ python tools/run_tests.py
 
 `tools/run_tests.py` splits `AnoMech.Tests` over processes, each with its own `TestResults/scenario-runs/shard-<n>/`. Release packages don't depend on it.
 
-Verified 2026-12-30, not yet run in game:
+Verified 2026-12-31, not yet run in game:
 
 - `DalamudApiLevel` 13, `AssemblyVersion` 0.5.3.0 in the DLL; the published manifest carries the one the home repo's `scripts/build_plugins.py` stamps from `twPatch`.
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
-- Tests: `AnoMech.Tests` 4813 passed, 0 failed, 81 skipped (Umad), 40 seeds per strat; `AnoMech.Relay.Tests` 67 passed.
-- Signature scan (the home repo's `scripts/sigscan.py`): 47 patterns, 0 missing.
+- Tests: `AnoMech.Tests` 3070 passed, 0 failed, 78 skipped (Umad), 40 seeds per strat; `AnoMech.Relay.Tests` 67 passed.
+- Signature scan (the home repo's `scripts/sigscan.py`): 49 patterns, 0 missing.
 - `.github/workflows` are upstream's, for API 15 and .NET 10: they fail on this branch.
 
 ## Runtime verification
@@ -138,6 +148,7 @@ Pending in the Taiwan client:
 - FRU's `TW` strats not named above, and the marks over the player's own head in P3 Ultimate Relativity and P4 Crystallize Time.
 - FRU P2 Light Rampant with `JP` or `TW`: the ring stands in place well before the towers.
 - TEA `I2TemporalStasis` and `P2BjCc`, both strats.
+- The job actions of all 21 jobs, in an ultimate at each sync level (70, 80, 90, 100).
 - Dancing Mad is absent from the scenario list.
 - With Dalamud's language set to `tw`: the windows, tooltips, `/xlhelp` entries and chat lines are Chinese (the `MECHANIC FAILED` banner stays English by design); set to English, all revert, and the selected scenario survives a restart.
 

@@ -81,6 +81,8 @@ public sealed class SimPlayer : SimCharacter, ISimPartyMember
 
     public override void Despawn()
     {
+        // Stopped but not yet left, the player can still gain statuses and spend MP.
+        ClearRunState();
         base.Despawn();
         Revive();
         if (Natives.PlayerConditions is { StatusAffliction: true } or { ControlAffliction: true })

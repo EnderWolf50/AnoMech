@@ -1,5 +1,13 @@
 # Ninja (NIN)
 
+## Now
+
+Aeolian Edge and Armor Crush give 5, 10 (from 78) or 15 (from 84) Ninki; Raiju from 90, Meisui's status from 88. Mudras are tracked by the plugin, not the game (`NinjaStateHandler`).
+
+Not simulated: Ten Chi Jin doesn't grey out a spent mudra; Hide; Bunshin's own Ninki.
+
+The tables below are from before this and are not kept up; where they differ, this section is right.
+
 _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pure damage/heal/mitigation, or a native game button-swap)._
 
 ## Actions
@@ -55,9 +63,3 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 
 ## Role actions
 Second Wind, Leg Sweep, Bloodbath, Feint, Arm's Length, True North — all ➖.
-
-## Not simulated
-- **Ten Chi Jin doesn't grey out a spent mudra.** Pressing it again isn't counted, but the client still plays it as the first step's Fuma Shuriken.
-- **Mudras are tracked by the plugin, not the game.** The native swap reads a mudra-combination value FFXIVClientStructs never exposes, so `NinjaStateHandler` keeps the sequence itself and answers `GetAdjustedActionId`: Ten/Chi/Jin become their mudra forms (18805-18807), Ninjutsu the jutsu, and under Ten Chi Jin each press that step's jutsu (18873-18881).
-- **Hide (2245) → Hidden (614) not set** (OOC-only, low impact).
-- **Bunshin per-hit +5 Ninki trickle not modelled** (the shadow's autonomous attacks aren't simulated) — minor.

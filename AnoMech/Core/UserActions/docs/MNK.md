@@ -1,5 +1,11 @@
 # Monk (MNK)
 
+## Now
+
+Chakra opens from Meditation (all five out of combat), from crits and under Brotherhood, capped at 5, or 10 under Brotherhood. The Opo-opo opener crits for certain; any other weaponskill is taken to crit a quarter of the time, and each other party member to land one GCD every 2.5s, a fifth of them opening Chakra. Those three rates are approximations. Only Dragon Kick in Opo-opo form gives Opo-opo's Fury.
+
+The tables below are from before this and are not kept up; where they differ, this section is right.
+
 _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pure damage/heal/mitigation, or a native game button-swap)._
 
 ## Actions
@@ -59,6 +65,3 @@ All other traits are potency or native button-swaps → ➖ (including Enhanced 
 
 ## Role actions
 Second Wind, Leg Sweep, Bloodbath, Feint, Arm's Length, True North — all ➖.
-
-## Not simulated
-- **Chakra from crits.** Deep Meditation and Enhanced Brotherhood open Chakra when the player's hits crit or land, which the sim doesn't roll; only the Meditation actions open it.

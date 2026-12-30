@@ -1,5 +1,8 @@
 using System;
+using System.Linq;
 using AnoMech.Core.Native.Implementations;
+using AnoMech.Core.SimObjects;
+using Dalamud.Game.ClientState.Conditions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
 
@@ -7,9 +10,9 @@ namespace AnoMech.Core.UserActions.Jobs;
 
 // Monk's Beast Chakra / Masterful Blitz gauge — three ordered BeastChakra slots, the Nadi bitfield and
 // the blitz-window timer — and the Fury stacks packed into BeastChakraStacks (Opo-opo bits 0-1,
-// Raptor 2-3, Coeurl 4-5). A scalar ResourceGauge can't hold this. The scalar Chakra gauge and every
-// Form / Perfect Balance / Formless Fist status stay in the JobActions data table (do not write them
-// here).
+// Raptor 2-3, Coeurl 4-5). A scalar ResourceGauge can't hold this. It also opens Chakra, whose cap is
+// Brotherhood's. Every Form / Perfect Balance / Formless Fist status stays in the JobActions data table
+// (do not write them here), as does spending Chakra.
 //
 // Beast Chakra opens ONLY inside the Perfect Balance window — verified from the PB tooltip ("Grants
 // Opo-opo/Coeurl/Raptor Chakra depending on the form changed to"); the form GCDs themselves grant
@@ -18,6 +21,19 @@ namespace AnoMech.Core.UserActions.Jobs;
 // the three build-GCDs with our own counter instead of reading the status.
 internal sealed unsafe class MonkStateHandler : IUserActionHandler
 {
+    internal const ushort MeditativeBrotherhood = 1182, RiddleOfEarth = 1179, EarthsResolve = 1180;
+    private const ushort OpoOpoForm = 107, FormlessFist = 2513, PerfectBalance = 110;
+    private const uint SixSidedStar = 16476;
+    private const int ChakraCap = 5, BrotherhoodChakraCap = 10;
+
+    // An ordinary weaponskill's chance to crit, which no gear stat reaches the sim for.
+    private const float CritRate = 0.25f;
+    private const float BrotherhoodRate = 0.20f;
+    private const float PartyGcd = 2.5f;
+
+    private static readonly AnyWeaponskillPredicate Weaponskill = new();
+    private readonly Random rng = new();
+    private float untilPartyGcd;
     private int blitzBuildGcdsLeft;
 
     private const uint Bootshine = 53, TrueStrike = 54, SnapPunch = 56, TwinSnakes = 61, Demolish = 66, DragonKick = 74;
@@ -25,15 +41,61 @@ internal sealed unsafe class MonkStateHandler : IUserActionHandler
     private const int OpoOpoFury = 0, RaptorFury = 2, CoeurlFury = 4;
     private const int TwinSnakesFuryLevel = 30;
 
-    public void OnAction(ActionType actionType, uint actionId)
+    // The chance a crit opens a Chakra: Deep Meditation, then its upgrade.
+    internal static float CritChakraRate(int level) => level < 38 ? 0f : level < 74 ? 0.80f : 1f;
+
+    // The chance Meditative Brotherhood opens one for the monk's own weaponskill; Enhanced Brotherhood makes it sure.
+    internal static float BrotherhoodChakraRate(int level) => level < 88 ? BrotherhoodRate : 1f;
+
+    internal static int OpenChakra(int current, int gained, bool brotherhood)
+        => Math.Max(current, Math.Min(brotherhood ? BrotherhoodChakraCap : ChakraCap, current + gained));
+
+    private static bool InOpoOpoForm()
+        => JobActions.HeldAtPress(OpoOpoForm) || JobActions.HeldAtPress(FormlessFist) || JobActions.HeldAtPress(PerfectBalance);
+
+    private int ChakraFrom(uint actionId, ulong targetId, SimPlayer player)
+    {
+        // Meditation: one, or all five out of combat.
+        if (actionId is >= 36940 and <= 36943) return Plugin.Condition[ConditionFlag.InCombat] ? 1 : ChakraCap;
+        if (!Weaponskill.Matches(actionId) || actionId == SixSidedStar
+            || ActionTargets.Hostile(new ActionContext(actionId, targetId, player, rng)).Count == 0) return 0;
+        var level = PlayerJob.Level;
+        var crit = actionId is Bootshine or LeapingOpo && InOpoOpoForm() ? 1f : CritRate;
+        var gained = rng.NextSingle() < crit * CritChakraRate(level) ? 1 : 0;
+        if (JobActions.HeldAtPress(MeditativeBrotherhood) && rng.NextSingle() < BrotherhoodChakraRate(level)) gained++;
+        return gained;
+    }
+
+    // The rest of the party under Brotherhood opens Chakra too; bots press nothing, so each is taken to
+    // land one GCD every 2.5s.
+    private int PartyChakra(float deltaSeconds)
+    {
+        if (Plugin.Game is not { Player: { } player } game || !player.HasStatus(MeditativeBrotherhood) || game.Paused) return 0;
+        untilPartyGcd -= deltaSeconds * game.EventTimeScale;
+        if (untilPartyGcd > 0f) return 0;
+        untilPartyGcd += PartyGcd;
+        if (!game.World.Children.OfType<SimEnemy>().Any(e => e.IsActive && e.Targetable && !e.Dead && e.SpawnConfig.IsHostile)) return 0;
+        return game.World.Party.ActiveMembers().Count(member => !ReferenceEquals(member, player) && !member.Dead
+            && member.FindStatus(MeditativeBrotherhood, player.GameObjectId) != null && rng.NextSingle() < BrotherhoodRate);
+    }
+
+    internal static void OnDamageTaken(SimCharacter target)
+    {
+        if (target is SimPlayer player && player.HasStatus(RiddleOfEarth)) player.AddStatus(EarthsResolve, 15f);
+    }
+
+    public void OnAction(ActionType actionType, uint actionId, ulong targetId)
     {
         if (actionType != ActionType.Action) return;
-        if (PlayerJob.Current != JobId.Monk) return;
+        if (PlayerJob.Current != JobId.Monk || Plugin.Game?.Player is not { } player) return;
+        var chakra = ChakraFrom(actionId, targetId, player);
         using var edit = JobGaugeEdit.Begin();
         var jgm = edit.Gauge;
         if (jgm == null) return;
         var g = &jgm->Monk;
         Fury(g, actionId);
+        if (actionId == SixSidedStar) g->Chakra = 0;
+        else if (chakra > 0) g->Chakra = (byte)OpenChakra(g->Chakra, chakra, player.HasStatus(MeditativeBrotherhood));
 
         switch (actionId)
         {
@@ -56,17 +118,23 @@ internal sealed unsafe class MonkStateHandler : IUserActionHandler
         }
     }
 
-    public void OnScenarioStart() => blitzBuildGcdsLeft = 0;
+    public void OnScenarioStart()
+    {
+        blitzBuildGcdsLeft = 0;
+        untilPartyGcd = PartyGcd;
+    }
 
     // The window also closes on its own timer; tick it so the gauge countdown stays honest and stops
     // generation if the player is slow. Built chakra is kept (Masterful Blitz has no separate gate).
     public void OnTick(float deltaSeconds)
     {
         if (PlayerJob.Current != JobId.Monk) return;
+        var partyChakra = PartyChakra(deltaSeconds);
         using var edit = JobGaugeEdit.Begin();
         var jgm = edit.Gauge;
         if (jgm == null) return;
         var g = &jgm->Monk;
+        if (partyChakra > 0) g->Chakra = (byte)OpenChakra(g->Chakra, partyChakra, brotherhood: true);
         if (g->BlitzTimeRemaining == 0) return;
 
         var ms = g->BlitzTimeRemaining - deltaSeconds * 1000f;
@@ -120,7 +188,7 @@ internal sealed unsafe class MonkStateHandler : IUserActionHandler
     {
         switch (actionId)
         {
-            case DragonKick: SetFury(g, OpoOpoFury, 1); break;
+            case DragonKick when InOpoOpoForm(): SetFury(g, OpoOpoFury, 1); break;
             case TwinSnakes when Plugin.ObjectTable.LocalPlayer?.Level >= TwinSnakesFuryLevel: SetFury(g, RaptorFury, 1); break;
             case Demolish: SetFury(g, CoeurlFury, 2); break;
             case Bootshine or LeapingOpo: SetFury(g, OpoOpoFury, FuryOf(g, OpoOpoFury) - 1); break;
