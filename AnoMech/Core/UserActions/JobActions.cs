@@ -365,6 +365,7 @@ internal static unsafe class JobActions
         [7390]  = [Status(3836, 15f, 3), Status(742, 15f, 3)], // Delirium (3 stk) + Blood Weapon (3 stk)
         [16470] = [Status(751, 30f)], [16469] = [Status(751, 30f)], [16467] = [Status(751, 30f)], [16466] = [Status(751, 30f)], // Edge/Flood → Darkside
         [16472] = [Status(3837, 30f)],            // Living Shadow → Scorn
+        [3639]  = [Status(749, 15f)],             // Salted Earth → Salt and Darkness usable
         [7393]  = [TargetStatus(1178, 7f), Status(752, 0f)],   // The Blackest Night (+ Dark Arts, no-expiry)
         // mitigation:
         [3638]  = [Status(810, 10f)],             // Living Dead

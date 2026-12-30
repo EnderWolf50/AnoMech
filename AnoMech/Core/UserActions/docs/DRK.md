@@ -19,7 +19,7 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 | Edge of Darkness | 16467 | ✅ | Darkside (751); consumes Dark Arts. |
 | Dark Mind | 3634 | ➖ | Mitigation. |
 | Living Dead | 3638 | ➖ | |
-| Salted Earth | 3639 | ➖ | |
+| Salted Earth | 3639 | ✅ | Salted Earth (749), gates Salt and Darkness; no area on the ground |
 | Shadowstride | 36926 | ➖ | |
 | Abyssal Drain | 3641 | ➖ | |
 | Carve and Spit | 3643 | ➖ | |
@@ -32,7 +32,7 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 | Edge of Shadow | 16470 | ✅ | Darkside (751); consumes Dark Arts. |
 | Living Shadow | 16472 | ✅ | Scorn (3837); ShadowTimer HUD not set. |
 | Oblation | 25754 | ➖ | Mitigation. |
-| Salt and Darkness | 25755 | ➖ | |
+| Salt and Darkness | 25755 | ✅ | needs Salted Earth (749) |
 | Shadowbringer | 25757 | ➖ | Under-Darkside gate rides Darkside status (set). |
 | Shadowed Vigil | 36927 | ➖ | Mitigation. |
 | Scarlet Delirium | 36928 | ✅ | Consumes Delirium stack; route step +1 (DrkDeliriumStep). |
