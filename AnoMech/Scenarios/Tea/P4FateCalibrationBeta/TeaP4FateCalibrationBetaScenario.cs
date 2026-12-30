@@ -16,8 +16,8 @@ namespace AnoMech.Scenarios.Tea.P4FateCalibrationBeta;
 // during Fate Calibration's cast; the party then gets the same march, tethers, jumps and Sacrament.
 public sealed class TeaP4FateCalibrationBetaScenario : IScenario
 {
-    private const int LightOrb = 0x84;
-    private const int DarkOrb = 0x85;
+    private const ushort LightOrb = 0x84;
+    private const ushort DarkOrb = 0x85;
 
     private const float HouseArrestLength = 5f;
     private const float RestrainingOrderLength = 30f;
@@ -168,7 +168,7 @@ public sealed class TeaP4FateCalibrationBetaScenario : IScenario
     private void ProjectionsLightUp()
     {
         foreach (var which in Enum.GetValues<BetaFate>())
-            fate.ProjectionOf(state.Holder(which))?.AddStatusParam(StatusId.FateOrb, IsLight(which) ? LightOrb : DarkOrb);
+            fate.ProjectionOf(state.Holder(which))?.AddStatus(StatusId.FateOrb, statusParam: IsLight(which) ? LightOrb : DarkOrb);
         world.Tether(fate.ProjectionOf(state.Holder(DarkNear)), fate.ProjectionOf(state.Holder(LightNear)), TetherId.HouseArrest);
         world.Tether(fate.ProjectionOf(state.Holder(DarkFar)), fate.ProjectionOf(state.Holder(LightFar)), TetherId.RestrainingOrder);
     }

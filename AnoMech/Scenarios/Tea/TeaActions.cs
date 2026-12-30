@@ -167,20 +167,20 @@ public static class TeaActions
 
     public static readonly EnemyAction PlaintOfObloquy = new(ActionId.PlaintOfObloquy)
     {
-        Effects = [OnTarget(Damage()), OnOthers(Damage(Lethal)), ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability)],
-        Timing = new() { DamageDelay = 0.6f },
+        Effects = [On(OnlyCastTarget, Damage()), On(ExceptCastTarget, Damage(Lethal)), ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability)],
+        Timing = new() { ImpactDelay = 0.6f },
     };
 
     public static readonly EnemyAction PlaintOfSolidarity = new(ActionId.PlaintOfSolidarity)
     {
         Effects = [Damage(split: Distribution.Stack(3)), ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
     };
 
     public static readonly EnemyAction PlaintOfSeverity = new(ActionId.PlaintOfSeverity)
     {
         Effects = [Damage(VulnerableTo(StatusId.VulnerabilityUp))],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
     };
 
     public static readonly EnemyAction OrdainedMotionDisobeyed = Execution(ActionId.OrdainedMotionDisobeyed) with
@@ -216,27 +216,27 @@ public static class TeaActions
     private static EnemyAction Execution(uint actionId) => new(actionId)
     {
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
     };
 
     public static readonly EnemyAction SacramentAlpha = new(ActionId.SacramentAlpha)
     {
         Cast = new() { AnimationLock = 2.1f },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
     };
 
     public static readonly EnemyAction JJump = new(ActionId.JJump)
     {
         Cast = new() { AnimationLock = 2.1f, FaceTarget = false },
-        Effects = [OnTarget(Damage(VulnerableTo(StatusId.VulnerabilityUp))), OnOthers(Damage(Lethal)), ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability)],
-        Timing = new() { DamageDelay = 0.98f },
+        Effects = [On(OnlyCastTarget, Damage(VulnerableTo(StatusId.VulnerabilityUp))), On(ExceptCastTarget, Damage(Lethal)), ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability)],
+        Timing = new() { ImpactDelay = 0.98f },
     };
 
     public static readonly EnemyAction IndividualReprobation = new(ActionId.IndividualReprobation)
     {
-        Effects = [OnTarget(Damage()), OnOthers(Damage(Lethal))],
-        Timing = new() { DamageDelay = 0.6f },
+        Effects = [On(OnlyCastTarget, Damage()), On(ExceptCastTarget, Damage(Lethal))],
+        Timing = new() { ImpactDelay = 0.6f },
     };
 
     // Standing in both stacks is what the vulnerability punishes.
@@ -247,7 +247,7 @@ public static class TeaActions
             Damage(VulnerableTo(StatusId.VulnerabilityUp), split: Distribution.Stack(4)),
             ApplyStatus(StatusId.VulnerabilityUp, VerdictVulnerability),
         ],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
     };
 
     // Three live through it, fewer only with everything the party has to mitigate it.
@@ -265,6 +265,6 @@ public static class TeaActions
         Cast = new() { AnimationLock = 2.1f },
         Area = new() { Size = 8f },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
     };
 }

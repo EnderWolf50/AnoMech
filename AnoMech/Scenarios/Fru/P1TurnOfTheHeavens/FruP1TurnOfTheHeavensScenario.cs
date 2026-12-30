@@ -184,7 +184,7 @@ public sealed class FruP1TurnOfTheHeavensScenario : IScenario
         tethers[tether]?.Despawn();
         if (Tethered(tether) is not { } member) return;
         tetherImages[tether]?.Cast(ActionId.FloatingFetters, member, animationLock: 2.1f);
-        member.AddStatusParam(StatusId.FloatingFetters, FettersParam, FettersDuration);
+        member.AddStatus(StatusId.FloatingFetters, FettersDuration, FettersParam);
     }
 
     private void Charge(int tether)

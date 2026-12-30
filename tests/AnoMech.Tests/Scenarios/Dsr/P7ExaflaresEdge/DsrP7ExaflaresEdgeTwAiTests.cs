@@ -12,6 +12,9 @@ namespace AnoMech.Tests;
 // into the exaflare at his back as his sword goes off, then straight back as the lines start rolling.
 public class DsrP7ExaflaresEdgeTwAiTests
 {
+    // The state a run on that seed rolls: it draws first from the run's own stream.
+    private static DsrP7ExaflaresEdgeState StateOf(int seed) => new(new Rng(seed), new DsrP7ExaflaresEdgeStateOverrides());
+
     private const float SwordGoesOff = 9.0f;
     private const float FirstRoll = 10.8f;
     private const float SecondRoll = 12.7f;
@@ -57,7 +60,7 @@ public class DsrP7ExaflaresEdgeTwAiTests
     public void NoLayoutReachesTheSpotStraightBackAfterItsFirstRoll()
     {
         for (var seed = 0; seed < 20000; seed++)
-            foreach (var step in DsrP7ExaflaresEdgeScenarioTests.StateOf(seed).Exaflares.SelectMany(e => e.Lines).SelectMany(l => l.Steps.Skip(1)))
+            foreach (var step in StateOf(seed).Exaflares.SelectMany(e => e.Lines).SelectMany(l => l.Steps.Skip(1)))
                 Assert.That(Vector3.Distance(step, new Vector3(0, 0, 13)), Is.GreaterThan(6.4f), $"seed {seed}");
     }
 
@@ -65,7 +68,7 @@ public class DsrP7ExaflaresEdgeTwAiTests
     public void StayingInTheExaflareAtHisBackDiesWhenALineReachesIt()
     {
         var back = new Vector3(0, 0, 8);
-        var seed = Enumerable.Range(0, 1000).First(s => DsrP7ExaflaresEdgeScenarioTests.StateOf(s).Exaflares
+        var seed = Enumerable.Range(0, 1000).First(s => StateOf(s).Exaflares
             .SelectMany(e => e.Lines).Any(l => l.Steps.Any(step => Vector3.Distance(step, back) < 5f)));
         Negative<DsrP7ExaflaresEdgeScenario>(CasterDps, Taiwan)
             .Seed(seed)
@@ -77,7 +80,7 @@ public class DsrP7ExaflaresEdgeTwAiTests
     public void SteppingStraightBackTooEarlyDiesWhenTheRearExaflareRollsBack()
     {
         var back = new Vector3(0, 0, 13);
-        var seed = Enumerable.Range(0, 1000).First(s => DsrP7ExaflaresEdgeScenarioTests.StateOf(s).Exaflares
+        var seed = Enumerable.Range(0, 1000).First(s => StateOf(s).Exaflares
             .SelectMany(e => e.Lines).Any(l => Vector3.Distance(l.Steps[0], back) < 5f));
         Negative<DsrP7ExaflaresEdgeScenario>(CasterDps, Taiwan)
             .Seed(seed)

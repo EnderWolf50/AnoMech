@@ -37,7 +37,7 @@ public static class FruActions
         => ApplyStatus(StatusId.FireResistanceDownII, duration, atImpact, amplitude: 72);
 
     // -- P1 Utopian Sky --
-    // UNVERIFIED: every AnimationLock and DamageDelay of P1.
+    // UNVERIFIED: every AnimationLock and ImpactDelay of P1.
 
     // UNVERIFIED: the magic vulnerability, which makes a player caught in both circles die.
     public static readonly EnemyAction BurnMark = new(ActionId.BurnMark)
@@ -137,7 +137,7 @@ public static class FruActions
 
     public static readonly EnemyAction BowShock = new(ActionId.BowShock)
     {
-        Area = new() { Size = MathF.PI / 3f, ExcludeCaster = true },
+        Area = new() { Size = MathF.PI / 3f, AdjustTargets = ExceptOriginator },
         Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.96f)],
     };
 
@@ -247,7 +247,7 @@ public static class FruActions
     public static readonly EnemyAction TwinSilenceSecond = TwinFront(ActionId.TwinSilenceSecond, 3.1f, 0.81f);
 
     // -- P2 Mirror, Mirror --
-    // UNVERIFIED: the mirrors' AnimationLock and DamageDelay, taken from Scythe Kick's.
+    // UNVERIFIED: the mirrors' AnimationLock and ImpactDelay, taken from Scythe Kick's.
 
     public static readonly EnemyAction ReflectedScytheKickWhite = ScytheKick with { ActionId = ActionId.ReflectedScytheKickWhite };
     public static readonly EnemyAction ReflectedScytheKickRed = ScytheKick with { ActionId = ActionId.ReflectedScytheKickRed };

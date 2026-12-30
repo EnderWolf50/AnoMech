@@ -115,10 +115,6 @@ public static class EnemyActionEffects
     private static bool IsOnTheRight(Placement origin, Vector3 point)
         => (point.Z - origin.Position.Z) * MathF.Sin(origin.Rotation) > (point.X - origin.Position.X) * MathF.Cos(origin.Rotation);
 
-    // `effect` applied to those hit who don't carry `statusId` when it runs.
-    public static IEnemyActionEffect OnLackingStatus(ushort statusId, params IEnemyActionEffect[] effect)
-        => new FilteredEffect(effect, (_, hits) => hits.Where(t => !t.HasStatus(statusId)));
-
     // `effect` applied to the NPCs of `bnpcBaseId` the area caught instead of the party hits (UWU's
     // Razor Plumes, pushed by Super Cyclone).
     public static IEnemyActionEffect OnNpcs(uint bnpcBaseId, params IEnemyActionEffect[] effect)

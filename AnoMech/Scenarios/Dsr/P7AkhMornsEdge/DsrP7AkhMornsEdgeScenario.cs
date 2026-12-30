@@ -90,5 +90,5 @@ public sealed class DsrP7AkhMornsEdgeScenario : IScenario
         thordan?.CastFromHelper(action, at: new Placement(DsrP7AkhMornsEdgeState.SpotIn(tower, DsrP7AkhMornsEdgeState.TowerDistance), 0f));
 
     private void GlowSword(EdgeRound round) =>
-        thordan?.AddStatusParam(StatusId.AscalonGlow, round.FlamesOfAscalon ? StatusId.FlamesOfAscalonGlow : StatusId.IceOfAscalonGlow);
+        thordan?.AddStatus(StatusId.AscalonGlow, statusParam: round.FlamesOfAscalon ? StatusId.FlamesOfAscalonGlow : StatusId.IceOfAscalonGlow);
 }

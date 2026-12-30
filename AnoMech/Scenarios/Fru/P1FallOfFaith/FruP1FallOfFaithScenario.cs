@@ -100,7 +100,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
         tethers[tether]?.Despawn();
         if (Tethered(tether) is not { } member) return;
         casters[tether]?.Cast(ActionId.FloatingFetters, member, animationLock: 2.1f);
-        member.AddStatusParam(StatusId.FloatingFetters, FettersParam, FettersDuration);
+        member.AddStatus(StatusId.FloatingFetters, FettersDuration, FettersParam);
     }
 
     private void Charge(int tether)
@@ -123,7 +123,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
     {
         if (Tethered(tether) is not { } member) return;
         foreach (var target in NearestTo(member, 3))
-            casters[tether]?.CastFromHelper(Actions.BowShock, target, at: member.Placement());
+            casters[tether]?.CastFromHelper(Actions.BowShock, target, originator: member);
     }
 
     private List<SimCharacter> NearestTo(SimCharacter member, int count)

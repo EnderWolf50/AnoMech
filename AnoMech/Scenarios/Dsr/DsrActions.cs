@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AnoMech.Core.EnemyActions;
@@ -532,10 +533,10 @@ public static class DsrActions
         [
             Damage(VulnerableTo(StatusId.FireResistanceDownII), split: Falloff(BreathLethalWithin)),
             ApplyStatus(StatusId.FireResistanceDownII, 3f),
-            OnLackingStatus(StatusId.Freezing, ApplyStatus(StatusId.Boiling, ElementLasts)),
+            On(NotHavingStatus(StatusId.Freezing), ApplyStatus(StatusId.Boiling, ElementLasts)),
             RemoveStatus(StatusId.Freezing),
         ],
-        Timing = new() { DamageDelay = 0.5f },
+        Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "Nidhogg's flame breath: take it once, from far away",
     };
 
@@ -546,10 +547,10 @@ public static class DsrActions
         [
             Damage(VulnerableTo(StatusId.IceResistanceDownII), split: Falloff(BreathLethalWithin)),
             ApplyStatus(StatusId.IceResistanceDownII, 3f),
-            OnLackingStatus(StatusId.Boiling, ApplyStatus(StatusId.Freezing, ElementLasts)),
+            On(NotHavingStatus(StatusId.Boiling), ApplyStatus(StatusId.Freezing, ElementLasts)),
             RemoveStatus(StatusId.Boiling),
         ],
-        Timing = new() { DamageDelay = 0.5f },
+        Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "Hraesvelgr's ice breath: take it once, from far away",
     };
 
@@ -558,7 +559,7 @@ public static class DsrActions
         Cast = new() { AnimationLock = 1.1f },
         Area = new() { Size = 20f },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.5f },
+        Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "outside Swirling Blizzard's safe centre, 20y around the middle",
     };
 
@@ -567,7 +568,7 @@ public static class DsrActions
     {
         Area = new() { Size = MathF.PI / 12f },
         Effects = [Damage(TankBuster)],
-        Timing = new() { DamageDelay = 0.5f },
+        Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "in front of the glowing dragon",
     };
 
@@ -577,7 +578,7 @@ public static class DsrActions
     {
         Cast = new() { FaceTarget = false },
         Effects = [Damage(TankBuster)],
-        Timing = new() { DamageDelay = 0.5f },
+        Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "within 15y of the tank of the dragon that did not glow",
     };
 
@@ -586,7 +587,7 @@ public static class DsrActions
     {
         Cast = new() { FaceTarget = false },
         Effects = [Damage(TankBuster, split: Stack(2))],
-        Timing = new() { DamageDelay = 0.5f },
+        Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "both dragons glowed, so the two tanks share both orbs",
     };
 
@@ -598,10 +599,10 @@ public static class DsrActions
         Effects =
         [
             Damage(),
-            OnTarget(ApplyStatus(StatusId.MortalVow, 34f)),
-            OnOthers(ApplyStatus(StatusId.Suppuration, 120f)),
+            On(OnlyCastTarget, ApplyStatus(StatusId.MortalVow, 34f)),
+            On(ExceptCastTarget, ApplyStatus(StatusId.Suppuration, 120f)),
         ],
-        Timing = new() { DamageDelay = 0.89f },
+        Timing = new() { ImpactDelay = 0.89f },
     };
 
     public static readonly EnemyAction AkhAfahNidhogg = new(ActionId.AkhAfahNidhoggHit)
@@ -612,7 +613,7 @@ public static class DsrActions
             Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(4)),
             ApplyStatus(StatusId.MagicVulnerabilityUp, 3f),
         ],
-        Timing = new() { DamageDelay = 1.27f },
+        Timing = new() { ImpactDelay = 1.27f },
         DeathExplanation = "Akh Afah is two stacks of four, one on each healer",
     };
 
@@ -628,7 +629,7 @@ public static class DsrActions
             Damage(VulnerableTo(StatusId.Boiling).VulnerableTo(StatusId.Pyretic), split: WildCharge(1, frontHit: TankBuster.MinMit(0.5f))),
             RemoveStatus(StatusId.DeepFreeze, atImpact: true),
         ],
-        Timing = new() { DamageDelay = 1.18f },
+        Timing = new() { ImpactDelay = 1.18f },
         DeathExplanation = "in Nidhogg's Cauterize; a tank takes the front, and only Deep Freeze belongs behind them",
     };
 
@@ -647,7 +648,7 @@ public static class DsrActions
     public static readonly EnemyAction AkhMornsEdgeFollowUp = new(ActionId.AkhMornsEdgeFollowUp)
     {
         Effects = [Damage(split: Stack(3, understacked: TankBuster.MinMit(0.2f)))],
-        Timing = new() { DamageDelay = 0.22f },
+        Timing = new() { ImpactDelay = 0.22f },
         DeathExplanation = "Akh Morn's Edge: a front tower takes three or more, or one tank with mitigation",
     };
 
@@ -655,7 +656,7 @@ public static class DsrActions
     {
         ActionId = ActionId.AkhMornsEdgeFrontRight,
         Cast = new() { OmenDelay = 0.9f },
-        Timing = new() { DamageDelay = 0.52f },
+        Timing = new() { ImpactDelay = 0.52f },
     };
 
     public static readonly EnemyAction AkhMornsEdgeFrontLeft = AkhMornsEdgeFrontRight with
@@ -667,7 +668,7 @@ public static class DsrActions
     public static readonly EnemyAction AkhMornsEdgeBackFollowUp = new(ActionId.AkhMornsEdgeBackFollowUp)
     {
         Effects = [Damage(TankBuster, split: Stack(2, understacked: TankBuster.MinMit(1f)))],
-        Timing = new() { DamageDelay = 0.18f },
+        Timing = new() { ImpactDelay = 0.18f },
         DeathExplanation = "Akh Morn's Edge: the tower behind Thordan takes both tanks, or one with their invulnerability",
     };
 
@@ -675,13 +676,13 @@ public static class DsrActions
     {
         ActionId = ActionId.AkhMornsEdgeBack,
         Cast = new() { OmenDelay = 2.9f },
-        Timing = new() { DamageDelay = 0.48f },
+        Timing = new() { ImpactDelay = 0.48f },
     };
 
     public static readonly EnemyAction AkhMornsEdgeFail = new(ActionId.AkhMornsEdgeFail)
     {
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.5f },
+        Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "an Akh Morn's Edge tower was left empty",
     };
 
@@ -690,7 +691,7 @@ public static class DsrActions
     {
         Cast = new() { OmenDelay = 5.0f, AnimationLock = 2.1f },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = "in a Spiral Thrust line; go to an end of the one line without a knight",
     };
 
@@ -705,7 +706,7 @@ public static class DsrActions
         Cast = new() { AnimationLock = 1.1f },
         Area = new() { Size = MathF.PI / 12f },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.4f },
+        Timing = new() { ImpactDelay = 0.4f },
         DeathExplanation = "in an Ascalon's Mercy Concealed cone; each goes where a player stood as Thordan's cast ended",
     };
 
@@ -713,9 +714,9 @@ public static class DsrActions
     public static readonly EnemyAction DimensionalCollapseHit = new(ActionId.DimensionalCollapseHit)
     {
         Cast = new() { AnimationLock = 1.1f },
-        Area = new() { AdjustTargets = (ctx, _) => ctx.Party.Find.InsideCircle(ctx.Origin.Position, 9f) },
+        Area = new() { AdjustTargets = new CaughtIn(ctx => ctx.Party.Find.InsideCircle(ctx.Origin.Position, 9f)) },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = "in a Dimensional Collapse puddle",
     };
 
@@ -728,7 +729,7 @@ public static class DsrActions
             ApplyStatus(StatusId.MagicVulnerabilityUp, 2.96f),
             ApplyStatus(StatusId.PhysicalVulnerabilityUp, 5.96f),
         ],
-        Timing = new() { DamageDelay = 0.5f },
+        Timing = new() { ImpactDelay = 0.5f },
         DeathExplanation = "hit by two Skyward Leaps; each lands 24y around a blue marker",
     };
 
@@ -739,8 +740,8 @@ public static class DsrActions
         Cast = new() { AnimationLock = 2.1f },
         Area = new()
         {
-            AdjustTargets = (ctx, _) => ctx.Target is not { } holder ? [] : ctx.Party.Find.InsideRect(
-                ctx.Caster.Placement().Face(holder.Position), 4f, Vector3.Distance(ctx.Caster.Position, holder.Position) + 0.1f),
+            AdjustTargets = new CaughtIn(ctx => ctx.Target is not { } holder ? [] : ctx.Party.Find.InsideRect(
+                ctx.Caster.Placement().Face(holder.Position), 4f, Vector3.Distance(ctx.Caster.Position, holder.Position) + 0.1f)),
         },
         Effects =
         [
@@ -748,7 +749,7 @@ public static class DsrActions
             ApplyStatus(StatusId.SoulTetherVuln, 1f),
             ApplyStatus(StatusId.DownForTheCount, 5.96f),
         ],
-        Timing = new() { DamageDelay = 0.4f },
+        Timing = new() { ImpactDelay = 0.4f },
         DeathExplanation = "Holy Shield Bash; a tank takes each tether and stretches it",
     };
 
@@ -756,7 +757,7 @@ public static class DsrActions
     {
         Cast = new() { AnimationLock = 1.1f },
         Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(5))],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = "Dragon's Rage takes the three without a blue marker and both tanks",
     };
 
@@ -765,7 +766,7 @@ public static class DsrActions
         Cast = new() { AnimationLock = 0.6f },
         Area = new() { Size = MathF.PI / 4f },
         Effects = [Damage(TankBuster)],
-        Timing = new() { DamageDelay = 0.3f },
+        Timing = new() { ImpactDelay = 0.3f },
         DeathExplanation = "in Holy Bladedance with a stunned tank",
     };
 
@@ -773,14 +774,14 @@ public static class DsrActions
     {
         Cast = new() { AnimationLock = 1.1f },
         Effects = [Damage()],
-        Timing = new() { DamageDelay = 0.8f },
+        Timing = new() { ImpactDelay = 0.8f },
     };
 
     public static readonly EnemyAction EternalConviction = new(ActionId.EternalConviction)
     {
         Cast = new() { AnimationLock = 2.1f },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = "a Conviction tower was left empty",
     };
 
@@ -793,7 +794,7 @@ public static class DsrActions
             Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp), split: Stack(3)),
             ApplyStatus(StatusId.PhysicalVulnerabilityUp, 2f),
         ],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = "Sacred Sever; four share each leap, and no group takes two in a row",
     };
 
@@ -809,11 +810,11 @@ public static class DsrActions
         Cast = new() { AnimationLock = 1.0f },
         Area = new()
         {
-            AdjustTargets = (ctx, _) => ctx.Party.Find.InsideRect(
-                ctx.Caster.Placement().Face(ctx.Origin.Position), 3f, Vector3.Distance(ctx.Caster.Position, ctx.Origin.Position)),
+            AdjustTargets = new CaughtIn(ctx => ctx.Party.Find.InsideRect(
+                ctx.Caster.Placement().Face(ctx.Origin.Position), 3f, Vector3.Distance(ctx.Caster.Position, ctx.Origin.Position))),
         },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.4f },
+        Timing = new() { ImpactDelay = 0.4f },
         DeathExplanation = "in a Shining Blade charge",
     };
 
@@ -821,7 +822,7 @@ public static class DsrActions
     {
         Cast = new() { AnimationLock = 1.1f },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = "within 9y of a Brightsphere",
     };
 
@@ -830,7 +831,7 @@ public static class DsrActions
         Cast = new() { AnimationLock = 1.1f },
         Area = new() { Size = innerRadius },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = where,
     };
 
@@ -845,7 +846,7 @@ public static class DsrActions
             Damage(VulnerableTo(StatusId.IceResistanceDownII), split: Stack(2)),
             ApplyStatus(StatusId.IceResistanceDownII, 2.96f),
         ],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = "Hiemal Storm; each pair takes one, 7y wide",
     };
 
@@ -856,14 +857,14 @@ public static class DsrActions
     {
         Cast = new() { AnimationLock = 1.1f },
         Effects = [Damage()],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
     };
 
     public static readonly EnemyAction HolyImpact = new(ActionId.HolyImpact)
     {
         Cast = new() { AnimationLock = 2.1f },
         Effects = [Damage(Lethal)],
-        Timing = new() { DamageDelay = 0.6f },
+        Timing = new() { ImpactDelay = 0.6f },
         DeathExplanation = "two Holy Comets landed within 5y of each other",
     };
 
@@ -871,4 +872,10 @@ public static class DsrActions
     {
         Effects = [Damage(), Knockback(KnockbackId.FaithUnmoving, knockbackDelay: 0.54f, ignoresKbi: false)],
     };
+}
+
+// Replaces what the sheet's area caught, for an action whose real area the sheet does not describe.
+internal sealed class CaughtIn(Func<EnemyActionContext, IReadOnlyList<SimCharacter>> find) : ITargetAdjustment
+{
+    public IReadOnlyList<SimCharacter> Adjust(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits) => find(ctx);
 }

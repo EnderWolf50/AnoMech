@@ -41,7 +41,7 @@ public sealed class FruP2MirrorMirrorScenario : IScenario
 
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(0.6f, () => usurper?.SetModelState(4));
-        world.Events.Add(0.6f, () => usurper?.AddStatusParam(TransfigurationStatus, UsurperLightTransformation));
+        world.Events.Add(0.6f, () => usurper?.AddStatus(TransfigurationStatus, statusParam: UsurperLightTransformation));
         world.Events.Add(CastAt, () => usurper?.Cast(ActionId.MirrorMirror, animationLock: 2.1f));
         world.Events.Add(CastAt + 3.1f, () => usurper?.SetTarget(world.Party.Get(PartyRole.MainTank)));
         world.Events.Add(MirrorsShowAt, () =>

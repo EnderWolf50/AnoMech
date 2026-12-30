@@ -247,12 +247,6 @@ public static class DsrConstants
         public const uint ExaflaresEdge = 0x6D9B;
         public const uint ExaflaresEdgeHit = 0x6D9C;
         public const uint ExaflaresEdgeFollowUp = 0x6D9D;
-    }
-
-    public static class Designations
-    {
-        public static readonly Designation Doomed = new(nameof(Doomed));
-        public static readonly Designation Thunderstruck = new(nameof(Thunderstruck));
         public const uint MortalVow = 0x6D30;
         public const uint DreadWyrmsbreath = 0x6D32;
         public const uint DreadWyrmsbreathGlowing = 0x6D33;
@@ -310,6 +304,12 @@ public static class DsrConstants
         public const uint HolyComet = 0x63E8;
         public const uint HolyCometHit = 0x63E9;
         public const uint HolyImpact = 0x63EA;
+    }
+
+    public static class Designations
+    {
+        public static readonly Designation Doomed = new(nameof(Doomed));
+        public static readonly Designation Thunderstruck = new(nameof(Thunderstruck));
     }
 
     public static class StatusId

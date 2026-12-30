@@ -86,18 +86,18 @@ public sealed class TopP3IntermissionScenario : IScenario, IWorldEventListener
         world.Events.Add(0f, () => northOmega = SpawnP2Omega(BNpcBaseId.OmegaM, North, 0x10, targetable: true, new SpawnStatus(StatusId.OmegaF, 491)));
         world.Events.Add(0.68f, () => northOmega?.SetTargetable(false));
         world.Events.Add(0.77f, () => northOmega?.Cast(ActionId.DieF, animationLock: 2.1f));
-        world.Events.Add(2.24f, () => northOmega?.CastFromHelper(new EnemyAction(ActionId.SuperfluidAnimationF) { Cast = new() { AnimationLock = 2.1f }, ShownAs = BNpcNameId.OmegaF }));
+        world.Events.Add(2.24f, () => northOmega?.CastFromHelper(new EnemyAction(ActionId.SuperfluidAnimationF) { Cast = new() { AnimationLock = 2.1f } }));
         world.Events.Add(2.42f, () => northOmega?.SetModelState(0x05));
         world.Events.Add(2.42f, () => northOmega?.RemoveStatus(StatusId.OmegaF));
-        world.Events.Add(2.42f, () => northOmega?.AddStatus(StatusId.Superfluid, stacks: 493, overrideStacks: true));
+        world.Events.Add(2.42f, () => northOmega?.AddStatus(StatusId.Superfluid, statusParam: 493));
         world.Events.Add(2.88f, () => northOmega?.Cast(ActionId.Unknown7b17, animationLock: 4.1f));
         world.Events.Add(3.45f, () => northOmega?.SetModelState(0x0B));
-        world.Events.Add(6.97f, () => northOmega?.BattleTalk(BattleTalkId.ImitationOfMortalForm, 5000, shownAs: BNpcNameId.OmegaIntermission));
+        world.Events.Add(6.97f, () => northOmega?.BattleTalk(BattleTalkId.ImitationOfMortalForm, 5000));
         world.Events.Add(10.09f, () => centreOmega?.Cast(ActionId.IntermissionTeleportF, Vector3.Zero, animationLock: 1.1f));
         world.Events.Add(10.09f, () => northOmega?.Cast(ActionId.IntermissionTeleportM, Vector3.Zero, animationLock: 1.1f));
         world.Events.Add(11.20f, () => centreOmega?.FadeOut());
         world.Events.Add(11.42f, () => northOmega?.SetPosition(new Placement(Vector3.Zero, 0f)));
-        world.Events.Add(13.03f, () => northOmega?.BattleTalk(BattleTalkId.ReconfigurationSequence, 5000, shownAs: BNpcNameId.OmegaIntermission));
+        world.Events.Add(13.03f, () => northOmega?.BattleTalk(BattleTalkId.ReconfigurationSequence, 5000));
         world.Events.Add(13.12f, () => northOmega?.Cast(ActionId.IntermissionMergeStart, animationLock: 3.1f));
         world.Events.Add(13.75f, () => northOmega?.SetModelState(0x1B));
         world.Events.Add(16.15f, () => northOmega?.FadeOut());
@@ -105,16 +105,14 @@ public sealed class TopP3IntermissionScenario : IScenario, IWorldEventListener
 
     private SimEnemy? SpawnP2Omega(uint baseId, Placement placement, byte modeAttributeFlags, bool targetable, SpawnStatus form)
     {
-        var omega = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: baseId, NameId: BNpcNameId.OmegaM_1DD3, Level: Level, Targetable: targetable, EnemyList: EnemyListMode.Never, Placement: placement, InitialModeAttributeFlags: modeAttributeFlags, Statuses: [form], ModelState: 0x0B));
-        if (omega is not null) omega.HelperName = BNpcNameId.OmegaFinal;
-        return omega;
+        return world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: baseId, NameId: BNpcNameId.OmegaM_1DD3, Level: Level, Targetable: targetable, EnemyList: EnemyListMode.Never, Placement: placement, InitialModeAttributeFlags: modeAttributeFlags, Statuses: [form], ModelState: 0x0B));
     }
 
     private void Run_FinalOmega()
     {
         world.Events.Add(15.90f, () => finalOmega = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: BNpcBaseId.OmegaFinal, NameId: BNpcNameId.OmegaFinal, Level: Level, EnemyList: EnemyListMode.Manual, Placement: new Placement(Vector3.Zero, 0f))));
         world.Events.Add(16.15f, () => finalOmega?.Cast(ActionId.IntermissionMergeEnd, animationLock: 3.1f));
-        world.Events.Add(19.09f, () => finalOmega?.BattleTalk(BattleTalkId.BlipBloopBleep, 5000, shownAs: BNpcNameId.OmegaIntermission));
+        world.Events.Add(19.09f, () => finalOmega?.BattleTalk(BattleTalkId.BlipBloopBleep, 5000));
         world.Events.Add(27.15f, () => finalOmega?.BattleTalk(BattleTalkId.ExperimentConcluded, 6000));
         world.Events.Add(33.18f, () => finalOmega?.SetTargetable(true));
         world.Events.Add(34.09f, () => finalOmega?.KeepFacing(world.Party.Get(PartyRole.MainTank)));

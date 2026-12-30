@@ -96,7 +96,7 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
         boss?.SetProvokable(true);
         foreach (var member in party.ActiveMembers().ToList())
         {
-            if (StartsAt < BrilliantDynamisAt) member.AddStatus(StatusId.QuickeningDynamis, stacks: 3);
+            if (StartsAt < BrilliantDynamisAt) member.AddStatus(StatusId.QuickeningDynamis, statusParam: 3);
             else member.AddStatus(state.HasSpentDynamis(((ISimPartyMember)member).Role) ? StatusId.SparkOfDynamis : StatusId.BrilliantDynamis);
         }
         if (StartsAt > MapEffectsLandAt) world.Map.AddEffect(0x00020001, CosmoMeteorArenaSlot);
@@ -259,7 +259,7 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
             boss?.SetRotation(MathF.PI);
         });
         world.Events.Add(172.64f, () => boss?.Cast(Actions.CosmoMeteor));
-        world.Events.Add(177.62f, () => boss?.AddStatus(StatusId.CosmoMeteorForm, stacks: 0x229, overrideStacks: true));
+        world.Events.Add(177.62f, () => boss?.AddStatus(StatusId.CosmoMeteorForm, statusParam: 0x229));
         world.Events.Add(177.62f, () => boss?.SetModelState(0x1C));
         world.Events.Add(177.66f, () => PuddlesUnderEveryone(Actions.CosmoMeteorPuddle));
         world.Events.Add(180.69f, () =>

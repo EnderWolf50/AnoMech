@@ -409,14 +409,14 @@ public static class UwuActions
     {
         Cast = new() { AnimationLock = 1.3f },
         Effects = [Damage(split: Distribution.Stack(5, understacked: TankBuster.MinMit(0.6f).PiercingInvulnerability())), DefeatCaster()],
-        Timing = new() { DamageDelay = 0.31f },
+        Timing = new() { ImpactDelay = 0.31f },
     };
 
     public static readonly EnemyAction FusionBurst = new(ActionId.FusionBurst)
     {
         Cast = new() { AnimationLock = 1.3f },
         Effects = [Damage(Lethal), DefeatCaster()],
-        Timing = new() { DamageDelay = 0.31f },
+        Timing = new() { ImpactDelay = 0.31f },
     };
 
     // -- Primal Roulette --
