@@ -36,6 +36,8 @@ public class TopP6AlphaOmegaAi : IScenarioAi<TopP6AlphaOmegaState>
     protected virtual PartyRole[] WaveCannonInvulnerabilities => [OffTank, MainTank];
     protected virtual (PartyRole Healer, float Time, float Radius)[] HealersSteppingIn => [(RegenHealer, 184.5f, 5.6f), (ShieldHealer, 191.1f, 5.6f)];
 
+    protected virtual float SecondArrowCornerFromTheMarker => 45f;
+
     protected virtual float WalkStartsBehindFirstExaflare => 45f;
     protected virtual (float Radius, float Along)[] PuddleWalk => [(0f, 0f), (6.5f, 0f), (15.5f, 5f), (17f, 33f), (16f, 68f), (15f, 103f)];
 
@@ -160,7 +162,7 @@ public class TopP6AlphaOmegaAi : IScenarioAi<TopP6AlphaOmegaState>
         {
             var bearing = ClockBearings[role];
             var isOnACorner = bearing % 90f != 0f;
-            var corner = Point(MathF.Sqrt(2f), isOnACorner ? bearing : bearing + 45f);
+            var corner = Point(MathF.Sqrt(2f), isOnACorner ? bearing : bearing + SecondArrowCornerFromTheMarker);
             var side = Point(1f, bearing);
             var outward = new Vector2(MathF.Round(side.X), MathF.Round(side.Y));
             var beside = corner - outward;
@@ -226,8 +228,17 @@ public class TopP6AlphaOmegaAi : IScenarioAi<TopP6AlphaOmegaState>
     private void Go(float time, IEnumerable<PartyRole> roles, Func<PartyRole, Vector2> spot)
         => ai.Move(time, () => AiMove.Create(PerRole.All.Select(role => roles.Contains(role) ? spot(role) : (Vector2?)null).ToArray()).NaturalOrder(), jitter: 0.15f);
 
+    private const float LongestWaitForTheGauge = 12f;
+    private const float GaugeCheckEvery = 0.1f;
+
     private void LimitBreak(float time, PartyRole role, Func<CastTarget>? target = null)
-        => world.Events.Add(time, () => world.Party.UseLimitBreak3(role, target?.Invoke() ?? default));
+        => world.Events.Add(time, () => PressOnceTheGaugeIsFull(role, target, LongestWaitForTheGauge));
+
+    private void PressOnceTheGaugeIsFull(PartyRole role, Func<CastTarget>? target, float patience)
+    {
+        if (world.Party.LimitBreak.FilledBars == 3) world.Party.UseLimitBreak3(role, target?.Invoke() ?? default);
+        else if (patience > 0f) world.Events.Add(GaugeCheckEvery, () => PressOnceTheGaugeIsFull(role, target, patience - GaugeCheckEvery));
+    }
 
     private CastTarget AlphaOmega()
         => world.Children.OfType<SimEnemy>().FirstOrDefault(enemy => enemy.BNpcBaseId == TopConstants.BNpcBaseId.AlphaOmega);

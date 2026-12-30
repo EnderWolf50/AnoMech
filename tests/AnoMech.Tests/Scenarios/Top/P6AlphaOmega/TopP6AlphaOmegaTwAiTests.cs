@@ -74,6 +74,14 @@ public class TopP6AlphaOmegaTwAiTests
                 Assert.That(Apart(Bearing(at[role]), Clock[role]), Is.LessThan(role.IsDps() ? 3f : 47f), $"{role} at {time}");
     }
 
+    [Test]
+    public void TheSecondArrowsStartTheTanksAndHealersOnTheCornerCounterclockwiseOfTheirLetter([Values] bool inFirst)
+    {
+        var at = Run([108f], o => o.ArrowsInFirst[1] = inFirst)[108f];
+        foreach (var role in PerRole.All.Where(r => !r.IsDps()))
+            Assert.That(Apart(Bearing(at[role]), Clock[role] - 45f), Is.LessThan(8f), $"{role}");
+    }
+
     // -- Unlimited Wave Cannon --
 
     [Test]

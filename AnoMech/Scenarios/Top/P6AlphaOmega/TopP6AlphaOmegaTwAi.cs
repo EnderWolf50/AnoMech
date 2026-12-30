@@ -23,6 +23,8 @@ public sealed class TopP6AlphaOmegaTwAi : TopP6AlphaOmegaAi
     protected override PartyRole[] WaveCannonInvulnerabilities => [MainTank, OffTank];
     protected override (PartyRole Healer, float Time, float Radius)[] HealersSteppingIn => [(ShieldHealer, 184.5f, 0f)];
 
+    protected override float SecondArrowCornerFromTheMarker => -45f;
+
     protected override float WalkStartsBehindFirstExaflare => 67.5f;
     protected override (float Radius, float Along)[] PuddleWalk => [(0f, 0f), (7f, 0f), (15.5f, 15f), (16.5f, 45f), (16f, 80f), (15f, 120f)];
 

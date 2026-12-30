@@ -16,12 +16,19 @@ public sealed class TopP6AlphaOmegaSettingsWindow
         if (ImGui.Button(Loc.T("Auto"))) Overrides = new();
         if (!SettingsGrid.Begin("##p6alphaomega")) return;
         DrawStart();
-        DrawCosmoArrow(0, Loc.T("First Cosmo Arrow:"));
-        DrawExaflares(0, Loc.T("First exaflares:"));
-        DrawCosmoArrow(1, Loc.T("Second Cosmo Arrow:"));
-        DrawExaflares(1, Loc.T("Second exaflares:"));
-        DrawMeteorDuty();
+        UnlessTheStartIsPast(AlphaOmegaStart.CosmoArrow1, () => DrawCosmoArrow(0, Loc.T("First Cosmo Arrow:")));
+        UnlessTheStartIsPast(AlphaOmegaStart.UnlimitedWaveCannon1, () => DrawExaflares(0, Loc.T("First exaflares:")));
+        UnlessTheStartIsPast(AlphaOmegaStart.CosmoArrow2, () => DrawCosmoArrow(1, Loc.T("Second Cosmo Arrow:")));
+        UnlessTheStartIsPast(AlphaOmegaStart.UnlimitedWaveCannon2, () => DrawExaflares(1, Loc.T("Second exaflares:")));
+        UnlessTheStartIsPast(AlphaOmegaStart.CosmoMeteor, DrawMeteorDuty);
         SettingsGrid.End();
+    }
+
+    private void UnlessTheStartIsPast(AlphaOmegaStart mechanic, Action draw)
+    {
+        ImGui.BeginDisabled(Overrides.Start > mechanic);
+        draw();
+        ImGui.EndDisabled();
     }
 
     private void DrawStart()

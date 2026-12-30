@@ -102,6 +102,37 @@ public class TopP6AlphaOmegaScenarioTests
         Assert.That(run.Passed, run.ToString);
     }
 
+    // The player holds it past the strat's `due`; the one after it waits for the gauge.
+    [TestCase(0, AlphaOmegaStart.CosmoMeteor, CasterDps, 180.65f, 185.1f)]
+    [TestCase(0, AlphaOmegaStart.CosmoMeteor, CasterDps, 180.65f, 187.3f)]
+    [TestCase(0, AlphaOmegaStart.MagicNumber, OffTank, 209.28f, 212.2f)]
+    [TestCase(1, AlphaOmegaStart.MagicNumber, MainTank, 209.28f, 212.2f)]
+    [TestCase(0, AlphaOmegaStart.Beginning, MainTank, 8.73f, 12.2f)]
+    [TestCase(1, AlphaOmegaStart.Beginning, MainTank, 8.73f, 12.2f)]
+    public void ALateButTimelyLimitBreakStillClears(int strat, AlphaOmegaStart start, PartyRole role, float due, float lands)
+    {
+        var landed = false;
+        var run = ScenarioRun.Execute(typeof(TopP6AlphaOmegaScenario), strat, 5, new ScenarioRunOptions
+        {
+            PlayerRole = role,
+            UserActionsEnabled = true,
+            Overrides = o => ((TopP6AlphaOmegaStateOverrides)o).Start = start,
+            Probe = p =>
+            {
+                var opening = TopP6AlphaOmegaState.TimeOf(start);
+                if (p.Crossed(due - opening - 0.1f)) DebugBotControl.Enabled = false;
+                if (p.Crossed(due - opening + 0.1f)) DebugBotControl.Enabled = true;
+                if (!p.Crossed(lands - opening)) return;
+                landed = p.World.Party.LimitBreak.FilledBars == 3;
+                if (!landed) return;
+                var member = p.Member(role)!;
+                JobActions.Resolve(member, LimitBreakHandler.ActionId(((ISimPartyMember)member).ClassJob, 3), (ulong)member.GameObjectId, Random.Shared, Vector3.Zero);
+            },
+        });
+        Assert.That(landed);
+        Assert.That(run.Passed, run.ToString);
+    }
+
     [Test]
     public void TheGaugeIsFullForTheSecondDiveAndAfterEveryLimitBreakUntilTheEnrage()
     {

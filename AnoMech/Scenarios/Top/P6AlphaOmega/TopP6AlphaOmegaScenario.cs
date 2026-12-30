@@ -17,7 +17,7 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
 {
     public string Name => "Alpha Omega";
     public IPhase Phase => TopZone.P6;
-    public float BgmSecondsAtStart => 9.73f + StartsAt;
+    public float BgmSecondsAtStart => 9.73f + TopP6AlphaOmegaState.TimeOf(settingsWindow.Overrides.Start);
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -43,7 +43,7 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
     private Add[] meteors = [];
     private bool facesNorth;
 
-    private float StartsAt => TopP6AlphaOmegaState.TimeOf(settingsWindow.Overrides.Start);
+    private float StartsAt => state.StartsAt;
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
@@ -224,15 +224,17 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
     private void WaveCannon(float time, int cast)
     {
         world.Events.Add(time, () => boss?.Cast(Actions.AlphaOmegaWaveCannon));
-        InTwoWaves(time + 3.03f, time + 5.035f, state.FirstProteans[cast], Actions.WaveCannonProtean);
+        InTwoWaves(time + 3.03f, time + 5.035f, state.FirstProteans[cast], target => boss?.CastFromHelper(Actions.WaveCannonProtean, at: new Placement(boss.Position, 0f).Face(target.Position)));
         world.Events.Add(time + 11.36f, () =>
         {
             var target = Alive(state.WildChargeTargets[cast]) ?? party.ActiveMembers().FirstOrDefault();
-            if (target is not null) boss?.Cast(Actions.WildCharges[cast], target);
+            if (target is null || boss is null) return;
+            boss.SetRotation(boss.Placement().Face(target.Position).Rotation);
+            boss.Cast(Actions.WildCharges[cast]);
         });
     }
 
-    private void InTwoWaves(float first, float second, IReadOnlyList<PartyRole> firstTargets, EnemyAction action)
+    private void InTwoWaves(float first, float second, IReadOnlyList<PartyRole> firstTargets, Action<SimCharacter> castAt)
     {
         world.Events.Add(first, () => On(firstTargets));
         world.Events.Add(second, () => On(PerRole.All.Except(firstTargets)));
@@ -240,7 +242,7 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
         void On(IEnumerable<PartyRole> roles)
         {
             foreach (var role in roles)
-                if (Alive(role) is { } target) boss?.CastFromHelper(action, target);
+                if (Alive(role) is { } target) castAt(target);
         }
     }
 
@@ -271,8 +273,8 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
                 add.Enemy = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: add.BNpcBaseId, NameId: add.NameId, Level: 90, Targetable: true,
                     EnemyList: EnemyListMode.Always, Placement: add.Placement));
         });
-        InTwoWaves(182.83f, 183.86f, state.FirstSpreads[0], Actions.CosmoMeteorSpread);
-        InTwoWaves(188.84f, 189.87f, state.FirstSpreads[1], Actions.CosmoMeteorSpread);
+        InTwoWaves(182.83f, 183.86f, state.FirstSpreads[0], Spread);
+        InTwoWaves(188.84f, 189.87f, state.FirstSpreads[1], Spread);
         world.Events.Add(192.76f, () =>
         {
             foreach (var role in state.FlareTargets) Alive(role)?.AttachLockonVfx(LockonId.CosmoMeteorFlare);
@@ -287,6 +289,8 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
         });
         world.Events.Add(203.19f, () => Enrage(meteors));
     }
+
+    private void Spread(SimCharacter target) => boss?.CastFromHelper(Actions.CosmoMeteorSpread, target);
 
     private void ResolveFlaresAndStack()
     {
@@ -318,7 +322,7 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
     private static readonly (float At, float Bars)[] GaugeFills =
     [
         (13.19f, 0.24f), (15.47f, 0.9f), (44.74f, 0.09f), (81.90f, 0.09f), (83.91f, 0.09f), (90.23f, 0.21f), (115.71f, 0.09f), (117.71f, 0.09f), (124.04f, 0.21f),
-        .. Enumerable.Range(0, 49).Select(tick => (11.71f + 3f * tick, 0.0205f)),
+        .. Enumerable.Range(0, 51).Select(tick => (11.71f + 3f * tick, 0.0205f)),
     ];
 
     public void OnLimitBreakLanded(LimitBreakLanded landed)
@@ -343,15 +347,18 @@ public sealed class TopP6AlphaOmegaScenario : IScenario
         }
     }
 
-    // Brilliant Dynamis fills the gauge again after its holder's limit break, once.
+    // Brilliant Dynamis fills the gauge again after a limit break its holder lands, once.
     private void ReturnToGauge(SimCharacter user, LimitBreakKind kind)
-        => world.Events.Add(kind switch { LimitBreakKind.Tank => 3.83f, LimitBreakKind.Healer => 6.01f, _ => 5.03f }, () =>
+    {
+        if (!user.HasStatus(StatusId.BrilliantDynamis)) return;
+        world.Events.Add(kind switch { LimitBreakKind.Tank => 3.83f, LimitBreakKind.Healer => 6.01f, _ => 5.03f }, () =>
         {
             if (!user.IsAlive() || !user.HasStatus(StatusId.BrilliantDynamis)) return;
             user.RemoveStatus(StatusId.BrilliantDynamis);
             user.AddStatus(StatusId.SparkOfDynamis);
             party.LimitBreak.Set(3f);
         });
+    }
 
     public void OnStatusLost(StatusLost lost)
     {
