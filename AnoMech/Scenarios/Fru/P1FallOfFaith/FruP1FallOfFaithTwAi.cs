@@ -68,7 +68,7 @@ public sealed class FruP1FallOfFaithTwAi : IScenarioAi<FruP1FallOfFaithState>
         if (!onThisSide.Contains(role)) return null;
         var north = onThisSide.First() == role;
         return state.Fire[tether]
-            ? new(side * (north ? 9.6f : 10.4f), 0f, north ? -0.9f : 0.9f)
+            ? new(side * (north ? 9.6f : 10.4f), 0f, north ? -0.2f : 0.9f)
             : new(side * FrontX, 0f, north ? -3.7f : 3.7f);
     }
 

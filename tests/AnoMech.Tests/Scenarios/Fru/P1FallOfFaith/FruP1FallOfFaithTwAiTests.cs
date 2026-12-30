@@ -43,6 +43,22 @@ public class FruP1FallOfFaithTwAiTests
         AssertSide(tethered, 1, fire, (inOrder[2], inOrder[3]));
     }
 
+    // The guide draws the south player further south than the bots stand.
+    [TestCase(MainTank, 0, -10.8f, 2.85f)]
+    [TestCase(CasterDps, 1, 9.2f, 2.2f)]
+    public void FireReachesASouthPlayerOnTheGuidesSpot(PartyRole player, int tether, float x, float z)
+        => Assert.That(ScenarioRun.Execute(typeof(FruP1FallOfFaithScenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = player,
+            Overrides = o =>
+            {
+                var overrides = (FruP1FallOfFaithStateOverrides)o;
+                overrides.Tethered = GuideTethered;
+                for (var i = 0; i < Tethers; i++) overrides.Fire[i] = true;
+            },
+            Takeovers = [new Takeover(HitAt(tether) - 1f, new Vector2(x, z))],
+        }).Deaths.Where(d => d.Time < HitAt(tether) + 1f), Is.Empty);
+
     private static void AssertSide(PartyRole[] tethered, int tether, bool fire, (PartyRole North, PartyRole South) untethered)
     {
         var spots = Run(tethered, Enumerable.Repeat(fire, Tethers).ToArray(), HitAt(tether) - 0.1f);
@@ -51,7 +67,7 @@ public class FruP1FallOfFaithTwAiTests
         {
             At(tethered[tether], new(side * 6.1f, 0f, 0f));
             At(tethered[tether ^ 2], new(side * 12.6f, 0f, 0f));
-            At(untethered.North, fire ? new(side * 9.6f, 0f, -0.9f) : new(side * 6.1f, 0f, -3.7f));
+            At(untethered.North, fire ? new(side * 9.6f, 0f, -0.2f) : new(side * 6.1f, 0f, -3.7f));
             At(untethered.South, fire ? new(side * 10.4f, 0f, 0.9f) : new(side * 6.1f, 0f, 3.7f));
         });
 
