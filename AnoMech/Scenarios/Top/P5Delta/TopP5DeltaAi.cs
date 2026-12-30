@@ -20,6 +20,7 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
     // the entire layout 180° (negate both X and Z).
 
     public virtual string Name => "Standard";
+    public virtual string Group => "NA";
 
     protected TopP5DeltaState state = null!;
 
