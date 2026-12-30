@@ -85,7 +85,7 @@ internal static unsafe class JobActions
         Max = 100,
     };
 
-    private static readonly ResourceGauge DrkBlood = new()
+    internal static readonly ResourceGauge DrkBlood = new()
     {
         Read = jgm => jgm->DarkKnight.Blood,
         Write = (jgm, v) => jgm->DarkKnight.Blood = (byte)v,
@@ -369,14 +369,16 @@ internal static unsafe class JobActions
         // DRK
         [3632]  = [Combo(Gauge(DrkBlood, 20))],   // Souleater
         [16468] = [Combo(Gauge(DrkBlood, 20))],   // Stalwart Soul
-        [7390]  = [Status(3836, 15f, 3), Status(742, 15f, 3)], // Delirium (3 stk) + Blood Weapon (3 stk)
-        [16470] = [Status(751, 30f)], [16469] = [Status(751, 30f)], [16467] = [Status(751, 30f)], [16466] = [Status(751, 30f)], // Edge/Flood → Darkside
-        [16472] = [Status(3837, 30f)],            // Living Shadow → Scorn
+        [3625]  = [Status(742, 15f, 3)],          // Blood Weapon (3 stk)
+        // Delirium (3 stk) + Blood Weapon (3 stk): free Bloodspiller / Quietus until Scarlet Delirium replaces them at Lv96
+        [7390]  = [BelowLevel(96, Status(1972, 15f, 3)), AtLevel(96, Status(3836, 15f, 3)), Status(742, 15f, 3)],
+        [16472] = [Unlocks(36932, Status(3837, 30f))],   // Living Shadow → Scorn
+        [3629]  = [Status(743, 0f)],              // Grit
         [3639]  = [Status(749, 15f)],             // Salted Earth → Salt and Darkness usable
-        [7393]  = [TargetStatus(1178, 7f), Status(752, 0f)],   // The Blackest Night (+ Dark Arts, no-expiry)
+        [7393]  = [new OwnedFriendlyStatusEffect(1178, 7f)],   // The Blackest Night (Dark Arts: DarkKnightStateHandler)
         // mitigation:
         [3638]  = [Status(810, 10f)],             // Living Dead
-        [3636]  = [Status(3835, 15f), Status(3902, 20f)], [36927] = [Status(3835, 15f), Status(3902, 20f)],   // Shadow Wall / Shadowed Vigil (+ Vigilant)
+        [3636]  = [Status(747, 15f)], [36927] = [Status(3835, 15f), Status(3902, 20f)],   // Shadow Wall / Shadowed Vigil (+ Vigilant)
         [3634]  = [Status(746, 10f)],             // Dark Mind
         [16471] = [TargetStatus(1894, 15f)],      // Dark Missionary
         [25754] = [TargetStatus(2682, 10f)],      // Oblation
@@ -755,8 +757,9 @@ internal static unsafe class JobActions
         [1177] = [ActionId(3549), ActionId(3550)], [1897] = [ActionId(16465), ActionId(16463)],
         [2624] = [ActionId(25753)], [3834] = [ActionId(36925)],
         // DRK
+        [743] = [ActionId(32067)], [1972] = [ActionId(7391), ActionId(7392)],
         [3836] = [ActionId(36928), ActionId(36929), ActionId(36930), ActionId(36931)], [742] = [AnyGcd()],
-        [3837] = [ActionId(36932)], [752] = [ActionId(16470), ActionId(16469), ActionId(16467), ActionId(16466)],
+        [3837] = [ActionId(36932)],
         // DRG
         [116] = [AnyWeaponskill()], [1863] = [ActionId(16479), ActionId(25770)], [1243] = [ActionId(7399)],
         [1870] = [ActionId(90)], [3845] = [ActionId(36953)], [3844] = [ActionId(7400)], [3846] = [ActionId(36956)],
@@ -980,6 +983,7 @@ internal static unsafe class JobActions
         [17209] = 3864, // Hypercharged
         [24394] = 3905, // Ideal Host
         [3549] = 1177, [3550] = 1177,
+        [7391] = 1972, [7392] = 1972,   // Quietus / Bloodspiller under Delirium
         [34626] = 3671,   // Reawaken under Ready to Reawaken
         // Enchanted melee under Magicked Swordplay, which spends a stack instead of the mana:
         [7527] = 3875, [7528] = 3875, [7529] = 3875, [45960] = 3875, [45961] = 3875, [45962] = 3875,

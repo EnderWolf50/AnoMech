@@ -47,6 +47,7 @@ public sealed unsafe class UserActions : IUserActions
         new NinjaStateHandler(),
         new BardStateHandler(),
         new DragoonStateHandler(),
+        new DarkKnightStateHandler(),
         new ActionEffectHandler(),
         new TimedGaugeHandler(),
         new CastInterruptHandler(),
@@ -128,7 +129,10 @@ public sealed unsafe class UserActions : IUserActions
             SummonerStateHandler.OnRekindleExpired(target, status);
         }
         if (reason == AnoMech.Core.Game.StatusLossReason.Absorbed)
+        {
             SageStateHandler.OnBarrierSpent(target, status.StatusId, status.SourceObject);
+            DarkKnightStateHandler.OnShieldSpent(target, status);
+        }
         if (status.StatusId == 3903 && reason is AnoMech.Core.Game.StatusLossReason.Expired or AnoMech.Core.Game.StatusLossReason.Absorbed)
             WhiteMageStateHandler.ApplyDivineAura(target);
     }

@@ -103,6 +103,7 @@ public readonly record struct Mitigation(
 
         // DRK
         [810]  = new(Damage: Invulnerable),   // Living Dead
+        [747]  = new(Damage: 0.30f),   // Shadow Wall
         [3835] = new(Damage: 0.40f),   // Shadowed Vigil
         [746]  = new(Magic: 0.20f, Physical: 0.10f),   // Dark Mind
         [2682] = new(Damage: 0.10f),   // Oblation
