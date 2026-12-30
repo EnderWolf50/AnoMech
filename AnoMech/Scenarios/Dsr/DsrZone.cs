@@ -28,7 +28,9 @@ public sealed class DsrZone : IZone
     public Vector3 Origin => new(100f, 0f, 100f);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("NAUR", DsrConstants.NaurWaymarks)];
+        [new WaymarkLayout("NAUR", DsrConstants.NaurWaymarks), new WaymarkLayout("Tuufless", Core.Game.WaymarkPresets.Ring(13f))];
+
+    public IReadOnlyList<int> OfferedWaymarks(string? region) => region == "TW" ? [1] : [0, 1];
 
     public DutyInitData DutyInitData => DsrReplayData.DutyInitData;
 

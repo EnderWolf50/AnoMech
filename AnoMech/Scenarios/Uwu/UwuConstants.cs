@@ -33,6 +33,18 @@ public class UwuConstants
         new(WaymarkSlot.Four, new Vector3(-13, 0, -13)),
     ];
 
+    // 1 on the centre, 2 north, 3 north-east; no 4.
+    public static IReadOnlyList<Waymark> MintoWaymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(0f, 0f, -6.5f)),
+        new(WaymarkSlot.B, new Vector3(6.5f, 0f, 0f)),
+        new(WaymarkSlot.C, new Vector3(0f, 0f, 6.5f)),
+        new(WaymarkSlot.D, new Vector3(-6.5f, 0f, 0f)),
+        new(WaymarkSlot.One, new Vector3(0f, 0f, 0f)),
+        new(WaymarkSlot.Two, new Vector3(0f, 0f, -18f)),
+        new(WaymarkSlot.Three, new Vector3(12.73f, 0f, -12.73f)),
+    ];
+
     public class BNpcBaseId
     {
         public const uint Garuda = 8722;

@@ -20,7 +20,9 @@ public sealed class TopZone : IZone
     public Vector3 Origin => new(100f, 0f, 100f);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("Ring", Core.Game.WaymarkPresets.Ring(13.63f))];
+        [new WaymarkLayout("Ring", Core.Game.WaymarkPresets.Ring(13.63f)), new WaymarkLayout("Taiwan Ring", Core.Game.WaymarkPresets.Ring(13.01f))];
+
+    public IReadOnlyList<int> OfferedWaymarks(string? region) => region == "TW" ? [1] : [0, 1];
 
     public DutyInitData DutyInitData => TopReplayData.DutyInitData;
 
