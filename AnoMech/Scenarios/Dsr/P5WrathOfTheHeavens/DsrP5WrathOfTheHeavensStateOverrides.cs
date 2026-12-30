@@ -9,4 +9,6 @@ public sealed class DsrP5WrathOfTheHeavensStateOverrides
     public WrathPick? AltarFlareOn { get; set; }
 
     public PerRoleSetting<WrathPick> Pick { get; set; } = new();
+    // Brings Thunderstruck, unless Pick asks for something that rules it out.
+    public PerRoleSetting<ThunderstruckMark> Mark { get; set; } = new();
 }

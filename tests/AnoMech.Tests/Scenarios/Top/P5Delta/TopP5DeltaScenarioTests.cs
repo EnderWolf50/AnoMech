@@ -19,7 +19,7 @@ namespace AnoMech.Tests;
 //   40.5  Omega's monitor takes M2 (-10,12) and C (10,12); SH, facing east, takes M1 (-10,-12) and R (10,-12).
 //   41.0  Pile Pitch on OT RH SH.
 //   50    M1 rescued from the cone to (-9.5,3.5), breaking M1-M2's green tether.
-//   53.2  Hello World: near OT (0,6) -> M1 and M2 in either order, far MT (0,19) -> R (-19,1) -> C (16,10).
+//   53.2  Hello World: near OT (0,6) -> M1 and M2 in either order, far RH (0,19) -> R (-19,1) -> C (16,10).
 //   61    R and C meet to break the last green tether, once the jump targets' vulns are gone.
 public class TopP5DeltaScenarioTests
 {
@@ -39,14 +39,14 @@ public class TopP5DeltaScenarioTests
         => Negative<TopP5DeltaScenario>(player)
             .Overrides<TopP5DeltaStateOverrides>(o =>
             {
-                o.EyeSpawn = NorthSouth.North;
+                o.EyeSpawn = Direction.N;
                 o.SwivelCannonSide = Side.Left;
                 o.OmegaMonitorSide = Side.Left;
                 o.PlayerMonitorSide = Side.Left;
                 o.TetherOrder = Order;
                 o.FistColors = [Yellow, Blue, Blue, Yellow, Yellow, Blue, Blue, Yellow];
                 o.ArmRotations = [ArmRotation.CounterClockwise, ArmRotation.CounterClockwise, ArmRotation.CounterClockwise, ArmRotation.Clockwise, ArmRotation.Clockwise, ArmRotation.Clockwise];
-                o.HelloWorld[MainTank] = HelloWorldOption.Far;
+                o.HelloWorld[RegenHealer] = HelloWorldOption.Far;
                 o.HelloWorld[OffTank] = HelloWorldOption.Near;
                 o.Monitor[ShieldHealer] = true;
                 o.BeyondDefence[MainTank] = true;
@@ -68,10 +68,10 @@ public class TopP5DeltaScenarioTests
 
     [Test]
     public void DyingWithDistantWorldWipes()
-        => Delta(MainTank)
+        => Delta(RegenHealer)
             .TeleportAt(12f, to: OutsideArena)
-            .ShouldKill(TheEnvironment, MainTank)
-            .ShouldKill(ActionId.HelloWorldFail, AllBut(MainTank));
+            .ShouldKill(TheEnvironment, RegenHealer)
+            .ShouldKill(ActionId.HelloWorldFail, AllBut(RegenHealer));
 
     // The second break's first hit lands on the Trice Come Ruin and vuln stacks the first one left.
     [Test]
@@ -163,8 +163,7 @@ public class TopP5DeltaScenarioTests
     public void BeyondDefenseTargetDiesInPilePitch()
         => Delta(MainTank)
             .TeleportAt(36.5f, to: new(0, -1))
-            .ShouldKill(ActionId.PilePitch, MainTank)
-            .ShouldKill(ActionId.HelloWorldFail, AllBut(MainTank));
+            .ShouldKill(ActionId.PilePitch, MainTank);
 
     [Test]
     public void OmegaMonitorTargetsOverlappingKillEachOther()
@@ -179,8 +178,7 @@ public class TopP5DeltaScenarioTests
         => Delta(MainTank)
             .TeleportAt(40.45f, to: new(10, 12))
             .MoveBotAt(40.45f, CasterDps, to: new(5, -1))
-            .ShouldKill(ActionId.OversampledWaveCannonAoe, MainTank)
-            .ShouldKill(ActionId.HelloWorldFail, AllBut(MainTank));
+            .ShouldKill(ActionId.OversampledWaveCannonAoe, MainTank);
 
     // Faces north at x = -7, so only M1 and M2 are on its monitor's side; M2 is also Omega's. M2's
     // tether wipes just before Pile Pitch lands on the stack SH left.
@@ -209,39 +207,132 @@ public class TopP5DeltaScenarioTests
             .ShouldKill(ActionId.HwTetherBreak, AllBut(MainTank))
             .ShouldKill(ActionId.HelloWorldFail, MainTank);
 
-    // The safe side's sign is eye x cannon side; mirrored by the eye east to west as well.
-    [TestCase(true, true)]
-    [TestCase(true, false)]
-    [TestCase(false, true)]
-    [TestCase(false, false)]
-    public void DiesToSwivelCannon(bool eyeNorth, bool cannonLeft)
+    // Local Code Smell on the green tethers and Remote Code Smell on the blue, not the ids of P3's Hello World.
+    [Test]
+    public void TethersCarryTheirOwnCodeSmells()
     {
-        var eye = eyeNorth ? NorthSouth.North : NorthSouth.South;
+        const float tethered = 15f;
+        Dictionary<PartyRole, ushort> smells = [];
+        ScenarioRun.Execute(typeof(TopP5DeltaScenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            Overrides = overrides => ((TopP5DeltaStateOverrides)overrides).TetherOrder = Order,
+            Probe = p =>
+            {
+                if (!p.Crossed(tethered)) return;
+                foreach (var role in Order)
+                    smells[role] = new ushort[] { 3440, 3504 }.FirstOrDefault(p.Member(role)!.HasStatus);
+            },
+        });
+        Assert.That(Order.Select(role => smells[role]), Is.EqualTo(new ushort[] { 3504, 3504, 3504, 3504, 3440, 3440, 3440, 3440 }));
+    }
+
+    // Live, they are Delta's own too: 12s on the blue ones, 36s on the green. RH and SH stand too far
+    // apart to carry theirs for a frame.
+    [Test]
+    public void LiveTethersCarryTheirOwnRegressions()
+    {
+        Dictionary<PartyRole, (ushort Id, float Left)> regressions = [];
+        ScenarioRun.Execute(typeof(TopP5DeltaScenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            Overrides = overrides => ((TopP5DeltaStateOverrides)overrides).TetherOrder = Order,
+            Probe = p =>
+            {
+                foreach (var role in Order)
+                    foreach (ushort id in new ushort[] { 1672, 1673, 3529, 3530 })
+                        if (p.Member(role)!.FindStatus(id) is { } status) regressions.TryAdd(role, (id, status.RemainingTime));
+            },
+        });
+        Assert.Multiple(() =>
+        {
+            Assert.That(regressions.ToDictionary(r => r.Key, r => r.Value.Id), Is.EquivalentTo(new Dictionary<PartyRole, ushort>
+            {
+                [MainTank] = 1673, [OffTank] = 1673,
+                [MeleeDpsA] = 1672, [MeleeDpsB] = 1672, [PhysRangedDps] = 1672, [CasterDps] = 1672,
+            }));
+            Assert.That(Order.Take(2).Select(role => regressions[role].Left), Is.All.InRange(11.7f, 12f));
+            Assert.That(Order.Skip(4).Select(role => regressions[role].Left), Is.All.InRange(35.7f, 36f));
+        });
+    }
+
+    [Test]
+    public void NearAndFarAreOnDifferentBlueTethers()
+    {
+        PerRole.ForceSeats = true;
+        for (var seed = 0; seed < 300; seed++)
+        {
+            var free = new TopP5DeltaState(new Rng(seed), new(), MainTank);
+            Assert.That(free.NearWorldTetherIndex / 2, Is.Not.EqualTo(free.FarWorldTetherIndex / 2), $"seed {seed}");
+
+            var overrides = new TopP5DeltaStateOverrides();
+            overrides.HelloWorld[MainTank] = HelloWorldOption.Near;
+            overrides.HelloWorld[OffTank] = HelloWorldOption.Far;
+            var asked = new TopP5DeltaState(new Rng(seed), overrides, MainTank);
+            Assert.That((asked.NearWorldRole, asked.FarWorldRole), Is.EqualTo((MainTank, OffTank)), $"seed {seed}");
+        }
+    }
+
+    [Test]
+    public void ACloseAnyLeavesTheInnerTetherToThoseWhoAskedForIt()
+    {
+        PerRole.ForceSeats = true;
+        var overrides = new TopP5DeltaStateOverrides();
+        overrides.Tether[MainTank] = PlayerTetherAssignment.CloseAny;
+        overrides.Tether[OffTank] = overrides.Tether[RegenHealer] = PlayerTetherAssignment.CloseInner;
+        Assert.That(overrides.Validate().Problems, Is.Empty);
+        for (var seed = 0; seed < 100; seed++)
+        {
+            var order = new TopP5DeltaState(new Rng(seed), overrides, MainTank).TetherOrder.ToList();
+            Assert.That(order.Take(2), Is.EquivalentTo(new[] { OffTank, RegenHealer }), $"seed {seed}");
+            Assert.That(order.IndexOf(MainTank), Is.InRange(2, 3), $"seed {seed}");
+        }
+    }
+
+    [Test]
+    public void NearAndFarOnOneBlueTetherIsReported()
+    {
+        PerRole.ForceSeats = true;
+        var overrides = new TopP5DeltaStateOverrides();
+        overrides.HelloWorld[MainTank] = HelloWorldOption.Near;
+        overrides.HelloWorld[OffTank] = HelloWorldOption.Far;
+        overrides.Tether[MainTank] = overrides.Tether[OffTank] = PlayerTetherAssignment.CloseInner;
+        Assert.That(overrides.Validate().Problems, Has.Count.EqualTo(1));
+        overrides.Tether[OffTank] = PlayerTetherAssignment.CloseOuter;
+        Assert.That(overrides.Validate().Problems, Is.Empty);
+    }
+
+    // The beetle, and its safe side with it, turns with the eye.
+    [Test]
+    public void DiesToSwivelCannon([Values(0, 2, 4, 6)] int eyeEighth, [Values] bool cannonLeft)
+    {
+        var eye = Direction.All[eyeEighth];
         var side = cannonLeft ? Side.Left : Side.Right;
+        var danger = eye.Apply(new Vector3(9.5f, 0, -5f * side.Mul));
         Delta(RegenHealer, o =>
             {
                 o.EyeSpawn = eye;
                 o.SwivelCannonSide = side;
             })
-            .TeleportAt(52f, to: new(9.5f * eye.Mul, -5f * eye.Mul * side.Mul))
+            .TeleportAt(52f, to: new(danger.X, danger.Z))
             .ShouldKill(side.SwivelCannonActionId, RegenHealer);
     }
 
     [Test]
     public void BystanderInFirstNearWorldWipes()
-        => Delta(RegenHealer)
+        => Delta(MainTank)
             .TeleportAt(52.5f, to: new(1, 9))
-            .ShouldKill(ActionId.HelloNearWorld, OffTank, RegenHealer)
-            .ShouldKill(ActionId.HelloWorldFail, AllBut(OffTank, RegenHealer));
+            .ShouldKill(ActionId.HelloNearWorld, OffTank, MainTank)
+            .ShouldKill(ActionId.HelloWorldFail, AllBut(OffTank, MainTank));
 
     // M2 steps aside so M1 takes the first jump; their green tether is long broken, so only the chain fails.
     [Test]
     public void BystanderInNearWorldJumpWipes()
-        => Delta(RegenHealer)
+        => Delta(MainTank)
             .TeleportAt(54.8f, to: new(-9.5f, 2))
             .MoveBotAt(54.8f, MeleeDpsB, to: new(12, 12))
-            .ShouldKill(ActionId.HelloNearWorldJump, MeleeDpsA, RegenHealer)
-            .ShouldKill(ActionId.HelloWorldFail, AllBut(MeleeDpsA, RegenHealer));
+            .ShouldKill(ActionId.HelloNearWorldJump, MeleeDpsA, MainTank)
+            .ShouldKill(ActionId.HelloWorldFail, AllBut(MeleeDpsA, MainTank));
 
     // With M2 gone the near jumps go OT -> M1 -> OT again, still vulnerable from the first hit. R
     // steps back from the tie it otherwise has with OT for M1's nearest; it stays the far's farthest.
@@ -254,7 +345,7 @@ public class TopP5DeltaScenarioTests
             .ShouldKill(ActionId.HelloNearWorldJump, OffTank)
             .ShouldKillNoOneElse();
 
-    // Every jump target (M1 M2 R C) still has Magic Vulnerability Up; OT's and MT's from the first
+    // Every jump target (M1 M2 R C) still has Magic Vulnerability Up; OT's and RH's from the first
     // hits has run out. Which of M1 and M2 the near jumps take first is down to the AI's jitter.
     [Test]
     public void BreakingLastGreenTetherEarlyKillsHelloWorldJumpTargets()

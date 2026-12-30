@@ -21,7 +21,7 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
     public IPhase Phase => DsrZone.P5;
     public float BgmSecondsAtStart => 84.4f;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5DeathOfTheHeavensAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5DeathOfTheHeavensAi(), new DsrP5DeathOfTheHeavensTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -187,7 +187,7 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
     }
 
     // The knights as Guerrique north, the dragons as Darkscale north. UNVERIFIED: Noudenet turning
-    // with Guerrique; FFLogs shows only Guerrique, Charibert and Grinnaux doing so.
+    // with Guerrique, as Charibert and Grinnaux do.
     private void LandForDeathOfTheHeavens()
     {
         guerrique?.TeleportTo(state.Guerrique.Apply(new Placement(new Vector3(0f, 0f, -9f), 0f)));

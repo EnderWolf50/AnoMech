@@ -52,6 +52,38 @@ public sealed class SimParty : ISimObject
         bot.UseAction(actionId);
     }
 
+    // For a strat that dies without it: `role`'s limit break 3 goes off even with mitigation not
+    // required, and for a seat that can't press it itself (a remote player, a job of another role).
+    // Only a local player whose job has it has to press it. Skipped without a full gauge. One with a
+    // cast time starts its cast now and lands shortly before the bar ends.
+    public void UseLimitBreak3(PartyRole role, CastTarget target = default)
+    {
+        if (Get(role) is not { } member || !member.IsAlive() || LimitBreak.FilledBars < 3) return;
+        var kind = LimitBreak3.KindOf(role);
+        var ownAction = LimitBreakHandler.ActionId(((ISimPartyMember)member).ClassJob, 3);
+        var isOwnJobs = LimitBreak3.KindOf(ownAction) == kind;
+        if (isOwnJobs && Mitigation.Required && !IsBotDriven(member) && ReferenceEquals(member, Player)) return;
+        var actionId = isOwnJobs ? ownAction : LimitBreak3.DefaultAction(kind);
+        var castSeconds = Natives.Data.Action(actionId)?.CastSeconds ?? 0f;
+        if (castSeconds <= 0f)
+        {
+            (member as SimNpc)?.PlayAction(actionId, LimitBreak3.AnimationLock(kind));
+            Land();
+            return;
+        }
+        if (member is SimNpc)
+        {
+            LimitBreakHandler.StartCast(this, member, actionId);
+            Act(member, new EnemyAction(actionId) { Cast = new() { AnimationLock = LimitBreak3.AnimationLock(kind) } }, target);
+        }
+        World.Events.Add(castSeconds - LimitBreak3.LandsBeforeCastEnd, () =>
+        {
+            if (member.IsAlive() && LimitBreak.FilledBars == 3) Land();
+        });
+
+        void Land() => JobActions.Resolve(member, actionId, (ulong)(target.Character ?? member).GameObjectId, Random.Shared, target.Location);
+    }
+
     public SimCharacter? Get(int roleId)
         => roleId >= 0 && roleId < slots.Length ? slots[roleId] : null;
 
@@ -109,6 +141,7 @@ public sealed class SimParty : ISimObject
     }
 
     private SimWorld? world;
+    private SimWorld World => world ?? throw new InvalidOperationException("SimParty used before the party was seated.");
     private readonly Dictionary<SimCharacter, EnemyActionHandler> actionHandlers = new();
 
     // A member using an action as an enemy does: its ActionEffect, area hits, damage and deaths.
@@ -116,8 +149,7 @@ public sealed class SimParty : ISimObject
     {
         if (!actionHandlers.TryGetValue(member, out var handler))
         {
-            var w = world ?? throw new InvalidOperationException("SimParty.Act before the party was seated.");
-            actionHandlers[member] = handler = new EnemyActionHandler(member, member.Casting, w);
+            actionHandlers[member] = handler = new EnemyActionHandler(member, member.Casting, World);
         }
         handler.Start(action, target, 0);
     }

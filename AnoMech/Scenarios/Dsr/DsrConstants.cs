@@ -19,6 +19,7 @@ public static class DsrConstants
         public const float ArenaRadius = 21f;
         public const float ArenaHalfWidth = 22f;
         public const float P5EyeRadius = 40f;
+        public const float P2ArenaRadius = 21f;
     }
 
     // The twisters Twisting Dive leaves where each player stood.
@@ -50,6 +51,8 @@ public static class DsrConstants
         public const ushort AlternativeEnd = 925;
         public const ushort RevengeTwofold = 926;
         public const ushort Dragonsong = 907;
+        // UNVERIFIED.
+        public const ushort P2Thordan = 921;
     }
 
     public static class BNpcBaseId
@@ -73,6 +76,13 @@ public static class DsrConstants
         public const uint HraesvelgrP6 = 12613;
         public const uint ScarletPrice = 13238;
         public const uint DragonKingThordan = 12616;
+        public const uint KingThordanP2 = 12604;
+        public const uint SerAdelphel = 12601;
+        public const uint SerJanlenoux = 12632;
+        public const uint SerHermenost = 12636;
+        public const uint SerHaumeric = 12638;
+        public const uint Brightsphere = 13070;
+        public const uint HolyComet = 12591;
     }
 
     public static class BNpcNameId
@@ -96,6 +106,12 @@ public static class DsrConstants
         public const uint Hraesvelgr = 4954;
         public const uint ScarletPrice = 3459;
         public const uint DragonKingThordan = 11319;
+        public const uint SerAdelphel = 3634;
+        public const uint SerJanlenoux = 3635;
+        public const uint SerHermenost = 3640;
+        public const uint SerHaumeric = 3643;
+        public const uint Brightsphere = 4385;
+        public const uint HolyComet = 11321;
     }
 
     public static class LayoutId
@@ -133,6 +149,11 @@ public static class DsrConstants
         public static readonly NpcAppearance SerPaulecrain = new(MainHand: 0x8000501F5, Equipment: [0x20003, 0x20003, 0x0, 0x80001]);
         public static readonly NpcAppearance SerVellguine = new(MainHand: 0x4001401F5, Equipment: [0x10003, 0x10003, 0x0, 0x70001]);
         public static readonly NpcAppearance SerZephirin = new(MainHand: 0x3002305DD, Equipment: [0x10001, 0x10001, 0x0, 0x10001]);
+        public static readonly NpcAppearance KingThordanP2 = new(MainHand: 0x1002805DD, Equipment: [0x0, 0x10001]);
+        public static readonly NpcAppearance SerAdelphel = new(MainHand: 0x4003700C9, OffHand: 0x4001F0065, Equipment: [0x20001, 0x20001, 0x0, 0x20001]);
+        public static readonly NpcAppearance SerJanlenoux = new(MainHand: 0x4003900C9, OffHand: 0x4001F0065, Equipment: [0x30001, 0x30001, 0x0, 0x30001]);
+        public static readonly NpcAppearance SerHermenost = new(MainHand: 0x400150191, Equipment: [0x20002, 0x20002, 0x0, 0x50001]);
+        public static readonly NpcAppearance SerHaumeric = new(MainHand: 0x300240321, Equipment: [0x20004, 0x20004, 0x0, 0xB0001]);
     }
 
     public static class VoiceLineId
@@ -226,6 +247,63 @@ public static class DsrConstants
         public const uint ExaflaresEdge = 0x6D9B;
         public const uint ExaflaresEdgeHit = 0x6D9C;
         public const uint ExaflaresEdgeFollowUp = 0x6D9D;
+        public const uint MortalVow = 0x6D30;
+        public const uint DreadWyrmsbreath = 0x6D32;
+        public const uint DreadWyrmsbreathGlowing = 0x6D33;
+        public const uint GreatWyrmsbreath = 0x6D34;
+        public const uint GreatWyrmsbreathGlowing = 0x6D35;
+        public const uint FlameBreath = 0x6D36;
+        public const uint IceBreath = 0x6D37;
+        public const uint SwirlingBlizzard = 0x6D38;
+        public const uint DarkOrb = 0x6D39;
+        public const uint HolyOrb = 0x6D3A;
+        public const uint DarkBreath = 0x6D3B;
+        public const uint HolyBreath = 0x6D3C;
+        public const uint StaggeringBreath = 0x6D3D;
+        public const uint NidhoggCauterize = 0x6D3E;
+        public const uint AkhAfahHraesvelgr = 0x6D41;
+        public const uint AkhAfahHraesvelgrHit = 0x6D42;
+        public const uint AkhAfahNidhogg = 0x6D43;
+        public const uint AkhAfahNidhoggHit = 0x6D44;
+        public const uint AkhMornsEdge = 0x6D93;
+        public const uint AkhMornsEdgeFrontRight = 0x730C;
+        public const uint AkhMornsEdgeFrontLeft = 0x730D;
+        public const uint AkhMornsEdgeBack = 0x730E;
+        public const uint AkhMornsEdgeFollowUp = 0x6D96;
+        public const uint AkhMornsEdgeBackFollowUp = 0x6D97;
+        public const uint AkhMornsEdgeFail = 0x6D98;
+        public const uint ThordanLeap = 0x63C4;
+        public const uint StrengthOfTheWard = 0x63D3;
+        public const uint SpiralThrust = 0x63D4;
+        public const uint AscalonsMercyConcealed = 0x63C8;
+        public const uint AscalonsMercyConcealedHit = 0x63C9;
+        public const uint DragonsRage = 0x63CE;
+        public const uint DragonsRageHit = 0x63CF;
+        public const uint DimensionalCollapse = 0x63DB;
+        public const uint DimensionalCollapseHit = 0x63DC;
+        public const uint SkywardLeapP2 = 0x63DD;
+        public const uint Conviction = 0x63DE;
+        public const uint ConvictionTower = 0x63DF;
+        public const uint EternalConviction = 0x63E0;
+        public const uint HolyShieldBash = 0x62D1;
+        public const uint HolyBladedance = 0x62D2;
+        public const uint HolyBladedanceHit = 0x62D3;
+        public const uint SanctityOfTheWard = 0x63E1;
+        public const uint ShiningBlade = 0x63E2;
+        public const uint SacredSever = 0x63E3;
+        public const uint BrightFlare = 0x62CF;
+        public const uint FirstSanctityConviction = 0x737B;
+        public const uint FirstSanctityTower = 0x737C;
+        public const uint SecondSanctityConviction = 0x6FEA;
+        public const uint SecondSanctityTower = 0x6FEB;
+        public const uint HeavensStake = 0x6FAE;
+        public const uint HeavensStakeCircle = 0x6FAF;
+        public const uint HeavensStakeDonut = 0x6FB0;
+        public const uint HiemalStorm = 0x63E6;
+        public const uint HiemalStormHit = 0x63E7;
+        public const uint HolyComet = 0x63E8;
+        public const uint HolyCometHit = 0x63E9;
+        public const uint HolyImpact = 0x63EA;
     }
 
     public static class Designations
@@ -266,6 +344,14 @@ public static class DsrConstants
         public const ushort AscalonGlow = 2056;
         public const ushort FlamesOfAscalonGlow = 298;
         public const ushort IceOfAscalonGlow = 299;
+        public const ushort Boiling = 2898;
+        public const ushort Freezing = 2899;
+        public const ushort Pyretic = 960;
+        public const ushort DeepFreeze = 3480;
+        public const ushort IceResistanceDownII = 2903;
+        public const ushort DownForTheCount = 3165;
+        public const ushort Prey = 562;
+        public const ushort Frostbite = 2946;
     }
 
     public static class LockonId
@@ -278,6 +364,10 @@ public static class DsrConstants
         public const uint SkywardLeap = 0xE;
         // Both dragons' Cauterize aim at whoever holds it.
         public const uint Cauterize = 0x14;
+        public const uint SkywardLeapP2 = 0x14A;
+        public const uint OneSword = 0x32;
+        public const uint TwoSwords = 0x33;
+        public const uint Meteor = 0x11D;
     }
 
     public static class TetherId
@@ -285,6 +375,10 @@ public static class DsrConstants
         public const ushort SoulTether = 84;
         public const ushort BurningChains = 9;
         public const ushort SpiralPierce = 5;
+        public const ushort FlameBreath = 194;
+        public const ushort IceBreath = 195;
+        public const ushort ShortBreath = 196;
+        public const ushort HolyShieldBash = 84;
     }
 
     public static class KnockbackId
@@ -312,6 +406,8 @@ public static class DsrConstants
         public const uint LiquidHeavenPuddle = 2012804;
         public const uint MeteorCircleMark = 2012807;
         public const uint AkhMornFire = 2012803;
+        public const uint HeavensStakeFire = 2012806;
+        public const uint HiemalStormIce = 2012802;
     }
 
     public static class TimelineId

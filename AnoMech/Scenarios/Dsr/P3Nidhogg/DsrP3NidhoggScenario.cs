@@ -24,7 +24,8 @@ public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
     public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats =>
-        [new DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing.West), new DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing.East)];
+        [new DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing.West), new DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing.East),
+         new DsrP3NidhoggTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
@@ -42,6 +43,8 @@ public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
     // Edge-triggers BuildMidRunUpdateMessage.
     private int broadcastDiveTowerRounds;
     private SimEnemy? nidhogg;
+    // Whether the strat stacks the tanks for Soul Tether, so that each takes both hits.
+    private bool tanksAreInvulnerable;
     private readonly List<SimEnemy> clones = new();
     private readonly Dictionary<PartyRole, SimEnemy> jumpClones = new();
     private readonly Dictionary<int, List<SimEnemy>> diveClones = new();
@@ -57,8 +60,13 @@ public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
         jumpClones.Clear();
         diveClones.Clear();
         counterClones.Clear();
+        tanksAreInvulnerable = false;
         if (selectedAi is { } idx && idx < AiStrats.Count)
-            ((IScenarioAi<DsrP3NidhoggState>)AiStrats[idx]).Run(state, world);
+        {
+            var ai = (IScenarioAi<DsrP3NidhoggState>)AiStrats[idx];
+            tanksAreInvulnerable = ai is DsrP3NidhoggTwAi;
+            ai.Run(state, world);
+        }
 
         world.Events.Add(0.00f, () => world.Map.BattleTalk(BNpcNameId.WanderingMinstrel, BattleTalkId.MinstrelBeforeNidhogg, 5000));
         world.Events.Add(0.50f, SpawnNidhogg);
@@ -344,7 +352,7 @@ public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
     {
         foreach (var (source, tether) in state.SoulTethers)
         {
-            if (tether.B is { } holder && holder.IsAlive()) source.Cast(Actions.SoulTether, holder);
+            if (tether.B is { } holder && holder.IsAlive()) source.Cast(tanksAreInvulnerable ? Actions.SoulTetherOnStackedTanks : Actions.SoulTether, holder);
             tether.Despawn();
         }
         state.SoulTethers.Clear();

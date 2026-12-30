@@ -44,6 +44,9 @@ public enum TetherEndReason
 
 public sealed record TetherEnded(SimTether Tether, TetherEndReason Reason);
 
+// A limit break landing. Aim is the ground it was put on, or its user facing what they aimed it at.
+public sealed record LimitBreakLanded(SimCharacter User, uint ActionId, Placement Aim);
+
 // What a scenario reacts to as retail does when it happens: a debuff that detonates as it runs
 // out, a tether that snaps. Only for that: the fight's timeline stays in Events, and what an action
 // does to its own targets in its EnemyAction effects. A scenario forwards to a shared helper
@@ -55,6 +58,7 @@ public interface IWorldEventListener
     // A death godmode spares loses nothing.
     void OnStatusLost(StatusLost lost) { }
     void OnTetherEnded(TetherEnded ended) { }
+    void OnLimitBreakLanded(LimitBreakLanded landed) { }
 }
 
 // Queued where they happen and delivered at the end of SimWorld.Tick, so a hook can spawn, cast and
@@ -70,6 +74,7 @@ public sealed class SimEvents
     internal void Raise(StatusAdded e) => Enqueue(l => l.OnStatusAdded(e));
     internal void Raise(StatusLost e) => Enqueue(l => l.OnStatusLost(e));
     internal void Raise(TetherEnded e) => Enqueue(l => l.OnTetherEnded(e));
+    internal void Raise(LimitBreakLanded e) => Enqueue(l => l.OnLimitBreakLanded(e));
 
     // Events a hook raises are delivered in the same pass.
     internal void Dispatch()

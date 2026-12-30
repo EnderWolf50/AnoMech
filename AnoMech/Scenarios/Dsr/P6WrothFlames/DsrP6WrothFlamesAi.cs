@@ -9,9 +9,10 @@ using AnoMech.Core.SimObjects;
 
 namespace AnoMech.Scenarios.Dsr.P6WrothFlames;
 
-public sealed class DsrP6WrothFlamesAi : IScenarioAi<DsrP6WrothFlamesState>
+public class DsrP6WrothFlamesAi : IScenarioAi<DsrP6WrothFlamesState>
 {
-    public string Name => "Automarker: Attack spreads, Bind/Ignore pairs";
+    public virtual string Name => "Automarker: Attack spreads, Bind/Ignore pairs";
+    public virtual string Group => "NA";
 
     private const float StackSpread = 0.3f;
     private const float Jitter = 0.05f;
@@ -43,9 +44,9 @@ public sealed class DsrP6WrothFlamesAi : IScenarioAi<DsrP6WrothFlamesState>
         [Sign.Ignore2] = new(8f, 1f),
     };
 
-    private DsrP6WrothFlamesState state = null!;
+    protected DsrP6WrothFlamesState state = null!;
     private SimWorld world = null!;
-    private Dictionary<PartyRole, Sign> signs = new();
+    protected Dictionary<PartyRole, Sign> signs = new();
 
     public void Run(DsrP6WrothFlamesState stateParam, SimWorld worldParam)
     {
@@ -66,7 +67,7 @@ public sealed class DsrP6WrothFlamesAi : IScenarioAi<DsrP6WrothFlamesState>
         ai.Move(29.3f, TanksPassMortalVowInTheMiddle, jitter: Jitter, arrivalTime: 32.6f);
     }
 
-    private Vector2 OnThirdOrbsSide(float east, float towardThirdOrbs) =>
+    protected Vector2 OnThirdOrbsSide(float east, float towardThirdOrbs) =>
         new(east, DsrP6WrothFlamesState.CornerSign(state.ThirdWave).Y * towardThirdOrbs);
 
     // Akh Morn starts against the west wall, or the east one when Cauterize takes the west lane. The
@@ -74,7 +75,7 @@ public sealed class DsrP6WrothFlamesAi : IScenarioAi<DsrP6WrothFlamesState>
     private Vector2 AkhMornSpot(float east, float towardThirdOrbs) =>
         OnThirdOrbsSide(state.CauterizeLane < 0 ? -east : east, towardThirdOrbs);
 
-    private Dictionary<PartyRole, Sign> MarkFlames()
+    protected virtual Dictionary<PartyRole, Sign> MarkFlames()
     {
         var marks = new Dictionary<PartyRole, Sign>();
         foreach (var (role, sign) in state.Holding(WrothFlame.Spreading).Zip([Sign.Attack1, Sign.Attack2, Sign.Attack3, Sign.Attack4]))
@@ -103,7 +104,7 @@ public sealed class DsrP6WrothFlamesAi : IScenarioAi<DsrP6WrothFlamesState>
             .Select(slot => (Vector2?)(centre + new Vector2(MathF.Cos(slot * MathF.PI / 4f), MathF.Sin(slot * MathF.PI / 4f)) * StackSpread))
             .ToArray()).NaturalOrder();
 
-    private IAiMove FlameSpots()
+    protected virtual IAiMove FlameSpots()
     {
         if (state.HotWing) return ByRole(role => HotWingSpots[signs[role]]);
         return ByRole(role => OnThirdOrbsSide(HotTailSpots[signs[role]].X, HotTailSpots[signs[role]].Y));
@@ -120,6 +121,6 @@ public sealed class DsrP6WrothFlamesAi : IScenarioAi<DsrP6WrothFlamesState>
         return at.Length() >= MiddleClearRadius ? null : new Vector2(-(MiddleClearRadius + 0.5f), at.Y);
     }
 
-    private static IAiMove ByRole(Func<PartyRole, Vector2?> at) =>
+    protected static IAiMove ByRole(Func<PartyRole, Vector2?> at) =>
         AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();
 }

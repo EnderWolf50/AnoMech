@@ -268,6 +268,15 @@ internal static unsafe class JobActions
     ];
 
     public const uint Sprint = 3, ArmsLength = 7548, Surecast = 7559, Provoke = 7533;
+
+    public static uint? InvulnerabilityOf(byte classJob) => (JobId)classJob switch
+    {
+        JobId.Paladin => 30,
+        JobId.Warrior => 43,
+        JobId.DarkKnight => 3638,
+        JobId.Gunbreaker => 16152,
+        _ => null,
+    };
     public const ushort SprintStatus = 50;
 
     // Resolved even with the module off: they change how a mechanic plays out, not just a rotation.
@@ -323,6 +332,9 @@ internal static unsafe class JobActions
         // Cleanses
         [7568] = [Dispel()],   // Esuna
         [3561] = [Dispel()],   // The Warden's Paean (its barrier on an unafflicted target is not modelled)
+
+        // Tank LB1
+        [197]   = [TargetStatus(194, 10f)],   // Shield Wall
 
         // Tank LB3
         [199]   = [TargetStatus(196, 8f)],    // Last Bastion
@@ -843,8 +855,14 @@ internal static unsafe class JobActions
     public static void ApplyEffects(SimCharacter caster, uint actionId, ulong targetId, System.Random rng)
     {
         if (!Natives.UserActions.Enabled && !AlwaysResolved.Contains(actionId)) return;
+        Resolve(caster, actionId, targetId, rng);
+    }
+
+    // Whether or not the module is on: for a press the strat can't do without.
+    internal static void Resolve(SimCharacter caster, uint actionId, ulong targetId, System.Random rng, System.Numerics.Vector3? ground = null)
+    {
         if (LimitBreakHandler.IsLimitBreak(actionId) && Plugin.Game?.World.Party is { } party)
-            LimitBreakHandler.Resolve(party, caster, actionId);
+            LimitBreakHandler.Resolve(party, caster, actionId, targetId, ground);
         if (caster is SimPlayer && Jobs.AstrologianStateHandler.HandlesWorldStatus(actionId)) return;
         if (!Actions.TryGetValue(actionId, out var effects)) return;
         var ctx = new ActionContext(actionId, targetId, caster, rng);

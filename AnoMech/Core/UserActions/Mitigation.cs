@@ -30,6 +30,7 @@ public readonly record struct Mitigation(
         // Tank role
         [1191] = new(Damage: 0.20f),   // Rampart
         [1193] = new(Damage: 0.10f),   // Reprisal (on the enemy)
+        [194]  = new(Damage: 0.20f),   // Shield Wall (limit break 1)
         [1934] = new(Damage: 0.10f), // Troubadour
         [1951] = new(Damage: 0.10f), // Tactician
 
@@ -133,6 +134,8 @@ public readonly record struct Mitigation(
         [1839] = new(Magic: 0.10f, Physical: 0.05f),   // Heart of Light
         [1931] = new(Damage: 0.80f),   // Gunmetal Soul
     };
+
+    public static bool IsInvulnerability(ushort statusId) => ByStatusId.TryGetValue(statusId, out var m) && m.Damage >= Invulnerable;
 
     // The single damage reduction that would let a full-HP target survive the same hit, 0..1:
     // 0.5 means a hit of twice its max HP is survivable. Percentage reductions stack

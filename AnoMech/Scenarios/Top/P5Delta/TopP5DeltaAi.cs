@@ -16,10 +16,11 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
 {
     // Tether-resolve positions in scenario-local coords (origin (0,0) = world (100,100)).
     // Even slots are caller-specified, odd slots are mirrored across the east-west axis
-    // (same X, negated Z) so each pair lands on opposite sides. EyeSpawn==South flips
-    // the entire layout 180° (negate both X and Z).
+    // (same X, negated Z) so each pair lands on opposite sides. Every spot is given with
+    // the eye in the north and turned with it.
 
     public virtual string Name => "Standard";
+    public virtual string Group => "NA";
 
     protected TopP5DeltaState state = null!;
 
@@ -71,7 +72,7 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
 
     private void OmegaMonitorSafeSide(IAiPositions move)
     {
-        var mul = -state.OmegaMonitorSide.Mul * state.EyeSpawn.Mul;
+        var mul = -state.OmegaMonitorSide.Mul;
         move.MultiplyY(0, mul);
         move.MultiplyY(1, mul);
         move.MultiplyY(2, mul);
@@ -80,7 +81,7 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
 
     protected void SwivelSafeSide(IAiPositions move)
     {
-        move.MultiplyY(state.SwivelCannonSide.Mul * state.EyeSpawn.Mul);
+        move.MultiplyY(state.SwivelCannonSide.Mul);
     }
 
     protected void SwivelSwaps(IAiRoles s)
@@ -88,13 +89,13 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
         s.ByRole(state.TetherOrder[0], state.FarWorldRole);
         s.ByRole(state.FarWorldTetherIndex == 1 ? state.TetherOrder[0] : state.TetherOrder[1] , state.NearWorldRole);
         // make safe side plant consistent for Swivel Cannon
-        if (state.SwivelCannonSide.Mul * state.EyeSpawn.Mul > 0)
+        if (state.SwivelCannonSide.Mul > 0)
             s.ByPosition(6, 7);
     }
 
     private void SwivelCannonAdjust(IAiPositions move)
     {
-        var cannonMul = state.SwivelCannonSide.Mul * state.EyeSpawn.Mul;
+        var cannonMul = state.SwivelCannonSide.Mul;
         // 4/5 should not be adjusted by swivel side, so pre-unadjust it
         move.MultiplyY(4, cannonMul);
         move.MultiplyY(5, cannonMul);
@@ -102,7 +103,7 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
 
     protected void AdjustEyePosition(IAiPositions move)
     {
-        move.MultiplyX(state.EyeSpawn.Mul);
+        state.EyeSpawn.Apply(move);
     }
 
     private IAiMove InitialPositions()
@@ -170,7 +171,7 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
             ArmUnitPlacements.Select((placement, i) =>
                                          placement.MoveForward(0.5f)
                                                   .RotateAroundOrigin(
-                                                      0.15f * state.ArmRotations[i].Mul * state.EyeSpawn.Mul)
+                                                      0.15f * state.ArmRotations[i].Mul)
                                                   .Position2)
                              .Prepend(new Vector2(0f, 6f))
                              .Prepend(new Vector2(0f, -6f))
@@ -250,7 +251,7 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
     protected virtual IAiMove RescueUnsafe()
     {
         return AiMove.Single(
-            state.SwivelCannonSide.Mul * state.EyeSpawn.Mul > 0 ? 4 : 5,
+            state.SwivelCannonSide.Mul > 0 ? 4 : 5,
             new(-9.5f, 3.5f)
         )
         .Assignments(state.TetherOrder)

@@ -8,9 +8,10 @@ using AnoMech.Core.SimObjects;
 
 namespace AnoMech.Scenarios.Dsr.P5WrathOfTheHeavens;
 
-public sealed class DsrP5WrathOfTheHeavensAi : IScenarioAi<DsrP5WrathOfTheHeavensState>
+public class DsrP5WrathOfTheHeavensAi : IScenarioAi<DsrP5WrathOfTheHeavensState>
 {
-    public string Name => "Stack on Vidofnir's side, blue NW, Altar Flare kited south";
+    public virtual string Name => "Stack on Vidofnir's side, blue NW, Altar Flare kited south";
+    public virtual string Group => "NA";
 
     private static readonly float[] PartyProteanBearings = [70f, 100f, 125f, 150f];
     private const float ThordanHitboxRadius = 5f;
@@ -20,16 +21,21 @@ public sealed class DsrP5WrathOfTheHeavensAi : IScenarioAi<DsrP5WrathOfTheHeaven
     private const float PuddleLaneRadius = 17f;
     private static readonly Vector2 EmptyDimensionGroup = new(2f, -5f);
 
-    private DsrP5WrathOfTheHeavensState state = null!;
+    protected DsrP5WrathOfTheHeavensState state = null!;
 
-    public void Run(DsrP5WrathOfTheHeavensState stateParam, SimWorld world)
+    public virtual void Run(DsrP5WrathOfTheHeavensState stateParam, SimWorld world)
     {
         state = stateParam;
         var ai = new AiManager(world);
 
         ai.Move(0.5f, () => ByRole(TankInFrontPartyBehindThordan));
         ai.Move(12.75f, () => ByRole(WrathSpot));
-        ai.Move(18.5f, () => ByRole(ProteanSpot), jitter: 0.1f);
+        ai.Move(18.5f, () => ByRole(SpotAwayFromTheTwisters), jitter: 0.1f);
+        BaitThenGatherUnderGrinnaux(ai);
+    }
+
+    protected virtual void BaitThenGatherUnderGrinnaux(AiManager ai)
+    {
         ai.Move(24.3f, () => ByRole(role => role == state.AltarFlare ? RelTowardGrinnaux(new Vector2(-4f, 6f)) : null), jitter: 0.1f, arrivalTime: 28.0f);
         ai.Move(24.3f, () => ByRole(EmptyDimensionSpotUnlessBusy));
         ai.Move(24.3f, () => ByRole(role => role == state.Cauterize ? EmptyDimensionSpot(role) : null), arrivalTime: 29.5f);
@@ -42,9 +48,9 @@ public sealed class DsrP5WrathOfTheHeavensAi : IScenarioAi<DsrP5WrathOfTheHeaven
 
     private Vector3 Rel(float east, float south) => state.Vedrfolnir.Apply(new Vector3(east, 0f, south));
 
-    private Vector3 RelTowardGrinnaux(Vector2 spot) => Rel(spot.X, state.GrinnauxNearVedrfolnir ? spot.Y : -spot.Y);
+    protected Vector3 RelTowardGrinnaux(Vector2 spot) => Rel(spot.X, state.GrinnauxNearVedrfolnir ? spot.Y : -spot.Y);
 
-    private Vector3 Rel(Vector2 spot) => Rel(spot.X, spot.Y);
+    protected Vector3 Rel(Vector2 spot) => Rel(spot.X, spot.Y);
 
     private static Vector2 AtBearing(float degrees, float radius)
     {
@@ -54,9 +60,9 @@ public sealed class DsrP5WrathOfTheHeavensAi : IScenarioAi<DsrP5WrathOfTheHeaven
 
     private static IEnumerable<PartyRole> Lineup => Enum.GetValues<PartyRole>();
 
-    private List<PartyRole> StackedOnVidofnirsSide() => Lineup.Where(r => !state.IsOuter(r)).ToList();
+    protected List<PartyRole> StackedOnVidofnirsSide() => Lineup.Where(r => !state.IsOuter(r)).ToList();
 
-    private List<PartyRole> ProteansOnVidofnirsSide() => StackedOnVidofnirsSide().Where(r => r != state.Cauterize).ToList();
+    protected List<PartyRole> ProteansOnVidofnirsSide() => StackedOnVidofnirsSide().Where(r => r != state.Cauterize).ToList();
 
     private static Vector3? TankInFrontPartyBehindThordan(PartyRole role)
     {
@@ -65,7 +71,7 @@ public sealed class DsrP5WrathOfTheHeavensAi : IScenarioAi<DsrP5WrathOfTheHeaven
         return new Vector3(p.X, 0f, p.Y);
     }
 
-    private Vector3? WrathSpot(PartyRole role)
+    protected virtual Vector3? WrathSpot(PartyRole role)
     {
         if (role == state.IgnasseTether) return Rel(AtBearing(210f, WallRadius));
         if (role == state.VellguineTether) return Rel(AtBearing(150f, WallRadius));
@@ -73,7 +79,9 @@ public sealed class DsrP5WrathOfTheHeavensAi : IScenarioAi<DsrP5WrathOfTheHeaven
         return Rel(19f, -3f + 1.5f * StackedOnVidofnirsSide().IndexOf(role));
     }
 
-    private Vector3? ProteanSpot(PartyRole role)
+    protected virtual Vector3? SpotAwayFromTheTwisters(PartyRole role) => ProteanSpot(role);
+
+    protected virtual Vector3? ProteanSpot(PartyRole role)
     {
         if (role == state.IgnasseTether) return Rel(AtBearing(270f, OuterProteanRadius));
         if (role == state.VellguineTether) return Rel(AtBearing(225f, OuterProteanRadius));
@@ -103,6 +111,6 @@ public sealed class DsrP5WrathOfTheHeavensAi : IScenarioAi<DsrP5WrathOfTheHeaven
         return RelTowardGrinnaux(west ? new Vector2(-3f, -12.5f) : new Vector2(4.5f, -11.5f));
     }
 
-    private static IAiMove ByRole(Func<PartyRole, Vector3?> at) =>
+    protected static IAiMove ByRole(Func<PartyRole, Vector3?> at) =>
         AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
 }
