@@ -350,6 +350,47 @@ public static class TopActions
         Effects = [Damage(MagicVulns, split: Stack(4)), ApplyMagicVuln(1.96f)],
     };
 
+    // -- P3 Intermission --
+    public static readonly EnemyAction SniperCannon = new(ActionId.SniperCannon)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects =
+        [
+            OnOthers(Damage(Lethal)),
+            OnTarget(Damage(MagicVulns)),
+            OnTarget(ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)),
+        ],
+    };
+
+    public static readonly EnemyAction HighPoweredSniperCannon = new(ActionId.HighPoweredSniperCannon)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [Damage(MagicVulns, split: Stack(2)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction ColossalBlow = new(ActionId.ColossalBlow)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction WaveRepeater1 = new(ActionId.WaveRepeater1)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Damage(MagicVulns, Lethal)],
+    };
+
+    public static readonly EnemyAction WaveRepeater2 = WaveRepeaterRing(ActionId.WaveRepeater2, 6f);
+    public static readonly EnemyAction WaveRepeater3 = WaveRepeaterRing(ActionId.WaveRepeater3, 12f);
+    public static readonly EnemyAction WaveRepeater4 = WaveRepeaterRing(ActionId.WaveRepeater4, 18f);
+
+    private static EnemyAction WaveRepeaterRing(uint actionId, float innerRadius) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Area = new() { Size = innerRadius },
+        Effects = [Damage(MagicVulns, Lethal)],
+    };
+
     // -- P6 Wave Cannon 2 --
     public static readonly EnemyAction CosmoArrow = new(ActionId.CosmoArrow)
     {

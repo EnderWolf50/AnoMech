@@ -90,6 +90,9 @@ public static class ScenarioSettingsSummary
         ("HelloWorldTypeOption", "Far") => Loc.T("Far"),
         ("RelativityMark", _) => Fru.P3UltimateRelativity.FruP3UltimateRelativitySettingsWindow.Label((Fru.P3UltimateRelativity.RelativityMark)e),
         ("SigmaMark", _) => Top.P5Sigma.TopP5SigmaStateOverrides.Label((Top.P5Sigma.SigmaMark)e),
+        ("FirstHands", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.FirstHands)e),
+        ("SniperDebuff", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.SniperDebuff)e),
+        ("IntermissionMark", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.IntermissionMark)e),
         _ => e.ToString(),
     };
 

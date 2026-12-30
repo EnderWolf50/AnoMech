@@ -66,6 +66,7 @@ public static class TopConstants
         public const uint OmegaF = 15713;         // P2 variant
         public const uint OmegaMClone = 15714;        // P2 Omega-M
         public const uint OmegaFClone = 15715;        // P2 Omega-F
+        public const uint OmegaFinal = 15717;         // P3 and P4 boss
         public const uint BeetleHelper = 15724;       // 0x3D6C — beetle / sigma helper visual
         public const uint FinalHelper = 14669;        // 0x394D — wave cannon spinner / ultimate visual
         public const uint RightArmUnit = 15719;       // 0x3D67 — Hyper Pulse caster
@@ -76,7 +77,6 @@ public static class TopConstants
         public const uint RocketPunchBlue = 15710;    // 0x3D5E — RocketPunch2 (color 1)
         public const uint AlphaOmega = 15725;         // 0x3D6D — P6 Alpha Omega boss
         public const uint OmegaBeetle = 15708;        // 0x3D5C — P1 boss
-        public const uint OmegaFinal = 15717;         // 0x3D65 — P3 boss
     }
 
     public static class BNpcLayoutId
@@ -109,6 +109,7 @@ public static class TopConstants
         public const uint OmegaM_1DD3 = 7635;          // P2 Omega
         public const uint OmegaBeetle = 7695;
         public const uint OmegaFinal = 7636;
+        public const uint OmegaIntermission = 7666;   // speaks between P2 and P3
         public const uint RightArmUnit = 7638;        // 0x1DD6 — log name for BNpc 0x3D67
         public const uint LeftArmUnit = 7637;
         public const uint OpticalUnit = 7640;
@@ -125,6 +126,10 @@ public static class TopConstants
         public const uint BeginHypothesis = 35819;
         public const uint InitiatingDirectAnalysis = 35800;
         public const uint HelloWorld = 35809;
+        public const uint ImitationOfMortalForm = 35805;
+        public const uint ReconfigurationSequence = 35806;
+        public const uint BlipBloopBleep = 35807;
+        public const uint ExperimentConcluded = 35808;
     }
 
     public static class EObjId
@@ -133,6 +138,7 @@ public static class TopConstants
         public const uint TowerTimer = 2013244;
         public const uint TowerSolo = 2013245;
         public const uint TowerPair = 2013246;
+        public const uint IntermissionVoidzone = 2013217;
 
         // EObjSetState p2 for both towers.
         public const uint TowerStateUnk = 0x800503FE;
@@ -289,6 +295,18 @@ public static class TopConstants
         public const uint DiffuseWaveCannonKyrios = 31504;
         public const uint GuidedMissileKyrios = 31502;
 
+        // -- P3 Intermission --
+        public const uint DieF = 31507;                             // Omega-M going down in its Omega-F form
+        public const uint IntermissionTeleportM = 31561;
+        public const uint IntermissionTeleportF = 31562;
+        public const uint IntermissionMergeStart = 31563;
+        public const uint IntermissionMergeEnd = 31564;
+        public const uint ColossalBlow = 31566;                     // arm unit->self, 2s cast, range 11 circle
+        public const uint WaveRepeater1 = 31567;                    // Helper->location, 5s cast, range 6 circle
+        public const uint WaveRepeater2 = 31568;                    // 6-12 donut
+        public const uint WaveRepeater3 = 31569;                    // 12-18 donut
+        public const uint WaveRepeater4 = 31570;                    // 18-24 donut
+
         // -- P6 Wave Cannon 2 / Cosmo (Alpha Omega) --
         public const uint CosmoMemory = 31649;                      // 0x7BA1
         public const uint CosmoArrow = 31650;                       // 0x7BA2
@@ -326,6 +344,8 @@ public static class TopConstants
         public const ushort PlayerMonitorRight = 3452;
         public const ushort PlayerMonitorLeft = 3453;
         public const ushort Looper = 3456;
+        public const ushort SniperCannonFodder = 3425;
+        public const ushort HighPoweredSniperCannonFodder = 3426;
         public const ushort MidGlitch = 3427;
         public const ushort FarGlitch = 3428;
         public const ushort OmegaF = 1675;
@@ -449,9 +469,9 @@ public static class TopConstants
     {
         public const ushort TopP1 = 962;
         public const ushort TopP2 = 963;
+        public const ushort TopP3 = 950;
         public const ushort TopP5 = 964; 
         public const ushort TopP6 = 951;
-        public const ushort TopP3 = 950;
     }
 
     public static class Duration
