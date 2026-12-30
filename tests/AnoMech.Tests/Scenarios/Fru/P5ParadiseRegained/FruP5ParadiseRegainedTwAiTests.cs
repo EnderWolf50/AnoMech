@@ -1,0 +1,64 @@
+using System.Numerics;
+using AnoMech.Core.Game.Party;
+using AnoMech.Scenarios;
+using AnoMech.Scenarios.Fru.P5ParadiseRegained;
+using static AnoMech.Core.Game.Party.PartyRole;
+
+namespace AnoMech.Tests;
+
+// First tower south: MT straight north, the healers in the first tower and all four DPS in the
+// tower on the side the first wing spares; then the melee cross to the other one.
+public class FruP5ParadiseRegainedTwAiTests
+{
+    private static readonly int Taiwan = new FruP5ParadiseRegainedScenario().AiStrats
+        .Select((ai, index) => (ai, index))
+        .Single(s => s.ai is FruP5ParadiseRegainedTwAi)
+        .index;
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void AllFourDpsWaitInTheSafeTowerThenTheMeleeCross(bool darkFirst)
+    {
+        var first = new Dictionary<PartyRole, Vector3>();
+        var second = new Dictionary<PartyRole, Vector3>();
+        var run = ScenarioRun.Execute(typeof(FruP5ParadiseRegainedScenario), Taiwan, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            Overrides = o =>
+            {
+                var overrides = (FruP5ParadiseRegainedStateOverrides)o;
+                overrides.Rotation = 0;
+                overrides.EastSecond = true;
+                overrides.DarkFirst = darkFirst;
+            },
+            Probe = p =>
+            {
+                if (p.Crossed(FruP5ParadiseRegainedState.TowerHitAt(0) - 0.1f)) Capture(p, first);
+                if (p.Crossed(FruP5ParadiseRegainedState.TowerHitAt(1) - 0.1f)) Capture(p, second);
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+
+        var safe = new Vector3(darkFirst ? -6.06f : 6.06f, 0, -3.5f);
+        var cleaved = safe with { X = -safe.X };
+        Assert.Multiple(() =>
+        {
+            Assert.That(first[MainTank].X, Is.EqualTo(0f).Within(0.3f));
+            foreach (var role in new[] { RegenHealer, ShieldHealer })
+                Assert.That(Vector3.Distance(first[role], new(0, 0, 7)), Is.LessThan(3f), $"{role} at {first[role]}");
+            foreach (var role in new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps })
+                Assert.That(Vector3.Distance(first[role], safe), Is.LessThan(3f), $"{role} at {first[role]}");
+            foreach (var role in new[] { MeleeDpsA, MeleeDpsB })
+                Assert.That(Vector3.Distance(second[role], cleaved), Is.LessThan(3f), $"{role} at {second[role]}");
+            foreach (var role in new[] { PhysRangedDps, CasterDps })
+                Assert.That(Vector3.Distance(second[role], safe), Is.LessThan(3f), $"{role} at {second[role]}");
+        });
+    }
+
+    private static void Capture(ScenarioProbe probe, Dictionary<PartyRole, Vector3> into)
+    {
+        foreach (var role in PerRole.All)
+            if (probe.Member(role) is { } member)
+                into[role] = member.Position;
+    }
+}

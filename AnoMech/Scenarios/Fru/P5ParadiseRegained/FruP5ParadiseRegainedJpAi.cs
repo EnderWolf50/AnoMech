@@ -8,14 +8,14 @@ using static AnoMech.Scenarios.Fru.P5ParadiseRegained.FruP5ParadiseRegainedState
 
 namespace AnoMech.Scenarios.Fru.P5ParadiseRegained;
 
-public sealed class FruP5ParadiseRegainedJpAi : IScenarioAi<FruP5ParadiseRegainedState>
+public class FruP5ParadiseRegainedJpAi : IScenarioAi<FruP5ParadiseRegainedState>
 {
-    public string Name => "JP · Mana";
-    public string Group => "JP";
+    public virtual string Name => "JP · Mana";
+    public virtual string Group => "JP";
 
-    private const float MainTankNorth = 5.8f;
+    protected const float MainTankNorth = 5.8f;
 
-    private FruP5ParadiseRegainedState state = null!;
+    protected FruP5ParadiseRegainedState state = null!;
 
     public void Run(FruP5ParadiseRegainedState stateParam, SimWorld world)
     {
@@ -38,9 +38,9 @@ public sealed class FruP5ParadiseRegainedJpAi : IScenarioAi<FruP5ParadiseRegaine
 
     private Vector3? StackUnderFirstTower(PartyRole role) => state.Rotate(new Vector3(((int)role - 3.5f) * 0.35f, 0f, 7f));
 
-    private float FirstCleavedSide => state.DarkFirst ? 1f : -1f;
+    protected float FirstCleavedSide => state.DarkFirst ? 1f : -1f;
 
-    private Vector3 FirstWingSpot(PartyRole role) => role switch
+    protected virtual Vector3 FirstWingSpot(PartyRole role) => role switch
     {
         PartyRole.MainTank => new(-FirstCleavedSide * 1.55f, 0f, -MainTankNorth),
         PartyRole.OffTank => state.DarkFirst ? new(0f, 0f, 1f) : new(10f, 0f, 10f),
