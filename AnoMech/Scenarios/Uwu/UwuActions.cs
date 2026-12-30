@@ -289,6 +289,9 @@ public static class UwuActions
         DeathExplanation = "Awaken",
     };
 
+    // Around 22,000 before mitigation: a party at full health that mitigates it lives.
+    public static readonly EnemyAction CrimsonCycloneAwakenMitigated = CrimsonCycloneAwaken with { Effects = [Damage()] };
+
     public static readonly EnemyAction FlamingCrush = new(ActionId.FlamingCrush)
     {
         Cast = new() { AnimationLock = 2.1f, FaceTarget = false },
