@@ -26,6 +26,11 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly FruP4DarklitDragonsongSettingsWindow settingsWindow = new();
 
+    // An empty arena first, to get ready in.
+    public const float UsurperAppearsAt = 4f;
+    private const float UsurperPullableAt = 10f;
+    private const float UsurperRepositionsAt = 14.8f;
+
     private static readonly Vector3 FragmentPosition = new(0, 0, -16);
     // Curse chains stretched shorter than this snap. UNVERIFIED: retail's limit lies between 9.4 and 9.8.
     private const float CurseMinLength = 9.5f;
@@ -54,6 +59,11 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
         fragmentBroken = false;
         towers.Clear();
         akhRhaiPuddles.Clear();
+        world.Events.StartingAt(-UsurperAppearsAt, () => Schedule(selectedAi));
+    }
+
+    private void Schedule(int? selectedAi)
+    {
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<FruP4DarklitDragonsongState>)AiStrats[idx]).Run(state, world);
 
@@ -71,10 +81,14 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
         world.Events.Add(6.6f, EdgeOfOblivion);
         for (var hit = 0; hit < 10; hit++)
             world.Events.Add(9.15f + hit * 0.59f, RepeatAkhRhai);
+        world.Events.Add(UsurperPullableAt, () => usurper?.SetTarget(world.Party.Get(PartyRole.MainTank)));
+        for (var time = UsurperPullableAt; time < UsurperRepositionsAt; time += 0.1f)
+            world.Events.Add(time, KeepWyrmOnUsurper);
+        world.Events.Add(UsurperRepositionsAt, () => usurper?.Follow(null));
         world.Events.Add(12.6f, () => oracle?.PlayActionTimeline(TimelineId.OracleShow));
         world.Events.Add(12.6f, () => oracle?.SetTargetable(true));
-        world.Events.Add(14.8f, () => usurper?.Face(Vector3.Zero));
-        world.Events.Add(14.8f, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
+        world.Events.Add(UsurperRepositionsAt, () => usurper?.Face(Vector3.Zero));
+        world.Events.Add(UsurperRepositionsAt, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
         world.Events.Add(14.8f, () => oracle?.Face(OracleCenterSpot));
         world.Events.Add(14.8f, () => oracle?.Cast(ActionId.OracleReposition, animationLock: 1.1f));
         world.Events.Add(15.4f, () => usurper?.SetPosition(Vector3.Zero));
@@ -191,6 +205,14 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
         Level: Level,
         EnemyList: EnemyListMode.Never,
         Placement: usurper?.Placement() ?? UsurperEntrance));
+
+    private void KeepWyrmOnUsurper()
+    {
+        if (usurper is not { } boss || wyrm is not { } shadow) return;
+        if (boss.MoveDestination is { } destination) shadow.MoveTo(destination);
+        else if (Vector3.Distance(shadow.Position, boss.Position) > 0.05f) shadow.MoveTo(boss.Position, finalRotation: boss.Rotation);
+        else shadow.SetRotation(boss.Rotation);
+    }
 
 
     private void BattleTalk(SimEnemy? speaker, uint line, uint nameId)

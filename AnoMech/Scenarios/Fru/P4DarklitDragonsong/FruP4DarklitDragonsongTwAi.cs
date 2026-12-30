@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Numerics;
+using AnoMech.Core.Game.Ai;
 using AnoMech.Core.Game.Party;
 
 namespace AnoMech.Scenarios.Fru.P4DarklitDragonsong;
@@ -10,19 +11,42 @@ public sealed class FruP4DarklitDragonsongTwAi : FruP4DarklitDragonsongJpAi
     public override string Name => "Nukemaru";
     public override string Group => "TW";
 
-    private static readonly Vector3 LeftMarkerFacingHer = new(-7.07f, 0, -7.07f);
-    private static readonly Vector3 RightMarkerFacingHer = new(7.07f, 0, -7.07f);
-    private static readonly Vector3 BehindTheCenterOnTheTanksSide = new(-7f, 0, 7.5f);
+    private static readonly Vector3 LeftOfHerFromTheCenter = new(-7f, 0, -10f);
+    private static readonly Vector3 RightOfHerFromTheCenter = new(7f, 0, -10f);
+    private static readonly Vector3 PullingHerToTheCenter = new(0, 0, 5f);
 
     private float FromNorth => state.UsurperNorth ? 1 : -1;
 
     protected override float SafeHalfStackRadius => 8.2f;
 
-    protected override Vector3? BaitAkhRhai(PartyRole role)
-        => (role == PartyRole.MainTank ? LeftMarkerFacingHer : RightMarkerFacingHer) * FromNorth + Middle(role)!.Value * 0.3f;
+    protected override bool SwapsWatersBeforeTheCones => false;
 
-    protected override Vector3? LeaveAkhRhai(PartyRole role)
-        => role == PartyRole.MainTank ? BehindTheCenterOnTheTanksSide * FromNorth : Middle(role);
+    protected override bool BaitsSomberDanceEast() => !state.EastWing;
+
+    protected override void MoveUntilTheChains(AiManager ai)
+    {
+        ai.Move(0.5f, () => ByRole(BaitAkhRhai), arrivalTime: 3.5f);
+        ai.Move(6.65f, () => ByRole(LeaveAkhRhai), arrivalTime: 8.8f);
+        ai.Move(13f, () => ByRole(LineupBeforeDarklit), arrivalTime: 15.9f);
+    }
+
+    private Vector3? BaitAkhRhai(PartyRole role)
+        => (role == PartyRole.MainTank ? LeftOfHerFromTheCenter : RightOfHerFromTheCenter) * FromNorth + Middle(role)!.Value * 0.3f;
+
+    private Vector3? LeaveAkhRhai(PartyRole role)
+        => role == PartyRole.MainTank ? PullingHerToTheCenter * FromNorth : Middle(role);
+
+    private static Vector3? LineupBeforeDarklit(PartyRole role) => role switch
+    {
+        PartyRole.RegenHealer => new(-9.2f, 0, -4.8f),
+        PartyRole.ShieldHealer => new(-3.6f, 0, -6.9f),
+        PartyRole.MainTank => new(3.6f, 0, -6.9f),
+        PartyRole.OffTank => new(9.2f, 0, -4.8f),
+        PartyRole.MeleeDpsA => new(-9.2f, 0, 6f),
+        PartyRole.MeleeDpsB => new(-3.6f, 0, 8.6f),
+        PartyRole.PhysRangedDps => new(3.6f, 0, 8.6f),
+        _ => new(9.2f, 0, 6f),
+    };
 
     protected override PartyRole[] ChainedFromNorthwestClockwise()
     {
@@ -37,8 +61,8 @@ public sealed class FruP4DarklitDragonsongTwAi : FruP4DarklitDragonsongJpAi
 
     protected override Vector3? SpiritTakerSpread(PartyRole role)
     {
-        var west = Seat(role) is 0 or 3 or 4 or 7;
-        return Seat(role) switch
+        var west = SeatInTheTowers(role) is 0 or 3 or 4 or 7;
+        return SeatInTheTowers(role) switch
         {
             0 or 1 => new Vector3(west ? -5.8f : 5.8f, 0, -5.8f),
             2 or 3 => new Vector3(west ? -4.7f : 4.7f, 0, 8.5f),

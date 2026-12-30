@@ -13,10 +13,14 @@ namespace AnoMech.Tests;
 // hourglass with the west one.
 public class FruP4DarklitDragonsongTwAiTests
 {
-    private const float AkhRhai = 6.5f;
-    private const float BeforeDarklit = 16.05f;
-    private const float InTheTowers = 32.1f;
-    private const float SpiritTaker = 35.5f;
+    private const float Start = FruP4DarklitDragonsongScenario.UsurperAppearsAt;
+    private const float AkhRhai = Start + 6.5f;
+    private const float Pulled = Start + 13.5f;
+    private const float BeforeDarklit = Start + 16.05f;
+    private const float InTheTowers = Start + 32.1f;
+    private const float SpiritTaker = Start + 35.5f;
+    private const float Waters = Start + 40.1f;
+    private const float FarDance = Start + 43.7f;
 
     private static readonly int Taiwan = new FruP4DarklitDragonsongScenario().AiStrats
         .Select((ai, index) => (ai, index))
@@ -60,16 +64,19 @@ public class FruP4DarklitDragonsongTwAiTests
         });
     }
 
-    // Facing her from the centre: the main tank on the left marker, 4 or 2, the rest on the right one, 1 or 3.
+    // Beside her: facing her from the centre, the main tank on her left and the rest on her right. He
+    // then pulls her in, and the line-up stands before Darklit.
     [Test]
-    public void ThePartyBaitsAkhRhaiOnTheMarkersOfTheSideSheAppearsOn([Values] bool north)
+    public void ThePartyBaitsAkhRhaiBesideHerAndTheTankPullsHerIn([Values] bool north)
     {
         var positions = new Dictionary<PartyRole, Vector3>();
+        var lineup = new Dictionary<PartyRole, Vector3>();
         var her = new Dictionary<float, Vector3>();
         Run(RegenHealer, MainTank, MeleeDpsA, MeleeDpsB, 0, p =>
         {
             if (p.Crossed(AkhRhai)) Capture(p, positions);
-            foreach (var time in new[] { AkhRhai, BeforeDarklit })
+            if (p.Crossed(BeforeDarklit)) Capture(p, lineup);
+            foreach (var time in new[] { AkhRhai, Pulled, BeforeDarklit })
                 if (p.Crossed(time))
                     her[time] = p.World.Children.OfType<SimEnemy>().Single(e => e.BNpcBaseId == BNpcBaseId.UsurperP4).Position;
         }, north: north);
@@ -77,10 +84,47 @@ public class FruP4DarklitDragonsongTwAiTests
         Assert.Multiple(() =>
         {
             foreach (var (role, at) in positions.Where(p => p.Key != Player))
-                Assert.That(Flat(at - new Vector3(role == MainTank ? -7.07f : 7.07f, 0, -7.07f) * side), Is.LessThan(1.5f), $"{role} at {at}");
+                Assert.That(Flat(at - new Vector3(role == MainTank ? -7f : 7f, 0, -10f) * side), Is.LessThan(1.5f), $"{role} at {at}");
             Assert.That(Flat(her[AkhRhai] - new Vector3(0, 0, -10 * side)), Is.LessThan(0.1f), $"she appears at {her[AkhRhai]}");
+            Assert.That(Flat(her[Pulled]), Is.LessThan(5.5f), $"the tank pulls her to {her[Pulled]}");
+            foreach (var (role, at) in lineup.Where(p => p.Key != Player))
+                Assert.That(Flat(at - Lineup[role]), Is.LessThan(0.6f), $"{role} lines up at {at}");
             Assert.That(Flat(her[BeforeDarklit]), Is.LessThan(0.1f), $"she casts Darklit from {her[BeforeDarklit]}");
         });
+    }
+
+    private static readonly Dictionary<PartyRole, Vector3> Lineup = new()
+    {
+        [RegenHealer] = new(-9.2f, 0, -4.8f), [ShieldHealer] = new(-3.6f, 0, -6.9f), [MainTank] = new(3.6f, 0, -6.9f), [OffTank] = new(9.2f, 0, -4.8f),
+        [MeleeDpsA] = new(-9.2f, 0, 6f), [MeleeDpsB] = new(-3.6f, 0, 8.6f), [PhysRangedDps] = new(3.6f, 0, 8.6f),
+    };
+
+    // H1, chained, and H2, free, both hold a Water in the north. H2 keeps the seat for the cones and trades sides with a free DPS on the way out of the wing.
+    [Test]
+    public void WatersOnOneSideSwapOnlyWhileDodgingTheWing()
+    {
+        var (towers, waters) = (new Dictionary<PartyRole, Vector3>(), new Dictionary<PartyRole, Vector3>());
+        Run(RegenHealer, MainTank, MeleeDpsA, MeleeDpsB, 0, p =>
+        {
+            if (p.Crossed(InTheTowers)) Capture(p, towers);
+            if (p.Crossed(Waters)) Capture(p, waters);
+        }, tetherWater: 0, freeWater: 0);
+        Assert.Multiple(() =>
+        {
+            Assert.That(towers[ShieldHealer].Z, Is.LessThan(0f));
+            Assert.That(towers[PhysRangedDps].Z, Is.GreaterThan(0f));
+            Assert.That(waters[ShieldHealer].Z, Is.GreaterThan(0f));
+            Assert.That(waters[PhysRangedDps].Z, Is.LessThan(0f));
+        });
+    }
+
+    [Test]
+    public void TheTankBaitsTheFarDanceOnTheHalfTheWingSpared([Values] bool eastWing, [Values] PartyRole spiritTaker)
+    {
+        var positions = new Dictionary<PartyRole, Vector3>();
+        Run(RegenHealer, MainTank, MeleeDpsA, MeleeDpsB, 0, p => { if (p.Crossed(FarDance)) Capture(p, positions); },
+            eastWing: eastWing, spiritTaker: spiritTaker);
+        Assert.That(positions[MainTank].X, eastWing ? Is.LessThan(-15f) : Is.GreaterThan(15f));
     }
 
     [Test]
@@ -106,7 +150,7 @@ public class FruP4DarklitDragonsongTwAiTests
     private const PartyRole Player = CasterDps;
 
     private static void Run(PartyRole healer, PartyRole tank, PartyRole west, PartyRole east, int shape, Action<ScenarioProbe> probe,
-        int? tetherWater = null, int? freeWater = null, bool? north = null)
+        int? tetherWater = null, int? freeWater = null, bool? north = null, bool? eastWing = null, PartyRole? spiritTaker = null)
     {
         var run = ScenarioRun.Execute(typeof(FruP4DarklitDragonsongScenario), Taiwan, seed: 1, new ScenarioRunOptions
         {
@@ -121,6 +165,8 @@ public class FruP4DarklitDragonsongTwAiTests
                 overrides.TetherWaterIndex = tetherWater;
                 overrides.FreeWaterIndex = freeWater;
                 overrides.UsurperNorth = north;
+                overrides.EastWing = eastWing;
+                overrides.SpiritTakerTarget = spiritTaker;
             },
             Probe = probe,
         });
