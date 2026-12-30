@@ -9,6 +9,7 @@ namespace AnoMech.Scenarios.Dsr.P7ExaflaresEdge;
 public sealed class DsrP7ExaflaresEdgeAi : IScenarioAi<DsrP7ExaflaresEdgeState>
 {
     public string Name => "In or out beside the safe exaflare, then into it";
+    public string Group => "NA";
 
     private const float StackSpread = 0.3f;
     private const float Jitter = 0.05f;
