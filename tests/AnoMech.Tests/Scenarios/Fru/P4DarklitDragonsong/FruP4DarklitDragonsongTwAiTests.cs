@@ -176,13 +176,14 @@ public class FruP4DarklitDragonsongTwAiTests
     }
 
     [Test]
-    public void SpiritTakerFindsTheFreeHealerInTheMiddleAndNobodyWithinFiveYalms([Range(0, 3)] int tetherWater, [Range(0, 3)] int freeWater)
+    public void SpiritTakerFindsTheFreeFourOutsideTheTowersAndNobodyWithinFiveYalms([Range(0, 3)] int tetherWater, [Range(0, 3)] int freeWater)
     {
         var positions = new Dictionary<PartyRole, Vector3>();
         Run(RegenHealer, MainTank, MeleeDpsA, MeleeDpsB, 0, p => { if (p.Crossed(SpiritTaker)) Capture(p, positions); }, tetherWater, freeWater);
         Assert.Multiple(() =>
         {
-            Assert.That(Flat(positions[ShieldHealer]), Is.LessThan(1f));
+            Assert.That(Flat(positions[ShieldHealer] - new Vector3(-9.5f, 0, -4f)), Is.LessThan(1f));
+            Assert.That(Flat(positions[OffTank] - new Vector3(9.5f, 0, -4f)), Is.LessThan(1f));
             foreach (var north in new[] { RegenHealer, MainTank })
             {
                 Assert.That(positions[north].Z, Is.InRange(-7.07f, 0f), $"{north} is north, but south of the line through 1 and 4");

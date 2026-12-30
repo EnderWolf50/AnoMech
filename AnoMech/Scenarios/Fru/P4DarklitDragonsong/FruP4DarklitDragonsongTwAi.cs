@@ -61,14 +61,13 @@ public sealed class FruP4DarklitDragonsongTwAi : FruP4DarklitDragonsongJpAi
 
     protected override Vector3? SpiritTakerSpread(PartyRole role)
     {
-        var west = SeatInTheTowers(role) is 0 or 3 or 4 or 7;
+        var side = SeatInTheTowers(role) is 0 or 3 or 4 or 7 ? -1 : 1;
         return SeatInTheTowers(role) switch
         {
-            0 or 1 => new Vector3(west ? -5.8f : 5.8f, 0, -5.8f),
-            2 or 3 => new Vector3(west ? -4.7f : 4.7f, 0, 8.5f),
-            _ when IsHealer(role) => Vector3.Zero,
-            _ when role.IsTank() => new Vector3(12f, 0, -2.4f),
-            _ => west ? new Vector3(-12f, 0, 1.6f) : new Vector3(12f, 0, 5.9f),
+            0 or 1 => new Vector3(4f * side, 0, -6.8f),
+            2 or 3 => new Vector3(4f * side, 0, 9.2f),
+            4 or 5 => new Vector3(9.5f * side, 0, -4f),
+            _ => new Vector3(9.5f * side, 0, 3.4f),
         };
     }
 
