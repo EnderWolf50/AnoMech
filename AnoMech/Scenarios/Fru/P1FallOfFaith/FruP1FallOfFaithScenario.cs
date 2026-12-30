@@ -115,7 +115,8 @@ public sealed class FruP1FallOfFaithScenario : IScenario
         member.RemoveStatus(StatusId.Prey);
         if (!state.Fire[tether]) casters[tether]?.CastFromHelper(Actions.Sinsmite, member);
         else if (NearestTo(member, 1).FirstOrDefault() is { } nearest)
-            casters[tether]?.CastFromHelper(Actions.Sinblaze, nearest, at: member.Placement());
+            // Aimed by facing: with a target, the client draws the cone from the target.
+            casters[tether]?.CastFromHelper(Actions.Sinblaze, at: member.Placement().Face(nearest.Position));
     }
 
     private void LightningCones(int tether)

@@ -9,8 +9,8 @@ namespace AnoMech.Tests;
 
 // Pinned: M1, OT, H2 and M2 tethered in that order, all of one element.
 //
-//   West: M1 (-5.5,0) with H2 (-9.4,0) behind, H1 and MT free. East, 3.1s later: OT (5.5,0), M2
-//   (9.4,0), R and C free. Then H2 and M2 take the front, 5.6s and 5s after the first hits.
+//   West: M1 (-5.5,0) with H2 (-7.3,0) behind, H1 and MT free. East, 3.1s later: OT (5.5,0), M2
+//   (7.3,0), R and C free. Then H2 and M2 take the front, 5.6s and 5s after the first hits.
 //   Fire: a 90 degree cone from the front one at the nearest, for four. Lightning: Sinsmite on the
 //   front one, 0.33s later 120 degree cones from them at the nearest three.
 public class FruP1FallOfFaithScenarioTests
@@ -32,14 +32,14 @@ public class FruP1FallOfFaithScenarioTests
     [Test]
     public void StandingTogetherForLightningKillsBoth()
         => Faith(RegenHealer, fire: false)
-            .TeleportAt(LightningConesAt(0) - 0.2f, to: new(-6.4f, 4f))
+            .TeleportAt(LightningConesAt(0) - 0.2f, to: new(-6f, 2.2f))
             .ShouldKill(ActionId.BowShock, RegenHealer, MainTank);
 
     [Test]
     public void CaughtInTheOtherSidesConeDiesToTheNext()
         => Faith(PhysRangedDps, fire: false)
             .TeleportAt(LightningConesAt(0) - 0.2f, to: new(0f, -12f))
-            .TeleportAt(LightningConesAt(0) + 0.5f, to: new(6.1f, -3.7f))
+            .TeleportAt(LightningConesAt(0) + 0.5f, to: new(6f, -1.8f))
             .ShouldKill(ActionId.BowShock, PhysRangedDps);
 
     [Test]

@@ -21,8 +21,8 @@ public sealed class FruP1FallOfFaithTwAi : IScenarioAi<FruP1FallOfFaithState>
     ];
 
     private const float FrontX = 5.5f;
-    private const float BackX = 9.4f;
-    private const float LightningZ = 3.9f;
+    private const float BackX = 7.3f;
+    private const float LightningZ = 1.8f;
     private static readonly Vector3 PullNorth = new(0f, 0f, -7.7f);
 
     private FruP1FallOfFaithState state = null!;
@@ -71,7 +71,7 @@ public sealed class FruP1FallOfFaithTwAi : IScenarioAi<FruP1FallOfFaithState>
         if (!onThisSide.Contains(role)) return null;
         var north = onThisSide.First() == role;
         return state.Fire[tether]
-            ? new(side * BackX, 0f, north ? -0.6f : 0.6f)
+            ? new(side * BackX, 0f, north ? -0.3f : 0.3f)
             : new(side * FrontX, 0f, north ? -LightningZ : LightningZ);
     }
 

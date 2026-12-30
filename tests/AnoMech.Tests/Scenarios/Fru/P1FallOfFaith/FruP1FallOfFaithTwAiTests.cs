@@ -1,5 +1,6 @@
 using System.Numerics;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.SimObjects;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Fru.P1FallOfFaith;
 using static AnoMech.Core.Game.Party.PartyRole;
@@ -26,7 +27,7 @@ public class FruP1FallOfFaithTwAiTests
     public void TheFreeMoveAsSoonAsTheLastTetherShows()
     {
         var spots = Run(GuideTethered, [true, true, true, true], TetherAt(3) + 3.8f);
-        Assert.That(spots.Where(s => s.Key is RegenHealer or MainTank or PhysRangedDps or CasterDps).Select(s => MathF.Abs(s.Value.X)), Is.All.InRange(9f, 9.8f));
+        Assert.That(spots.Where(s => s.Key is RegenHealer or MainTank or PhysRangedDps or CasterDps).Select(s => MathF.Abs(s.Value.X)), Is.All.InRange(6.9f, 7.7f));
     }
 
     [Test]
@@ -57,8 +58,8 @@ public class FruP1FallOfFaithTwAiTests
         AssertSide(tethered, 1, fire, (inOrder[2], inOrder[3]));
     }
 
-    [TestCase(MainTank, 0, -10.8f, 2.85f)]
-    [TestCase(CasterDps, 1, 9.2f, 2.2f)]
+    [TestCase(MainTank, 0, -8.6f, 1.6f)]
+    [TestCase(CasterDps, 1, 7.1f, 0.9f)]
     public void FireReachesAPlayerALittleOffTheStack(PartyRole player, int tether, float x, float z)
         => Assert.That(ScenarioRun.Execute(typeof(FruP1FallOfFaithScenario), 0, seed: 1, new ScenarioRunOptions
         {
@@ -72,6 +73,36 @@ public class FruP1FallOfFaithTwAiTests
             Takeovers = [new Takeover(HitAt(tether) - 1f, new Vector2(x, z))],
         }).Deaths.Where(d => d.Time < HitAt(tether) + 1f), Is.Empty);
 
+    // The client draws the fire on the action's target, so it has to be the caster itself.
+    [Test]
+    public void FireIsCastFromTheTetheredTowardsTheNearest()
+    {
+        (float Gap, float Off)? shot = null;
+        ScenarioRun.Execute(typeof(FruP1FallOfFaithScenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            StopAt = HitAt(0) + 0.5f,
+            Overrides = o =>
+            {
+                var overrides = (FruP1FallOfFaithStateOverrides)o;
+                overrides.Tethered = GuideTethered;
+                overrides.Fire[0] = true;
+            },
+            Probe = p =>
+            {
+                if (!p.Crossed(HitAt(0) + 0.03f)) return;
+                var tethered = p.Member(MeleeDpsA)!;
+                var helper = p.World.Children.OfType<SimEnemy>().Where(e => e.SpawnConfig.Visibility == SpawnVisibility.InvisibleHelper)
+                    .MinBy(e => Vector3.Distance(e.Position, tethered.Position))!;
+                var nearest = new[] { ShieldHealer, RegenHealer, MainTank }.Select(role => p.Member(role)!).MinBy(m => Vector3.Distance(m.Position, tethered.Position))!;
+                shot = (Vector3.Distance(helper.Position, tethered.Position),
+                    MathF.IEEERemainder(helper.Rotation - tethered.Placement().Face(nearest.Position).Rotation, MathF.Tau));
+            },
+        });
+        Assert.That(shot, Is.Not.Null);
+        Assert.That(shot!.Value.Gap, Is.LessThan(0.3f));
+        Assert.That(shot.Value.Off, Is.InRange(-0.2f, 0.2f));
+    }
+
     private static void AssertSide(PartyRole[] tethered, int tether, bool fire, (PartyRole North, PartyRole South) untethered)
     {
         var spots = Run(tethered, Enumerable.Repeat(fire, Tethers).ToArray(), HitAt(tether) - 0.1f);
@@ -79,9 +110,9 @@ public class FruP1FallOfFaithTwAiTests
         Assert.Multiple(() =>
         {
             At(tethered[tether], new(side * 5.5f, 0f, 0f));
-            At(tethered[tether ^ 2], new(side * 9.4f, 0f, 0f));
-            At(untethered.North, fire ? new(side * 9.4f, 0f, -0.6f) : new(side * 5.5f, 0f, -3.9f));
-            At(untethered.South, fire ? new(side * 9.4f, 0f, 0.6f) : new(side * 5.5f, 0f, 3.9f));
+            At(tethered[tether ^ 2], new(side * 7.3f, 0f, 0f));
+            At(untethered.North, fire ? new(side * 7.3f, 0f, -0.3f) : new(side * 5.5f, 0f, -1.8f));
+            At(untethered.South, fire ? new(side * 7.3f, 0f, 0.3f) : new(side * 5.5f, 0f, 1.8f));
         });
 
         void At(PartyRole role, Vector3 spot)
