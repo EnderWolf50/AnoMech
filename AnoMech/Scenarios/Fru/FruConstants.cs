@@ -112,6 +112,8 @@ public static class FruConstants
     {
         public const uint Fatebreaker = 17819;
         public const uint FatebreakersImage = 17820;
+        public const uint HaloOfFlame = 17821;
+        public const uint HaloOfLevin = 17822;
         public const uint UsurperP2 = 17823;
         public const uint FrozenMirror = 17824;
         public const uint IceMirror = 17825;
@@ -145,6 +147,8 @@ public static class FruConstants
     {
         public const uint Fatebreaker = 9707;
         public const uint FatebreakersImage = 9708;
+        public const uint HaloOfFlame = 9710;
+        public const uint HaloOfLevin = 9711;
         public const uint Oracle = 9832;
         public const uint SorrowsHourglass = 9823;
         public const uint DelightsHourglass = 9825;
@@ -218,6 +222,26 @@ public static class FruConstants
         public const uint SinboundFire = 40159;
         public const uint SinboundThunder = 40160;
         public const uint BurnMark = 40169;
+
+        // -- P1 Turn of the Heavens --
+        public const uint CyclonicBreakPairs = 40329;
+        public const uint CyclonicBreakSpread = 40330;
+        public const uint CyclonicBreakFirst = 40145;
+        public const uint CyclonicBreakRest = 40146;
+        public const uint SinsmokePair = 40147;
+        public const uint SinsmiteSpread = 40149;
+        public const uint TurnOfTheHeavensFire = 40150;
+        public const uint TurnOfTheHeavensLightning = 40151;
+        public const uint BrightfireSmall = 40152;
+        public const uint BrightfireLarge = 40153;
+        public const uint BurntStrikeFire = 40161;
+        public const uint Blastburn = 40162;
+        public const uint BurntStrikeLightning = 40163;
+        public const uint Burnout = 40164;
+        public const uint BoundOfFaith = 40165;
+        public const uint SolemnChargeBoundOfFaith = 40166;
+        public const uint SinsmokeBoundOfFaith = 40167;
+        public const uint FatedBurnMark = 40331;
 
         // -- P1 Fall of Faith --
         public const uint FallOfFaithFire = 40137;
@@ -365,6 +389,7 @@ public static class FruConstants
     public static class StatusId
     {
         public const ushort PowderMarkTrail = 4166;
+        public const ushort FatedBurnMark = 4165;
         public const ushort Prey = 1051;
         // Param 0xC8 on Fall of Faith's.
         public const ushort FloatingFetters = 2304;
@@ -445,6 +470,8 @@ public static class FruConstants
     public static class KnockbackId
     {
         public const uint HeavenlyStrike = 156;
+        public const uint BlastburnRight = 134;
+        public const uint BlastburnLeft = 135;
         public const uint DarkestDance = 201;
         public const uint DarkAero = 139;
         public const uint HallowedWings = 108;

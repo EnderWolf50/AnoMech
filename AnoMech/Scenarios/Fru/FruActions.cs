@@ -62,6 +62,65 @@ public static class FruActions
         Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
     };
 
+    // -- P1 Turn of the Heavens --
+
+    // UNVERIFIED: the physical vulnerability, which makes a player caught in two first cones die.
+    public static readonly EnemyAction CyclonicBreakFirst = new(ActionId.CyclonicBreakFirst)
+    {
+        Area = new() { Size = MathF.PI / 16f },
+        Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 0.96f)],
+    };
+
+    public static readonly EnemyAction CyclonicBreakRest = new(ActionId.CyclonicBreakRest)
+    {
+        Area = new() { Size = MathF.PI / 16f },
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction SinsmokePair = new(ActionId.SinsmokePair)
+    {
+        Effects = [Damage(VulnToMagic, split: Stack(2)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction SinsmiteSpread = new(ActionId.SinsmiteSpread)
+    {
+        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    private static EnemyAction LethalStrike(uint actionId, float animationLock) => new(actionId)
+    {
+        Cast = new() { AnimationLock = animationLock },
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction BurntStrikeLightning = LethalStrike(ActionId.BurntStrikeLightning, 4.1f);
+    public static readonly EnemyAction Burnout = LethalStrike(ActionId.Burnout, 4.1f);
+    public static readonly EnemyAction BurntStrikeFire = LethalStrike(ActionId.BurntStrikeFire, 4.1f);
+    public static readonly EnemyAction BrightfireSmall = LethalStrike(ActionId.BrightfireSmall, 2.1f);
+    public static readonly EnemyAction BrightfireLarge = LethalStrike(ActionId.BrightfireLarge, 2.1f);
+
+    public static readonly EnemyAction Blastburn = new(ActionId.Blastburn)
+    {
+        Cast = new() { AnimationLock = 4.1f },
+        Effects =
+        [
+            Damage(),
+            OnSide(right: true, Knockback(KnockbackId.BlastburnRight, knockbackDelay: 0.71f)),
+            OnSide(right: false, Knockback(KnockbackId.BlastburnLeft, knockbackDelay: 0.71f)),
+        ],
+    };
+
+    public static readonly EnemyAction SinsmokeBoundOfFaith = new(ActionId.SinsmokeBoundOfFaith)
+    {
+        Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction FatedBurnMark = new(ActionId.FatedBurnMark)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a player with a Fated Burn Mark died",
+    };
+
     // -- P1 Fall of Faith --
 
     public static readonly EnemyAction Sinblaze = new(ActionId.Sinblaze)

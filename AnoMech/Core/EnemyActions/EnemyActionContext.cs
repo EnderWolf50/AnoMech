@@ -82,6 +82,9 @@ public sealed class EnemyActionContext
             { AwayFromTarget: true } when Target is not null => Target.Position,
             // Pushed along the caster's facing: away from a point right behind the pushed one.
             { Direction: 3 } => who.Position - new System.Numerics.Vector3(System.MathF.Sin(Caster.Rotation), 0f, System.MathF.Cos(Caster.Rotation)),
+            // To the caster's right or left, the same way.
+            { Direction: 4 } => new Placement(who.Position, Caster.Rotation).MoveRight(-1f).Position,
+            { Direction: 5 } => new Placement(who.Position, Caster.Rotation).MoveRight(1f).Position,
             _ => Caster.Position,
         };
         Outcome(who).Push ??= new Push(from, distance, speed, delay, knockbackRow);

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
+using AnoMech.Core.Game;
 using AnoMech.Core.Native.Interfaces;
 using AnoMech.Core.SimObjects;
 
@@ -105,6 +107,13 @@ public static class EnemyActionEffects
     // `effect` applied to those hit that `who` picks, picked when it runs.
     public static IEnemyActionEffect On(ITargetAdjustment who, params IEnemyActionEffect[] effect)
         => new FilteredEffect(effect, who.Adjust);
+
+    // `effect` applied to those hit on the origin's right, or on its left.
+    public static IEnemyActionEffect OnSide(bool right, params IEnemyActionEffect[] effect)
+        => new FilteredEffect(effect, (ctx, hits) => hits.Where(t => IsOnTheRight(ctx.Origin, t.Position) == right).ToList());
+
+    private static bool IsOnTheRight(Placement origin, Vector3 point)
+        => (point.Z - origin.Position.Z) * MathF.Sin(origin.Rotation) > (point.X - origin.Position.X) * MathF.Cos(origin.Rotation);
 
     // `effect` applied to those hit who don't carry `statusId` when it runs.
     public static IEnemyActionEffect OnLackingStatus(ushort statusId, params IEnemyActionEffect[] effect)
