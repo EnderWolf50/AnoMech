@@ -10,19 +10,19 @@ public sealed class DsrP5DeathOfTheHeavensSettingsWindow
 
     public void Draw()
     {
-        if (ImGui.Button("Auto")) ResetAll();
+        if (ImGui.Button(Loc.T("Auto"))) ResetAll();
         if (SettingsGrid.Begin("##dsrp5doth"))
         {
-            SettingsGrid.Row("Darkscale lands:");
+            SettingsGrid.Row(Loc.T("Darkscale lands:"));
             DrawDirections("darkscale", Direction.Cardinal, Overrides.Darkscale, v => Overrides.Darkscale = v);
-            SettingsGrid.Row("Guerrique lands:");
-            DrawChoices("guerrique", ["Far side", "Darkscale's side"], [false, true], Overrides.GuerriqueNearDarkscale, v => Overrides.GuerriqueNearDarkscale = v);
-            SettingsGrid.Row("Thordan lands:");
+            SettingsGrid.Row(Loc.T("Guerrique lands:"));
+            DrawChoices("guerrique", [Loc.T("Far side"), Loc.T("Darkscale's side")], [false, true], Overrides.GuerriqueNearDarkscale, v => Overrides.GuerriqueNearDarkscale = v);
+            SettingsGrid.Row(Loc.T("Thordan lands:"));
             DrawDirections("thordan", Direction.All, Overrides.Thordan, v => Overrides.Thordan = v);
-            SettingsGrid.Row("Eye:");
-            DrawChoices("eye", ["Across Thordan", "45° counterclockwise", "45° clockwise"], [0, -1, 1], Overrides.EyeOffset, v => Overrides.EyeOffset = v);
-            SettingsGrid.PlayerRow("Doom:");
-            DrawChoices("doom", ["Doom", "No Doom"], [true, false], Overrides.Doomed.Mine, v => Overrides.Doomed.Mine = v);
+            SettingsGrid.Row(Loc.T("Eye:"));
+            DrawChoices("eye", [Loc.T("Across Thordan"), Loc.T("45° counterclockwise"), Loc.T("45° clockwise")], [0, -1, 1], Overrides.EyeOffset, v => Overrides.EyeOffset = v);
+            SettingsGrid.PlayerRow(Loc.T("Doom:"));
+            DrawChoices("doom", [Loc.T("Doom"), Loc.T("No Doom")], [true, false], Overrides.Doomed.Mine, v => Overrides.Doomed.Mine = v);
             SettingsGrid.End();
         }
     }
@@ -38,7 +38,7 @@ public sealed class DsrP5DeathOfTheHeavensSettingsWindow
 
     private static void DrawDirections(string id, IReadOnlyList<Direction> directions, Direction? current, Action<Direction?> set)
     {
-        if (ImGui.RadioButton($"Auto##{id}", current == null)) set(null);
+        if (ImGui.RadioButton(Loc.F("Auto##{0}", id), current == null)) set(null);
         foreach (var direction in directions)
         {
             ImGui.SameLine();
@@ -48,7 +48,7 @@ public sealed class DsrP5DeathOfTheHeavensSettingsWindow
 
     private static void DrawChoices<T>(string id, string[] labels, T[] values, T? current, Action<T?> set) where T : struct
     {
-        if (ImGui.RadioButton($"Auto##{id}", current == null)) set(null);
+        if (ImGui.RadioButton(Loc.F("Auto##{0}", id), current == null)) set(null);
         for (var i = 0; i < labels.Length; i++)
         {
             ImGui.SameLine();

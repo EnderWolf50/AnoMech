@@ -249,7 +249,7 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
     private static void KillUncleansedDoom(StatusLost lost)
     {
         if (lost is { StatusId: StatusId.Doom, Reason: StatusLossReason.Expired })
-            lost.Holder.DieOfStatus(lost.StatusId, "Doom ran out; step into a Wings of Salvation puddle to cleanse it");
+            lost.Holder.DieOfStatus(lost.StatusId, Loc.T("Doom ran out; step into a Wings of Salvation puddle to cleanse it"));
     }
 
     private void LightningStorm()

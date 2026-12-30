@@ -285,7 +285,7 @@ public sealed class DsrP5WrathOfTheHeavensScenario : IScenario
         foreach (var member in world.Party.ActiveMembers().Where(m => m.IsAlive() && burningPuddles.Any(p => Vector3.Distance(m.Position, p) <= PuddleReach)).ToList())
         {
             member.AddStatus(StatusId.Burns, 30f);
-            member.DieOfStatus(StatusId.Burns, "stood in a Liquid Heaven puddle; whoever it drops on walks them away from everyone");
+            member.DieOfStatus(StatusId.Burns, Loc.T("stood in a Liquid Heaven puddle; whoever it drops on walks them away from everyone"));
         }
     }
 

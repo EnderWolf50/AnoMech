@@ -196,7 +196,7 @@ public sealed class DsrP6WrothFlamesScenario : IScenario
         foreach (var member in world.Party.ActiveMembers().Where(m => m.IsAlive() && burningFires.Any(f => Vector3.Distance(m.Position, f) <= FireReach)).ToList())
         {
             member.AddStatus(StatusId.Bleeding, 30f);
-            member.DieOfStatus(StatusId.Bleeding, "stood in an Akh Morn fire; keep walking after each hit");
+            member.DieOfStatus(StatusId.Bleeding, Loc.T("stood in an Akh Morn fire; keep walking after each hit"));
         }
     }
 
@@ -256,9 +256,9 @@ public sealed class DsrP6WrothFlamesScenario : IScenario
             nidhogg?.AddStatus(StatusId.DamageUp);
             nidhogg?.AddStatus(StatusId.VulnerabilityDown);
             nidhogg?.CastFromHelper(ActionId.EmpowerOnFailure);
-            world.Fail("Mortal Vow ran out with nobody without Mortal Atonement within 5y to take it");
+            world.Fail(Loc.T("Mortal Vow ran out with nobody without Mortal Atonement within 5y to take it"));
         }
         else if (resolved.Hits.Count > 1)
-            world.Fail($"Mortal Vow caught {resolved.Hits.Count} players; the others got Suppuration");
+            world.Fail(Loc.F("Mortal Vow caught {0} players; the others got Suppuration", resolved.Hits.Count));
     }
 }

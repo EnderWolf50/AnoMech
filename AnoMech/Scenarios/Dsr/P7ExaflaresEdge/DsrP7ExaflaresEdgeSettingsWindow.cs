@@ -9,18 +9,18 @@ public sealed class DsrP7ExaflaresEdgeSettingsWindow
 
     public void Draw()
     {
-        if (ImGui.Button("Auto")) Overrides.FlamesOfAscalon = null;
+        if (ImGui.Button(Loc.T("Auto"))) Overrides.FlamesOfAscalon = null;
         if (SettingsGrid.Begin("##dsrp7exaflares"))
         {
-            SettingsGrid.Row("Sword:");
-            DrawChoices("ascalon", ["Flames (out)", "Ice (in)"], [true, false], Overrides.FlamesOfAscalon, v => Overrides.FlamesOfAscalon = v);
+            SettingsGrid.Row(Loc.T("Sword:"));
+            DrawChoices("ascalon", [Loc.T("Flames (out)"), Loc.T("Ice (in)")], [true, false], Overrides.FlamesOfAscalon, v => Overrides.FlamesOfAscalon = v);
             SettingsGrid.End();
         }
     }
 
     private static void DrawChoices<T>(string id, string[] labels, T[] values, T? current, Action<T?> set) where T : struct
     {
-        if (ImGui.RadioButton($"Auto##{id}", current == null)) set(null);
+        if (ImGui.RadioButton(Loc.F("Auto##{0}", id), current == null)) set(null);
         for (var i = 0; i < labels.Length; i++)
         {
             ImGui.SameLine();
