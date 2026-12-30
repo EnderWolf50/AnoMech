@@ -116,7 +116,7 @@ internal sealed class SummonerPet
         {
             if (signature == 16517)
             {
-                foreach (var member in ActionTargets.FriendlyWithin(summon, 30f).Where(m => !m.Dead))
+                foreach (var member in ActionTargets.FriendlyWithin(summon, 15f).Where(m => !m.Dead))
                 {
                     member.AddStatus(1868, 21f, sourceObject: summon.GameObjectId);
                 }
