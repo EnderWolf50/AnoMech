@@ -61,6 +61,24 @@ public class UwuP3TitanGaolsTwAiTests
     }
 
     [Test]
+    public void ADeadHealerRaisesNobody()
+    {
+        bool? raised = null;
+        ScenarioRun.Execute(typeof(UwuP3TitanGaolsScenario), Taiwan, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = RegenHealer,
+            WriteArtifactsOnFailure = false,
+            Overrides = o => Pin((UwuP3TitanGaolsStateOverrides)o),
+            Probe = p =>
+            {
+                if (p.Crossed(12f)) ((ISimPartyMember)p.Member(RegenHealer)!).OnKilled(byEnvironment: false);
+                if (p.Crossed(14.5f)) raised = p.Member(OffTank)!.HasStatus(StatusId.Raise);
+            },
+        });
+        Assert.That(raised, Is.False);
+    }
+
+    [Test]
     public void FourStartDeadAndAreRaisedWhereTheirRaisersCast([Values] PartyRole player)
     {
         var at = new Dictionary<float, Dictionary<PartyRole, (Vector3 Spot, bool Alive, bool Jailed)>>();

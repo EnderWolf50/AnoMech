@@ -155,11 +155,13 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
         });
         world.Events.Add(raise.CastAt, () =>
         {
-            raisedAt = (Get(raise.Raiser) ?? member).Position;
+            if (Get(raise.Raiser) is not { } raiser || !raiser.IsAlive()) return;
+            raisedAt = raiser.Position;
             member.AddStatus(StatusId.Raise);
         });
         world.Events.Add(raise.AcceptedAt, () =>
         {
+            if (!member.HasStatus(StatusId.Raise)) return;
             member.RemoveStatus(StatusId.Raise);
             member.SetPosition(raisedAt);
             member.Revive();
