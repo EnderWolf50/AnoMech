@@ -102,6 +102,7 @@ Eight commits, `e2147282` to `225b9853`; the first seven don't build one by one.
     - Bard: bite and Iron Jaws procs from 76 only, Heavy Shot and Quick Nock at 20%, Radiant Finale's buff (2964) for the party. Machinist: Tactician 10% below 98, Rook Autoturret 9s. Paladin: Intervention 6s below 82, no blade route below 90. Dancer: the first Rising Rhythm after 3s.
     - Sage: barriers by level (375 and 230 potency below 85, 360 for Prognosis II), raised by Zoe and Philosophia. Scholar: Succor 230 below 85, raised by Dissipation; the Faerie Gauge clears on death. Astrologian: Collective Unconscious 5s, kept up inside the wheel. White Mage: Plenary Indulgence has no mitigation in 7.3. Summoner: Everlasting Flight 15y.
     - Kerachole and Taurochole replace each other: the sheet puts them in one exclusion group and says only that they don't stack, so that the later one wins is UNVERIFIED.
+    - Combos (after the first in-game run): the sheet's `PreservesCombo` column decides which actions carry the combo marker, as the user's combat logs show for every job. Gnashing Fang, Reign of Beasts and Scarlet Delirium no longer break the basic combo, a Red Mage's spells and Spread Shot do; Raiden Thrust and Draconian Fury start one, and Drakesbane follows Wheeling Thrust too. In game only Dragoon's were checked.
     - Known and left: haste could stay if the player's object were missing at the very moment of leaving; Aetherpact at exactly 10 gauge shows no Fey Union; the order Swiftcast and Triplecast are spent in is not in the sheets.
 - FRU marks for the player, asked for by players of 0.5.2.10:
   - `P3UltimateRelativity`, `JP · Mana`: the player is marked too, no longer the bots alone, and a setting picks it by the fire it goes with, showing only the four of the player's own role group: early 1 and 2 (Attack 1-2), mid (Ignore 2) and late (Bind 3) for a damage dealer; early (Attack 3), mid (Ignore 1), late 1 and 2 (Bind 1-2) for a tank or healer. Each names its mark in a tooltip. `NA` places no marks, so there the numbers are left out.
@@ -130,17 +131,17 @@ python tools/run_tests.py
 
 `tools/run_tests.py` splits `AnoMech.Tests` over processes, each with its own `TestResults/scenario-runs/shard-<n>/`. Release packages don't depend on it.
 
-Verified 2026-12-31, not yet run in game:
+Verified 2026-12-31:
 
 - `DalamudApiLevel` 13, `AssemblyVersion` 0.5.3.0 in the DLL; the published manifest carries the one the home repo's `scripts/build_plugins.py` stamps from `twPatch`.
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
-- Tests: `AnoMech.Tests` 3070 passed, 0 failed, 78 skipped (Umad), 40 seeds per strat; `AnoMech.Relay.Tests` 67 passed.
+- Tests: `AnoMech.Tests` 3082 passed, 0 failed, 78 skipped (Umad), 40 seeds per strat; `AnoMech.Relay.Tests` 67 passed.
 - Signature scan (the home repo's `scripts/sigscan.py`): 49 patterns, 0 missing.
 - `.github/workflows` are upstream's, for API 15 and .NET 10: they fail on this branch.
 
 ## Runtime verification
 
-Nothing on this base has run in the Taiwan client yet. What was confirmed in game on 0.5.2.x, whose scenarios are carried over: TEA P4's three scenarios, β's tethers, spots and march, 斷絕 34 固定, the regions and their waymarks in TEA and FRU, FRU P3 Apocalypse's two strats, FRU P4's Y return, and the HP bar that drops on a survived hit.
+Confirmed in game on this base (2026-12-31): the plugin loads, an FRU stay starts and returns to the inn, an update during a stay returns there first, and Dragoon's two combo lines alternate over four rounds. What was confirmed in game on 0.5.2.x, whose scenarios are carried over: TEA P4's three scenarios, β's tethers, spots and march, 斷絕 34 固定, the regions and their waymarks in TEA and FRU, FRU P3 Apocalypse's two strats, FRU P4's Y return, and the HP bar that drops on a survived hit.
 
 Pending in the Taiwan client:
 
