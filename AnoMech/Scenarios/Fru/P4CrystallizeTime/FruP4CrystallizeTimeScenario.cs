@@ -24,7 +24,7 @@ public sealed class FruP4CrystallizeTimeScenario : IScenario
     private readonly IReadOnlyList<IScenarioAi> strats = [new FruP4CrystallizeTimeAi(), new FruP4CrystallizeTimeJpAi(), new FruP4CrystallizeTimeTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
-    public void StratShown(IScenarioAi? strat) => settingsWindow.ShowRegion(strat?.Group);
+    public void SetupShown(IScenarioAi? strat, PartyRole? seat) => settingsWindow.ShowRegion(strat?.Group);
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly FruP4CrystallizeTimeSettingsWindow settingsWindow = new();
 

@@ -108,6 +108,18 @@ public class FruP3UltimateRelativityJpAiTests
         Assert.That(sent[player], Is.EqualTo(sign));
     }
 
+    [Test]
+    public void EveryPickTheMenuOffersASeatBringsItsFire([Values] PartyRole player, [Values] bool marksPlaced)
+    {
+        var choices = FruP3UltimateRelativitySettingsWindow.Choices(player, marksPlaced);
+        Assert.That(choices, Has.Count.EqualTo(marksPlaced ? 4 : 3));
+        foreach (var mark in choices)
+        {
+            var state = new FruP3UltimateRelativityState(new Rng(1), player, new FruP3UltimateRelativityStateOverrides { PlayerMark = mark });
+            Assert.That(state.Debuff(player), Is.EqualTo(FruP3UltimateRelativityState.MarkedDebuff(mark)));
+        }
+    }
+
     private static void ExpectPairSplit(Dictionary<PartyRole, Vector3> positions, PartyRole a, PartyRole b, int clockA, int clockB)
     {
         var clocks = new[] { Clock(positions[a]), Clock(positions[b]) }.OrderBy(c => c).ToArray();

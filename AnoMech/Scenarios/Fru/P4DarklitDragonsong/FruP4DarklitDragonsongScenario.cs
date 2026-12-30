@@ -23,7 +23,7 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP4DarklitDragonsongAi(playerBaitsSomberDance: false), new FruP4DarklitDragonsongAi(playerBaitsSomberDance: true), new FruP4DarklitDragonsongJpAi(), new FruP4DarklitDragonsongTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
-    public void StratShown(IScenarioAi? strat) => settingsWindow.ShowRegion(strat?.Group);
+    public void SetupShown(IScenarioAi? strat, PartyRole? seat) => settingsWindow.ShowRegion(strat?.Group);
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly FruP4DarklitDragonsongSettingsWindow settingsWindow = new();
 

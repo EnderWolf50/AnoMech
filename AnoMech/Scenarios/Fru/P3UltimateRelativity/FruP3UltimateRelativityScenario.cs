@@ -21,6 +21,7 @@ public sealed class FruP3UltimateRelativityScenario : IScenario
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3UltimateRelativityAi(), new FruP3UltimateRelativityJpAi(), new FruP3UltimateRelativityTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public void SetupShown(IScenarioAi? strat, PartyRole? seat) => settingsWindow.Show(strat?.Group, seat);
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly FruP3UltimateRelativitySettingsWindow settingsWindow = new();
 
