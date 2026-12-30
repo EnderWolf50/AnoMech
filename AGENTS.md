@@ -1,3 +1,18 @@
+# AnoMech Taiwan API 13 branch
+
+This branch keeps anomek/AnoMech v0.5.3.0, backported to Dalamud API 13 for the Taiwan client (game 7.3), with our own scenarios and `TW` strats. Read `docs/TW_API13_CHANGES.md` before changing it.
+
+## Invariants
+
+- Code comes from upstream or is written here. Anything else, an open pull request included, needs the user's yes first.
+- What the Taiwan FFXIVClientStructs lacks goes in `AnoMech/Core/Native/Implementations/Client73/`, under upstream's names, so upstream's code compiles unchanged.
+- Dancing Mad (Umad) stays compiled but out of the scenario menu: the multiplayer protocol names its types, and the 7.3 client has none of its data.
+- Player-facing text goes through `Loc.T` or `Loc.F`, with an entry in `AnoMech/Localization/zh-TW.json`.
+- `python tools/run_tests.py [--filter EXPR] [--seeds N]` runs `AnoMech.Tests` over several processes.
+- Below this section is upstream's own guide, kept as written; where it names `net10.0`, SDK 15 or C# 14 features, this branch uses `net9.0`, SDK 13 and C# 13.
+
+---
+
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this
@@ -19,8 +34,6 @@ inn, drives their casts and movement, and renders the real VFX, cast bars, tethe
 
 - The user verifies most changes in game; unit tests cover the logic that can run headless.
 - NUnit suites: `tests/AnoMech.Tests` and `tests/AnoMech.Relay.Tests`. 
-- `python tools/run_tests.py [--filter EXPR] [--seeds N]` runs `AnoMech.Tests` over several processes, about
-  five times faster than `dotnet test`. Simulation state is static, so tests can't run in parallel threads.
 - Scenarios run headless against fakes (`ScenarioCatalogTests`: every strat, random seeds, no
   deaths). `IGameData` in tests (`DataminingGameData`) reads real sheets from
   xivapi/ffxiv-datamining CSVs downloaded into `obj/datamining/<commit>/`; bump `DataminingCommit`
