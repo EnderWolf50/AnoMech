@@ -124,7 +124,7 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
         // pool instead of assuming an exact 2/4 split.
         while (tethers.Count < 2) tethers.Add(Pop(freeAgents));
         while (freeAgents.Count < 4) freeAgents.Add(Pop(tethers));
-        foreach (var (role, mark) in settingsWindow.Overrides.SecondMark.Resolve(party.PlayerRole))
+        foreach (var (role, mark) in state.SecondMarks)
             Renumber(mark.Kind() == OmegaMarkKind.Ignore ? tethers : freeAgents, role, mark.Number());
         return
         [

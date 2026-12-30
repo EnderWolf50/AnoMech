@@ -1,5 +1,6 @@
 using System.Numerics;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.SimObjects;
 using AnoMech.Core.Native.Interfaces;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Top;
@@ -161,7 +162,15 @@ public class TopP5OmegaTwAiTests
     [Test]
     public void AMarkInEachHelloWorldIsKeptWhereTheFirstAllowsTheSecond([Values] OmegaMark first, [Values] OmegaMark second)
     {
-        Assume.That(second.Kind() != OmegaMarkKind.Bind && TopP5OmegaStateOverrides.CanFollow(first, second));
+        var allowed = second.Kind() != OmegaMarkKind.Bind && first switch
+        {
+            OmegaMark.Attack1 or OmegaMark.Attack2 or OmegaMark.Attack3 or OmegaMark.Attack4 => second <= OmegaMark.Attack4,
+            OmegaMark.Bind1 or OmegaMark.Bind2 => true,
+            OmegaMark.Bind3 => second is OmegaMark.Ignore1 or OmegaMark.Ignore2,
+            _ => false,
+        };
+        if (second.Kind() != OmegaMarkKind.Bind) Assert.That(TopP5OmegaStateOverrides.CanFollow(first, second), Is.EqualTo(allowed));
+        if (!allowed) return;
         void Choose(TopP5OmegaStateOverrides o)
         {
             o.FirstMark[CasterDps] = first;
@@ -169,6 +178,74 @@ public class TopP5OmegaTwAiTests
         }
         Assert.That(Run(CasterDps, Choose).Marks[CasterDps], Is.EqualTo(SignOf(first)));
         Assert.That(Run(CasterDps, Choose, second: true).Marks[CasterDps], Is.EqualTo(SignOf(second)));
+    }
+
+    [Test]
+    public void ASecondMarkIsKeptWhateverElseTheSeatAskedFor(
+        [Values(OmegaMark.Attack1, OmegaMark.Ignore1)] OmegaMark mark, [Values] HelloWorldOrderOption order, [Values] HelloWorldTypeOption type, [Values] bool extra)
+        => Assert.That(Run(MainTank, o =>
+        {
+            o.SecondMark[MainTank] = mark;
+            o.HelloWorldOrder[MainTank] = order;
+            o.HelloWorldType[MainTank] = type;
+            o.ExtraDynamis[MainTank] = extra;
+        }, second: true).Marks[MainTank], Is.EqualTo(SignOf(mark)));
+
+    [Test]
+    public void ChangingTheSecondMarkMidRunWaitsForTheNextRun()
+    {
+        var marks = new MarksSent();
+        TopP5OmegaStateOverrides? overrides = null;
+        var run = ScenarioRun.Execute(typeof(TopP5OmegaScenario), Taiwan, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            TimelinePath = marks.Path,
+            Overrides = o => (overrides = (TopP5OmegaStateOverrides)o).SecondMark[MainTank] = OmegaMark.Attack1,
+            Probe = p =>
+            {
+                marks.Watch(p);
+                if (p.Crossed(30f)) overrides!.SecondMark[MainTank] = OmegaMark.Attack4;
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        Assert.That(marks.Read(from: SecondMarks)[MainTank], Is.EqualTo(Sign.Attack1));
+    }
+
+    // Eight marks at once leave so few deals that rolling misses them.
+    [Test]
+    public void ADealTooRareToRollIsFound()
+    {
+        PerRole.ForceSeats = true;
+        var o = new TopP5OmegaStateOverrides();
+        o.FirstMark[MainTank] = OmegaMark.Bind1;
+        o.FirstMark[OffTank] = OmegaMark.Bind2;
+        o.SecondMark[MainTank] = OmegaMark.Ignore1;
+        o.SecondMark[OffTank] = OmegaMark.Ignore2;
+        PartyRole[] attackers = [RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB];
+        for (var i = 0; i < 4; i++) o.SecondMark[attackers[i]] = OmegaMark.Attack1 + i;
+        Assert.That(o.Validate().Problems, Is.Empty);
+        for (var seed = 0; seed < 100; seed++)
+        {
+            var state = new TopP5OmegaState(new Rng(seed), SimParty.Empty, o);
+            var monitors = state.MarkedForMonitors;
+            PartyRole[] threeStacks = [.. PerRole.All.Where(r => state.DoubleDynamicTargets.Contains(r) && !monitors.Contains(r))];
+            Assert.That(threeStacks, Is.SupersetOf(new[] { MainTank, OffTank }), $"seed {seed}");
+            Assert.That(attackers.Intersect(threeStacks), Is.Empty, $"seed {seed}");
+            Assert.That(new[] { state.HelloWorldTargets[2], state.HelloWorldTargets[3] }, Is.EquivalentTo(new[] { PhysRangedDps, CasterDps }), $"seed {seed}");
+            Assert.That(state.Marked(OmegaMarkKind.Bind).Take(2), Is.EqualTo(new[] { MainTank, OffTank }), $"seed {seed}");
+        }
+    }
+
+    [Test]
+    public void AMarkOneSeatsFirstTakesFromAnothersSecondIsReported()
+    {
+        PerRole.ForceSeats = true;
+        var overrides = new TopP5OmegaStateOverrides();
+        overrides.FirstMark[MainTank] = OmegaMark.Bind2;
+        overrides.SecondMark[MainTank] = OmegaMark.Attack1;
+        Assert.That(overrides.Validate().Problems, Is.Empty);
+        overrides.FirstMark[OffTank] = OmegaMark.Ignore1;
+        Assert.That(overrides.Validate().Problems, Has.Count.EqualTo(1));
     }
 
     [Test]

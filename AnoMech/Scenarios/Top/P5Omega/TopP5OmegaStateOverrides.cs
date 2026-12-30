@@ -65,15 +65,13 @@ public sealed class TopP5OmegaStateOverrides
     // None keeps it out. Two seats wanting the same slot: the earlier one takes it.
     public (Dictionary<PartyRole, int[]> Slots, Dictionary<PartyRole, bool> Membership) ResolveHelloWorld(PartyRole localPlayerRole)
     {
-        var firstMarks = FirstMark.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value.Kind());
-        var secondMarks = SecondMark.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value.Kind());
-        var orders = HelloWorldOrder.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
+        var orders = ResolveOrders(localPlayerRole);
         var types = HelloWorldType.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
         var slots = new Dictionary<PartyRole, int[]>();
         var membership = new Dictionary<PartyRole, bool>();
         foreach (var role in PerRole.All)
         {
-            var order = OrderFor(Chosen(firstMarks, role), Chosen(secondMarks, role), orders.GetValueOrDefault(role, HelloWorldOrderOption.Auto));
+            var order = orders[role];
             var type = types.GetValueOrDefault(role, HelloWorldTypeOption.Auto);
             if (order == HelloWorldOrderOption.None) { membership[role] = false; continue; }
             int[] indices = (order, type) switch
@@ -99,16 +97,34 @@ public sealed class TopP5OmegaStateOverrides
     public Dictionary<PartyRole, bool> ResolveExtraDynamis(PartyRole localPlayerRole)
     {
         var extra = ExtraDynamis.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
-        var orders = HelloWorldOrder.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
+        var orders = ResolveOrders(localPlayerRole);
         // Three stacks at the second Hello World take the extra one; two stacks after going first take none.
         foreach (var (role, mark) in SecondMark.Resolve(localPlayerRole))
             if (mark.Kind() == OmegaMarkKind.Ignore)
                 extra[role] = true;
-            else if (orders.GetValueOrDefault(role) is HelloWorldOrderOption.First or HelloWorldOrderOption.Any)
+            else if (orders[role] == HelloWorldOrderOption.First)
                 extra[role] = false;
         foreach (var (role, mark) in FirstMark.Resolve(localPlayerRole))
             extra[role] = mark.Kind() != OmegaMarkKind.Attack;
         return extra;
+    }
+
+    // The order each seat asked for, once its marks and type are taken into account.
+    private Dictionary<PartyRole, HelloWorldOrderOption> ResolveOrders(PartyRole localPlayerRole)
+    {
+        var firstMarks = FirstMark.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value.Kind());
+        var secondMarks = SecondMark.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value.Kind());
+        var orders = HelloWorldOrder.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
+        var types = HelloWorldType.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
+        return PerRole.All.ToDictionary(role => role, role =>
+        {
+            var (first, second) = (Chosen(firstMarks, role), Chosen(secondMarks, role));
+            var order = OrderFor(first, second, orders.GetValueOrDefault(role, HelloWorldOrderOption.Auto));
+            // Second in line is out, so a seat that wants a place in it goes first.
+            var wantsPlace = order == HelloWorldOrderOption.Any
+                             || order == HelloWorldOrderOption.Auto && types.GetValueOrDefault(role) != HelloWorldTypeOption.Auto;
+            return first is null && second is not null && wantsPlace ? HelloWorldOrderOption.First : order;
+        });
     }
 
     private static OmegaMarkKind? Chosen(Dictionary<PartyRole, OmegaMarkKind> marks, PartyRole role)
@@ -165,14 +181,21 @@ public sealed class TopP5OmegaStateOverrides
             conflicts.AtMost(1, PerRole.All.Where(r => FirstMark[r] == mark).ToList(), Label(mark));
             conflicts.AtMost(1, PerRole.All.Where(r => SecondMark[r] == mark).ToList(), Label(mark));
         }
-        // Four extra stacks: every Attack past the second one needs a first in line to hold one.
-        var needed = Math.Max(0, Highest(OmegaMarkKind.Attack) - 2) + Highest(OmegaMarkKind.Ignore) + Highest(OmegaMarkKind.Bind);
-        if (needed > 4)
-            conflicts.Add(Loc.F("{0} can't all get the marks they asked for.", SettingsConflicts.Seats(PerRole.All.Where(r => FirstMark[r] != null))));
+        var marked = PerRole.All.Where(r => FirstMark[r] != null || SecondMark[r] != null).ToList();
+        if (marked.Count > 0 && !conflicts.Any && !MarksFit())
+            conflicts.Add(Loc.F("{0} can't all get the marks they asked for.", SettingsConflicts.Seats(marked)));
     }
 
-    private int Highest(OmegaMarkKind kind)
-        => PerRole.All.Select(r => FirstMark[r]).OfType<OmegaMark>().Where(m => m.Kind() == kind).Select(m => m.Number() + 1).DefaultIfEmpty().Max();
+    // The panel asks every frame, and the search is too slow for that.
+    private (string Settings, bool Fit)? lastSearch;
+
+    private bool MarksFit()
+    {
+        var settings = string.Join(",", PerRole.All.Select(r => $"{FirstMark[r]}/{SecondMark[r]}/{HelloWorldOrder[r]}/{HelloWorldType[r]}/{ExtraDynamis[r]}"));
+        if (lastSearch?.Settings != settings)
+            lastSearch = (settings, new TopP5OmegaDebuffSearch(this, PartyRole.MainTank).Any());
+        return lastSearch.Value.Fit;
+    }
 
     public static string Label(OmegaMark mark) => mark switch
     {

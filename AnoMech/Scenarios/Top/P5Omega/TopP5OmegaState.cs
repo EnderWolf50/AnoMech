@@ -28,6 +28,9 @@ public sealed class TopP5OmegaState
     // The six not first in line, shuffled; each marks themselves with the next number of their kind.
     public RoleList HelloWorldMarks { get; }
 
+    // The marks picked for the second Hello World, as they were when the run started.
+    public IReadOnlyList<(PartyRole Role, OmegaMark Mark)> SecondMarks { get; } = [];
+
     public IReadOnlyList<Direction> AttackDirections { get; }
     public IReadOnlyList<OmegaAttack> OmegaAttacks { get; } 
     public Direction BettleSpawnDirection { get; }
@@ -60,6 +63,15 @@ public sealed class TopP5OmegaState
             HelloWorldMarks = RollMarks(party, overrides);
         }
         while (!HasChosenMarks(party, overrides) && ++attempts < MaxMarkAttempts);
+        if (attempts == MaxMarkAttempts && new TopP5OmegaDebuffSearch(overrides, party.PlayerRole).Pick(rng) is { } found)
+        {
+            HelloWorldTargets = new RoleList(party, found.HelloWorld);
+            DoubleDynamicTargets = new RoleList(party, found.ExtraDynamis);
+            attempts = 0;
+            do HelloWorldMarks = RollMarks(party, overrides);
+            while (!HasChosenMarks(party, overrides) && ++attempts < MaxMarkAttempts);
+        }
+        SecondMarks = overrides.SecondMark.Resolve(party.PlayerRole).Select(x => (x.Role, x.Value)).ToList();
         MonitorTargets = new RoleList(party, overrides.MonitorTargets ?? ResolveMonitorTargets());
         BettleSpawnDirection = overrides.BettleSpawnDirection ?? rng.NextCardinal();
         MonitorSide = overrides.MonitorSide ?? rng.NextObj(MonitorSide.Left, MonitorSide.Right);
@@ -88,7 +100,7 @@ public sealed class TopP5OmegaState
     }
 
     // How high a mark's number can go depends on the others' debuffs, so a roll without room for a
-    // chosen mark is thrown again.
+    // chosen mark is thrown again, and one too rare to roll is searched for.
     private const int MaxMarkAttempts = 500;
 
     private RoleList RollMarks(SimParty party, TopP5OmegaStateOverrides overrides)
