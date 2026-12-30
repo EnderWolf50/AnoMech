@@ -311,6 +311,9 @@ internal static unsafe class JobActions
         [7568] = [Dispel()],   // Esuna
         [3561] = [Dispel()],   // The Warden's Paean (its barrier on an unafflicted target is not modelled)
 
+        // Tank LB1
+        [197]   = [TargetStatus(194, 10f)],   // Shield Wall
+
         // Tank LB3
         [199]   = [TargetStatus(196, 8f)],    // Last Bastion
         [4240]  = [TargetStatus(863, 8f)],    // Land Waker

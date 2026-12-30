@@ -393,6 +393,32 @@ public static class UwuActions
         Timing = new() { ImpactDelay = 0.60f },
     };
 
+    // -- Ultima and Aetheric Boom --
+    // UNVERIFIED: the animation locks and damage delays of Ultima, Aetheric Boom and the orbs' bursts.
+    public static readonly EnemyAction Ultima = SurvivedUnderTankLimitBreak3(Raidwide(ActionId.Ultima, 2.1f, damage: 1f));
+
+    // UNVERIFIED: the Knockback row. It pushes 10y, shields or not.
+    public static readonly EnemyAction AethericBoom = new(ActionId.AethericBoom)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Push(distance: 10f, speed: 20f, pushDelay: 0.5f)],
+    };
+
+    // UNVERIFIED: the mitigation a tank alone needs (78,000 on around 30,000 health) and the fewest others who live through sharing one.
+    public static readonly EnemyAction UltimaplasmBurst = new(ActionId.UltimaplasmBurst)
+    {
+        Cast = new() { AnimationLock = 1.3f },
+        Effects = [Damage(split: Distribution.Stack(5, understacked: TankBuster.MinMit(0.6f).PiercingInvulnerability())), DefeatCaster()],
+        Timing = new() { DamageDelay = 0.31f },
+    };
+
+    public static readonly EnemyAction FusionBurst = new(ActionId.FusionBurst)
+    {
+        Cast = new() { AnimationLock = 1.3f },
+        Effects = [Damage(Lethal), DefeatCaster()],
+        Timing = new() { DamageDelay = 0.31f },
+    };
+
     // -- Primal Roulette --
     // UNVERIFIED: the animation locks and damage delays of the primals' raidwides.
     public static readonly EnemyAction Hellfire = Raidwide(ActionId.Hellfire, 2.1f, damage: 1f);
