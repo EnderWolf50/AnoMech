@@ -8,7 +8,7 @@ using static AnoMech.Scenarios.Fru.P1FallOfFaith.FruP1FallOfFaithState;
 namespace AnoMech.Tests;
 
 // Odd tethers west, even east; of the rest the first two in the row go west. The tether about to hit
-// stands beside the boss with the other one behind; the rest stack between them for fire, or stand
+// stands beside the boss with the other one behind; the rest stack there too for fire, or stand
 // north (the earlier in the row) and south of the front one for lightning.
 public class FruP1FallOfFaithTwAiTests
 {
@@ -18,11 +18,25 @@ public class FruP1FallOfFaithTwAiTests
     private static readonly PartyRole[] GuideTethered = [MeleeDpsA, OffTank, ShieldHealer, MeleeDpsB];
 
     [Test]
+    public void MtHoldsTheBossNorthUntilTheCast()
+        => Assert.That(Vector3.Distance(Run(GuideTethered, [true, true, true, true], CastAt - 0.2f)[MainTank], new(0f, 0f, -7.7f)), Is.LessThan(0.4f));
+
+    // Before the last tether, with the first three already gone from the row.
+    [Test]
+    public void TheFreeMoveAsSoonAsTheLastTetherShows()
+    {
+        var spots = Run(GuideTethered, [true, true, true, true], TetherAt(3) + 3.8f);
+        Assert.That(spots.Where(s => s.Key is RegenHealer or MainTank or PhysRangedDps or CasterDps).Select(s => MathF.Abs(s.Value.X)), Is.All.InRange(9f, 9.8f));
+    }
+
+    [Test]
     public void TheRowRunsWestToEastSouthOfTheBoss()
     {
-        var spots = Run(GuideTethered, [true, true, true, true], CastAt - 0.2f);
-        Assert.That(WestToEast.OrderBy(role => spots[role].X), Is.EqualTo(WestToEast));
-        Assert.That(spots.Values.Select(spot => spot.Z), Is.All.InRange(4.5f, 5.5f));
+        var spots = Run([RegenHealer, CasterDps, ShieldHealer, OffTank], [true, true, true, true], CastAt + 2.9f);
+        spots.Remove(RegenHealer);
+        var row = WestToEast.Where(spots.ContainsKey);
+        Assert.That(row.OrderBy(role => spots[role].X), Is.EqualTo(row));
+        Assert.That(spots.Values.Select(spot => spot.Z), Is.All.InRange(5.3f, 6.3f));
     }
 
     [Test]
@@ -43,10 +57,9 @@ public class FruP1FallOfFaithTwAiTests
         AssertSide(tethered, 1, fire, (inOrder[2], inOrder[3]));
     }
 
-    // The guide draws the south player further south than the bots stand.
     [TestCase(MainTank, 0, -10.8f, 2.85f)]
     [TestCase(CasterDps, 1, 9.2f, 2.2f)]
-    public void FireReachesASouthPlayerOnTheGuidesSpot(PartyRole player, int tether, float x, float z)
+    public void FireReachesAPlayerALittleOffTheStack(PartyRole player, int tether, float x, float z)
         => Assert.That(ScenarioRun.Execute(typeof(FruP1FallOfFaithScenario), 0, seed: 1, new ScenarioRunOptions
         {
             PlayerRole = player,
@@ -65,10 +78,10 @@ public class FruP1FallOfFaithTwAiTests
         var side = tether % 2 == 0 ? -1f : 1f;
         Assert.Multiple(() =>
         {
-            At(tethered[tether], new(side * 6.1f, 0f, 0f));
-            At(tethered[tether ^ 2], new(side * 12.6f, 0f, 0f));
-            At(untethered.North, fire ? new(side * 9.6f, 0f, -0.2f) : new(side * 6.1f, 0f, -3.7f));
-            At(untethered.South, fire ? new(side * 10.4f, 0f, 0.9f) : new(side * 6.1f, 0f, 3.7f));
+            At(tethered[tether], new(side * 5.5f, 0f, 0f));
+            At(tethered[tether ^ 2], new(side * 9.4f, 0f, 0f));
+            At(untethered.North, fire ? new(side * 9.4f, 0f, -0.6f) : new(side * 5.5f, 0f, -3.9f));
+            At(untethered.South, fire ? new(side * 9.4f, 0f, 0.6f) : new(side * 5.5f, 0f, 3.9f));
         });
 
         void At(PartyRole role, Vector3 spot)

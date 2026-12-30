@@ -9,8 +9,8 @@ namespace AnoMech.Tests;
 
 // Pinned: M1, OT, H2 and M2 tethered in that order, all of one element.
 //
-//   West: M1 (-6.1,0) with H2 (-12.6,0) behind, H1 and MT free. East, 3.1s later: OT (6.1,0), M2
-//   (12.6,0), R and C free. Then H2 and M2 take the front, 5.6s and 5s after the first hits.
+//   West: M1 (-5.5,0) with H2 (-9.4,0) behind, H1 and MT free. East, 3.1s later: OT (5.5,0), M2
+//   (9.4,0), R and C free. Then H2 and M2 take the front, 5.6s and 5s after the first hits.
 //   Fire: a 90 degree cone from the front one at the nearest, for four. Lightning: Sinsmite on the
 //   front one, 0.33s later 120 degree cones from them at the nearest three.
 public class FruP1FallOfFaithScenarioTests
