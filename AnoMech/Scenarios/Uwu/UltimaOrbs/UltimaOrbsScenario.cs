@@ -71,7 +71,7 @@ public sealed class UltimaOrbsScenario : IScenario
     // Surviving Ultima fills a bar, unless someone is down.
     public void OnActionResolved(ActionResolved resolved)
     {
-        if (resolved.Action.ActionId == ActionId.Ultima && party.ActiveMembers().All(m => m.IsAlive()))
+        if (resolved.Action.ActionId == ActionId.Ultima && resolved.Killed.Count == 0 && party.AllMembers().All(m => m.IsAlive()))
             party.LimitBreak.Set(1f);
     }
 

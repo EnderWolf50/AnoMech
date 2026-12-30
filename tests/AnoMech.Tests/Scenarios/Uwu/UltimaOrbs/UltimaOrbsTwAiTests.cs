@@ -59,6 +59,22 @@ public class UltimaOrbsTwAiTests
         Assert.That(misplaced, Is.Empty);
     }
 
+    [Test]
+    public void UltimaFillsABarOnlyWithEveryoneAlive([Values] bool someoneIsDown)
+    {
+        int? bars = null;
+        Run(CasterDps, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                if (someoneIsDown && p.Crossed(7f)) ((ISimPartyMember)p.Member(CasterDps)!).OnKilled(byEnvironment: false);
+                if (p.Crossed(10.5f)) bars = p.World.Party.LimitBreak.FilledBars;
+            },
+        });
+        Assert.That(bars, Is.EqualTo(someoneIsDown ? 0 : 1));
+    }
+
     // An orb met on the way out would go off before the tank is ready for it.
     [Test]
     public void TheBoomCarriesNobodyIntoAnOrb([Values] PartyRole player)
