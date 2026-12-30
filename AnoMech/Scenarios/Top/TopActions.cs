@@ -219,6 +219,49 @@ public static class TopActions
         ],
     };
 
+    // -- P1 Pantokrator --
+    // UNVERIFIED: the DamageDelay and AnimationLock of all of these.
+    public static readonly EnemyAction FirstFlameThrower = AvoidableHit(ActionId.FlameThrower_7B0D, omenDelay: 0f);
+    public static readonly EnemyAction FlameThrower = AvoidableHit(ActionId.FlameThrower, omenDelay: 2f);
+    public static readonly EnemyAction BallisticImpact = AvoidableHit(ActionId.BallisticImpact, omenDelay: 0f);
+
+    private static EnemyAction AvoidableHit(uint actionId, float omenDelay) => new(actionId)
+    {
+        Cast = new() { OmenDelay = omenDelay, AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(MagicVulns), ApplyStatus(StatusId.DamageDown, 180f, delayToEffectResult: true)],
+    };
+
+    public static readonly EnemyAction GuidedMissileKyrios = new(ActionId.GuidedMissileKyrios)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(MagicVulns), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction CondensedWaveCannonKyrios = new(ActionId.CondensedWaveCannonKyrios)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(MagicVulns, split: Stack(3)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction WaveCannonKyrios = new(ActionId.WaveCannonKyrios)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(MagicVulns), ApplyStatus(StatusId.MagicVulnerabilityUp, 9.96f)],
+    };
+
+    // Two cones at once, so whoever takes both needs to be invulnerable.
+    public static readonly EnemyAction DiffuseWaveCannonKyrios = new(ActionId.DiffuseWaveCannonKyrios)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Area = new() { Size = MathF.PI / 3f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp, requiredMitigation: 1f), TankBuster), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
     // -- Hyper Pulse --
     public static readonly EnemyAction HyperPulseSigma = new(ActionId.HyperPulseSigma)
     {

@@ -125,6 +125,7 @@ public static class TopConstants
         public const uint AmplificationInconsistent = 35818;
         public const uint BeginHypothesis = 35819;
         public const uint InitiatingDirectAnalysis = 35800;
+        public const uint Pantokrator = 35801;
         public const uint HelloWorld = 35809;
         public const uint ImitationOfMortalForm = 35805;
         public const uint ReconfigurationSequence = 35806;
@@ -271,6 +272,8 @@ public static class TopConstants
         public const uint BlasterP1 = 31495;                        // 7.9s cast, the first set
         public const uint BlasterP1Repeat = 31496;                  // no cast, the second and third
         public const uint BlasterP1Last = 31497;                    // no cast, the fourth
+        // -- P1 Pantokrator --
+        public const uint Pantokrator = 31499;
         // -- P3 Hello World --
         public const uint HelloWorld = 31573;
         public const uint CriticalUnderflowBug = 31578;             // Helper->player, no cast, range 5 circle — red rot runs out
@@ -378,6 +381,10 @@ public static class TopConstants
         public const ushort SecondInLine = 3005;
         public const ushort ThirdInLine = 3006;
         public const ushort FourthInLine = 3451;
+        public const ushort DamageDown = 2911;
+        // P1 Pantokrator, by round: 12, 18, 24 and 30s.
+        public static readonly IReadOnlyList<ushort> GuidedMissileKyriosIncoming = [3424, 3495, 3496, 3497];
+        public static readonly IReadOnlyList<ushort> CondensedWaveCannonKyriosIncoming = [3507, 3508, 3509, 3510];
         public const ushort MemoryLoss = 1626;
         public const ushort HPPenalty = 3401;
         public const ushort CodeMi = 3447;                          // 0xD77 — P6 Alpha Omega 'Code M/i' form
@@ -436,6 +443,7 @@ public static class TopConstants
         public const uint PlaystationO = 416;
         public const uint PlaystationTr = 417;
         public const uint WaveCannon = 244;
+        public const uint WaveCannonKyrios = 23;
 
         public static readonly IReadOnlyList<uint> Playstation = [PlaystationX, PlaystationSq, PlaystationO, PlaystationTr];
     }
