@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using AnoMech.Scenarios.Dsr.P2StrengthOfTheWard;
+using AnoMech.Scenarios.Dsr.P2SanctityOfTheWard;
 using AnoMech.Scenarios.Dsr.P3Nidhogg;
 using AnoMech.Scenarios.Dsr.P5DeathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P5WrathOfTheHeavens;
@@ -134,6 +135,7 @@ public sealed class ScenarioCatalog
         new TopP6WaveCannon2Scenario(),
         new TopP6AlphaOmegaScenario(),
         new DsrP2StrengthOfTheWardScenario(),
+        new DsrP2SanctityOfTheWardScenario(),
         new DsrP3NidhoggScenario(),
         new DsrP5WrathOfTheHeavensScenario(),
         new DsrP5DeathOfTheHeavensScenario(),

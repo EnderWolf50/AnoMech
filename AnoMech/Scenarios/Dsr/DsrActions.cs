@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Numerics;
 using AnoMech.Core.EnemyActions;
 using AnoMech.Core.Native.Interfaces;
 using AnoMech.Core.SimObjects;
@@ -776,5 +777,87 @@ public static class DsrActions
         Effects = [Damage(Lethal)],
         Timing = new() { DamageDelay = 0.6f },
         DeathExplanation = "a Conviction tower was left empty",
+    };
+
+    // UNVERIFIED: how few live through it.
+    public static readonly EnemyAction SacredSever = new(ActionId.SacredSever)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp), split: Stack(3)),
+            ApplyStatus(StatusId.PhysicalVulnerabilityUp, 2f),
+        ],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = "Sacred Sever; four share each leap, and no group takes two in a row",
+    };
+
+    // The knight flies from where they stand to the cast's location.
+    public static readonly EnemyAction ShiningBlade = new(ActionId.ShiningBlade)
+    {
+        Cast = new() { AnimationLock = 1.0f },
+        Area = new()
+        {
+            AdjustTargets = (ctx, _) => ctx.Party.Find.InsideRect(
+                ctx.Caster.Placement().Face(ctx.Origin.Position), 3f, Vector3.Distance(ctx.Caster.Position, ctx.Origin.Position)),
+        },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.4f },
+        DeathExplanation = "in a Shining Blade charge",
+    };
+
+    public static readonly EnemyAction BrightFlare = new(ActionId.BrightFlare)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = "within 9y of a Brightsphere",
+    };
+
+    private static EnemyAction HeavensStakeHit(uint actionId, float? innerRadius, string where) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Area = new() { Size = innerRadius },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = where,
+    };
+
+    public static readonly EnemyAction HeavensStakeCircle = HeavensStakeHit(ActionId.HeavensStakeCircle, null, "in a Heavens' Stake circle");
+    public static readonly EnemyAction HeavensStakeDonut = HeavensStakeHit(ActionId.HeavensStakeDonut, 15f, "in Heavens' Stake's outer ring");
+
+    public static readonly EnemyAction HiemalStormHit = new(ActionId.HiemalStormHit)
+    {
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.IceResistanceDownII), split: Stack(2)),
+            ApplyStatus(StatusId.IceResistanceDownII, 2.96f),
+        ],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = "Hiemal Storm; each pair takes one, 7y wide",
+    };
+
+    public static readonly EnemyAction FirstSanctityTower = ConvictionTower with { ActionId = ActionId.FirstSanctityTower };
+    public static readonly EnemyAction SecondSanctityTower = ConvictionTower with { ActionId = ActionId.SecondSanctityTower };
+
+    public static readonly EnemyAction HolyCometHit = new(ActionId.HolyCometHit)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [Damage()],
+        Timing = new() { DamageDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction HolyImpact = new(ActionId.HolyImpact)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = "two Holy Comets landed within 5y of each other",
+    };
+
+    public static readonly EnemyAction FaithUnmovingP2 = FaithUnmoving with
+    {
+        Effects = [Damage(), Knockback(KnockbackId.FaithUnmoving, knockbackDelay: 0.54f, ignoresKbi: false)],
     };
 }

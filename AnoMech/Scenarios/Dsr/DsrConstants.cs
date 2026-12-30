@@ -80,6 +80,9 @@ public static class DsrConstants
         public const uint SerAdelphel = 12601;
         public const uint SerJanlenoux = 12632;
         public const uint SerHermenost = 12636;
+        public const uint SerHaumeric = 12638;
+        public const uint Brightsphere = 13070;
+        public const uint HolyComet = 12591;
     }
 
     public static class BNpcNameId
@@ -106,6 +109,9 @@ public static class DsrConstants
         public const uint SerAdelphel = 3634;
         public const uint SerJanlenoux = 3635;
         public const uint SerHermenost = 3640;
+        public const uint SerHaumeric = 3643;
+        public const uint Brightsphere = 4385;
+        public const uint HolyComet = 11321;
     }
 
     public static class LayoutId
@@ -147,6 +153,7 @@ public static class DsrConstants
         public static readonly NpcAppearance SerAdelphel = new(MainHand: 0x4003700C9, OffHand: 0x4001F0065, Equipment: [0x20001, 0x20001, 0x0, 0x20001]);
         public static readonly NpcAppearance SerJanlenoux = new(MainHand: 0x4003900C9, OffHand: 0x4001F0065, Equipment: [0x30001, 0x30001, 0x0, 0x30001]);
         public static readonly NpcAppearance SerHermenost = new(MainHand: 0x400150191, Equipment: [0x20002, 0x20002, 0x0, 0x50001]);
+        public static readonly NpcAppearance SerHaumeric = new(MainHand: 0x300240321, Equipment: [0x20004, 0x20004, 0x0, 0xB0001]);
     }
 
     public static class VoiceLineId
@@ -287,6 +294,22 @@ public static class DsrConstants
         public const uint HolyShieldBash = 0x62D1;
         public const uint HolyBladedance = 0x62D2;
         public const uint HolyBladedanceHit = 0x62D3;
+        public const uint SanctityOfTheWard = 0x63E1;
+        public const uint ShiningBlade = 0x63E2;
+        public const uint SacredSever = 0x63E3;
+        public const uint BrightFlare = 0x62CF;
+        public const uint FirstSanctityConviction = 0x737B;
+        public const uint FirstSanctityTower = 0x737C;
+        public const uint SecondSanctityConviction = 0x6FEA;
+        public const uint SecondSanctityTower = 0x6FEB;
+        public const uint HeavensStake = 0x6FAE;
+        public const uint HeavensStakeCircle = 0x6FAF;
+        public const uint HeavensStakeDonut = 0x6FB0;
+        public const uint HiemalStorm = 0x63E6;
+        public const uint HiemalStormHit = 0x63E7;
+        public const uint HolyComet = 0x63E8;
+        public const uint HolyCometHit = 0x63E9;
+        public const uint HolyImpact = 0x63EA;
     }
 
     public static class StatusId
@@ -327,6 +350,8 @@ public static class DsrConstants
         public const ushort DeepFreeze = 3480;
         public const ushort IceResistanceDownII = 2903;
         public const ushort DownForTheCount = 3165;
+        public const ushort Prey = 562;
+        public const ushort Frostbite = 2946;
     }
 
     public static class LockonId
@@ -340,6 +365,9 @@ public static class DsrConstants
         // Both dragons' Cauterize aim at whoever holds it.
         public const uint Cauterize = 0x14;
         public const uint SkywardLeapP2 = 0x14A;
+        public const uint OneSword = 0x32;
+        public const uint TwoSwords = 0x33;
+        public const uint Meteor = 0x11D;
     }
 
     public static class TetherId
@@ -378,6 +406,8 @@ public static class DsrConstants
         public const uint LiquidHeavenPuddle = 2012804;
         public const uint MeteorCircleMark = 2012807;
         public const uint AkhMornFire = 2012803;
+        public const uint HeavensStakeFire = 2012806;
+        public const uint HiemalStormIce = 2012802;
     }
 
     public static class TimelineId
