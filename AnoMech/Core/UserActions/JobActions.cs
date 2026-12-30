@@ -246,7 +246,7 @@ internal static unsafe class JobActions
     private static readonly ResourceGauge RprVoidShroud = new() { Read = jgm => jgm->Reaper.VoidShroud, Write = (jgm, v) => jgm->Reaper.VoidShroud = (byte)v, Max = 8 };
     private static readonly ResourceGauge SgeAddersting = new() { Read = jgm => jgm->Sage.Addersting, Write = (jgm, v) => jgm->Sage.Addersting = (byte)v, Max = 3 };
     private static readonly ResourceGauge PctPalette = new() { Read = jgm => jgm->Pictomancer.PalleteGauge, Write = (jgm, v) => jgm->Pictomancer.PalleteGauge = (byte)v, Max = 100 };
-    private static readonly ResourceGauge PctPaint = new() { Read = jgm => jgm->Pictomancer.Paint, Write = (jgm, v) => jgm->Pictomancer.Paint = (byte)v, Max = 5 };
+    private static readonly ResourceGauge PctPaint = new() { Read = jgm => jgm->Pictomancer.Paint, Write = (jgm, v) => jgm->Pictomancer.Paint = (byte)v, Max = 5, CapacityAtLevel = level => level < 80 ? 0 : 5 };
     private static readonly ResourceGauge BlmPolyglot = new() { Read = jgm => jgm->BlackMage.PolyglotStacks, Write = (jgm, v) => jgm->BlackMage.PolyglotStacks = (byte)v, Max = 3, CapacityAtLevel = level => level < 70 ? 0 : level < 80 ? 1 : level < 98 ? 2 : 3 };
     private static readonly ResourceGauge PldOath = new() { Read = jgm => jgm->Paladin.OathGauge, Write = (jgm, v) => jgm->Paladin.OathGauge = (byte)v, Max = 100 };
 
@@ -690,15 +690,18 @@ internal static unsafe class JobActions
         // PCT
         [34650] = [Status(3675, 30f)], [34656] = [Status(3675, 30f)], [34653] = [Status(3675, 30f)], [34659] = [Status(3675, 30f)], // → Aetherhues
         [34651] = [Status(3676, 30f)], [34657] = [Status(3676, 30f)], [34654] = [Status(3676, 30f)], [34660] = [Status(3676, 30f)], // → Aetherhues II
-        [34652] = [Gauge(PctPalette, 25), Gauge(PctPaint, 1)], [34658] = [Gauge(PctPalette, 25), Gauge(PctPaint, 1)], // Water in Blue (I/II): +25 palette, +1 paint
+        [34652] = [AtLevel(60, Gauge(PctPalette, 25)), Gauge(PctPaint, 1)], [34658] = [AtLevel(60, Gauge(PctPalette, 25)), Gauge(PctPaint, 1)], // Water in Blue (I/II): +25 palette, +1 paint
         [34655] = [Gauge(PctPaint, 1)], [34661] = [Gauge(PctPaint, 1)], [34688] = [Gauge(PctPaint, 1)], // Thunder in Magenta (I/II) + Rainbow Drip: +1 paint
         [34662] = [Gauge(PctPaint, -1)], [34663] = [Gauge(PctPaint, -1)],   // Holy in White / Comet in Black: spend 1 paint
-        [34683] = [Status(3674, 0f, 3), Status(3691, 0f)],  // Subtractive Palette (3 stk) + Monochrome Tones
+        [34683] = [Status(3674, 0f, 3), Unlocks(34663, Status(3691, 0f))],  // Subtractive Palette (3 stk) + Monochrome Tones
         [34674] = [Status(3680, 30f, 3)],                   // Striking Muse → Hammer Time (3 stk)
-        [34675] = [Status(3685, 20f), Status(3690, 30f), Status(3689, 30f), Status(3688, 30f, 5), Status(3681, 20f)], // Starry Muse suite
+        [34675] = [Status(3685, 20f), Status(3690, 30f),
+            AtLevel(82, Status(Jobs.PictomancerStateHandler.Inspiration, 30f), Status(Jobs.PictomancerStateHandler.Hyperphantasia, 30f, 5)),
+            Unlocks(34681, Status(3681, 20f))], // Starry Muse suite
         [34671] = [Status(4103, 0f)],                       // Winged Muse → Moogle Portrait
         [34673] = [Status(4104, 0f)],                       // Fanged Muse → Madeen Portrait
         [34685] = [Status(3686, 10f)],                      // Tempera Coat → self-status (enables Tempera Grassa)
+        [34686] = [TargetStatus(3687, 10f)],                // Tempera Grassa: the party's share of it
 
         // SGE
         [24293] = [new DamageOverTimeEffect(2614, 30f, 2615, 2616)],
@@ -832,7 +835,7 @@ internal static unsafe class JobActions
         [1954] = [AnyWeaponskill()],   // Bunshin: one stack per weaponskill
         [3875] = [ActionId(7527), ActionId(7528), ActionId(7529), ActionId(45960), ActionId(45961), ActionId(45962), ActionId(7530), ActionId(37002), ActionId(37003)],  // Magicked Swordplay: enchanted melee
         [110]  = [AnyWeaponskill()],   // Perfect Balance: one stack per weaponskill
-        [3688] = [AnyGcd()],           // Hyperphantasia: one stack per pictomancy GCD
+        [3688] = [new HyperphantasiaPredicate()],
     };
 
     // The statuses the player held when the action was pressed. The press spends them before its effects
@@ -986,6 +989,7 @@ internal static unsafe class JobActions
         [24394] = 3905, // Ideal Host
         [3549] = 1177, [3550] = 1177,
         [7391] = 1972, [7392] = 1972,   // Quietus / Bloodspiller under Delirium
+        [34683] = 3690,   // Subtractive Palette under Subtractive Spectrum
         [34626] = 3671,   // Reawaken under Ready to Reawaken
         // Enchanted melee under Magicked Swordplay, which spends a stack instead of the mana:
         [7527] = 3875, [7528] = 3875, [7529] = 3875, [45960] = 3875, [45961] = 3875, [45962] = 3875,
@@ -1048,6 +1052,10 @@ internal static unsafe class JobActions
     {
         public override void Add(JobGaugeManager* jgm, int amount)
             => base.Add(jgm, Jobs.RedMageStateHandler.GainFor(amount, Read(jgm), other(jgm)));
+    }
+    private sealed class HyperphantasiaPredicate : IActionPredicate
+    {
+        public bool Matches(uint actionId) => Jobs.PictomancerStateHandler.SpendsHyperphantasia(actionId);
     }
     private sealed class AcceleratedPredicate : IActionPredicate
     {

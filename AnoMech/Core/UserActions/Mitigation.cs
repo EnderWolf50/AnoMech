@@ -98,6 +98,10 @@ public readonly record struct Mitigation(
 
         [2707] = new(Magic: 0.10f),    // Magick Barrier
 
+        // PCT
+        [3686] = new(ShieldHp: 0.20f), // Tempera Coat
+        [3687] = new(ShieldHp: 0.10f), // Tempera Grassa
+
         // MNK
         [1179] = new(Damage: 0.20f),   // Riddle of Earth
 

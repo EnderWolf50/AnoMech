@@ -134,6 +134,7 @@ public sealed unsafe class UserActions : IUserActions
         {
             SageStateHandler.OnBarrierSpent(target, status.StatusId, status.SourceObject);
             DarkKnightStateHandler.OnShieldSpent(target, status);
+            PictomancerStateHandler.OnShieldSpent(target, status);
         }
         if (status.StatusId == 3903 && reason is AnoMech.Core.Game.StatusLossReason.Expired or AnoMech.Core.Game.StatusLossReason.Absorbed)
             WhiteMageStateHandler.ApplyDivineAura(target);
