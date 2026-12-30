@@ -46,6 +46,7 @@ public sealed unsafe class UserActions : IUserActions
         new SageStateHandler(),
         new NinjaStateHandler(),
         new BardStateHandler(),
+        new DragoonStateHandler(),
         new ActionEffectHandler(),
         new TimedGaugeHandler(),
         new CastInterruptHandler(),

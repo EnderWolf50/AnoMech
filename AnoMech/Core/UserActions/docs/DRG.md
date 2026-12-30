@@ -21,7 +21,7 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 | Battle Litany | 3557 | ✅ | Battle Litany (786) |
 | Fang and Claw | 3554 | ➖ | native Drakesbane swap |
 | Wheeling Thrust | 3556 | ➖ | native Drakesbane swap |
-| Geirskogul | 3555 | ✅ | Life of the Dragon (3177) + Nastrond Ready (3844) |
+| Geirskogul | 3555 | ✅ | Life of the Dragon (3177) + Nastrond Ready (3844); the gauge's Life of the Dragon, which Stardiver and Starcross need, is `DragoonStateHandler`'s |
 | Sonic Thrust | 7397 | ✅ | combo bonus Power Surge (2720) |
 | Drakesbane | 36952 | ✅ | combo bonus Draconian Fire (1863) |
 | Mirage Dive | 7399 | ✅ | consumes Dive Ready (1243) |
