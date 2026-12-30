@@ -524,7 +524,7 @@ internal static unsafe class JobActions
         [7518]  = [Status(1238, 20f), Unlocks(37006, Status(3877, 30f))],  // Acceleration + Grand Impact Ready
         [7520]  = [Status(1239, 20f), Unlocks(37005, Status(3876, 30f))],  // Embolden + Thorned Flourish
         // Manafication (its last stack readies Prefulgence: RedMageStateHandler) + Magicked Swordplay (3 stk)
-        [7521]  = [BelowLevel(90, AtLevel(78, Status(1971, 30f, 4))), AtLevel(90, Status(1971, 30f, 6)), Status(3875, 30f, 3)],
+        [7521]  = [BelowLevel(90, AtLevel(78, Status(1971, 30f, 5))), AtLevel(90, Status(1971, 30f, 6)), Status(3875, 30f, 3)],
         [25857] = [TargetStatus(2707, 10f)],   // Magick Barrier
         // Enchanted melee each grant 1 Mana Stack (at 3, Verthunder/Veraero → Verflare/Verholy):
         [7527] = [Gauge(RdmManaStacks, 1)], [7528] = [Gauge(RdmManaStacks, 1)], [7529] = [Gauge(RdmManaStacks, 1)], // Enchanted Riposte/Zwerchhau/Redoublement
