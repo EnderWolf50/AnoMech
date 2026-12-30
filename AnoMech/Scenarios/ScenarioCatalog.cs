@@ -1,8 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using AnoMech.Scenarios.Dsr.P3Nidhogg;
+using AnoMech.Scenarios.Fru.P1FallOfFaith;
+using AnoMech.Scenarios.Fru.P1TurnOfTheHeavens;
+using AnoMech.Scenarios.Fru.P1UtopianSky;
 using AnoMech.Scenarios.Fru.P2DiamondDust;
 using AnoMech.Scenarios.Fru.P2LightRampant;
+using AnoMech.Scenarios.Fru.P2MirrorMirror;
 using AnoMech.Scenarios.Fru.P3Apocalypse;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
 using AnoMech.Scenarios.Fru.P4CrystallizeTime;
@@ -72,7 +76,11 @@ public sealed class ScenarioCatalog
     [
         // TC API13 port: Dancing Mad (Umad) is 7.51 content with no rows, actions or VFX in the 7.3
         // client, so its scenarios stay compiled (the multiplayer protocol names their types) but unlisted.
+        new FruP1UtopianSkyScenario(),
+        new FruP1TurnOfTheHeavensScenario(),
+        new FruP1FallOfFaithScenario(),
         new FruP2DiamondDustScenario(),
+        new FruP2MirrorMirrorScenario(),
         new FruP2LightRampantScenario(),
         new FruP3UltimateRelativityScenario(),
         new FruP3ApocalypseScenario(),

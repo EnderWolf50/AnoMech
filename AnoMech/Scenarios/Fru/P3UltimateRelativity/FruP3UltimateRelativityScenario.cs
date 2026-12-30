@@ -18,9 +18,10 @@ public sealed class FruP3UltimateRelativityScenario : IScenario
     public string Name => "Ultimate Relativity";
     public IPhase Phase => FruZone.P3;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3UltimateRelativityAi(), new FruP3UltimateRelativityJpAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3UltimateRelativityAi(), new FruP3UltimateRelativityJpAi(), new FruP3UltimateRelativityTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public void SetupShown(IScenarioAi? strat, PartyRole? seat) => settingsWindow.Show(strat?.Group, seat);
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly FruP3UltimateRelativitySettingsWindow settingsWindow = new();
 
@@ -35,7 +36,7 @@ public sealed class FruP3UltimateRelativityScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        state = new FruP3UltimateRelativityState(world.Rng, settingsWindow.Overrides);
+        state = new FruP3UltimateRelativityState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
         speedTethers.Clear();
         returns.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)

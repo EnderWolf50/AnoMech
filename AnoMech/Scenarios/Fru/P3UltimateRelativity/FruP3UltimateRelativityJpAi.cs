@@ -10,12 +10,12 @@ using static AnoMech.Scenarios.Fru.P3UltimateRelativity.FruP3UltimateRelativityS
 
 namespace AnoMech.Scenarios.Fru.P3UltimateRelativity;
 
-public sealed class FruP3UltimateRelativityJpAi : IScenarioAi<FruP3UltimateRelativityState>
+public class FruP3UltimateRelativityJpAi : IScenarioAi<FruP3UltimateRelativityState>
 {
-    public string Name => "JP · Mana";
-    public string Group => "JP";
+    public virtual string Name => "JP · Mana";
+    public virtual string Group => "JP";
 
-    private const float S = 1f / 2.358f;
+    protected const float S = 1f / 2.358f;
     private const float FirstPressEarliest = 1f;
     private const float FirstPressLatest = 2f;
     private const float GapBetweenPressesShortest = 0.3f;
@@ -48,13 +48,19 @@ public sealed class FruP3UltimateRelativityJpAi : IScenarioAi<FruP3UltimateRelat
         selfMarks.Clear();
         var reactions = world.Stream("relativity-self-marks");
         var pressedAfter = Between(reactions, FirstPressEarliest, FirstPressLatest);
-        foreach (var role in reactions.Shuffle(Enum.GetValues<PartyRole>()))
+        var pressOrder = reactions.Shuffle(Enum.GetValues<PartyRole>()).ToList();
+        if (state.PlayerMarksFirst is { } first)
+        {
+            pressOrder.Remove(world.Party.PlayerRole);
+            pressOrder.Insert(first ? 0 : pressOrder.Count, world.Party.PlayerRole);
+        }
+        foreach (var role in pressOrder)
         {
             var sign = MacroMark(role);
             selfMarks[role] = sign;
             world.Events.Add(AssignAt + pressedAfter, () =>
             {
-                if (world.Party.Get(role) is { } member && member.IsAlive() && world.Party.IsBotDriven(member))
+                if (world.Party.Get(role) is { } member && member.IsAlive())
                     world.Party.Mark(sign, member);
             });
             pressedAfter += Between(reactions, GapBetweenPressesShortest, GapBetweenPressesLongest);
@@ -115,10 +121,12 @@ public sealed class FruP3UltimateRelativityJpAi : IScenarioAi<FruP3UltimateRelat
         return direction * (23f * S) + tangent * (state.Clockwise(HourglassClock(role)) ? -1f : 1f) * (4.1f * S);
     }
 
+    protected virtual float IcedSupportFirstRadius => 20.5f * S;
+
     private Vector3? FireSpot(PartyRole role, int wave, bool intermediate = false)
     {
         var fireWave = FruP3UltimateRelativityState.FireWave(state.Debuff(role));
-        if (wave == 0 && state.Debuff(role) == RelativityDebuff.ShortSupport && !state.DpsIce) return At(role, 20.5f * S);
+        if (wave == 0 && state.Debuff(role) == RelativityDebuff.ShortSupport && !state.DpsIce) return At(role, IcedSupportFirstRadius);
         return At(role, fireWave == wave ? (intermediate ? 20.5f : 32.5f) * S : 3f * S);
     }
 

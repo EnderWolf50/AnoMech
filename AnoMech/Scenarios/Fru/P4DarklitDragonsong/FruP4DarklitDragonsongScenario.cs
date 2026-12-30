@@ -20,11 +20,17 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
     public string Name => "Darklit Dragonsong";
     public IPhase Phase => FruZone.P4;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP4DarklitDragonsongAi(playerBaitsSomberDance: false), new FruP4DarklitDragonsongAi(playerBaitsSomberDance: true), new FruP4DarklitDragonsongJpAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP4DarklitDragonsongAi(playerBaitsSomberDance: false), new FruP4DarklitDragonsongAi(playerBaitsSomberDance: true), new FruP4DarklitDragonsongJpAi(), new FruP4DarklitDragonsongTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public void SetupShown(IScenarioAi? strat, PartyRole? seat) => settingsWindow.ShowRegion(strat?.Group);
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly FruP4DarklitDragonsongSettingsWindow settingsWindow = new();
+
+    // An empty arena first, to get ready in.
+    public const float UsurperAppearsAt = 4f;
+    private const float UsurperPullableAt = 10f;
+    private const float UsurperRepositionsAt = 14.8f;
 
     private static readonly Vector3 FragmentPosition = new(0, 0, -16);
     // Curse chains stretched shorter than this snap. UNVERIFIED: retail's limit lies between 9.4 and 9.8.
@@ -49,11 +55,16 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        state = new FruP4DarklitDragonsongState(world.Rng, settingsWindow.Overrides);
+        state = new FruP4DarklitDragonsongState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
         links.Clear();
         fragmentBroken = false;
         towers.Clear();
         akhRhaiPuddles.Clear();
+        world.Events.StartingAt(-UsurperAppearsAt, () => Schedule(selectedAi));
+    }
+
+    private void Schedule(int? selectedAi)
+    {
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<FruP4DarklitDragonsongState>)AiStrats[idx]).Run(state, world);
 
@@ -71,12 +82,20 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
         world.Events.Add(6.6f, EdgeOfOblivion);
         for (var hit = 0; hit < 10; hit++)
             world.Events.Add(9.15f + hit * 0.59f, RepeatAkhRhai);
+        world.Events.Add(UsurperPullableAt, () => usurper?.SetTarget(world.Party.Get(PartyRole.MainTank)));
+        for (var time = UsurperPullableAt; time < UsurperRepositionsAt; time += 0.1f)
+            world.Events.Add(time, KeepWyrmOnUsurper);
+        world.Events.Add(UsurperRepositionsAt, () => usurper?.Follow(null));
         world.Events.Add(12.6f, () => oracle?.PlayActionTimeline(TimelineId.OracleShow));
         world.Events.Add(12.6f, () => oracle?.SetTargetable(true));
-        world.Events.Add(14.8f, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
+        world.Events.Add(UsurperRepositionsAt, () => usurper?.Face(Vector3.Zero));
+        world.Events.Add(UsurperRepositionsAt, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
         world.Events.Add(14.8f, () => oracle?.Face(OracleCenterSpot));
         world.Events.Add(14.8f, () => oracle?.Cast(ActionId.OracleReposition, animationLock: 1.1f));
+        world.Events.Add(15.4f, () => usurper?.SetPosition(Vector3.Zero));
         world.Events.Add(15.4f, () => oracle?.SetPosition(OracleCenterSpot));
+        world.Events.Add(15.6f, () => wyrm?.SetPosition(new Placement(Vector3.Zero, MathF.PI)));
+        world.Events.Add(16f, () => usurper?.SetRotation(MathF.PI));
         world.Events.Add(16f, () => oracle?.SetRotation(0f));
         world.Events.Add(16f, () => BattleTalk(usurper, 0x6, UsurperBattleTalk));
         world.Events.Add(16f, () => MarkWaters(LockonId.Stack));
@@ -125,6 +144,8 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
             world.Events.Add(57.75f + 1.05f * hit, AkhMorn);
     }
 
+    private Placement UsurperEntrance => new(new Vector3(0, 0, state.UsurperNorth ? -10 : 10), state.UsurperNorth ? 0f : MathF.PI);
+
     // TODO: the Fragment's HP bar empties when it's hit; a spawned enemy's HP can't be set.
     private void SpawnActors()
     {
@@ -134,7 +155,7 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
             Level: Level,
             Targetable: true,
             EnemyList: EnemyListMode.Always,
-            Placement: new Placement(Vector3.Zero, MathF.PI),
+            Placement: UsurperEntrance,
             InitialModeAttributeFlags: 0xFC,
             LayoutId: LayoutId.UsurperP4));
         oracle = world.SpawnEnemy(new EnemySpawnConfig(
@@ -184,7 +205,15 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
         NameId: BNpcNameId.GreatWyrm,
         Level: Level,
         EnemyList: EnemyListMode.Never,
-        Placement: new Placement(Vector3.Zero, MathF.PI)));
+        Placement: usurper?.Placement() ?? UsurperEntrance));
+
+    private void KeepWyrmOnUsurper()
+    {
+        if (usurper is not { } boss || wyrm is not { } shadow) return;
+        if (boss.MoveDestination is { } destination) shadow.MoveTo(destination);
+        else if (Vector3.Distance(shadow.Position, boss.Position) > 0.05f) shadow.MoveTo(boss.Position, finalRotation: boss.Rotation);
+        else shadow.SetRotation(boss.Rotation);
+    }
 
 
     private void BattleTalk(SimEnemy? speaker, uint line, uint nameId)

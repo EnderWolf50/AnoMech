@@ -17,6 +17,7 @@ public sealed class EnemyActionContext
 
     // Surecast, Arm's Length, Inner Strength.
     internal static readonly ushort[] KnockbackImmunityStatuses = [160, 1209, 2663];
+    internal static bool IsKnockbackImmune(SimCharacter who) => Array.Exists(KnockbackImmunityStatuses, who.HasStatus);
 
     internal EnemyActionContext(EnemyAction action, SimCharacter caster, SimCharacter? target, Placement origin, SimParty party, float releaseDelay)
     {
@@ -66,13 +67,16 @@ public sealed class EnemyActionContext
     // row. The first push wins. Unless ignoresKbi, a knockback immunity status stops it.
     public void Knockback(SimCharacter who, float distance, float speed, float? delay = null, uint? knockbackRow = null, bool ignoresKbi = true)
     {
-        if (!ignoresKbi && Array.Exists(KnockbackImmunityStatuses, who.HasStatus)) return;
+        if (!ignoresKbi && IsKnockbackImmune(who)) return;
         var row = knockbackRow is { } id ? Natives.Data.Knockback(id) : null;
         var from = row switch
         {
             { AwayFromTarget: true } when Target is not null => Target.Position,
             // Pushed along the caster's facing: away from a point right behind the pushed one.
             { Direction: 3 } => who.Position - new System.Numerics.Vector3(System.MathF.Sin(Caster.Rotation), 0f, System.MathF.Cos(Caster.Rotation)),
+            // To the caster's right or left, the same way.
+            { Direction: 4 } => new Placement(who.Position, Caster.Rotation).MoveRight(-1f).Position,
+            { Direction: 5 } => new Placement(who.Position, Caster.Rotation).MoveRight(1f).Position,
             _ => Caster.Position,
         };
         Outcome(who).Push ??= new Push(from, distance, speed, delay, knockbackRow);

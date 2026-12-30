@@ -88,6 +88,7 @@ public static class ScenarioSettingsSummary
         ("HelloWorldOrderOption", "None") => Loc.T("None"),
         ("HelloWorldTypeOption", "Near") => Loc.T("Near"),
         ("HelloWorldTypeOption", "Far") => Loc.T("Far"),
+        ("RelativityMark", _) => Fru.P3UltimateRelativity.FruP3UltimateRelativitySettingsWindow.Label((Fru.P3UltimateRelativity.RelativityMark)e),
         _ => e.ToString(),
     };
 

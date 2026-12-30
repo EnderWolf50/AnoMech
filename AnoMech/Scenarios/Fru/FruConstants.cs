@@ -28,6 +28,9 @@ public static class FruConstants
 
     public static class WeatherId
     {
+        public const byte Fatebreaker = 2;
+        // Utopian Sky.
+        public const byte Fog = 4;
         public const byte Usurper = 35;
         public const byte Oracle = 105;
         // Ultimate Relativity and Crystallize Time, while time is stopped.
@@ -38,6 +41,7 @@ public static class FruConstants
 
     public static class BgmId
     {
+        public const ushort Fatebreaker = 20134;
         public const ushort Usurper = 20135;
         public const ushort Oracle = 20105;
         public const ushort OracleAndUsurper = 20137;
@@ -93,6 +97,12 @@ public static class FruConstants
         // UNVERIFIED: seen once.
         public const uint DarklitTowerEmpty = 0x01000001;
         public const byte FragmentOfFate = 46;
+        // Mirror, Mirror's mirrors, clockwise from north.
+        public const byte FirstMirror = 1;
+        public const uint WhiteMirrorShow = 0x00020001;
+        public const uint RedMirrorShow = 0x02000100;
+        public const uint RedMirrorCharge = 0x08000001;
+        public const uint IceMirrorHide = 0x00080004;
         // 51 = NW, 52 = NE, 53 = S.
         public const byte ParadiseFirstTower = 51;
         public const byte ParadiseFirstTowerBase = 48;
@@ -100,8 +110,13 @@ public static class FruConstants
 
     public static class BNpcBaseId
     {
+        public const uint Fatebreaker = 17819;
+        public const uint FatebreakersImage = 17820;
+        public const uint HaloOfFlame = 17821;
+        public const uint HaloOfLevin = 17822;
         public const uint UsurperP2 = 17823;
         public const uint FrozenMirror = 17824;
+        public const uint IceMirror = 17825;
         public const uint HolyLight = 17826;
         public const uint OracleP3 = 17831;
         public const uint SorrowsHourglassP3 = 17832;
@@ -130,6 +145,10 @@ public static class FruConstants
 
     public static class BNpcNameId
     {
+        public const uint Fatebreaker = 9707;
+        public const uint FatebreakersImage = 9708;
+        public const uint HaloOfFlame = 9710;
+        public const uint HaloOfLevin = 9711;
         public const uint Oracle = 9832;
         public const uint SorrowsHourglass = 9823;
         public const uint DelightsHourglass = 9825;
@@ -140,6 +159,7 @@ public static class FruConstants
         public const uint Usurper = 12809;
         public const uint UsurperAndOracle = 13700;
         public const uint HolyLight = 9318;
+        public const uint IceMirror = 9317;
         public const uint FrozenMirror = 13554;
         public const uint FragmentOfFate = 13559;
         public const uint Pandora = 13561;
@@ -165,9 +185,12 @@ public static class FruConstants
 
     public static class LayoutId
     {
+        public const uint Fatebreaker = 0xA55BF4;
+        public const uint FatebreakersImage = 0xA55BF5;
         public const uint UsurperP2 = 0xA55BF8;
         public const uint FrozenMirror = 0xA55BF9;
         public const uint HolyLight = 0xA55BFA;
+        public const uint IceMirror = 0xA5743C;
         public const uint OracleP3 = 0xA55BFF;
         public const uint RelativityHourglass = 0xA55C00;
         public const uint UsurperP4 = 0xA55C01;
@@ -192,6 +215,44 @@ public static class FruConstants
         public const uint OracleReposition = 40117;
         public const uint DrachenArmor = 40186;
 
+        // -- P1 Utopian Sky --
+        public const uint UtopianSkyFire = 40154;
+        public const uint UtopianSkyLightning = 40155;
+        public const uint BlastingZone = 40157;
+        public const uint SinboundFire = 40159;
+        public const uint SinboundThunder = 40160;
+        public const uint BurnMark = 40169;
+
+        // -- P1 Turn of the Heavens --
+        public const uint CyclonicBreakPairs = 40329;
+        public const uint CyclonicBreakSpread = 40330;
+        public const uint CyclonicBreakFirst = 40145;
+        public const uint CyclonicBreakRest = 40146;
+        public const uint SinsmokePair = 40147;
+        public const uint SinsmiteSpread = 40149;
+        public const uint TurnOfTheHeavensFire = 40150;
+        public const uint TurnOfTheHeavensLightning = 40151;
+        public const uint BrightfireSmall = 40152;
+        public const uint BrightfireLarge = 40153;
+        public const uint BurntStrikeFire = 40161;
+        public const uint Blastburn = 40162;
+        public const uint BurntStrikeLightning = 40163;
+        public const uint Burnout = 40164;
+        public const uint BoundOfFaith = 40165;
+        public const uint SolemnChargeBoundOfFaith = 40166;
+        public const uint SinsmokeBoundOfFaith = 40167;
+        public const uint FatedBurnMark = 40331;
+
+        // -- P1 Fall of Faith --
+        public const uint FallOfFaithFire = 40137;
+        public const uint SolemnChargeFire = 40138;
+        public const uint FallOfFaithLightning = 40140;
+        public const uint SolemnChargeLightning = 40141;
+        public const uint Sinsmite = 40142;
+        public const uint BowShock = 40143;
+        public const uint Sinblaze = 40156;
+        public const uint FloatingFetters = 40171;
+
         // -- P2 Diamond Dust --
         public const uint MirrorImage = 40180;
         public const uint DiamondDust = 40197;
@@ -211,6 +272,11 @@ public static class FruConstants
         public const uint TwinSilenceFirst = 40194;
         public const uint TwinSilenceSecond = 40195;
         public const uint TwinStillnessSecond = 40196;
+
+        // -- P2 Mirror, Mirror --
+        public const uint MirrorMirror = 40179;
+        public const uint ReflectedScytheKickWhite = 40204;
+        public const uint ReflectedScytheKickRed = 40205;
 
         // -- P2 Light Rampant --
         public const uint LightRampant = 40212;
@@ -322,6 +388,11 @@ public static class FruConstants
 
     public static class StatusId
     {
+        public const ushort PowderMarkTrail = 4166;
+        public const ushort FatedBurnMark = 4165;
+        public const ushort Prey = 1051;
+        // Param 0xC8 on Fall of Faith's.
+        public const ushort FloatingFetters = 2304;
         public const ushort ThinIce = 911;
         public const ushort Levitation = 1390;
         public const ushort Incurable = 2398;
@@ -371,6 +442,8 @@ public static class FruConstants
 
     public static class TetherId
     {
+        public const ushort FallOfFaithFire = 249;
+        public const ushort FallOfFaithLightning = 287;
         public const ushort ChainsOfEverlastingLight = 110;
         public const ushort CurseOfEverlastingLight = 111;
         public const ushort Slow = 133;
@@ -397,6 +470,8 @@ public static class FruConstants
     public static class KnockbackId
     {
         public const uint HeavenlyStrike = 156;
+        public const uint BlastburnRight = 134;
+        public const uint BlastburnLeft = 135;
         public const uint DarkestDance = 201;
         public const uint DarkAero = 139;
         public const uint HallowedWings = 108;
@@ -433,6 +508,9 @@ public static class FruConstants
 
     public static class TimelineId
     {
+        // The Fatebreaker's Images leaving, with a hand up or not: mon_sp/hide/mon_sp004 and mon_sp003.
+        public const ushort RaisedImageHide = 4576;
+        public const ushort ImageHide = 4575;
         // Ultimate Relativity's rewind, played by the carry back to each player's Return.
         public const ushort Rewind = 8488;
         // mon_sp/show/mon_sp006, mon_sp/hide/mon_sp008, mon_sp/hide/mon_sp009.

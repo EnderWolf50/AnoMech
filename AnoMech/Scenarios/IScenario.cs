@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using AnoMech.Core.Game;
 using AnoMech.Core.Game.Ai;
+using AnoMech.Core.Game.Party;
 using AnoMech.Core.SimObjects;
 
 namespace AnoMech.Scenarios;
@@ -29,6 +30,10 @@ public interface IScenario : IWorldEventListener
 
     void Run(SimWorld world, int? selectedAi);
     void Tick(float delta, float elapsed) { }
+
+    // The strat picked in the menu and the player's own seat, every frame before DrawSettings, for a
+    // panel whose rows depend on them. Null when none is.
+    void SetupShown(IScenarioAi? strat, PartyRole? seat) { }
 
     // The fight-wide rolls only: one setting the whole sim shares.
     void DrawSettings() { }

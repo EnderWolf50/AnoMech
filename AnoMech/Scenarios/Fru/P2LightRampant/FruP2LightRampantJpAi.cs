@@ -10,10 +10,10 @@ using static AnoMech.Scenarios.Fru.P2LightRampant.FruP2LightRampantState;
 
 namespace AnoMech.Scenarios.Fru.P2LightRampant;
 
-public sealed class FruP2LightRampantJpAi : IScenarioAi<FruP2LightRampantState>, IFruP2LightRampantChainRing
+public class FruP2LightRampantJpAi : IScenarioAi<FruP2LightRampantState>, IFruP2LightRampantChainRing
 {
-    public string Name => "JP · Mana";
-    public string Group => "JP";
+    public virtual string Name => "JP · Mana";
+    public virtual string Group => "JP";
 
     public IReadOnlyList<PartyRole> ClockwiseRing { get; } =
     [
@@ -32,7 +32,7 @@ public sealed class FruP2LightRampantJpAi : IScenarioAi<FruP2LightRampantState>,
     private static readonly Vector3[] ClockwisePuddlesFromNortheast =
         [new(2.2f, 0, -2.2f), new(7.4f, 0, -7.8f), new(11.4f, 0, -2.6f), new(11.4f, 0, 4.6f), new(7f, 0, 10.6f)];
 
-    private FruP2LightRampantState state = null!;
+    protected FruP2LightRampantState state = null!;
     private SimWorld world = null!;
 
     public void Run(FruP2LightRampantState stateParam, SimWorld worldParam)
@@ -85,14 +85,18 @@ public sealed class FruP2LightRampantJpAi : IScenarioAi<FruP2LightRampantState>,
         => Vector3.Normalize(Tower(state.Index(role))) * TowerEdgeRadius;
 
     private Vector3? PuddleDrop(PartyRole role, int drop)
-        => ClockwisePuddlesFromNortheast[drop] * (state.Index(role) == 6 ? -1 : 1);
+        => ClockwisePuddlesFromNortheast[drop] * (StartsPuddlesSouthwest(role) ? -1 : 1);
 
-    private Vector3? NorthNortheastOrSouthSouthwest(PartyRole role) => FromSim(43, 10.8f) * (state.NorthGroup(role) ? 1 : -1);
+    protected virtual bool StartsPuddlesSouthwest(PartyRole baiter) => state.Index(baiter) == 6;
+
+    private bool NorthGroup(PartyRole role) => state.BaitsHammer(role) ? StartsPuddlesSouthwest(role) : state.NorthGroup(role);
+
+    private Vector3? NorthNortheastOrSouthSouthwest(PartyRole role) => FromSim(43, 10.8f) * (NorthGroup(role) ? 1 : -1);
 
     private Vector3? OrbSafeSpot(PartyRole role, bool first)
     {
         var wideNorth = first == state.NorthOrbsFirst;
-        return state.NorthGroup(role)
+        return NorthGroup(role)
             ? FromSim(wideNorth ? 36.2f : 42, wideNorth ? 26.6f : 16.7f)
             : FromSim(wideNorth ? -42 : -36.2f, wideNorth ? -16.7f : -26.6f);
     }

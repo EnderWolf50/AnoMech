@@ -1,5 +1,6 @@
 using System.Numerics;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.Native.Interfaces;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
 using static AnoMech.Core.Game.Party.PartyRole;
@@ -13,7 +14,7 @@ public class FruP3UltimateRelativityJpAiTests
 {
     private static readonly int Mana = new FruP3UltimateRelativityScenario().AiStrats
         .Select((ai, index) => (ai, index))
-        .Single(s => s.ai is FruP3UltimateRelativityJpAi)
+        .Single(s => s.ai.GetType() == typeof(FruP3UltimateRelativityJpAi))
         .index;
 
     private static readonly Dictionary<PartyRole, RelativityDebuff> Debuffs = new()
@@ -55,6 +56,68 @@ public class FruP3UltimateRelativityJpAiTests
             .ToList();
         Assert.That(meleeANorthwest, Does.Contain(true).And.Contain(false),
             "across seeds, D1 should sometimes mark first (NW) and sometimes second (NE)");
+    }
+
+    // Clocks from the lone yellow tether's hourglass, which clock 4 of the layout is.
+    [TestCase(RelativityMark.Attack1, MeleeDpsB, 7)]
+    [TestCase(RelativityMark.Attack2, MeleeDpsB, 1)]
+    [TestCase(RelativityMark.Ignore2, MeleeDpsB, 2)]
+    [TestCase(RelativityMark.Bind3, MeleeDpsB, 0)]
+    [TestCase(RelativityMark.Attack3, OffTank, 4)]
+    [TestCase(RelativityMark.Ignore1, OffTank, 6)]
+    [TestCase(RelativityMark.Bind1, OffTank, 5)]
+    [TestCase(RelativityMark.Bind2, OffTank, 3)]
+    public void AChosenMarkPutsThePlayerAtItsHourglass(RelativityMark mark, PartyRole player, int clock)
+    {
+        for (var seed = 1; seed <= 4; seed++)
+        {
+            var at = Vector3.Zero;
+            var run = ScenarioRun.Execute(typeof(FruP3UltimateRelativityScenario), Mana, seed, new ScenarioRunOptions
+            {
+                PlayerRole = player,
+                Overrides = o =>
+                {
+                    ((FruP3UltimateRelativityStateOverrides)o).PlayerMark = mark;
+                    ((FruP3UltimateRelativityStateOverrides)o).North = 4;
+                },
+                StopAt = 51.6f,
+                Probe = p => { if (p.Crossed(51.5f)) at = p.Member(player)!.Position; },
+            });
+            Assert.That(run.Passed, Is.True, run.ToString);
+            Assert.That(Clock(at), Is.EqualTo(clock), $"seed {seed}: {at}");
+        }
+    }
+
+    [TestCase(RelativityMark.Attack2, MeleeDpsB, Sign.Attack2)]
+    [TestCase(RelativityMark.Bind1, OffTank, Sign.Bind1)]
+    public void AHumanPlayerGetsTheirMarkToo(RelativityMark mark, PartyRole player, Sign sign)
+    {
+        var marks = new MarksSent();
+        ScenarioRun.Execute(typeof(FruP3UltimateRelativityScenario), Mana, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = player,
+            TimelinePath = marks.Path,
+            WriteArtifactsOnFailure = false,
+            StopAt = 20f,
+            Overrides = o => ((FruP3UltimateRelativityStateOverrides)o).PlayerMark = mark,
+            Takeovers = [new Takeover(5f, null)],
+            Probe = marks.Watch,
+        });
+        var sent = marks.Read();
+        Assert.That(sent, Has.Count.EqualTo(8));
+        Assert.That(sent[player], Is.EqualTo(sign));
+    }
+
+    [Test]
+    public void EveryPickTheMenuOffersASeatBringsItsFire([Values] PartyRole player, [Values] bool marksPlaced)
+    {
+        var choices = FruP3UltimateRelativitySettingsWindow.Choices(player, marksPlaced);
+        Assert.That(choices, Has.Count.EqualTo(marksPlaced ? 4 : 3));
+        foreach (var mark in choices)
+        {
+            var state = new FruP3UltimateRelativityState(new Rng(1), player, new FruP3UltimateRelativityStateOverrides { PlayerMark = mark });
+            Assert.That(state.Debuff(player), Is.EqualTo(FruP3UltimateRelativityState.MarkedDebuff(mark)));
+        }
     }
 
     private static void ExpectPairSplit(Dictionary<PartyRole, Vector3> positions, PartyRole a, PartyRole b, int clockA, int clockB)

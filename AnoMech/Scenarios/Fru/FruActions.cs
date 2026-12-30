@@ -24,6 +24,111 @@ public static class FruActions
 
     private static readonly IEnemyActionEffect AddLightsteeped = ApplyStatus(StatusId.Lightsteeped, 36f, delayToEffectResult: true);
 
+    // -- P1 Utopian Sky --
+    // UNVERIFIED: every AnimationLock and DamageDelay of P1.
+
+    // UNVERIFIED: the magic vulnerability, which makes a player caught in both circles die.
+    public static readonly EnemyAction BurnMark = new(ActionId.BurnMark)
+    {
+        Effects = [Damage(VulnToMagic, TankBuster), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+        DeathExplanation = "caught in a Powder Mark Trail explosion",
+    };
+
+    public static readonly EnemyAction BlastingZone = new(ActionId.BlastingZone)
+    {
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction SinboundFire = new(ActionId.SinboundFire)
+    {
+        Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    // UNVERIFIED: the magic vulnerability, which makes two overlapping circles deadly.
+    public static readonly EnemyAction SinboundThunder = new(ActionId.SinboundThunder)
+    {
+        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    // -- P1 Turn of the Heavens --
+
+    // UNVERIFIED: the physical vulnerability, which makes a player caught in two first cones die.
+    public static readonly EnemyAction CyclonicBreakFirst = new(ActionId.CyclonicBreakFirst)
+    {
+        Area = new() { Size = MathF.PI / 16f },
+        Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 0.96f)],
+    };
+
+    public static readonly EnemyAction CyclonicBreakRest = new(ActionId.CyclonicBreakRest)
+    {
+        Area = new() { Size = MathF.PI / 16f },
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction SinsmokePair = new(ActionId.SinsmokePair)
+    {
+        Effects = [Damage(VulnToMagic, split: Stack(2)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction SinsmiteSpread = new(ActionId.SinsmiteSpread)
+    {
+        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    private static EnemyAction LethalStrike(uint actionId, float animationLock) => new(actionId)
+    {
+        Cast = new() { AnimationLock = animationLock },
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction BurntStrikeLightning = LethalStrike(ActionId.BurntStrikeLightning, 4.1f);
+    public static readonly EnemyAction Burnout = LethalStrike(ActionId.Burnout, 4.1f);
+    public static readonly EnemyAction BurntStrikeFire = LethalStrike(ActionId.BurntStrikeFire, 4.1f);
+    public static readonly EnemyAction BrightfireSmall = LethalStrike(ActionId.BrightfireSmall, 2.1f);
+    public static readonly EnemyAction BrightfireLarge = LethalStrike(ActionId.BrightfireLarge, 2.1f);
+
+    public static readonly EnemyAction Blastburn = new(ActionId.Blastburn)
+    {
+        Cast = new() { AnimationLock = 4.1f },
+        Effects =
+        [
+            Damage(),
+            OnSide(right: true, Knockback(KnockbackId.BlastburnRight, knockbackDelay: 0.71f)),
+            OnSide(right: false, Knockback(KnockbackId.BlastburnLeft, knockbackDelay: 0.71f)),
+        ],
+    };
+
+    public static readonly EnemyAction SinsmokeBoundOfFaith = new(ActionId.SinsmokeBoundOfFaith)
+    {
+        Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction FatedBurnMark = new(ActionId.FatedBurnMark)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a player with a Fated Burn Mark died",
+    };
+
+    // -- P1 Fall of Faith --
+
+    public static readonly EnemyAction Sinblaze = new(ActionId.Sinblaze)
+    {
+        Area = new() { Size = MathF.PI / 4f },
+        Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.96f)],
+    };
+
+    public static readonly EnemyAction Sinsmite = new(ActionId.Sinsmite)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.96f)],
+    };
+
+    public static readonly EnemyAction BowShock = new(ActionId.BowShock)
+    {
+        Area = new() { Size = MathF.PI / 3f, ExcludeCaster = true },
+        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.96f)],
+    };
+
     // -- P2 Diamond Dust --
 
     public static readonly EnemyAction DiamondDust = new(ActionId.DiamondDust)
@@ -127,6 +232,12 @@ public static class FruActions
     public static readonly EnemyAction TwinStillnessSecond = TwinBack(ActionId.TwinStillnessSecond, 3.1f, 0.9f);
     public static readonly EnemyAction TwinSilenceFirst = TwinBack(ActionId.TwinSilenceFirst, 2.1f, 1.1f);
     public static readonly EnemyAction TwinSilenceSecond = TwinFront(ActionId.TwinSilenceSecond, 3.1f, 0.81f);
+
+    // -- P2 Mirror, Mirror --
+    // UNVERIFIED: the mirrors' AnimationLock and DamageDelay, taken from Scythe Kick's.
+
+    public static readonly EnemyAction ReflectedScytheKickWhite = ScytheKick with { ActionId = ActionId.ReflectedScytheKickWhite };
+    public static readonly EnemyAction ReflectedScytheKickRed = ScytheKick with { ActionId = ActionId.ReflectedScytheKickRed };
 
     // -- P2 Light Rampant --
 

@@ -11,12 +11,13 @@ namespace AnoMech.Tests;
 // Waters are north (H1 chained, H2 free), so H2 swaps with their partner D3 before the towers.
 public class FruP4DarklitDragonsongJpAiTests
 {
-    private const float Seated = 27.5f;
-    private const float Swapped = 32.1f;
+    private const float Start = FruP4DarklitDragonsongScenario.UsurperAppearsAt;
+    private const float Seated = Start + 27.5f;
+    private const float Swapped = Start + 32.1f;
 
     private static readonly int Mana = new FruP4DarklitDragonsongScenario().AiStrats
         .Select((ai, index) => (ai, index))
-        .Single(s => s.ai is FruP4DarklitDragonsongJpAi)
+        .Single(s => s.ai.GetType() == typeof(FruP4DarklitDragonsongJpAi))
         .index;
 
     [Test]

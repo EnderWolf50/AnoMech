@@ -1526,6 +1526,8 @@ afcef795c8	AnoMech/Scenarios/Fru/FruActions.cs	179	translate	P0	an Everlasting L
 c6f6b30fb4	AnoMech/Scenarios/Fru/FruActions.cs	187	translate	P0	a tower went unsoaked	tower=塔#bossmod-jargon	有塔沒人踩	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 aeac685420	AnoMech/Scenarios/Fru/FruActions.cs	443	translate	P0	a dragon head kept a catch		有龍頭留著接到的東西	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 eee7857398	AnoMech/Scenarios/Fru/FruActions.cs	593	translate	P0	tower soaked by fewer than two	tower=塔#bossmod-jargon	踩塔的人數不足兩人	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
+4a16658874	AnoMech/Scenarios/Fru/FruActions.cs	34	translate	P1	caught in a Powder Mark Trail explosion		被連鎖爆印波及	wrapped at use
+a26db90776	AnoMech/Scenarios/Fru/FruActions.cs	109	translate	P1	a player with a Fated Burn Mark died		帶有死爆印的玩家陣亡	wrapped at use
 32e96715ea	AnoMech/Scenarios/Fru/FruJpWaymarks.cs	11	preserve	-	JP · Mana			community strat name
 261772205f	AnoMech/Scenarios/Fru/FruZone.cs	13	preserve	-	P2			
 57505941a5	AnoMech/Scenarios/Fru/FruZone.cs	15	preserve	-	P3			
@@ -1533,6 +1535,37 @@ eee7857398	AnoMech/Scenarios/Fru/FruActions.cs	593	translate	P0	tower soaked by 
 edd39908bc	AnoMech/Scenarios/Fru/FruZone.cs	28	preserve	-	P5			
 1c7e5dbe86	AnoMech/Scenarios/Fru/FruZone.cs	31	translate	P1	Futures Rewritten	!Futures Rewritten=另一個未來#Quest:69552:0;Futures Rewritten=絕 光暗未來殲滅戰#ContentFinderCondition:1006:43	絕 光暗未來殲滅戰	wrapped at use: zone Name
 64342aba30	AnoMech/Scenarios/Fru/FruZone.cs	36	translate	P1	Inner Circle		內圈	wrapped at use: waymark layout name, MainWindow.cs
+db028c9649	AnoMech/Scenarios/Fru/P1FallOfFaith/FruP1FallOfFaithScenario.cs	17	translate	P1	Fall of Faith		罪壤斷	wrapped at use
+d4f14bb3b1	AnoMech/Scenarios/Fru/P1FallOfFaith/FruP1FallOfFaithSettingsWindow.cs	12	translate	P1	Auto		自動	
+7c336d1e45	AnoMech/Scenarios/Fru/P1FallOfFaith/FruP1FallOfFaithSettingsWindow.cs	31	translate	P1	Your tether:		你的線：	
+3d6fd2263f	AnoMech/Scenarios/Fru/P1FallOfFaith/FruP1FallOfFaithSettingsWindow.cs	39	translate	P1	None		無	
+3678f7a125	AnoMech/Scenarios/Fru/P1FallOfFaith/FruP1FallOfFaithSettingsWindow.cs	45	translate	P1	Tether {0}:		第 {0} 條線：	
+b5b8f2bc89	AnoMech/Scenarios/Fru/P1FallOfFaith/FruP1FallOfFaithSettingsWindow.cs	49	translate	P1	Fire		火	
+2110cde0a0	AnoMech/Scenarios/Fru/P1FallOfFaith/FruP1FallOfFaithSettingsWindow.cs	51	translate	P1	Lightning		雷	
+123bb7f19a	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensScenario.cs	17	translate	P1	Turn of the Heavens		光輪召喚	wrapped at use
+26240318a5	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	11	translate	P1	Auto		自動	
+2eae77e4af	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	34	translate	P1	Cyclonic Break:		暴風破：	
+c518b99851	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	37	translate	P1	Fire (pairs)		火（兩人一組）	
+373ece4b2f	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	39	translate	P1	Lightning (spread)		雷（散開）	
+c91ec64017	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	45	translate	P1	Large halos:		擴大的光輪：	
+b98200e0ab	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	48	translate	P1	Fire		火	
+5b60ab7fb8	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	50	translate	P1	Lightning		雷	
+2b06d052d8	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	56	translate	P1	Safe side:		安全側：	
+194401d51f	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	59	translate	P1	West		西	
+0d5464ac65	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	61	translate	P1	East		東	
+a1b8409f77	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	67	translate	P1	Your tether:		你的線：	
+c0a408567c	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	70	translate	P1	Yes		是	
+30a21daca6	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensSettingsWindow.cs	72	translate	P1	No		否	
+b318b2beb0	AnoMech/Scenarios/Fru/P1TurnOfTheHeavens/FruP1TurnOfTheHeavensTwAi.cs	14	translate	P1	JP · Mana · MT goes south when both tanks are tethered		JP · Mana · MT、ST 都被連線時由 MT 去南	wrapped at use
+3ba911753b	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkyScenario.cs	17	translate	P1	Utopian Sky		樂園絕技	wrapped at use
+242e46addf	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkySettingsWindow.cs	11	translate	P1	Auto		自動	
+db65f40e1b	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkySettingsWindow.cs	32	translate	P1	Element:		屬性：	
+11d6af41a1	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkySettingsWindow.cs	35	translate	P1	Fire (stacks)		火（分攤）	
+80a9a26e4e	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkySettingsWindow.cs	37	translate	P1	Lightning (spread)		雷（散開）	
+9fa1894995	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkySettingsWindow.cs	42	translate	P1	Safe lane:		安全線：	
+dd67ac7fdd	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkySettingsWindow.cs	54	translate	P1	Image raising a hand:		舉手的分身：	
+77335b73d5	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkySettingsWindow.cs	56	translate	P1	Pick your own clock spot to see a raised hand behind you, or the one opposite to have your partner move first.		選自己的散開位，背後的分身會舉手；選對面的位置，則是對面的人先往前走。	
+71c2bbad4b	AnoMech/Scenarios/Fru/P1UtopianSky/FruP1UtopianSkySettingsWindow.cs	75	translate	P1	An image on the safe lane never raises its hand. Set the other row to Auto to pick this.		安全線上的分身不會舉手。要選這個，請先把另一列設為自動。	
 43f65eeb06	AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustAi.cs	14	translate	P1	NA · Partner Swap	!Partner=對方拿著花束#Addon:1523:0;partner=搭檔#bossmod-jargon	NA · 搭檔交換	wrapped at use: strat Name, MainWindow.cs
 e40875ed70	AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustAi.cs	15	preserve	-	NA			region tag
 84aa25ad7d	AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustJpAi.cs	14	preserve	-	JP · Mana			community strat name
@@ -1599,6 +1632,13 @@ f9c58a28ae	AnoMech/Scenarios/Fru/P2LightRampant/FruP2LightRampantSettingsWindow.
 fb876faf4a	AnoMech/Scenarios/Fru/P2LightRampant/FruP2LightRampantSettingsWindow.cs	79	translate	P1	Spread	spread=分散#bossmod-jargon	分散	
 1dc39d66fb	AnoMech/Scenarios/Fru/P2LightRampant/FruP2LightRampantStateOverrides.cs	27	translate	P1	a Luminous Hammer bait	Luminous Hammer=光流侵蝕#Action:40218:0;!bait=釣餌#glossary;bait=誘導#bossmod-jargon	光流侵蝕的誘導	
 055f642db1	AnoMech/Scenarios/Fru/P2LightRampant/FruP2LightRampantStateOverrides.cs	28	translate	P1	a tether	tether=連線#bossmod-jargon	連線	
+87c81ba30e	AnoMech/Scenarios/Fru/P2MirrorMirror/FruP2MirrorMirrorScenario.cs	17	translate	P1	Mirror, Mirror		鏡中奇遇	wrapped at use
+7b24ccfed5	AnoMech/Scenarios/Fru/P2MirrorMirror/FruP2MirrorMirrorSettingsWindow.cs	11	translate	P1	Auto		自動	
+ebe332f3d4	AnoMech/Scenarios/Fru/P2MirrorMirror/FruP2MirrorMirrorSettingsWindow.cs	31	translate	P1	White mirror:		白鏡：	
+7b64b61751	AnoMech/Scenarios/Fru/P2MirrorMirror/FruP2MirrorMirrorSettingsWindow.cs	43	translate	P1	Red mirrors:		紅鏡：	
+842864a7e6	AnoMech/Scenarios/Fru/P2MirrorMirror/FruP2MirrorMirrorSettingsWindow.cs	57	translate	P1	Banish III:		強放逐：	
+5f3623be90	AnoMech/Scenarios/Fru/P2MirrorMirror/FruP2MirrorMirrorSettingsWindow.cs	60	translate	P1	Pairs		兩人一組	
+72b496ee3a	AnoMech/Scenarios/Fru/P2MirrorMirror/FruP2MirrorMirrorSettingsWindow.cs	62	translate	P1	Spread		分散	
 6886441653	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseAi.cs	14	translate	P1	NA priority / static spreads / OT bait	!bait=釣餌#glossary;spread=分散#bossmod-jargon;bait=誘導#bossmod-jargon	NA 優先 / 固定分散 / OT 誘導	wrapped at use: strat Name, MainWindow.cs
 13c9985af1	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseAi.cs	15	preserve	-	NA			region tag
 1eb4f45a54	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseJpAi.cs	14	preserve	-	JP · Mana			community strat name
@@ -1620,10 +1660,10 @@ de883cfeac	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	5
 259bf1e3c1	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	55	translate	P1	Spirit Taker:	Spirit Taker=碎靈一擊#Action:22724:0	碎靈一擊：	
 ccf90b464a	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	56	translate	P1	Auto		自動	
 bf051a0d10	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseSettingsWindow.cs	60	preserve	-	{0}			
-844c9ebf6d	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	5	translate	P1	Safe spot reference		安基（安全區基準）	wrapped at use: strat Name, MainWindow.cs
 e6677fbdda	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	6	preserve	-	TW			region tag
-a475e6fc64	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	13	translate	P1	Apocalypse reference		啟基（啟示基準）	wrapped at use: strat Name, MainWindow.cs
 b7ed69e96a	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	14	preserve	-	TW			region tag
+6eb6cc022c	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	5	translate	P1	JP · Mana · by the safe spot		JP · Mana · 安基	wrapped at use
+48b994836b	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	13	translate	P1	JP · Mana · by the first light		JP · Mana · 啟基	wrapped at use
 3890da178d	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativityAi.cs	13	preserve	-	NA			region tag
 23df509faf	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativityAi.cs	14	preserve	-	NA			region tag
 159ea28459	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativityJpAi.cs	15	preserve	-	JP · Mana			community strat name
@@ -1634,8 +1674,26 @@ b7ed69e96a	AnoMech/Scenarios/Fru/P3Apocalypse/FruP3ApocalypseTwAi.cs	14	preserve
 dfe4593481	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	12	internal-id	-	##frup3relativity			
 46ad557910	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	16	translate	P1	Dark Blizzard:	Dark Blizzard III=黑暗大暴雪#Action:40279:0	黑暗大暴雪：	
 1a90be42c6	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	17	translate	P1	Auto		自動	
-285c6104ed	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	19	translate	P1	Long DPS	!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	長 DPS	
-dcb84fbdf7	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	21	translate	P1	Short support		短坦補	
+907ebe5235	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	49	translate	P1	Attack 1		攻擊 1	
+13913c84de	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	50	translate	P1	Attack 2		攻擊 2	
+d69af879cc	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	51	translate	P1	Attack 3		攻擊 3	
+1977b6e8e4	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	52	translate	P1	Ignore 1		禁止 1	
+cac82657c4	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	53	translate	P1	Ignore 2		禁止 2	
+6b0a0524c7	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	54	translate	P1	Bind 1		鎖鏈 1	
+91019d7eec	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	55	translate	P1	Bind 2		鎖鏈 2	
+6e52df1a4c	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	56	translate	P1	Bind 3		鎖鏈 3	
+9a41ce433e	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	51	translate	P1	Your fire:		你的火：	
+72da7f4858	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	57	translate	P1	Marked {0}		頭上標記：{0}	
+021bd84568	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	69	translate	P1	Early tank or healer		早火 TH	
+f6c117a4d3	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	70	translate	P1	Late DPS		晚火 DPS	
+70079ade4a	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	77	translate	P1	That player gets Dark Blizzard in place of the fire. Everyone else is unchanged.		這名玩家改拿黑暗大暴雪，沒有火。其他人不變。	
+21c37bccb8	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	82	translate	P1	Early fire 1		早火 1	
+b80c55a64c	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	83	translate	P1	Early fire 2		早火 2	
+d567b330fb	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	84	translate	P1	Late fire 1		晚火 1	
+86131ccb1a	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	85	translate	P1	Late fire 2		晚火 2	
+cdfb5e14ca	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	86	translate	P1	Early fire		早火	
+5be06c0be7	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	87	translate	P1	Mid fire		中火	
+496f2cfe5c	AnoMech/Scenarios/Fru/P3UltimateRelativity/FruP3UltimateRelativitySettingsWindow.cs	88	translate	P1	Late fire		晚火	
 f20441b63a	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeAi.cs	18	translate	P1	NA priority / 7-1 Akh Morn (MT solo)	Akh Morn=死亡輪迴#Action:3010:0	NA 優先 / 7-1 死亡輪迴（MT 單吃）	wrapped at use: strat Name, MainWindow.cs
 2ce81ea81c	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeAi.cs	19	preserve	-	NA			region tag
 e7e177c8db	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeJpAi.cs	16	preserve	-	JP · Mana			community strat name
@@ -1663,7 +1721,10 @@ c8fa43e5cb	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsW
 3ae1c6725e	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	55	translate	P1	NE		東北	
 bce831e6a4	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	56	translate	P1	SE		東南	
 bd42c808a3	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	57	translate	P1	SW		西南	
-c9ddc94442	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeTwAi.cs	10	translate	P1	Y return / knockback immunity		Y 字回返 / 防擊退	wrapped at use: strat Name, MainWindow.cs
+6920c943fd	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	60	translate	P1	Your Attack mark:		你的攻擊標記：	
+61488c3e50	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	58	translate	P1	Your red ice:		你的紅冰：	
+29576c7594	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	61	translate	P1	Sprints north		狂奔	
+d442cda08a	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeSettingsWindow.cs	63	translate	P1	Walks to Eruption		悠閒	
 85cb999c96	AnoMech/Scenarios/Fru/P4CrystallizeTime/FruP4CrystallizeTimeTwAi.cs	11	preserve	-	TW			region tag
 06ef6dd4ec	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongAi.cs	14	translate	P1	NA · you take Somber Dance	Somber Dance=真夜舞蹈#Action:22717:0	NA · 你承受真夜舞蹈	wrapped at use: strat Name, MainWindow.cs
 3a0afc77cd	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongAi.cs	14	preserve	-	NA			region tag
@@ -1678,6 +1739,16 @@ ed3127ce72	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSetti
 c60ea678f9	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	17	translate	P1	Auto		自動	
 c26d079d33	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	19	translate	P1	East	East=東#Addon:12294:0	東	
 03cc1cb97a	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	21	translate	P1	West	West=西#Addon:12296:0	西	
+f9bf831329	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	20	translate	P1	Usurper appears:		希瓦出現：	
+60756cdca3	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	23	translate	P1	North		北	
+6fdc555883	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	25	translate	P1	South		南	
+3001ec2ae6	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	52	translate	P1	Your part:		你的職責：	
+b6c3f6842d	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	55	translate	P1	Chain (tower)		連線（踩塔）	
+fdd7f60e28	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	57	translate	P1	No chain (cone)		無線（引導扇形）	
+d8c6b08d83	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	61	translate	P1	You swap for Dark Water:		水分攤換位：	
+64ad65259a	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	64	translate	P1	Yes		是	
+59828bf54f	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongSettingsWindow.cs	66	translate	P1	No		否	
+1b31e369d8	AnoMech/Scenarios/Fru/P4DarklitDragonsong/FruP4DarklitDragonsongTwAi.cs	10	translate	P1	Nukemaru		ぬけまる	wrapped at use
 666618cb2e	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeAi.cs	12	translate	P1	Standard		標準	wrapped at use: strat Name, MainWindow.cs
 25b2b11161	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeAi.cs	13	preserve	-	NA			region tag
 86c9a00a86	AnoMech/Scenarios/Fru/P5FulgentBlade/FruP5FulgentBladeJpAi.cs	8	preserve	-	JP · Mana			community strat name
@@ -1930,23 +2001,78 @@ ab5f344634	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlph
 e8ef0c7fca	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaAi.cs	11	preserve	-	TW			region tag
 73f9e01dd8	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaAi.cs	17	preserve	-	Tuufless			community strat name
 21054ee2e6	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaAi.cs	18	preserve	-	JP			region tag
+c6a84d516f	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	13	translate	P1	Random		隨機	
+07e6fce514	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	13	translate	P1	Ordained Motion		行動命令	
+3d1e3d8f6e	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	13	translate	P1	Ordained Stillness		靜止命令	
+67d363dfba	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	14	translate	P1	NNW (2nd from the west)		北北西（左起第 2 體）	
+5c1fb2c21e	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	14	translate	P1	NNE (3rd from the west)		北北東（左起第 3 體）	
+8ac18d1be0	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	16	translate	P1	Defamation		名譽罪	
+c8bd16dee4	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	16	translate	P1	Shared Sentence		集團罪	
+9e917d9817	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	16	translate	P1	Aggravated Assault		加重罪	
+84f89d9beb	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	16	translate	P1	Nothing		無	
+81d315c933	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	21	translate	P1	Auto		自動	
+fe6dcd8732	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	30	translate	P1	First order:		第一次命令：	
+65352cbf7e	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	31	translate	P1	Second order:		第二次命令：	
+783a2a9ee6	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	33	translate	P1	Image without a Sacrament:		不放十字聖禮的分身：	
+507bf9f00a	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	50	translate	P1	Sentences set:		已指定判決：	
+6366b480a5	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	58	translate	P1	Sentence:		判決：	
+98fd285ac0	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaSettingsWindow.cs	58	translate	P1	Your sentence:		你的判決：	
+cec4f54dd6	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaStateOverrides.cs	19	translate	P1	Defamation		名譽罪	
+ebb0bf9953	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaStateOverrides.cs	20	translate	P1	Shared Sentence		集團罪	
+e290d346f9	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaStateOverrides.cs	21	translate	P1	Aggravated Assault		加重罪	
+fd5bc21066	AnoMech/Scenarios/Tea/P4FateCalibrationAlpha/TeaP4FateCalibrationAlphaStateOverrides.cs	22	translate	P1	no sentence		無判決	
 7d2849e841	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaAi.cs	12	translate	P1	Caviar		魚子醬	wrapped at use: strat Name, MainWindow.cs
 76447c89bb	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaAi.cs	13	preserve	-	TW			region tag
 7990fc86fc	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaAi.cs	52	preserve	-	Tuufless			community strat name
 d3c7335c14	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaAi.cs	53	preserve	-	JP			region tag
+49ad56028d	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaScenario.cs	229	translate	P1	too far from the red/green tether's partner		離紅綠線的對象太遠	
+2ed709f284	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaScenario.cs	230	translate	P1	too close to the blue tether's partner		離藍線的對象太近	
+356a144d4b	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	15	translate	P1	Random		隨機	
+7f41fed69d	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	15	translate	P1	West		西	
+98465cccca	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	15	translate	P1	East		東	
+58ebe60885	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	16	translate	P1	Stack		分攤	
+11d5048e56	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	16	translate	P1	Spread		分散	
+c201fbada4	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	17	translate	P1	South		南	
+bef4fd0546	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	22	translate	P1	Dark beacon		暗・逃亡監察（不動）	
+5fa9bf5c01	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	23	translate	P1	Light beacon		光・接觸保護（不動）	
+8af2c0f219	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	24	translate	P1	Dark, no tether		暗・無連線	
+3a5396c3a6	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	25	translate	P1	Light, no tether (Shared Sentence)		光・無連線（集團罪）	
+2cd3c67a70	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	26	translate	P1	Dark, red/green tether		暗・紅綠線（強制接近）	
+5a0d2b1006	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	27	translate	P1	Light, red/green tether		光・紅綠線（強制接近）	
+6401d933a1	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	28	translate	P1	Dark, blue tether		暗・藍線（禁止接近）	
+0630b05a76	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	29	translate	P1	Light, blue tether		光・藍線（禁止接近）	
+1957d822b9	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	35	translate	P1	Auto		自動	
+94fc21ef74	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	44	translate	P1	Light beacon's projection:		接觸保護的分身位置：	
+c353290c88	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	50	translate	P1	Optical Sight:		制導：	
+b6c30b7b21	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	56	translate	P1	Radiant Sacrament (safe spot):		拜火聖禮（安全區）：	
+860e7ad7ea	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	73	translate	P1	Fates set:		已指定職責：	
+f60a3271ba	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	81	translate	P1	Fate:		職責：	
+18ad7ac935	AnoMech/Scenarios/Tea/P4FateCalibrationBeta/TeaP4FateCalibrationBetaSettingsWindow.cs	81	translate	P1	Your fate:		你的職責：	
 7c131e982b	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordAi.cs	14	translate	P1	Caviar		魚子醬	wrapped at use: strat Name, MainWindow.cs
 6e8c843e61	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordAi.cs	15	preserve	-	TW			region tag
-6d58a35426	AnoMech/Scenarios/Tea/TeaActions.cs	117	translate	P0	a wormhole nobody soaked	Wormhole=蟲洞#Action:7322:0	沒人踩的蟲洞	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
-99544bcff2	AnoMech/Scenarios/Tea/TeaZone.cs	14	preserve	-	I1			
-eec182d923	AnoMech/Scenarios/Tea/TeaZone.cs	17	preserve	-	P3			
-a3ba857be6	AnoMech/Scenarios/Tea/TeaZone.cs	23	translate	P1	The Epic of Alexander	The Epic of Alexander=絕 亞歷山大殲滅戰#ContentFinderCondition:694:43	絕 亞歷山大殲滅戰	wrapped at use: zone Name
-5a531aa202	AnoMech/Scenarios/Tea/TeaZone.cs	30	translate	P1	PF Trines		PF Trines	wrapped at use: waymark layout name, MainWindow.cs
 c8412d46a6	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordScenario.cs	17	translate	P1	The Final Word		終審判決	
 e2b82cb474	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	23	translate	P1	Light, walks to the light beacon		光・接觸禁止（走向大光）	
 29cce18389	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	24	translate	P1	Dark, walks away from the dark beacon		暗・逃亡禁止（遠離大暗）	
 db45cd2046	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	39	translate	P1	First Optical Sight:		第一次制導：	
+ea64470b36	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	15	translate	P1	Random		隨機	
+84d0e9bfe9	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	15	translate	P1	Ordained Motion		行動命令	
+f38c2c7fc9	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	15	translate	P1	Ordained Stillness		靜止命令	
+226356aa67	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	16	translate	P1	Stack		分攤	
+87f8d36489	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	16	translate	P1	Spread		分散	
+e75221e80d	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	21	translate	P1	Light beacon		光・接觸保護（不動）	
+39c5eef904	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	22	translate	P1	Dark beacon		暗・逃亡監察（不動）	
+c6236c0476	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	30	translate	P1	Auto		自動	
+96e6965979	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	38	translate	P1	First order:		第一次命令：	
+b60a700cad	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	51	translate	P1	Fates set:		已指定職責：	
+dfde798dda	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	59	translate	P1	Fate:		職責：	
+3bfd6491e0	AnoMech/Scenarios/Tea/P4FinalWord/TeaP4FinalWordSettingsWindow.cs	59	translate	P1	Your fate:		你的職責：	
+6d58a35426	AnoMech/Scenarios/Tea/TeaActions.cs	117	translate	P0	a wormhole nobody soaked	Wormhole=蟲洞#Action:7322:0	沒人踩的蟲洞	wrapped at use: Core/EnemyActions/EnemyActionHandler.cs (DeathExplanation)
 aa14c8113a	AnoMech/Scenarios/Tea/TeaActions.cs	188	translate	P1	the light beacon died		接觸保護的玩家已死亡	
 d0d5de4992	AnoMech/Scenarios/Tea/TeaActions.cs	193	translate	P1	the dark beacon died		逃亡監察的玩家已死亡	
+99544bcff2	AnoMech/Scenarios/Tea/TeaZone.cs	14	preserve	-	I1			
+eec182d923	AnoMech/Scenarios/Tea/TeaZone.cs	17	preserve	-	P3			
+a3ba857be6	AnoMech/Scenarios/Tea/TeaZone.cs	23	translate	P1	The Epic of Alexander	The Epic of Alexander=絕 亞歷山大殲滅戰#ContentFinderCondition:694:43	絕 亞歷山大殲滅戰	wrapped at use: zone Name
+5a531aa202	AnoMech/Scenarios/Tea/TeaZone.cs	30	translate	P1	PF Trines		PF Trines	wrapped at use: waymark layout name, MainWindow.cs
 1dd497d613	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	10	preserve	-	NA pf			community strat name
 ca3182172d	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	150	log	-	Stack adjustments positions {0} {1}			
 214006db32	AnoMech/Scenarios/Top/P2PartySynergy/TopP2PartySynergyAi.cs	158	log	-	Stack adjustments partners {0} {1}			

@@ -9,17 +9,15 @@ using static AnoMech.Scenarios.Fru.P4DarklitDragonsong.FruP4DarklitDragonsongSta
 
 namespace AnoMech.Scenarios.Fru.P4DarklitDragonsong;
 
-public sealed class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragonsongState>
+public class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragonsongState>
 {
-    public string Name => "JP · Mana";
-    public string Group => "JP";
+    public virtual string Name => "JP · Mana";
+    public virtual string Group => "JP";
 
     private const float S = 1f / 2.358f;
-    private const float IntercardMarkerRadius = 10f;
+    protected virtual float SafeHalfStackRadius => 10f;
 
-    private static readonly PartyRole[] DpsWestToEast = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
-
-    private FruP4DarklitDragonsongState state = null!;
+    protected FruP4DarklitDragonsongState state = null!;
     private SimWorld world = null!;
     private PartyRole[] seats = [];
     private PartyRole[] afterWaterSwap = [];
@@ -32,29 +30,35 @@ public sealed class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragons
         seats = SeatFreePlayersBetweenTheTowers();
         afterWaterSwap = SwapFreeWaterWithItsPartnerWhenWatersShareASide();
         var ai = new AiManager(world);
-        ai.Move(2f, () => ByRole(Middle), arrivalTime: 6.6f);
-        ai.Move(6.65f, () => ByRole(OpeningSpread), arrivalTime: 8.8f);
-        ai.Move(14.5f, () => ByRole(TankHealerNorthDpsSouthLineup), arrivalTime: 24.2f);
+        MoveUntilTheChains(ai);
         ai.Move(24.2f, () => ByRole(role => Formation(role, seats)), arrivalTime: 28.2f);
-        ai.Move(28.2f, () => ByRole(role => Formation(role, afterWaterSwap)), arrivalTime: TowersAt);
+        ai.Move(28.2f, () => ByRole(role => Formation(role, SeatsInTheTowers)), arrivalTime: TowersAt);
         ai.Move(33.1f, () => ByRole(SpiritTakerSpread), arrivalTime: 35.6f);
         ai.Move(35.65f, () => ByRole(IntercardMarkerOnTheSafeHalf), arrivalTime: 40f);
-        world.Events.Add(40.5f, BaitSomberDanceAwayFromOracle);
+        world.Events.Add(40.5f, () => baitEast = BaitsSomberDanceEast());
         ai.Move(40.6f, () => ByRole(role => role == PartyRole.MainTank ? FromSim(0, baitEast ? 43 : -43) : null), arrivalTime: 43.8f);
         ai.Move(42.4f, () => ByRole(role => role == PartyRole.MainTank ? null : AwayFromTheSecondHit(role)), arrivalTime: 43.8f);
         ai.Move(45f, () => ByRole(role => role == PartyRole.MainTank ? JustPastOracleFromCenter() : null), jitter: 0f, arrivalTime: 47f);
         ai.Move(50.15f, () => ByRole(SevenToOneAkhMorn), arrivalTime: 57.7f);
     }
 
+    protected virtual void MoveUntilTheChains(AiManager ai)
+    {
+        ai.Move(2f, () => ByRole(Middle), arrivalTime: 6.6f);
+        ai.Move(6.65f, () => ByRole(OpeningSpread), arrivalTime: 8.8f);
+        ai.Move(14.5f, () => ByRole(TankHealerNorthDpsSouthLineup), arrivalTime: 24.2f);
+    }
+
     private PartyRole[] SeatFreePlayersBetweenTheTowers()
     {
-        var chained = state.LineupOrder.Take(4).ToArray();
         var free = state.LineupOrder.Skip(4).ToArray();
         var freeDps = DpsWestToEast.Where(free.Contains).ToArray();
         var freeHealer = free.First(r => r is PartyRole.RegenHealer or PartyRole.ShieldHealer);
         var freeTank = free.First(r => r.IsTank());
-        return [.. chained, freeHealer, freeTank, freeDps[1], freeDps[0]];
+        return [.. ChainedFromNorthwestClockwise(), freeHealer, freeTank, freeDps[1], freeDps[0]];
     }
+
+    protected virtual PartyRole[] ChainedFromNorthwestClockwise() => state.LineupOrder.Take(4).ToArray();
 
     private PartyRole[] SwapFreeWaterWithItsPartnerWhenWatersShareASide()
     {
@@ -79,18 +83,21 @@ public sealed class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragons
         return oracle.LengthSquared() > 0.01f ? oracle + Vector3.Normalize(oracle) * 2f : oracle;
     }
 
-    private void BaitSomberDanceAwayFromOracle()
+    protected virtual bool BaitsSomberDanceEast()
     {
         var x = OraclePosition().X;
-        baitEast = x < -4f * S || MathF.Abs(x) < 4f * S && state.EastWing;
+        return x < -4f * S || MathF.Abs(x) < 4f * S && state.EastWing;
     }
 
     private static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
 
-    private int Seat(PartyRole role) => Array.IndexOf(afterWaterSwap, role);
-    private bool North(PartyRole role) => Seat(role) % 4 < 2;
+    protected virtual bool SwapsWatersBeforeTheCones => true;
+    private PartyRole[] SeatsInTheTowers => SwapsWatersBeforeTheCones ? afterWaterSwap : seats;
 
-    private static Vector3? Middle(PartyRole role) => FromSim((int)role % 2 * 0.3f, (int)role * 0.08f);
+    protected int SeatInTheTowers(PartyRole role) => Array.IndexOf(SeatsInTheTowers, role);
+    private bool North(PartyRole role) => Array.IndexOf(afterWaterSwap, role) % 4 < 2;
+
+    protected static Vector3? Middle(PartyRole role) => FromSim((int)role % 2 * 0.3f, (int)role * 0.08f);
 
     private static Vector3? OpeningSpread(PartyRole role) => role switch
     {
@@ -125,9 +132,9 @@ public sealed class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragons
         return seat < 4 ? Quadrant(seat, 19, 5.2f) : Quadrant(seat, 5.9f, 8.2f);
     }
 
-    private Vector3? SpiritTakerSpread(PartyRole role)
+    protected virtual Vector3? SpiritTakerSpread(PartyRole role)
     {
-        var seat = Seat(role);
+        var seat = SeatInTheTowers(role);
         if (seat < 4) return Quadrant(seat, 19, 17.2f);
         var west = seat is 4 or 7;
         return FromSim(0, west ? ((int)role < 4 ? -38 : -19) : ((int)role < 4 ? 19 : 0));
@@ -138,13 +145,13 @@ public sealed class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragons
         var east = !state.EastWing;
         var octant = North(role) ? (east ? 1 : 7) : (east ? 3 : 5);
         var angle = octant * MathF.PI / 4;
-        return new Vector3(MathF.Sin(angle), 0, -MathF.Cos(angle)) * IntercardMarkerRadius + Middle(role)!.Value * 0.3f;
+        return new Vector3(MathF.Sin(angle), 0, -MathF.Cos(angle)) * SafeHalfStackRadius + Middle(role)!.Value * 0.3f;
     }
 
     private Vector3? AwayFromTheSecondHit(PartyRole role) => FromSim(North(role) ? 15 : -15, 0) + Middle(role)!.Value * 0.3f;
 
     private static Vector3? SevenToOneAkhMorn(PartyRole role) => role == PartyRole.MainTank ? new Vector3(-9.3f, 0, 0) : Vector3.Zero;
 
-    private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
+    protected static IAiMove ByRole(Func<PartyRole, Vector3?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
 }

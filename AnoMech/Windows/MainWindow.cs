@@ -18,6 +18,7 @@ using PracticeLoop = AnoMech.Core.Game.PracticeLoop;
 using AnoMech.Core.SimObjects;
 using AnoMech.Scenarios;
 using static AnoMech.Core.Game.Game;
+using AnoMech.Core.Native.Interfaces;
 using AnoMech.Core.Native.Implementations;
 
 namespace AnoMech.Windows;
@@ -584,8 +585,17 @@ public unsafe class MainWindow : Window, IDisposable
 
     private bool HasWaymarkChoice(IScenario scenario) => scenario.Phase.Zone.OfferedWaymarks(_selectedStratGroup).Count > 1;
 
+    private PartyRole? PlayerSeat(bool inSession)
+    {
+        if (inSession) return Plugin.Multiplayer?.MyClaimedRole;
+        if (_roleOverride is { } picked) return picked;
+        var player = Natives.BattleCharas.LocalPlayer;
+        return player.Exists ? PartyPresets.SkipRoleForJob(player.ClassJob) : null;
+    }
+
     private void DrawSections(IScenario scenario, bool inSession, bool mpGuest)
     {
+        scenario.SetupShown(_selectedStrat >= 0 && _selectedStrat < scenario.AiStrats.Count ? scenario.AiStrats[_selectedStrat] : null, PlayerSeat(inSession));
         // In a session the seat comes from the Party panel, so Setup can be left with nothing.
         var hasSetup = !inSession || HasStratChoice(scenario) || HasWaymarkChoice(scenario);
         if (hasSetup)
