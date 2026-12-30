@@ -5,7 +5,7 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using AnoMech.Core.UserActions;
 using AnoMech.Core.UserActions.Jobs;
-using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
+using BlackMageGauge = AnoMech.Core.Native.Implementations.Client73.BlackMageGauge;
 
 namespace AnoMech.Tests;
 
@@ -123,7 +123,7 @@ public class BlackMageStateHandlerTests
         {
             var timer = JobActions.TimedGauges.Single(g => g.Job == JobId.BlackMage);
             var manager = new JobGaugeManager();
-            ref var gauge = ref manager.BlackMage;
+            ref var gauge = ref *(BlackMageGauge*)&manager.BlackMage;
             var tracker = new TimedGaugeHandler.Tracker();
             TimedGaugeHandler.TickRegen(timer, tracker, &manager, 40);
             Assert.That(gauge.PolyglotStacks, Is.Zero);

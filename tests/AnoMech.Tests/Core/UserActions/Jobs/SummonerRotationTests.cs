@@ -1,7 +1,7 @@
 using AnoMech.Core.UserActions.Jobs;
 using AnoMech.Core.UserActions;
 using AnoMech.Core.Native.Interfaces;
-using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
+using AetherFlags = AnoMech.Core.Native.Implementations.Client73.AetherFlags;
 
 namespace AnoMech.Tests;
 

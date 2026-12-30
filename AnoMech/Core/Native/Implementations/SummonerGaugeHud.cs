@@ -37,9 +37,9 @@ internal sealed unsafe class SummonerGaugeHud : IDisposable
             PlayerJob.Current != JobId.Summoner || Plugin.Game?.World.Map.IsInInstance != true) return;
 
         // The native HUD checks the client pet slot before it selects the active demi plate.
-        values->SetValueIfDifferent(PhaseIndex, phase);
-        values->SetValueIfDifferent(TimeLeftIndex, timeLeft);
-        values->SetValueIfDifferent(TimeMaxIndex, timeMax);
+        values->SetValue(PhaseIndex, phase);
+        values->SetValue(TimeLeftIndex, timeLeft);
+        values->SetValue(TimeMaxIndex, timeMax);
     }
 
     public void Dispose() => hook?.Dispose();

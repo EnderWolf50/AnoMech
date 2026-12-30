@@ -1,8 +1,8 @@
 using System;
 using System.Numerics;
+using AnoMech.Core.Native.Implementations.Client73;
 using AnoMech.Core.Native.Implementations.Interop;
 using AnoMech.Core.Native.Implementations.Pointers;
-using FFXIVClientStructs.FFXIV.Client.Game.Network;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 
 namespace AnoMech.Core.Native.Implementations;
