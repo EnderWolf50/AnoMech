@@ -4,6 +4,7 @@ using AnoMech.Scenarios.Dsr.P3Nidhogg;
 using AnoMech.Scenarios.Dsr.P5DeathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P5WrathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P6WrothFlames;
+using AnoMech.Scenarios.Dsr.P6Wyrmsbreath;
 using AnoMech.Scenarios.Dsr.P7ExaflaresEdge;
 using AnoMech.Scenarios.Fru.P1FallOfFaith;
 using AnoMech.Scenarios.Fru.P1TurnOfTheHeavens;
@@ -129,6 +130,7 @@ public sealed class ScenarioCatalog
         new DsrP3NidhoggScenario(),
         new DsrP5WrathOfTheHeavensScenario(),
         new DsrP5DeathOfTheHeavensScenario(),
+        new DsrP6Wyrmsbreath1Scenario(),
         new DsrP6WrothFlamesScenario(),
         new DsrP7ExaflaresEdgeScenario(),
         new TeaI1LimitCutScenario(),

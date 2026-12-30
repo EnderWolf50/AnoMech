@@ -516,4 +516,104 @@ public static class DsrActions
         Effects = [Damage(VulnerableTo(StatusId.SoulTetherVuln, requiredMitigation: 1f), TankBuster), ApplyStatus(StatusId.SoulTetherVuln, 1f)],
         DeathExplanation = "Soul Tether hits both stacked tanks twice; each needs their invulnerability",
     };
+
+    // UNVERIFIED: the half-angle; the strat's fixed spots stand under 10 degrees apart.
+    private const float BreathHalfAngle = MathF.PI / 24f;
+    // UNVERIFIED: a short tether only hits harder; 21y is known to be survivable.
+    private const float BreathLethalWithin = 18f;
+    private const float ElementLasts = 10.96f;
+
+    // One at each player its dragon is tethered to. The other element cancels the one carried; a second breath of one element kills.
+    public static readonly EnemyAction FlameBreath = new(ActionId.FlameBreath)
+    {
+        Area = new() { Size = BreathHalfAngle },
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.FireResistanceDownII), split: Falloff(BreathLethalWithin)),
+            ApplyStatus(StatusId.FireResistanceDownII, 3f),
+            OnLackingStatus(StatusId.Freezing, ApplyStatus(StatusId.Boiling, ElementLasts)),
+            RemoveStatus(StatusId.Freezing),
+        ],
+        Timing = new() { DamageDelay = 0.5f },
+        DeathExplanation = "Nidhogg's flame breath: take it once, from far away",
+    };
+
+    public static readonly EnemyAction IceBreath = new(ActionId.IceBreath)
+    {
+        Area = new() { Size = BreathHalfAngle },
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.IceResistanceDownII), split: Falloff(BreathLethalWithin)),
+            ApplyStatus(StatusId.IceResistanceDownII, 3f),
+            OnLackingStatus(StatusId.Boiling, ApplyStatus(StatusId.Freezing, ElementLasts)),
+            RemoveStatus(StatusId.Boiling),
+        ],
+        Timing = new() { DamageDelay = 0.5f },
+        DeathExplanation = "Hraesvelgr's ice breath: take it once, from far away",
+    };
+
+    public static readonly EnemyAction SwirlingBlizzard = new(ActionId.SwirlingBlizzard)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Area = new() { Size = 20f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.5f },
+        DeathExplanation = "outside Swirling Blizzard's safe centre, 20y around the middle",
+    };
+
+    // UNVERIFIED: the half-angle.
+    public static readonly EnemyAction DarkBreath = new(ActionId.DarkBreath)
+    {
+        Area = new() { Size = MathF.PI / 12f },
+        Effects = [Damage(TankBuster)],
+        Timing = new() { DamageDelay = 0.5f },
+        DeathExplanation = "in front of the glowing dragon",
+    };
+
+    public static readonly EnemyAction HolyBreath = DarkBreath with { ActionId = ActionId.HolyBreath };
+
+    public static readonly EnemyAction StaggeringBreath = new(ActionId.StaggeringBreath)
+    {
+        Cast = new() { FaceTarget = false },
+        Effects = [Damage(TankBuster)],
+        Timing = new() { DamageDelay = 0.5f },
+        DeathExplanation = "within 15y of the tank of the dragon that did not glow",
+    };
+
+    // Both dragons glowed: one on each tank, and each takes both tanks.
+    public static readonly EnemyAction DarkOrb = new(ActionId.DarkOrb)
+    {
+        Cast = new() { FaceTarget = false },
+        Effects = [Damage(TankBuster, split: Stack(2))],
+        Timing = new() { DamageDelay = 0.5f },
+        DeathExplanation = "both dragons glowed, so the two tanks share both orbs",
+    };
+
+    public static readonly EnemyAction HolyOrb = DarkOrb with { ActionId = ActionId.HolyOrb };
+
+    public static readonly EnemyAction MortalVow = new(ActionId.MortalVow)
+    {
+        Cast = new() { FaceTarget = false },
+        Effects =
+        [
+            Damage(),
+            OnTarget(ApplyStatus(StatusId.MortalVow, 34f)),
+            OnOthers(ApplyStatus(StatusId.Suppuration, 120f)),
+        ],
+        Timing = new() { DamageDelay = 0.89f },
+    };
+
+    public static readonly EnemyAction AkhAfahNidhogg = new(ActionId.AkhAfahNidhoggHit)
+    {
+        Cast = new() { FaceTarget = false },
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(4)),
+            ApplyStatus(StatusId.MagicVulnerabilityUp, 3f),
+        ],
+        Timing = new() { DamageDelay = 1.27f },
+        DeathExplanation = "Akh Afah is two stacks of four, one on each healer",
+    };
+
+    public static readonly EnemyAction AkhAfahHraesvelgr = AkhAfahNidhogg with { ActionId = ActionId.AkhAfahHraesvelgrHit };
 }

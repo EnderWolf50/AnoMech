@@ -232,6 +232,23 @@ public static class DsrConstants
     {
         public static readonly Designation Doomed = new(nameof(Doomed));
         public static readonly Designation Thunderstruck = new(nameof(Thunderstruck));
+        public const uint MortalVow = 0x6D30;
+        public const uint DreadWyrmsbreath = 0x6D32;
+        public const uint DreadWyrmsbreathGlowing = 0x6D33;
+        public const uint GreatWyrmsbreath = 0x6D34;
+        public const uint GreatWyrmsbreathGlowing = 0x6D35;
+        public const uint FlameBreath = 0x6D36;
+        public const uint IceBreath = 0x6D37;
+        public const uint SwirlingBlizzard = 0x6D38;
+        public const uint DarkOrb = 0x6D39;
+        public const uint HolyOrb = 0x6D3A;
+        public const uint DarkBreath = 0x6D3B;
+        public const uint HolyBreath = 0x6D3C;
+        public const uint StaggeringBreath = 0x6D3D;
+        public const uint AkhAfahHraesvelgr = 0x6D41;
+        public const uint AkhAfahHraesvelgrHit = 0x6D42;
+        public const uint AkhAfahNidhogg = 0x6D43;
+        public const uint AkhAfahNidhoggHit = 0x6D44;
     }
 
     public static class StatusId
@@ -266,6 +283,11 @@ public static class DsrConstants
         public const ushort AscalonGlow = 2056;
         public const ushort FlamesOfAscalonGlow = 298;
         public const ushort IceOfAscalonGlow = 299;
+        public const ushort Boiling = 2898;
+        public const ushort Freezing = 2899;
+        public const ushort Pyretic = 960;
+        public const ushort DeepFreeze = 3480;
+        public const ushort IceResistanceDownII = 2903;
     }
 
     public static class LockonId
@@ -285,6 +307,9 @@ public static class DsrConstants
         public const ushort SoulTether = 84;
         public const ushort BurningChains = 9;
         public const ushort SpiralPierce = 5;
+        public const ushort FlameBreath = 194;
+        public const ushort IceBreath = 195;
+        public const ushort ShortBreath = 196;
     }
 
     public static class KnockbackId
