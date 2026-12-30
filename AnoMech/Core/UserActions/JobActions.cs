@@ -46,16 +46,17 @@ internal static unsafe class JobActions
         Read = jgm => jgm->Gunbreaker.Ammo,
         Write = (jgm, v) => jgm->Gunbreaker.Ammo = (byte)v,
         Max = 3,
+        CapacityAtLevel = level => level < 30 ? 0 : level < 88 ? 2 : 3,
     };
 
-    // Not a resource — the Gnashing Fang combo step (0→1→2), which drives the button swap
-    // Gnashing Fang→Savage Claw→Wicked Talon via the game's GetAdjustedActionId. Clamped
-    // [0,2], so a finish/break is just -2. (No 30s auto-expiry yet — deferred gauge-TTL.)
+    // Not a resource — the cartridge-combo step, which drives the button swaps via the game's
+    // GetAdjustedActionId and which the client checks before it allows the follow-up: 1 for Savage Claw,
+    // 2 for Wicked Talon, 3 for Noble Blood, 4 for Lion Heart. Abandoned, it runs out after 30s.
     private static readonly ResourceGauge GnbComboStep = new()
     {
         Read = jgm => jgm->Gunbreaker.AmmoComboStep,
         Write = (jgm, v) => jgm->Gunbreaker.AmmoComboStep = (byte)v,
-        Max = 2,
+        Max = 4,
     };
 
     // Same gauge-driven button-swap pattern as GnbComboStep for the other two route jobs:
@@ -289,31 +290,34 @@ internal static unsafe class JobActions
         [Surecast]   = [Status(160, 6f)],
 
         // GNB
-        [16145] = [Combo(Gauge(GnbCartridge, 1)), Gauge(GnbComboStep, -2)],   // Solid Barrel (+ breaks Gnashing Fang)
-        [16149] = [Combo(Gauge(GnbCartridge, 1)), Gauge(GnbComboStep, -2)],   // Demon Slaughter (+ breaks)
-        [16164] = [Gauge(GnbCartridge, 3), Status(3840, 30f)],   // Bloodfest → 3 cartridges + Ready to Reign
+        [16145] = [Combo(Gauge(GnbCartridge, 1)), SetGauge(GnbComboStep, 0)],   // Solid Barrel (+ breaks the cartridge combo)
+        [16149] = [Combo(Gauge(GnbCartridge, 1)), SetGauge(GnbComboStep, 0)],   // Demon Slaughter (+ breaks)
+        [16164] = [Gauge(GnbCartridge, 3), Unlocks(36937, Status(3840, 30f))],   // Bloodfest → full cartridges + Ready to Reign
         // Gnashing Fang route (step 0→1→2→0) + the Ready-to status that lights the Continuation:
-        [16146] = [Gauge(GnbComboStep, 1), Status(1842, 10f)],   // Gnashing Fang → Ready to Rip
-        [16147] = [Gauge(GnbComboStep, 1), Status(1843, 10f)],   // Savage Claw → Ready to Tear
-        [16150] = [Gauge(GnbComboStep, -2), Status(1844, 10f)],  // Wicked Talon → Ready to Gouge
-        // GNB's other combos break Gnashing Fang (can't run two at once):
-        [16137] = [Gauge(GnbComboStep, -2)],   // Keen Edge
-        [16139] = [Gauge(GnbComboStep, -2)],   // Brutal Shell
-        [16141] = [Gauge(GnbComboStep, -2)],   // Demon Slice
-        [36937] = [Gauge(GnbComboStep, -2)],   // Reign of Beasts
-        [36938] = [Gauge(GnbComboStep, -2)],   // Noble Blood
-        [36939] = [Gauge(GnbComboStep, -2)],   // Lion Heart
+        [16146] = [SetGauge(GnbComboStep, 1), Unlocks(16155, Status(1842, 10f))],   // Gnashing Fang → Ready to Rip
+        [16147] = [SetGauge(GnbComboStep, 2), Unlocks(16155, Status(1843, 10f))],   // Savage Claw → Ready to Tear
+        [16150] = [SetGauge(GnbComboStep, 0), Unlocks(16155, Status(1844, 10f))],   // Wicked Talon → Ready to Gouge
+        // Reign of Beasts route (step 3→4→0) on the same byte:
+        [36937] = [SetGauge(GnbComboStep, 3)],   // Reign of Beasts
+        [36938] = [SetGauge(GnbComboStep, 4)],   // Noble Blood
+        [36939] = [SetGauge(GnbComboStep, 0)],   // Lion Heart
+        // GNB's other combos break the cartridge combo (can't run two at once):
+        [16137] = [SetGauge(GnbComboStep, 0)],   // Keen Edge
+        [16139] = [SetGauge(GnbComboStep, 0), Combo(AtLevel(52, Status(1898, 30f)))],   // Brutal Shell (+ its barrier)
+        [16141] = [SetGauge(GnbComboStep, 0)],   // Demon Slice
         // buffs / Continuation procs:
-        [16138] = [Status(1831, 20f), Status(3886, 30f)],   // No Mercy (+ Ready to Break)
-        [16162] = [Status(2686, 10f)],                      // Burst Strike → Ready to Blast
-        [16163] = [Status(3839, 10f)],                      // Fated Circle → Ready to Raze
+        [16138] = [Status(1831, 20f), Unlocks(16153, Status(3886, 30f))],   // No Mercy (+ Ready to Break)
+        [16162] = [Unlocks(25759, Status(2686, 10f))],      // Burst Strike → Ready to Blast
+        [16163] = [Unlocks(36936, Status(3839, 10f))],      // Fated Circle → Ready to Raze
+        [16142] = [Status(1833, 0f)],                       // Royal Guard
         // mitigation:
         [16152] = [Status(1836, 10f)],                      // Superbolide
-        [16148] = [Status(3838, 15f)], [36935] = [Status(3838, 15f)],   // Nebula / Great Nebula → Great Nebula
+        [16148] = [Status(1834, 15f)], [36935] = [Status(3838, 15f)],   // Nebula / Great Nebula
         [16140] = [Status(1832, 20f)],                      // Camouflage
+        [16151] = [TargetStatus(1835, 18f)],                // Aurora
         [16160] = [TargetStatus(1839, 15f)],                // Heart of Light
-        [16161] = [TargetStatus(2683, 8f), TargetStatus(2684, 4f), TargetStatus(2685, 20f)],   // Heart of Stone → Heart of Corundum + Clarity + Catharsis
-        [25758] = [TargetStatus(2683, 8f), TargetStatus(2684, 4f), TargetStatus(2685, 20f)],   // Heart of Corundum
+        [16161] = [TargetStatus(1840, 7f)],                 // Heart of Stone
+        [25758] = [TargetStatus(2683, 8f), TargetStatus(2684, 4f), TargetStatus(2685, 20f)],   // Heart of Corundum + Clarity + Catharsis
 
         // Tank role
         [7531] = [Status(1191, 20f)],   // Rampart
@@ -742,6 +746,7 @@ internal static unsafe class JobActions
         [3839] = [ActionId(36936), AnyWeaponskill()],   // Ready to Raze:  Fated Brand   or any WS
         [3840] = [ActionId(36937)],                     // Ready to Reign: Reign of Beasts
         [3886] = [ActionId(16153)],                     // Ready to Break: Sonic Break
+        [1833] = [ActionId(32068)],                     // Royal Guard: its release
         // PLD
         [3847] = [ActionId(3538)], [1902] = [ActionId(16460)], [2673] = [ActionId(7384), ActionId(16458)],
         [3827] = [ActionId(36918)], [3828] = [ActionId(36919)], [3019] = [ActionId(16459)], [3831] = [ActionId(36922)],

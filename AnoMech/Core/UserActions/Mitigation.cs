@@ -112,6 +112,9 @@ public readonly record struct Mitigation(
 
         // GNB
         [1836] = new(Damage: Invulnerable),   // Superbolide
+        [1834] = new(Damage: 0.30f),   // Nebula
+        [1840] = new(Damage: 0.15f),   // Heart of Stone
+        [1898] = new(ShieldPotency: 200f),   // Brutal Shell
         [3838] = new(Damage: 0.40f, MaxHp: 0.20f),     // Great Nebula
         [1832] = new(Damage: 0.10f),   // Camouflage
         [2683] = new(Damage: 0.15f),   // Heart of Corundum
