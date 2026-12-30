@@ -4,7 +4,7 @@
 
 The fifth Hyperphantasia stack ends Inspiration and readies Rainbow Drip (from 92). Only the hue spells, Holy in White, Comet in Black and Star Prism spend a stack. Paint from 80, Monochrome Tones from 90, Star Prism at 100. Tempera barriers count against a hit, and one used up shortens Tempera Coat's recast.
 
-Not simulated: that Hyperphantasia needs the painter inside the landscape. The packing of `CreatureFlags` is not confirmed in game.
+Not simulated: a barrier used up by a hit that needed no mitigation; that Hyperphantasia needs the painter inside the landscape. The packing of `CreatureFlags` is not confirmed in game.
 
 The tables below are from before this and are not kept up; where they differ, this section is right.
 

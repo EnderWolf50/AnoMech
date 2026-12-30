@@ -2,7 +2,7 @@
 
 ## Now
 
-Each iaijutsu readies its own Tsubame-gaeshi: 3852 Kaeshi: Goken, 4216 Kaeshi: Setsugekka, 4217 and 4218 the Tendo ones. The client picks the repeat, and allows it, by those ids. Meikyo Shisui meets every combo condition and is spent by combo weaponskills only. Hagakure pays 10 Kenki per Sen; Third Eye and Tengentsu 10 on the hit they soften. Fuka shortens the recast by 10%, 13% from 78.
+Each iaijutsu readies its own Tsubame-gaeshi: 3852 Kaeshi: Goken, 4216 Kaeshi: Setsugekka, 4217 and 4218 the Tendo ones. The client picks the repeat, and allows it, by those ids. Meikyo Shisui meets every combo condition and is spent by combo weaponskills and Enpi; that Ogi Namikiri leaves it is from memory. Under it Gekko gives Fugetsu and Kasha Fuka. Hagakure pays 10 Kenki per Sen; Third Eye and Tengentsu 10 on the hit they soften. Fuka shortens the recast by 10%, 13% from 78.
 
 Meditate gives 10 Kenki every 3s, and a Meditation stack in combat; that rate is from memory.
 

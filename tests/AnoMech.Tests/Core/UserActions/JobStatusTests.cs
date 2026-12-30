@@ -113,16 +113,16 @@ public unsafe class JobStatusTests
     }
 
     [Test]
-    public void OnlyComboWeaponskillsSpendMeikyoShisui()
+    public void IaijutsuLeaveMeikyoShisui()
     {
         At(100);
         Press(7499);
         Press(7489);   // Higanbana
-        Press(7486);   // Enpi
+        Press(36966);  // Tendo Setsugekka
         Assert.That(player.FindStatus(SamuraiStateHandler.MeikyoShisui)?.Stacks, Is.EqualTo(3));
         JobActions.ClearStatuses(player, 7481);   // Gekko
         Assert.That(player.FindStatus(SamuraiStateHandler.MeikyoShisui)?.Stacks, Is.EqualTo(2));
-        JobActions.ClearStatuses(player, 7482);
+        JobActions.ClearStatuses(player, 7486);   // Enpi
         JobActions.ClearStatuses(player, 7480);   // the last stack still counts for the press that spends it
         Assert.That(player.HasStatus(SamuraiStateHandler.MeikyoShisui), Is.False);
         Assert.That(SamuraiStateHandler.IgnoresComboOrder(7480), Is.True);
@@ -165,6 +165,25 @@ public unsafe class JobStatusTests
         At(level);
         Press(16164);
         Assert.That(Gauge->Gunbreaker.Ammo, Is.EqualTo(cartridges));
+    }
+
+    [Test]
+    public void JoltJudgesTheLeadBeforeThePress()
+    {
+        At(100);
+        Gauge->RedMage.WhiteMana = 50;
+        Gauge->RedMage.BlackMana = 21;
+        Press(37004);
+        Assert.That((Gauge->RedMage.WhiteMana, Gauge->RedMage.BlackMana), Is.EqualTo(((byte)52, (byte)23)));
+    }
+
+    [TestCase(7477u)]
+    [TestCase(7483u)]
+    public void TheFirstWeaponskillsPayKenkiBeforeTheirUpgrades(uint action)
+    {
+        At(80);
+        Press(action);
+        Assert.That(Gauge->Samurai.Kenki, Is.EqualTo(5));
     }
 
     [TestCase(70, 0)]

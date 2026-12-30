@@ -40,7 +40,8 @@ internal sealed unsafe class NinjaStateHandler : IUserActionHandler
     private const float MudraSeconds = 6f;
     private const float RaijuReadySeconds = 30f;
 
-    private static readonly AnyWeaponskillPredicate Weaponskill = new();
+    // Throwing Dagger is ranged, so it doesn't end the Raiju.
+    private static readonly AnyWeaponskillPredicate MeleeWeaponskill = new(2247);
 
     // Ten = 1, Chi = 2, Jin = 3, in the order pressed.
     private readonly List<int> mudras = [];
@@ -106,7 +107,7 @@ internal sealed unsafe class NinjaStateHandler : IUserActionHandler
     {
         if (actionType != ActionType.Action || PlayerJob.Current != JobId.Ninja || Plugin.Game?.Player is not { } player) return;
         // The Raiju spend a stack each (JobActions); any other weaponskill ends them all.
-        if (actionId is not (ForkedRaiju or FleetingRaiju) && Weaponskill.Matches(actionId))
+        if (actionId is not (ForkedRaiju or FleetingRaiju) && MeleeWeaponskill.Matches(actionId))
             player.RemoveStatus(RaijuReadyStatus);
         if (actionId == TenChiJin)
         {

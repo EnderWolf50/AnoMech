@@ -453,12 +453,14 @@ internal static unsafe class JobActions
         [24405] = [Status(2599, 20f), AtLevel(88, Status(2600, 5f), Status(2601, 6f))],   // Arcane Circle + Bloodsown Circle
 
         // SAM — Kenki only; Sen is a flag set, handled elsewhere if ever
+        [7477]  = [Gauge(SamKenki, 5)],          // Hakaze
+        [7483]  = [Gauge(SamKenki, 5)],          // Fuga
         [36963] = [Gauge(SamKenki, 5)],          // Gyofu (upgrades from Hakaze)
         [7478]  = [Combo(Gauge(SamKenki, 5), Status(1298, 40f))],   // Jinpu (+ Fugetsu)
         [7479]  = [Combo(Gauge(SamKenki, 5), Status(1299, 40f))],   // Shifu (+ Fuka)
         [7480]  = [Combo(Gauge(SamKenki, 15))],  // Yukikaze
-        [7481]  = [Combo(Gauge(SamKenki, 10))],  // Gekko
-        [7482]  = [Combo(Gauge(SamKenki, 10))],  // Kasha
+        [7481]  = [Combo(Gauge(SamKenki, 10)), Under(Jobs.SamuraiStateHandler.MeikyoShisui, Status(1298, 40f))],  // Gekko (+ Fugetsu under Meikyo)
+        [7482]  = [Combo(Gauge(SamKenki, 10)), Under(Jobs.SamuraiStateHandler.MeikyoShisui, Status(1299, 40f))],  // Kasha (+ Fuka under Meikyo)
         [25780] = [Gauge(SamKenki, 10)],         // Fuko (upgrades from Fuga)
         [7484]  = [Combo(Gauge(SamKenki, 10), Status(1298, 40f))],  // Mangetsu (+ Fugetsu)
         [7485]  = [Combo(Gauge(SamKenki, 10), Status(1299, 40f))],  // Oka (+ Fuka)
@@ -500,12 +502,12 @@ internal static unsafe class JobActions
         [2878]  = [Status(1946, 10f)],                                // Wildfire → self-status (enables Detonator)
 
         // RDM — all flat: mana is "Additional Effect", never combo-gated
-        [37004] = [Gauge(RdmWhite, 2), Gauge(RdmBlack, 2)],   // Jolt III
-        [7524]  = [Gauge(RdmWhite, 2), Gauge(RdmBlack, 2)],   // Jolt II (below level 84)
-        [7503]  = [Gauge(RdmWhite, 2), Gauge(RdmBlack, 2)],   // Jolt (below level 62)
-        [7509]  = [Gauge(RdmWhite, 3), Gauge(RdmBlack, 3)],   // Scatter (below level 66)
-        [37006] = [Gauge(RdmWhite, 3), Gauge(RdmBlack, 3)],   // Grand Impact
-        [16526] = [Gauge(RdmWhite, 3), Gauge(RdmBlack, 3)],   // Impact
+        [37004] = [BothMana(2)],   // Jolt III
+        [7524]  = [BothMana(2)],   // Jolt II (below level 84)
+        [7503]  = [BothMana(2)],   // Jolt (below level 62)
+        [7509]  = [BothMana(3)],   // Scatter (below level 66)
+        [37006] = [BothMana(3)],   // Grand Impact
+        [16526] = [BothMana(3)],   // Impact
         [7511]  = [Gauge(RdmWhite, 5)],                       // Verstone
         [7510]  = [Gauge(RdmBlack, 5)],                       // Verfire
         [25856] = [Gauge(RdmWhite, 6), Proc(0.5f, Jobs.RedMageStateHandler.Acceleration, Status(1235, 30f))],    // Veraero III (+ Verstone Ready, 50%)
@@ -514,8 +516,8 @@ internal static unsafe class JobActions
         [16524] = [Gauge(RdmBlack, 7)],                       // Verthunder II
         [7526]  = [new VerFinisherProc(1235), Gauge(RdmWhite, 11), Gauge(RdmManaStacks, -3)],   // Verholy (+11 W, -3 stacks, 20% Verstone Ready)
         [7525]  = [new VerFinisherProc(1234), Gauge(RdmBlack, 11), Gauge(RdmManaStacks, -3)],   // Verflare (+11 B, -3 stacks, 20% Verfire Ready)
-        [16530] = [Gauge(RdmWhite, 4), Gauge(RdmBlack, 4)],   // Scorch
-        [25858] = [Gauge(RdmWhite, 4), Gauge(RdmBlack, 4)],   // Resolution
+        [16530] = [BothMana(4)],   // Scorch
+        [25858] = [BothMana(4)],   // Resolution
         [7505]  = [Gauge(RdmBlack, 6), Proc(0.5f, Jobs.RedMageStateHandler.Acceleration, Status(1234, 30f))],   // Verthunder, below level 82 (+ Verfire Ready, 50%)
         [7507]  = [Gauge(RdmWhite, 6), Proc(0.5f, Jobs.RedMageStateHandler.Acceleration, Status(1235, 30f))],   // Veraero, below level 82 (+ Verstone Ready, 50%)
         [7518]  = [Status(1238, 20f), Unlocks(37006, Status(3877, 30f))],  // Acceleration + Grand Impact Ready
@@ -1039,10 +1041,10 @@ internal static unsafe class JobActions
     {
         public bool Matches(uint actionId) => Jobs.ViperBasicCombo.IsFinisher(actionId) && PlayerCombo.IsActiveContinuation(actionId);
     }
-    // Only the combo weaponskills spend Meikyo Shisui; Enpi, the iaijutsu and Ogi Namikiri leave it.
+    // The combo weaponskills and Enpi spend Meikyo Shisui; the iaijutsu, their repeats and Ogi Namikiri leave it.
     private sealed class SamuraiComboPredicate : IActionPredicate
     {
-        public bool Matches(uint actionId) => Jobs.SamuraiStateHandler.IsComboWeaponskill(actionId);
+        public bool Matches(uint actionId) => actionId == 7486 || Jobs.SamuraiStateHandler.IsComboWeaponskill(actionId);
     }
     // Every iaijutsu that readies a Tsubame-gaeshi replaces the one ready before it.
     private sealed class IaijutsuPredicate : IActionPredicate
@@ -1058,6 +1060,20 @@ internal static unsafe class JobActions
     {
         public bool Matches(uint actionId) => Jobs.PictomancerStateHandler.SpendsHyperphantasia(actionId);
     }
+    // White and Black together, each gain judged by the lead before the press.
+    private sealed class BothManaEffect(int amount) : IActionEffect
+    {
+        public void Apply(ActionContext ctx)
+        {
+            if (!ctx.CasterIsPlayer) return;
+            using var edit = JobGaugeEdit.Begin();
+            if (edit.Gauge == null) return;
+            var (white, black) = (RdmWhite.Read(edit.Gauge), RdmBlack.Read(edit.Gauge));
+            RdmWhite.Set(edit.Gauge, white + Jobs.RedMageStateHandler.GainFor(amount, white, black));
+            RdmBlack.Set(edit.Gauge, black + Jobs.RedMageStateHandler.GainFor(amount, black, white));
+        }
+    }
+    private static IActionEffect BothMana(int amount) => new BothManaEffect(amount);
     private sealed class AcceleratedPredicate : IActionPredicate
     {
         public bool Matches(uint actionId) => Jobs.RedMageStateHandler.UsesAcceleration(actionId);
@@ -1086,6 +1102,7 @@ internal static unsafe class JobActions
     }
     private static IActionEffect Combo(params IActionEffect[] inner) => new ComboEffect(inner);
     private static IActionEffect Random(float chance, params IActionEffect[] inner) => new RandomEffect(chance, inner);
+    private static IActionEffect Under(ushort heldStatus, params IActionEffect[] inner) => new ProcEffect(0f, heldStatus, inner);
     private static IActionEffect Proc(float chance, ushort sureUnder, params IActionEffect[] inner) => new ProcEffect(chance, sureUnder, inner);
     private static IActionEffect AtLevel(int level, params IActionEffect[] inner) => new LevelEffect(level, inner);
     private static IActionEffect BelowLevel(int level, params IActionEffect[] inner) => new BelowLevelEffect(level, inner);

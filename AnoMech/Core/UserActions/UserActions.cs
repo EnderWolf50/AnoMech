@@ -147,6 +147,8 @@ public sealed unsafe class UserActions : IUserActions
     {
         Enabled = false;
         handlers.OfType<HasteHandler>().Single().OnSessionEnd();
+        handlers.OfType<DarkKnightStateHandler>().Single().OnSessionEnd();
+        handlers.OfType<SamuraiStateHandler>().Single().OnSessionEnd();
         handlers.OfType<BlackMageStateHandler>().Single().OnSessionEnd();
         handlers.OfType<WhiteMageStateHandler>().Single().OnSessionEnd();
         handlers.OfType<ScholarStateHandler>().Single().OnSessionEnd();

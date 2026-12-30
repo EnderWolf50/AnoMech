@@ -4,7 +4,7 @@
 
 Darkside (`DarksideTimer`, which Shadowbringer checks), Dark Arts (`DarkArtsState`) and Living Shadow's countdown sit on the gauge. Below 96 Delirium is status 1972 and frees Bloodspiller and Quietus; from 96 it is 3836. Blood Weapon gives 10 Blood per GCD hit from 66. The client checks `DeliriumStep` at exactly 0, 1 and 2 for Scarlet Delirium, Comeuppance and Torcleaver.
 
-Not simulated: MP, so The Blackest Night and Edge / Flood are never short of it; the area Salted Earth draws; what Living Shadow does.
+Not simulated: a barrier is only used up by a hit the player needed mitigation to survive, so The Blackest Night on a bot never readies Dark Arts; MP, so The Blackest Night and Edge / Flood are never short of it; the area Salted Earth draws; what Living Shadow does.
 
 The tables below are from before this and are not kept up; where they differ, this section is right.
 
