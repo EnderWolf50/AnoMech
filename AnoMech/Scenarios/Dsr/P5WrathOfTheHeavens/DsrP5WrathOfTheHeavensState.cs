@@ -16,6 +16,12 @@ public enum WrathPick
     Nothing,
 }
 
+public enum ThunderstruckMark
+{
+    Ignore1,
+    Ignore2,
+}
+
 // Vedrfolnir and the two tethering knights land on any cardinal, Ser Grinnaux on his side or across
 // with Ser Charibert opposite. Three players take Ser Ignasse's tether, Ser Vellguine's tether and
 // Skyward Leap's blue marker. Of the other five, two take Thunderstruck and one the Cauterize marker,
@@ -29,6 +35,8 @@ public sealed class DsrP5WrathOfTheHeavensState
     public PartyRole VellguineTether { get; }
     public PartyRole SkywardLeap { get; }
     public IReadOnlyList<PartyRole> Thunderstruck { get; }
+    // Ignore 1, then Ignore 2: the earlier role first unless a mark is forced.
+    public IReadOnlyList<PartyRole> ThunderstruckByMark { get; }
     public PartyRole Cauterize { get; }
     public PartyRole LiquidHeaven { get; }
     public PartyRole AltarFlare { get; }
@@ -40,8 +48,11 @@ public sealed class DsrP5WrathOfTheHeavensState
     {
         Vedrfolnir = overrides.Vedrfolnir ?? rng.NextCardinal();
         GrinnauxNearVedrfolnir = overrides.GrinnauxNearVedrfolnir ?? rng.NextBool();
-        forced = overrides.Pick.Resolve(playerRole).ToDictionary(p => p.Role, p => p.Value);
-        drawOrder = rng.Shuffle(Enum.GetValues<PartyRole>());
+        var picks = overrides.Pick.Resolve(playerRole).ToDictionary(p => p.Role, p => p.Value);
+        var marks = overrides.Mark.Resolve(playerRole);
+        foreach (var (role, _) in marks) picks.TryAdd(role, WrathPick.Thunderstruck);
+        forced = picks;
+        drawOrder = rng.Shuffle(Enum.GetValues<PartyRole>()).OrderByDescending(role => marks.Any(m => m.Role == role)).ToList();
 
         var outers = new HashSet<PartyRole>();
         IgnasseTether = Deal(WrathPick.IgnasseTether, outers);
@@ -56,6 +67,8 @@ public sealed class DsrP5WrathOfTheHeavensState
         thunderstruck.Add(first);
         var second = Deal(WrathPick.Thunderstruck, thunderstruck, WrathPick.Cauterize);
         Thunderstruck = [first, second];
+        var byMark = Thunderstruck.Order().ToArray();
+        ThunderstruckByMark = marks.Any(m => byMark.Contains(m.Role) && byMark[(int)m.Value] != m.Role) ? [byMark[1], byMark[0]] : byMark;
 
         Cauterize = Deal(WrathPick.Cauterize, outers, WrathPick.Thunderstruck);
         LiquidHeaven = Deal(WrathPick.LiquidHeaven, new HashSet<PartyRole>(outers) { first, second, Cauterize });
