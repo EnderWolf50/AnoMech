@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using AnoMech.Core;
 using AnoMech.Core.Game;
 using AnoMech.Core.Native.Implementations;
+using AnoMech.Core.Native.Implementations.Client73;
 using AnoMech.Core.Native.Implementations.Interop;
 using AnoMech.Core.Native.Implementations.Pointers;
 using AnoMech.Core.Native.Interfaces;
@@ -125,6 +126,7 @@ public sealed class Plugin : IDalamudPlugin
             // Initialize Pointers
             EventObjectManagerPointers.Initialize();
             GameMainPointers.Initialize();
+            PacketHandlers.Initialize();
             ModelContainerPointers.Initialize();
             PacketDispatcherPointers.Initialize();
             ResolvedStringPointers.Initialize();

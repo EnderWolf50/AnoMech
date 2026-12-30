@@ -2,14 +2,13 @@ using System;
 using System.Collections.Generic;
 using AnoMech.Core.Game;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.Native.Implementations.Client73;
 using AnoMech.Core.Native.Implementations.Interop;
 using AnoMech.Core.Native.Implementations.Pointers;
 using AnoMech.Core.Native.Interfaces;
 using AnoMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
-using FFXIVClientStructs.FFXIV.Client.Game.Network;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
-using FFXIVClientStructs.FFXIV.Client.Network;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
 
@@ -65,7 +64,7 @@ internal sealed unsafe class BattleCharas : IBattleCharas
             + $"pos {placement.Position}, rot {placement.Rotation:F3}.");
         try
         {
-            PacketDispatcher.HandleSpawnNpcPacket(id, &packet);
+            PacketHandlers.HandleSpawnNpcPacket(id, &packet);
         }
         catch (Exception e)
         {
@@ -206,7 +205,7 @@ internal sealed unsafe class BattleCharas : IBattleCharas
         DiagnosticLog.Info($"[BattleCharas.SpawnDoppel] job {preset.ClassJob} level {level} -> index {idx}, entity 0x{id:X}, pos {placement.Position}, rot {placement.Rotation:F3}.");
         try
         {
-            PacketDispatcher.HandleSpawnPlayerPacket(id, &packet);
+            PacketHandlers.HandleSpawnPlayerPacket(id, &packet);
         }
         catch (Exception e)
         {

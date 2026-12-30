@@ -5,6 +5,7 @@ using System.Linq;
 using System.Numerics;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using AnoMech.Core.Native.Implementations.Client73;
 using AnoMech.Core.Native.Implementations.Interop;
 using AnoMech.Core.Native.Implementations.Pointers;
 using Dalamud.Game.Addon.Lifecycle;
@@ -490,7 +491,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         {
             if (Plugin.ObjectTable.LocalPlayer != null)
             {
-                PacketDispatcher.HandleActorControlPacket(Plugin.ObjectTable.LocalPlayer.EntityId, 54, 1, 0, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
+                PacketHandlers.HandleActorControlPacket(Plugin.ObjectTable.LocalPlayer.EntityId, 54, 1, 0, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
             }
         }
         catch (Exception e)
@@ -692,7 +693,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
     private const uint InstanceContentDirectorBase = 0x80030000;
 
     private static void SendDirectorControl(uint category, uint directorId, uint contentId = 0)
-        => PacketDispatcher.HandleActorControlPacket(Plugin.ObjectTable.LocalPlayer!.EntityId, category, directorId, contentId, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
+        => PacketHandlers.HandleActorControlPacket(Plugin.ObjectTable.LocalPlayer!.EntityId, category, directorId, contentId, 0, 0, 0, 0, 0, 0, 0xE0000000, false);
 
     private void SetLocalPlayerPosition(Vector3 position, float? rotation = null)
     {
