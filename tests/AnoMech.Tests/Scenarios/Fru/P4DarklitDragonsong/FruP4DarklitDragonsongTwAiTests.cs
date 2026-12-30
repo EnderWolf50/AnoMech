@@ -14,6 +14,7 @@ namespace AnoMech.Tests;
 public class FruP4DarklitDragonsongTwAiTests
 {
     private const float AkhRhai = 6.5f;
+    private const float BeforeDarklit = 16.05f;
     private const float InTheTowers = 32.1f;
     private const float SpiritTaker = 35.5f;
 
@@ -59,15 +60,26 @@ public class FruP4DarklitDragonsongTwAiTests
         });
     }
 
+    // Facing her from the centre: the main tank on the left marker, 4 or 2, the rest on the right one, 1 or 3.
     [Test]
-    public void TheMainTankBaitsAkhRhaiOnFourAndTheRestOnOne()
+    public void ThePartyBaitsAkhRhaiOnTheMarkersOfTheSideSheAppearsOn([Values] bool north)
     {
         var positions = new Dictionary<PartyRole, Vector3>();
-        Run(RegenHealer, MainTank, MeleeDpsA, MeleeDpsB, 0, p => { if (p.Crossed(AkhRhai)) Capture(p, positions); });
+        var her = new Dictionary<float, Vector3>();
+        Run(RegenHealer, MainTank, MeleeDpsA, MeleeDpsB, 0, p =>
+        {
+            if (p.Crossed(AkhRhai)) Capture(p, positions);
+            foreach (var time in new[] { AkhRhai, BeforeDarklit })
+                if (p.Crossed(time))
+                    her[time] = p.World.Children.OfType<SimEnemy>().Single(e => e.BNpcBaseId == BNpcBaseId.UsurperP4).Position;
+        }, north: north);
+        var side = north ? 1 : -1;
         Assert.Multiple(() =>
         {
             foreach (var (role, at) in positions.Where(p => p.Key != Player))
-                Assert.That(Flat(at - new Vector3(role == MainTank ? -7.07f : 7.07f, 0, -7.07f)), Is.LessThan(1.5f), $"{role} at {at}");
+                Assert.That(Flat(at - new Vector3(role == MainTank ? -7.07f : 7.07f, 0, -7.07f) * side), Is.LessThan(1.5f), $"{role} at {at}");
+            Assert.That(Flat(her[AkhRhai] - new Vector3(0, 0, -10 * side)), Is.LessThan(0.1f), $"she appears at {her[AkhRhai]}");
+            Assert.That(Flat(her[BeforeDarklit]), Is.LessThan(0.1f), $"she casts Darklit from {her[BeforeDarklit]}");
         });
     }
 
@@ -94,7 +106,7 @@ public class FruP4DarklitDragonsongTwAiTests
     private const PartyRole Player = CasterDps;
 
     private static void Run(PartyRole healer, PartyRole tank, PartyRole west, PartyRole east, int shape, Action<ScenarioProbe> probe,
-        int? tetherWater = null, int? freeWater = null)
+        int? tetherWater = null, int? freeWater = null, bool? north = null)
     {
         var run = ScenarioRun.Execute(typeof(FruP4DarklitDragonsongScenario), Taiwan, seed: 1, new ScenarioRunOptions
         {
@@ -108,6 +120,7 @@ public class FruP4DarklitDragonsongTwAiTests
                 overrides.Shape = shape;
                 overrides.TetherWaterIndex = tetherWater;
                 overrides.FreeWaterIndex = freeWater;
+                overrides.UsurperNorth = north;
             },
             Probe = probe,
         });

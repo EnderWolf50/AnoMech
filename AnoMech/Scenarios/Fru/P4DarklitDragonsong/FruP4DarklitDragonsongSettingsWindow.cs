@@ -8,10 +8,21 @@ public sealed class FruP4DarklitDragonsongSettingsWindow
 
     public void Draw()
     {
-        if (ImGui.Button(Loc.T("Auto"))) Overrides.EastWing = null;
+        if (ImGui.Button(Loc.T("Auto")))
+        {
+            Overrides.UsurperNorth = null;
+            Overrides.EastWing = null;
+        }
         if (SettingsGrid.Begin("##frup4darklit"))
         {
             SettingsGrid.FightOnlyNote();
+            var north = Overrides.UsurperNorth;
+            SettingsGrid.Row(Loc.T("Usurper appears:"));
+            if (ImGui.RadioButton(Loc.T("Auto##dlspawn"), north == null)) Overrides.UsurperNorth = null;
+            ImGui.SameLine();
+            if (ImGui.RadioButton(Loc.T("North##dlspawn"), north == true)) Overrides.UsurperNorth = true;
+            ImGui.SameLine();
+            if (ImGui.RadioButton(Loc.T("South##dlspawn"), north == false)) Overrides.UsurperNorth = false;
             var v = Overrides.EastWing;
             SettingsGrid.Row(Loc.T("Hallowed Wings:"));
             if (ImGui.RadioButton(Loc.T("Auto##dlwing"), v == null)) Overrides.EastWing = null;

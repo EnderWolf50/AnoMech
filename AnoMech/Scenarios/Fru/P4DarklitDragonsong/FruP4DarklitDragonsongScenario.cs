@@ -73,10 +73,14 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
             world.Events.Add(9.15f + hit * 0.59f, RepeatAkhRhai);
         world.Events.Add(12.6f, () => oracle?.PlayActionTimeline(TimelineId.OracleShow));
         world.Events.Add(12.6f, () => oracle?.SetTargetable(true));
+        world.Events.Add(14.8f, () => usurper?.Face(Vector3.Zero));
         world.Events.Add(14.8f, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
         world.Events.Add(14.8f, () => oracle?.Face(OracleCenterSpot));
         world.Events.Add(14.8f, () => oracle?.Cast(ActionId.OracleReposition, animationLock: 1.1f));
+        world.Events.Add(15.4f, () => usurper?.SetPosition(Vector3.Zero));
         world.Events.Add(15.4f, () => oracle?.SetPosition(OracleCenterSpot));
+        world.Events.Add(15.6f, () => wyrm?.SetPosition(new Placement(Vector3.Zero, MathF.PI)));
+        world.Events.Add(16f, () => usurper?.SetRotation(MathF.PI));
         world.Events.Add(16f, () => oracle?.SetRotation(0f));
         world.Events.Add(16f, () => BattleTalk(usurper, 0x6, UsurperBattleTalk));
         world.Events.Add(16f, () => MarkWaters(LockonId.Stack));
@@ -125,6 +129,8 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
             world.Events.Add(57.75f + 1.05f * hit, AkhMorn);
     }
 
+    private Placement UsurperEntrance => new(new Vector3(0, 0, state.UsurperNorth ? -10 : 10), state.UsurperNorth ? 0f : MathF.PI);
+
     // TODO: the Fragment's HP bar empties when it's hit; a spawned enemy's HP can't be set.
     private void SpawnActors()
     {
@@ -134,7 +140,7 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
             Level: Level,
             Targetable: true,
             EnemyList: EnemyListMode.Always,
-            Placement: new Placement(Vector3.Zero, MathF.PI),
+            Placement: UsurperEntrance,
             InitialModeAttributeFlags: 0xFC,
             LayoutId: LayoutId.UsurperP4));
         oracle = world.SpawnEnemy(new EnemySpawnConfig(
@@ -184,7 +190,7 @@ public sealed class FruP4DarklitDragonsongScenario : IScenario
         NameId: BNpcNameId.GreatWyrm,
         Level: Level,
         EnemyList: EnemyListMode.Never,
-        Placement: new Placement(Vector3.Zero, MathF.PI)));
+        Placement: usurper?.Placement() ?? UsurperEntrance));
 
 
     private void BattleTalk(SimEnemy? speaker, uint line, uint nameId)

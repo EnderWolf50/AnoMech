@@ -7,20 +7,22 @@ namespace AnoMech.Scenarios.Fru.P4DarklitDragonsong;
 
 public sealed class FruP4DarklitDragonsongTwAi : FruP4DarklitDragonsongJpAi
 {
-    public override string Name => "D1 to D4 west to east";
+    public override string Name => "Nukemaru";
     public override string Group => "TW";
 
-    private static readonly Vector3 MarkerFour = new(-7.07f, 0, -7.07f);
-    private static readonly Vector3 MarkerOne = new(7.07f, 0, -7.07f);
-    private static readonly Vector3 SouthwestAlongTheTanksSide = new(-7f, 0, 7.5f);
+    private static readonly Vector3 LeftMarkerFacingHer = new(-7.07f, 0, -7.07f);
+    private static readonly Vector3 RightMarkerFacingHer = new(7.07f, 0, -7.07f);
+    private static readonly Vector3 BehindTheCenterOnTheTanksSide = new(-7f, 0, 7.5f);
+
+    private float FromNorth => state.UsurperNorth ? 1 : -1;
 
     protected override float SafeHalfStackRadius => 8.2f;
 
     protected override Vector3? BaitAkhRhai(PartyRole role)
-        => (role == PartyRole.MainTank ? MarkerFour : MarkerOne) + Middle(role)!.Value * 0.3f;
+        => (role == PartyRole.MainTank ? LeftMarkerFacingHer : RightMarkerFacingHer) * FromNorth + Middle(role)!.Value * 0.3f;
 
     protected override Vector3? LeaveAkhRhai(PartyRole role)
-        => role == PartyRole.MainTank ? SouthwestAlongTheTanksSide : Middle(role);
+        => role == PartyRole.MainTank ? BehindTheCenterOnTheTanksSide * FromNorth : Middle(role);
 
     protected override PartyRole[] ChainedFromNorthwestClockwise()
     {

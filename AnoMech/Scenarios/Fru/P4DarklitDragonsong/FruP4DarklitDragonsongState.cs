@@ -8,7 +8,7 @@ namespace AnoMech.Scenarios.Fru.P4DarklitDragonsong;
 
 // Four players chained in a loop (a tank, a healer and two DPS, linked as a bowtie, box or
 // hourglass), Dark Water on one chained and one free player, Spirit Taker on a random player and
-// the Usurper's wing on a random side.
+// the Usurper's wing on a random side. She appears north or south of the centre.
 //
 // LineupOrder is the NA lineup the chains and waters are rolled against: 0-3 chained
 // (NW, NE, SE, SW), 4-7 free.
@@ -31,6 +31,7 @@ public sealed class FruP4DarklitDragonsongState
     public int FreeWaterIndex { get; }
     public PartyRole SpiritTakerTarget { get; }
     public bool EastWing { get; }
+    public bool UsurperNorth { get; }
 
     public FruP4DarklitDragonsongState(Rng rng, FruP4DarklitDragonsongStateOverrides overrides)
     {
@@ -42,6 +43,7 @@ public sealed class FruP4DarklitDragonsongState
         FreeWaterIndex = overrides.FreeWaterIndex ?? rng.Next(4);
         SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
         EastWing = overrides.EastWing ?? rng.NextBool();
+        UsurperNorth = overrides.UsurperNorth ?? rng.NextBool();
 
         var pair = LineupDps.Where(r => r == dps[0] || r == dps[1]).ToArray();
         var free = BaitDps.Where(r => r != dps[0] && r != dps[1]).ToArray();

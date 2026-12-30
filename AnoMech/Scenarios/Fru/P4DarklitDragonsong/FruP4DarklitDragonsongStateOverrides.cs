@@ -7,6 +7,7 @@ namespace AnoMech.Scenarios.Fru.P4DarklitDragonsong;
 public sealed class FruP4DarklitDragonsongStateOverrides
 {
     public bool? EastWing { get; set; }
+    public bool? UsurperNorth { get; set; }
     public PartyRole? ChainedTank { get; set; }
     public PartyRole? ChainedHealer { get; set; }
     // R, C, M1, M2 shuffled: the first two are chained.
