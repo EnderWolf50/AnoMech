@@ -141,6 +141,7 @@ internal sealed unsafe class ScholarStateHandler : IUserActionHandler
                 {
                     var potency = action == 37015 ? 648f : PlayerJob.Level >= 85 ? 540f : 375f;
                     if (recited) potency *= 1.5f;
+                    if (dissipation > 0f) potency *= 1.2f;
                     ApplyShield(target, player, Galvanize, potency);
                     if (recited) ApplyShield(target, player, Catalyze, potency);
                 }
@@ -148,8 +149,9 @@ internal sealed unsafe class ScholarStateHandler : IUserActionHandler
             case 186 or 37013 or 37016:
                 if (!ConsumeEmergency(player))
                 {
-                    var potency = action switch { 186 => PlayerJob.Level >= 85 ? 320f : 250f, 37013 => 360f, _ => 432f };
+                    var potency = action switch { 186 => PlayerJob.Level >= 85 ? 320f : 230f, 37013 => 360f, _ => 432f };
                     if (recited) potency *= 1.5f;
+                    if (dissipation > 0f) potency *= 1.2f;
                     foreach (var member in ActionTargets.FriendlyAt(player.Position, 20f))
                         ApplyShield(member, player, Galvanize, potency);
                 }
@@ -177,7 +179,11 @@ internal sealed unsafe class ScholarStateHandler : IUserActionHandler
     {
         if (!IsScholar || !OwnsWorld || Plugin.Game is not { Player: { Dead: false } player } game)
         {
-            if (initialized) OnSessionEnd();
+            if (initialized)
+            {
+                OnSessionEnd();
+                if (IsScholar && OwnsWorld) WriteGauge();
+            }
             return;
         }
         if (!initialized) return;
