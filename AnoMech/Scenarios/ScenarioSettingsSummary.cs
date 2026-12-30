@@ -96,6 +96,9 @@ public static class ScenarioSettingsSummary
         ("IntermissionMark", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.IntermissionMark)e),
         ("MonitorSide", _) => Top.P3Monitors.TopP3MonitorsStateOverrides.Label((Top.P3Monitors.MonitorSide)e),
         ("MonitorMark", _) => Top.P3Monitors.TopP3MonitorsStateOverrides.Label((Top.P3Monitors.MonitorMark)e),
+        ("SwordMark", _) => Loc.T(e.ToString()),
+        ("StrengthMarker", "Blue") => Loc.T("Blue marker"),
+        ("StrengthMarker", "None") => Loc.T("No marker"),
         ("WrothMark", _) => Dsr.P6WrothFlames.DsrP6WrothFlamesStateOverrides.Label((Dsr.P6WrothFlames.WrothMark)e),
         _ => e.ToString(),
     };
