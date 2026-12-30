@@ -44,8 +44,12 @@ public class FruP5ParadiseRegainedTwAiTests
         Assert.Multiple(() =>
         {
             Assert.That(first[MainTank].X, Is.EqualTo(0f).Within(0.3f));
+            Assert.That(first[MainTank].Z, Is.LessThan(0f));
+            Assert.That(first[OffTank].Length(), darkFirst ? Is.LessThan(2f) : Is.GreaterThan(15f), "ST nearest for dark, farthest for light");
             foreach (var role in new[] { RegenHealer, ShieldHealer })
                 Assert.That(Vector3.Distance(first[role], new(0, 0, 7)), Is.LessThan(3f), $"{role} at {first[role]}");
+            foreach (var role in new[] { RegenHealer, ShieldHealer })
+                Assert.That(first[role].X * safe.X, Is.GreaterThan(0f), $"{role} on the safe side");
             foreach (var role in new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps })
                 Assert.That(Vector3.Distance(first[role], safe), Is.LessThan(3f), $"{role} at {first[role]}");
             foreach (var role in new[] { MeleeDpsA, MeleeDpsB })

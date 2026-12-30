@@ -46,16 +46,16 @@ public class FruP4DarklitDragonsongTwAiTests
         });
 
         bool Chained(PartyRole a, PartyRole b) => chains.Contains((a, b)) || chains.Contains((b, a));
-        var (northeast, southeast, southwest) =
-            !Chained(healer, tank) ? (tank, east, west)
-            : Chained(tank, east) ? (east, tank, west)
-            : (west, east, tank);
+        PartyRole At(bool isWest, bool isNorth)
+            => new[] { healer, tank, west, east }.Single(role => towers[role].X < 0 == isWest && towers[role].Z < 0 == isNorth);
         Assert.Multiple(() =>
         {
-            ExpectQuadrant(towers, healer, west: true, north: true);
-            ExpectQuadrant(towers, northeast, west: false, north: true);
-            ExpectQuadrant(towers, southeast, west: false, north: false);
-            ExpectQuadrant(towers, southwest, west: true, north: false);
+            Assert.That(At(true, true), Is.EqualTo(healer), "the healer keeps the north-west");
+            Assert.That(Chained(healer, At(true, false)) && Chained(healer, At(false, false)), Is.True, "the healer's chains run south");
+            Assert.That(Chained(At(false, true), At(true, false)) && Chained(At(false, true), At(false, false)), Is.True, "so do the north-east's");
+            if (At(false, true) != tank)
+                Assert.That(At(false, true) == west ? At(false, false) : At(true, false), Is.EqualTo(At(false, true) == west ? east : west),
+                    "only the tank and one DPS swap");
         });
     }
 
@@ -72,14 +72,19 @@ public class FruP4DarklitDragonsongTwAiTests
     }
 
     [Test]
-    public void SpiritTakerFindsTheFreeHealerInTheMiddleAndNobodyWithinFiveYalms()
+    public void SpiritTakerFindsTheFreeHealerInTheMiddleAndNobodyWithinFiveYalms([Range(0, 3)] int tetherWater, [Range(0, 3)] int freeWater)
     {
         var positions = new Dictionary<PartyRole, Vector3>();
-        Run(RegenHealer, MainTank, MeleeDpsA, MeleeDpsB, 0, p => { if (p.Crossed(SpiritTaker)) Capture(p, positions); });
+        Run(RegenHealer, MainTank, MeleeDpsA, MeleeDpsB, 0, p => { if (p.Crossed(SpiritTaker)) Capture(p, positions); }, tetherWater, freeWater);
         Assert.Multiple(() =>
         {
             Assert.That(Flat(positions[ShieldHealer]), Is.LessThan(1f));
-            Assert.That(positions[RegenHealer].Z, Is.GreaterThan(-7.07f), "south of the line through 1 and 4");
+            foreach (var north in new[] { RegenHealer, MainTank })
+            {
+                Assert.That(positions[north].Z, Is.InRange(-7.07f, 0f), $"{north} is north, but south of the line through 1 and 4");
+                foreach (var south in new[] { MeleeDpsA, MeleeDpsB })
+                    Assert.That(Flat(positions[north] - positions[south]), Is.GreaterThan(9.5f), $"the chain {north}-{south}");
+            }
             foreach (var a in PerRole.All)
             foreach (var b in PerRole.All.Where(b => b > a))
                 Assert.That(Flat(positions[a] - positions[b]), Is.GreaterThan(5f), $"{a} and {b}");
@@ -88,7 +93,8 @@ public class FruP4DarklitDragonsongTwAiTests
 
     private const PartyRole Player = CasterDps;
 
-    private static void Run(PartyRole healer, PartyRole tank, PartyRole west, PartyRole east, int shape, Action<ScenarioProbe> probe)
+    private static void Run(PartyRole healer, PartyRole tank, PartyRole west, PartyRole east, int shape, Action<ScenarioProbe> probe,
+        int? tetherWater = null, int? freeWater = null)
     {
         var run = ScenarioRun.Execute(typeof(FruP4DarklitDragonsongScenario), Taiwan, seed: 1, new ScenarioRunOptions
         {
@@ -100,6 +106,8 @@ public class FruP4DarklitDragonsongTwAiTests
                 overrides.ChainedTank = tank;
                 overrides.DpsOrder = [west, east, .. new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps }.Except([west, east])];
                 overrides.Shape = shape;
+                overrides.TetherWaterIndex = tetherWater;
+                overrides.FreeWaterIndex = freeWater;
             },
             Probe = probe,
         });
