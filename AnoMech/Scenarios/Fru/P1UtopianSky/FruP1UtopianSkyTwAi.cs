@@ -42,7 +42,8 @@ public sealed class FruP1UtopianSkyTwAi : IScenarioAi<FruP1UtopianSkyState>
 
     private static Vector3? ClockSpotForBurnMark(PartyRole role) => role switch
     {
-        PartyRole.MainTank => At(7f, EdgeRadius),
+        PartyRole.MainTank => At(4f, EdgeRadius),
+        PartyRole.OffTank => At(41f, EdgeRadius),
         PartyRole.ShieldHealer => At(98f, EdgeRadius),
         PartyRole.PhysRangedDps => At(302f, EdgeRadius),
         _ => At(ClockImage(role) * 45f, EdgeRadius),

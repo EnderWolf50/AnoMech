@@ -9,7 +9,7 @@ namespace AnoMech.Tests;
 
 // Pinned: the north-south lane is safe and the northeast image raises its hand.
 //
-//   12.4 Burn Mark, 10y: MT (2.3,-18.9), the nearest is OT (13.4,-13.4).
+//   12.4 Burn Mark, 10y: MT (1.3,-19.0), the nearest is OT (12.5,-14.3).
 //   21.3 Blasting Zone, 16y wide, on the other three lanes. MT's group is north, OT's south.
 //   22.1 stacks of four (6y) at (0,-15.3) and (0,15.3), or a 5y circle on each: MT (0,-19),
 //        RH (0,-12.8), M1 (5.6,-18.2), R (-5.6,-18.2), and the same turned south.

@@ -26,7 +26,9 @@ public class FruP1UtopianSkyTwAiTests
                 Assert.That(Turn(Degrees(spots[Clock[i]]), i * 45f), Is.LessThan(15f), $"{Clock[i]} at {spots[Clock[i]]}");
                 Assert.That(spots[Clock[i]].Length(), Is.GreaterThan(18f), $"{Clock[i]} at the edge");
             }
-            Assert.That(Degrees(spots[MainTank]), Is.InRange(4f, 10f), "MT leans to OT");
+            Assert.That(Degrees(spots[MainTank]), Is.InRange(1f, 7f), "MT leans to OT");
+            Assert.That(Degrees(spots[OffTank]), Is.InRange(38f, 44f), "OT leans to MT");
+            Assert.That(Vector3.Distance(spots[MainTank], spots[OffTank]), Is.GreaterThan(10.5f), "outside each other's Burn Mark");
             Assert.That(Vector3.Distance(spots[MainTank], spots[OffTank]), Is.InRange(10.5f, 13.5f));
         });
     }
