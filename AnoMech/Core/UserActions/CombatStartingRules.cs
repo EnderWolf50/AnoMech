@@ -216,7 +216,7 @@ internal sealed record CombatStartingRules(StartingResourceRule[] Resources, Sta
              new(24404, "Arcane Crest", 40, 30), new(24394, "Enshroud", 80, 5), ..MeleeRole],
             [new(2594, "Soulsow armed", 82, 0), new(2587, "Soul Reaver", 70, 30, 2), new(3858, "Executioner", 96, 30, 2),
              new(2588, "Enhanced Gibbet", 70, 60), new(2589, "Enhanced Gallows", 70, 60), new(2592, "Immortal Sacrifice", 88, 30, 8),
-             new(2601, "Bloodsown Circle", 88, 6), new(3905, "Ideal Host", 88, 30), new(3859, "Perfectio Occulta", 100, 30),
+             new(Jobs.ReaperStateHandler.BloodsownCircle, "Bloodsown Circle", 88, 6), new(3905, "Ideal Host", 88, 30), new(3859, "Perfectio Occulta", 100, 30),
              new(3860, "Perfectio Parata", 100, 30), new(2845, "Enhanced Harpe", 20, 10), new(2593, "Enshrouded", 80, 30),
              new(2590, "Enhanced Void Reaping", 80, 30), new(2591, "Enhanced Cross Reaping", 80, 30), new(3857, "Oblatio", 92, 30)])
         { Combos = [new(24373, "After Slice", 5), new(24374, "After Waxing Slice", 30), new(24376, "After Spinning Scythe", 45)] },

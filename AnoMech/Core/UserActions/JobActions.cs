@@ -126,6 +126,7 @@ internal static unsafe class JobActions
         Read = jgm => jgm->Reaper.Shroud,
         Write = (jgm, v) => jgm->Reaper.Shroud = (byte)v,
         Max = 100,
+        CapacityAtLevel = level => level < 80 ? 0 : 100,
     };
 
     internal static readonly ResourceGauge SamKenki = new()
@@ -440,7 +441,6 @@ internal static unsafe class JobActions
         [36971] = [Gauge(RprShroud, 10), Status(2588, 60f)],  // Executioner's Gallows (+ Enhanced Gibbet)
         [36972] = [Gauge(RprShroud, 10)],        // Executioner's Guillotine
         // status grants:
-        [24389] = [Status(2587, 30f)], [24392] = [Status(2587, 30f)], [24390] = [Status(2587, 30f)], [24391] = [Status(2587, 30f)], // → Soul Reaver
         [24395] = [AtLevel(86, Gauge(RprVoidShroud, 1)), Status(2591, 30f)], [24396] = [AtLevel(86, Gauge(RprVoidShroud, 1)), Status(2590, 30f)], // Void/Cross Reaping → +1 Void Shroud + Enhanced Cross/Void
         [24397] = [AtLevel(86, Gauge(RprVoidShroud, 1))],   // Grim Reaping → +1 Void Shroud
         [24394] = [SetGauge(RprLemureShroud, 5), SetGauge(RprVoidShroud, 0), Status(2593, 30f), AtLevel(92, Status(3857, 30f))],  // Enshroud → 5 Lemure Shroud + Enshrouded + Oblatio
@@ -450,7 +450,7 @@ internal static unsafe class JobActions
         [Jobs.ReaperStateHandler.HellsEgress] = [Status(2845, 10f), AtLevel(Jobs.ReaperStateHandler.HellsgateLevel, Status(Jobs.ReaperStateHandler.Threshold, 10f))],
         [24385] = [Status(3905, 30f), AtLevel(100, Status(3859, 30f))],  // Plentiful Harvest → Ideal Host + Perfectio Occulta
         [24404] = [Status(2596, 5f)], // Arcane Crest
-        [24405] = [Status(2599, 20f), AtLevel(88, Status(2600, 5f), Status(2601, 6f))],   // Arcane Circle + Bloodsown Circle
+        [24405] = [Status(2599, 20f), AtLevel(88, Status(2600, 5f), Status(Jobs.ReaperStateHandler.BloodsownCircle, 6f))],   // Arcane Circle + Bloodsown Circle
 
         // SAM — Kenki only; Sen is a flag set, handled elsewhere if ever
         [7477]  = [Gauge(SamKenki, 5)],          // Hakaze

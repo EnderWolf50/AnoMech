@@ -9,6 +9,7 @@ namespace AnoMech.Core.UserActions.Jobs;
 
 internal sealed unsafe class ReaperStateHandler : IUserActionHandler
 {
+    internal const ushort BloodsownCircle = 2972;   // Plentiful Harvest waits for it to end
     private const ushort CircleOfSacrifice = 2600, ImmortalSacrifice = 2592, Enshrouded = 2593;
     private const ushort SoulReaver = 2587, Executioner = 3858;
     internal const uint HellsIngress = 24401, HellsEgress = 24402, Regress = 24403;
@@ -77,11 +78,13 @@ internal sealed unsafe class ReaperStateHandler : IUserActionHandler
                 break;
             case 24389 or 24390 or 24391 or 24392:
                 player.RemoveStatus(Executioner);
+                // Each sets the stacks to one, whatever was left.
+                player.RemoveStatus(SoulReaver);
+                if (PlayerJob.Level >= 70) player.AddStatus(SoulReaver, 30f, 1);
                 break;
             case 24393:
-                var stacks = player.HasStatus(SoulReaver) ? 1 : 2;
                 player.RemoveStatus(SoulReaver);
-                if (PlayerJob.Level < 96) player.AddStatus(SoulReaver, 30f, (ushort)stacks);
+                if (PlayerJob.Level < 96) player.AddStatus(SoulReaver, 30f, 2);
                 break;
         }
 
@@ -143,7 +146,7 @@ internal sealed unsafe class ReaperStateHandler : IUserActionHandler
     internal void OnPartyAction(SimCharacter member, uint actionId)
     {
         if (PlayerJob.Current != JobId.Reaper || Plugin.Game?.Player is not { Dead: false } player ||
-            !player.HasStatus(2601) || member.FindStatus(CircleOfSacrifice, player.GameObjectId) == null ||
+            !player.HasStatus(BloodsownCircle) || member.FindStatus(CircleOfSacrifice, player.GameObjectId) == null ||
             Natives.Data.Action(actionId)?.ActionCategory is not (2 or 3)) return;
         member.RemoveStatus(CircleOfSacrifice, sourceObject: player.GameObjectId);
         AddSacrifice(player);
