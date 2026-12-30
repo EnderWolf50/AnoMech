@@ -393,6 +393,15 @@ public static class UwuActions
         Timing = new() { ImpactDelay = 0.60f },
     };
 
+    // -- Primal Roulette --
+    // UNVERIFIED: the animation locks and damage delays of the primals' raidwides.
+    public static readonly EnemyAction Hellfire = Raidwide(ActionId.Hellfire, 2.1f, damage: 1f);
+    public static readonly EnemyAction AerialBlast = Raidwide(ActionId.AerialBlast, 2.1f, damage: 1f);
+    public static readonly EnemyAction EarthenFury = Raidwide(ActionId.EarthenFury, 2.1f, damage: 1f);
+
+    // Its safe middle is a little smaller than Wicked Wheel's reach.
+    public static readonly EnemyAction WickedTornadoRoulette = WickedTornado with { Area = new() { Size = 7f } };
+
     private static EnemyAction Raidwide(uint actionId, float animationLock, float damage) => new(actionId)
     {
         Cast = new() { AnimationLock = animationLock },
