@@ -95,9 +95,9 @@ public class TopP5DeltaTwAiTests
     // Unbroken green: danger side under the beetle, safe side across from it. Broken green: danger side
     // to the wall, safe side at the number mark. The two blues without a world at the wall across.
     [Test]
-    public void HelloWorldInTheHalfTheBeetleSpares([Values(0, 2)] int eye, [Values] bool beetleLeft, [Values] bool greenSwap, [Values(0, 1, 2, 3)] int near)
+    public void HelloWorldInTheHalfTheBeetleSpares([Values(0, 2)] int eye, [Values] bool beetleLeft, [Values] bool greenSwap, [Values(0, 1, 2, 3)] int near, [Values(0, 1)] int farEnd)
     {
-        var far = (near + 1) % 4;
+        var far = near / 2 == 0 ? 2 + farEnd : farEnd;
         var run = Run(eye, o =>
         {
             o.SwivelCannonSide = beetleLeft ? Side.Left : Side.Right;
@@ -138,7 +138,7 @@ public class TopP5DeltaTwAiTests
         => Negative<TopP5DeltaScenario>(player, Taiwan).Overrides<TopP5DeltaStateOverrides>(o =>
         {
             Pin(o, eye: 0);
-            o.HelloWorld[MainTank] = HelloWorldOption.Far;
+            o.HelloWorld[RegenHealer] = HelloWorldOption.Far;
             o.HelloWorld[OffTank] = HelloWorldOption.Near;
             o.Monitor[ShieldHealer] = true;
             o.OmegaMonitorSide = o.PlayerMonitorSide = o.SwivelCannonSide = Side.Left;

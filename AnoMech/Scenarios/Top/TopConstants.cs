@@ -394,6 +394,8 @@ public static class TopConstants
         public const ushort HWRemoteTether = 3530;                  // 'remote regression'
         public const ushort DeltaPrepLocalTether = 3440;            // 'local code smell'
         public const ushort DeltaPrepRemoteTether = 3504;           // 'remote code smell'
+        public const ushort DeltaLocalTether = 1672;                // 'local regression'
+        public const ushort DeltaRemoteTether = 1673;               // 'remote regression'
         public const ushort PlayerMonitorRight = 3452;
         public const ushort PlayerMonitorLeft = 3453;
         public const ushort Looper = 3456;
@@ -496,6 +498,7 @@ public static class TopConstants
         public const float PunchBackDistance = 2f;
         public const float HyperPulseStep = MathF.PI / 9f;          // 20° in radians
         public const float HwTetherBreakDistance = 10f;             // UNVERIFIED; remote (short) breaks above; local (long) breaks below
+        public const float DeltaTetherBreakDistance = 9f;           // UNVERIFIED; as above, for Delta's tethers
         public const float HwRotPassRadius = 1.5f;                  // UNVERIFIED
         public const float RocketPunchAoeRadius = 3f;
         public const float BeyondDefenseAoeRadius = 5f;

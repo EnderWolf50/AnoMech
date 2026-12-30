@@ -898,6 +898,7 @@
   "{0} asked for a DPS-only marker.": "{0}要求了僅限 DPS 的標記。",
   "{0} asked for a far tether and for a job only a close player can take.": "{0}要求遠連線，同時又要求只有近連線的玩家才能擔任的職務。",
   "{0} asked for a nisi, but only the tanks and healers or only the DPS start with one.": "{0}都指定了毒，但開場只會全在坦補或全在 DPS 身上。",
+  "{0} asked for Near and Far on one close tether, but each close tether holds only one of them.": "{0}在同一條近連線上分別要求近端和遠端，但每條近連線只會有其中一個。",
   "{0} asked to eat Beyond Defence on a close outer tether, and it is taken close inner.": "{0}要求在近外側連線承受盾連擊S，但實際由近內側承受。",
   "{0} can never {1}.": "{0}不可能{1}。",
   "{0} can't all get the Hello World order and type they asked for.": "{0}無法全部取得所要求的 Hello, World 順序與類型。",

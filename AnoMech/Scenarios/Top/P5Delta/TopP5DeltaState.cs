@@ -44,8 +44,9 @@ public sealed class TopP5DeltaState
     public int PlayerMonitorIndex { get; }   // 0..3
     
     public PartyRole PlayerMonitorRole => TetherOrder[PlayerMonitorIndex];
-    public int NearWorldTetherIndex { get; } // 0..3, distinct from FarWorldTetherIndex
-    public int FarWorldTetherIndex { get; }  // 0..3, distinct from NearWorldTetherIndex
+    // One on each blue pair, 0..1 and 2..3.
+    public int NearWorldTetherIndex { get; }
+    public int FarWorldTetherIndex { get; }
 
     // The seat that asked to eat Beyond Defence, and the seats that asked not to. Both are
     // resolved at run start; who actually gets hit is picked at t=35.7s from proximity.
@@ -77,6 +78,7 @@ public sealed class TopP5DeltaState
         var beyond = Requests(overrides.BeyondDefence, playerRole);
 
         SeatTethers(rng, roles, tethers, monitors, hellos, beyond);
+        SeparateHelloWorldPairs(roles, tethers, monitors, hellos, beyond);
         if (overrides.TetherOrder is { } order) roles = order.ToArray();
         TetherOrder = roles;
 
@@ -112,8 +114,18 @@ public sealed class TopP5DeltaState
 
         PlayerMonitorIndex = PickCloseSlot(rng, roles, monitors);
 
-        var near = PickCloseSlot(rng, roles, wantsNear);
-        var far  = PickCloseSlot(rng, roles, wantsFar, near);
+        // The one asked for is placed first, so the other comes from the remaining pair.
+        int near, far;
+        if (wantsFar.ContainsValue(true) && !wantsNear.ContainsValue(true))
+        {
+            far = PickCloseSlot(rng, roles, wantsFar);
+            near = PickCloseSlot(rng, roles, wantsNear, far, far ^ 1);
+        }
+        else
+        {
+            near = PickCloseSlot(rng, roles, wantsNear);
+            far = PickCloseSlot(rng, roles, wantsFar, near, near ^ 1);
+        }
         NearWorldTetherIndex = near;
         FarWorldTetherIndex  = far;
         NearWorldRole = TetherOrder[near];
@@ -128,8 +140,8 @@ public sealed class TopP5DeltaState
         => setting.Resolve(playerRole).ToDictionary(x => x.Role, x => x.Value);
 
     // Slots 0-1 = close inner, 2-3 = close outer, 4-5 = far inner, 6-7 = far outer. Every seat
-    // that asked for a band is swapped into it in seat order; a seat arriving at a band whose
-    // slots are all claimed keeps whatever the shuffle gave it.
+    // that asked for a band is swapped into it, the narrowest bands first and then in seat order; a
+    // seat arriving at a band whose slots are all claimed keeps whatever the shuffle gave it.
     private static void SeatTethers(
         Rng rng, PartyRole[] roles,
         Dictionary<PartyRole, PlayerTetherAssignment> tethers,
@@ -138,9 +150,10 @@ public sealed class TopP5DeltaState
         Dictionary<PartyRole, bool> beyond)
     {
         var claimed = new bool[8];
-        foreach (var role in PerRole.All)
+        var requests = PerRole.All.Select(role => (Role: role, Valid: SlotsFor(EffectiveTether(role, tethers, monitors, hellos, beyond))));
+        foreach (var (role, valid) in requests.OrderBy(request => request.Valid?.Length))
         {
-            if (SlotsFor(EffectiveTether(role, tethers, monitors, hellos, beyond)) is not { } valid) continue;
+            if (valid is null) continue;
             var current = Array.IndexOf(roles, role);
             if (Array.IndexOf(valid, current) >= 0) { claimed[current] = true; continue; }
             var free = valid.Where(s => !claimed[s]).ToArray();
@@ -153,6 +166,33 @@ public sealed class TopP5DeltaState
             (roles[current], roles[target]) = (roles[target], roles[current]);
             claimed[target] = true;
         }
+    }
+
+    // When the seats that asked for Near and Far share a blue pair, one not held to its band trades
+    // places with a seat of the other pair that isn't either.
+    private static void SeparateHelloWorldPairs(
+        PartyRole[] roles,
+        Dictionary<PartyRole, PlayerTetherAssignment> tethers,
+        Dictionary<PartyRole, bool> monitors,
+        Dictionary<PartyRole, HelloWorldOption> hellos,
+        Dictionary<PartyRole, bool> beyond)
+    {
+        var near = SlotOf(HelloWorldOption.Near);
+        var far = SlotOf(HelloWorldOption.Far);
+        if (near is < 0 or >= 4 || far is < 0 or >= 4 || near / 2 != far / 2) return;
+        var otherPair = near / 2 == 0 ? new[] { 2, 3 } : [0, 1];
+        foreach (var mover in new[] { far, near }.Where(slot => !IsHeld(slot)))
+            foreach (var slot in otherPair.Where(slot => !IsHeld(slot)))
+            {
+                (roles[mover], roles[slot]) = (roles[slot], roles[mover]);
+                return;
+            }
+        DiagnosticLog.Info("[TopP5Delta] The Near and Far seats are both held to one blue pair; the Far request goes unmet.");
+
+        int SlotOf(HelloWorldOption option)
+            => hellos.Where(h => h.Value == option).OrderBy(h => (int)h.Key).Select(h => Array.IndexOf(roles, h.Key)).DefaultIfEmpty(-1).First();
+        bool IsHeld(int slot) => EffectiveTether(roles[slot], tethers, monitors, hellos, beyond)
+            is PlayerTetherAssignment.CloseInner or PlayerTetherAssignment.CloseOuter;
     }
 
     // A seat's other choices constrain its band: Beyond Defence is taken close inner, and

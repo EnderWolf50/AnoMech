@@ -264,14 +264,14 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
         var targets = new SimCharacter[8];
         for (int i = 0; i < 8; i++) targets[i] = party.Get(state.TetherOrder[i])!;
 
-        world.Tether(targets[0], targets[1], TetherId.HWRemote, 18f, StatusId.HWRemoteTether)
-            .BreaksWhen(t => t.StretchGt(Geometry.HwTetherBreakDistance));
-        world.Tether(targets[2], targets[3], TetherId.HWRemote, 18f, StatusId.HWRemoteTether)
-            .BreaksWhen(t => t.StretchGt(Geometry.HwTetherBreakDistance));
-        world.Tether(targets[4], targets[5], TetherId.HWLocal,  36f, StatusId.HWLocalTether)
-            .BreaksWhen(t => t.StretchLt(Geometry.HwTetherBreakDistance));
-        world.Tether(targets[6], targets[7], TetherId.HWLocal,  36f, StatusId.HWLocalTether)
-            .BreaksWhen(t => t.StretchLt(Geometry.HwTetherBreakDistance));
+        world.Tether(targets[0], targets[1], TetherId.HWRemote, 12f, StatusId.DeltaRemoteTether)
+            .BreaksWhen(t => t.StretchGt(Geometry.DeltaTetherBreakDistance));
+        world.Tether(targets[2], targets[3], TetherId.HWRemote, 12f, StatusId.DeltaRemoteTether)
+            .BreaksWhen(t => t.StretchGt(Geometry.DeltaTetherBreakDistance));
+        world.Tether(targets[4], targets[5], TetherId.HWLocal,  36f, StatusId.DeltaLocalTether)
+            .BreaksWhen(t => t.StretchLt(Geometry.DeltaTetherBreakDistance));
+        world.Tether(targets[6], targets[7], TetherId.HWLocal,  36f, StatusId.DeltaLocalTether)
+            .BreaksWhen(t => t.StretchLt(Geometry.DeltaTetherBreakDistance));
     }
 
     private void ExplodeHwTether(SimTether tether, EnemyAction explosion)
