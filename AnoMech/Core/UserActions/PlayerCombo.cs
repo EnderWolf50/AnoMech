@@ -46,6 +46,10 @@ internal static unsafe class PlayerCombo
         [7526] = 7525,                 // Verholy
     };
 
+    // The second action a step combos from, where the sheet has room for one: Drakesbane follows Fang
+    // and Claw (the sheet's) and Wheeling Thrust.
+    private static readonly Dictionary<uint, uint> OtherPrerequisites = new() { [36952] = 3556 };
+
     private static uint ComboId(uint actionId) => ComboForms.GetValueOrDefault(actionId, actionId);
 
     // The hotbar's ActionCombo rows point to the base shot IDs at every sync level.
@@ -80,7 +84,8 @@ internal static unsafe class PlayerCombo
         if (prereq != 0 && PlayerJob.Current == JobId.Samurai && Jobs.SamuraiStateHandler.IgnoresComboOrder(actionId))
             return ComboRole.Continuation;
         if (prereq != 0)
-            return am->Combo.Timer > 0f && Same(am, am->Combo.Action, prereq)
+            return am->Combo.Timer > 0f && (Same(am, am->Combo.Action, prereq)
+                    || OtherPrerequisites.TryGetValue(actionId, out var other) && am->Combo.Action == other)
                 ? ComboRole.Continuation : ComboRole.None;
 
         if (Starters.Contains(actionId)) return ComboRole.Starter;
