@@ -52,6 +52,22 @@ public sealed class SimParty : ISimObject
         bot.UseAction(actionId);
     }
 
+    // For a strat that dies without it: `role`'s tank limit break 3 goes off even with mitigation not
+    // required, and for a seat that can't press it itself (a remote player, a job that isn't a tank).
+    // Only a local tank who can press it has to. Skipped without a full gauge.
+    public void UseTankLimitBreak3(PartyRole role)
+    {
+        const uint LastBastion = 199;
+        const float AnimationLock = 3.86f;
+        if (Get(role) is not { } member || !member.IsAlive() || LimitBreak.FilledBars < 3) return;
+        var job = ((ISimPartyMember)member).ClassJob;
+        var isTankJob = JobActions.InvulnerabilityOf(job) != null;
+        if (isTankJob && Mitigation.Required && !IsBotDriven(member) && ReferenceEquals(member, Player)) return;
+        var actionId = isTankJob ? LimitBreakHandler.ActionId(job, 3) : LastBastion;
+        (member as SimNpc)?.PlayAction(actionId, AnimationLock);
+        JobActions.Resolve(member, actionId, (ulong)member.GameObjectId, Random.Shared);
+    }
+
     public SimCharacter? Get(int roleId)
         => roleId >= 0 && roleId < slots.Length ? slots[roleId] : null;
 

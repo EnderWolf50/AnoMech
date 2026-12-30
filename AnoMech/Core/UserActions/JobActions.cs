@@ -753,6 +753,12 @@ internal static unsafe class JobActions
     public static void ApplyEffects(SimCharacter caster, uint actionId, ulong targetId, System.Random rng)
     {
         if (!Natives.UserActions.Enabled && !AlwaysResolved.Contains(actionId)) return;
+        Resolve(caster, actionId, targetId, rng);
+    }
+
+    // Whether or not the module is on: for a press the strat can't do without.
+    internal static void Resolve(SimCharacter caster, uint actionId, ulong targetId, System.Random rng)
+    {
         if (LimitBreakHandler.IsLimitBreak(actionId) && Plugin.Game?.World.Party is { } party)
             LimitBreakHandler.Resolve(party, caster, actionId);
         if (!Actions.TryGetValue(actionId, out var effects)) return;

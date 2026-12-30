@@ -15,6 +15,12 @@ public static class UwuActions
     // TODO: find proper delay and knockbackId; a push until the row is known
     private static readonly IEnemyActionEffect LandslideKnockback = Push(distance: 30, speed: 50, pushDelay: 0.7f);
 
+    // What a party under tank limit break 3 (80% off, any tank's) lives through and dies to without it.
+    public static EnemyAction SurvivedUnderTankLimitBreak3(EnemyAction action) => action with { Effects = [Damage(UnderTankLimitBreak3, Lethal)] };
+
+    private static readonly VulnSpec UnderTankLimitBreak3 = ProtectedBy(StatusId.LastBastion)
+        .ProtectedBy(StatusId.LandWaker).ProtectedBy(StatusId.DarkForce).ProtectedBy(StatusId.GunmetalSoul);
+
     // -- Shared --
     public static readonly EnemyAction FeatherRain = new(ActionId.FeatherRain)
     {
@@ -119,6 +125,9 @@ public static class UwuActions
         Effects = [Damage(Lethal)],
         Timing = new() { ImpactDelay = 1.1f },
     };
+
+    // One takes around 40% of a full health bar.
+    public static readonly EnemyAction LightPillarCircleHealed = LightPillarCircle with { Effects = [Damage()] };
 
     public static readonly EnemyAction AetherochemicalLaserCenter = AetherochemicalLaser(ActionId.AetherochemicalLaserCenter, 0f);
     public static readonly EnemyAction AetherochemicalLaserRight = AetherochemicalLaser(ActionId.AetherochemicalLaserRight, -45f);

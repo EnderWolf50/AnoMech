@@ -214,6 +214,11 @@ public class UwuConstants
         public const ushort Weakness = 43;
         public const ushort Raise = 148;
 
+        public const ushort LastBastion = 196;
+        public const ushort LandWaker = 863;
+        public const ushort DarkForce = 864;
+        public const ushort GunmetalSoul = 1931;
+
         public const ushort Stun = 149;
         public const ushort VulnerabilityUp = 202;
         public const ushort Fetters = 292;
