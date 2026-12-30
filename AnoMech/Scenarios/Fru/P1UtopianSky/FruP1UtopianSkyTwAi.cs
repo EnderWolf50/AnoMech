@@ -10,7 +10,7 @@ namespace AnoMech.Scenarios.Fru.P1UtopianSky;
 
 public sealed class FruP1UtopianSkyTwAi : IScenarioAi<FruP1UtopianSkyState>
 {
-    public string Name => "OT and R2 swap clock spots";
+    public string Name => "JP · Mana";
     public string Group => "TW";
 
     private const float EdgeRadius = 19f;

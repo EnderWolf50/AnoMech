@@ -17,7 +17,7 @@ public sealed class FruP1TurnOfTheHeavensScenario : IScenario
     public string Name => "Turn of the Heavens";
     public IPhase Phase => FruZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP1TurnOfTheHeavensTwAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP1TurnOfTheHeavensTwAi(mainTankYields: false), new FruP1TurnOfTheHeavensTwAi(mainTankYields: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

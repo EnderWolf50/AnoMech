@@ -11,7 +11,7 @@ namespace AnoMech.Scenarios.Fru.P1FallOfFaith;
 
 public sealed class FruP1FallOfFaithTwAi : IScenarioAi<FruP1FallOfFaithState>
 {
-    public string Name => "Line up south, H1 H2 MT OT M1 M2 R1 R2";
+    public string Name => "JP · Mana";
     public string Group => "TW";
 
     private static readonly PartyRole[] WestToEast =

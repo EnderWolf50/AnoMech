@@ -11,7 +11,8 @@ namespace AnoMech.Tests;
 // Cones on the clock spots, then half a step: supports and DPS towards each other for pairs, everyone
 // clockwise for spread. Supports stack north and DPS south, in the order H1 H2 MT OT M1 M2 R1 R2 from the
 // north. Two tethered supports: the one further south goes south and M1 comes north. Two tethered DPS:
-// the one further north goes north and MT comes south.
+// the one further north goes north and MT comes south. The second strat differs with both tanks
+// tethered: MT goes south and OT stays.
 public class FruP1TurnOfTheHeavensTwAiTests
 {
     private static readonly PartyRole[] NorthToSouth = [RegenHealer, ShieldHealer, MainTank, OffTank, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
@@ -45,17 +46,18 @@ public class FruP1TurnOfTheHeavensTwAiTests
     }
 
     [Test]
-    public void StacksSplitByWhoIsTethered([Range(0, 27)] int pair, [Values] bool safeEast)
+    public void StacksSplitByWhoIsTethered([Range(0, 27)] int pair, [Values] bool safeEast, [Values] bool mainTankYields)
     {
         var pairs = (from a in Enumerable.Range(0, 8) from b in Enumerable.Range(a + 1, 7 - a) select (NorthToSouth[a], NorthToSouth[b])).ToList();
         var (first, second) = pairs[pair];
         var north = NorthToSouth.Take(4).ToHashSet();
-        if (!second.IsDps()) { north.Remove(second); north.Add(MeleeDpsA); }
+        if (!second.IsDps()) { north.Remove(mainTankYields && (first, second) == (MainTank, OffTank) ? MainTank : second); north.Add(MeleeDpsA); }
         else if (first.IsDps()) { north.Remove(MainTank); north.Add(first); }
 
         var side = safeEast ? 1f : -1f;
-        var queue = Run([first, second], pairs: true, safeEast, FireLineAt - 0.1f);
-        var stacks = Run([first, second], pairs: true, safeEast, StacksAt - 0.1f);
+        var strat = mainTankYields ? 1 : 0;
+        var queue = Run([first, second], pairs: true, safeEast, FireLineAt - 0.1f, strat);
+        var stacks = Run([first, second], pairs: true, safeEast, StacksAt - 0.1f, strat);
         Assert.Multiple(() =>
         {
             Assert.That(queue.Values.Select(spot => spot.X * side), Is.All.InRange(9.5f, 10.5f));
@@ -98,10 +100,10 @@ public class FruP1TurnOfTheHeavensTwAiTests
     private static float Degrees(Vector3 position, float from)
         => MathF.IEEERemainder(MathF.Atan2(position.X, -position.Z) * 180f / MathF.PI - from, 360f);
 
-    private static Dictionary<PartyRole, Vector3> Run(PartyRole[] tethered, bool pairs, bool safeEast, float at)
+    private static Dictionary<PartyRole, Vector3> Run(PartyRole[] tethered, bool pairs, bool safeEast, float at, int strat = 0)
     {
         var spots = new Dictionary<PartyRole, Vector3>();
-        var run = ScenarioRun.Execute(typeof(FruP1TurnOfTheHeavensScenario), 0, seed: 1, new ScenarioRunOptions
+        var run = ScenarioRun.Execute(typeof(FruP1TurnOfTheHeavensScenario), strat, seed: 1, new ScenarioRunOptions
         {
             Overrides = o =>
             {

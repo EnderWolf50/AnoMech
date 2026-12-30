@@ -9,9 +9,9 @@ using static AnoMech.Scenarios.Fru.P1TurnOfTheHeavens.FruP1TurnOfTheHeavensState
 
 namespace AnoMech.Scenarios.Fru.P1TurnOfTheHeavens;
 
-public sealed class FruP1TurnOfTheHeavensTwAi : IScenarioAi<FruP1TurnOfTheHeavensState>
+public sealed class FruP1TurnOfTheHeavensTwAi(bool mainTankYields) : IScenarioAi<FruP1TurnOfTheHeavensState>
 {
-    public string Name => "TH north, DPS south";
+    public string Name => mainTankYields ? "JP · Mana · MT goes south when both tanks are tethered" : "JP · Mana";
     public string Group => "TW";
 
     private static readonly PartyRole[] NorthToSouth =
@@ -63,11 +63,13 @@ public sealed class FruP1TurnOfTheHeavensTwAi : IScenarioAi<FruP1TurnOfTheHeaven
     private static bool IsInMainTankGroup(PartyRole role)
         => role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.PhysRangedDps;
 
+    private static bool IsTank(PartyRole role) => role is PartyRole.MainTank or PartyRole.OffTank;
+
     private HashSet<PartyRole> NorthStack()
     {
         var stack = NorthToSouth.Take(4).ToHashSet();
         var tethered = NorthToSouth.Where(role => state.Tethered.Contains(role)).ToList();
-        if (tethered.All(stack.Contains)) Swap(tethered[1], PartyRole.MeleeDpsA);
+        if (tethered.All(stack.Contains)) Swap(mainTankYields && tethered.All(IsTank) ? PartyRole.MainTank : tethered[1], PartyRole.MeleeDpsA);
         else if (!tethered.Any(stack.Contains)) Swap(PartyRole.MainTank, tethered[0]);
         return stack;
 
