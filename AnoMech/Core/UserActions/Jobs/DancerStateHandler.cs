@@ -363,7 +363,6 @@ internal sealed unsafe class DancerStateHandler : IUserActionHandler
     internal static void StartImprovisationStatuses(SimCharacter player)
     {
         Refresh(player, ImprovisationChannel, 15f, ImprovisationLoopTimeline);
-        Refresh(player, RisingRhythm, 15f);
     }
 
     internal static ActionEffectData ImprovisationEffect(GameObjectId self, Vector3 position, float rotation, ushort sequence)
