@@ -187,6 +187,38 @@ public static class TopActions
         DeathExplanation = "tower unfilled",
     };
 
+    // -- P1 Program Loop --
+    // Only those with a Looper are hit.
+    public static readonly EnemyAction StorageViolationP1 = StorageViolationSolo with
+    {
+        Area = new() { AdjustTargets = (_, hits) => hits.Where(hit => hit.HasStatus(StatusId.Looper)).ToList() },
+        Effects =
+        [
+            .. StorageViolationSolo.Effects,
+            RemoveStatus(StatusId.FirstInLine),
+            RemoveStatus(StatusId.SecondInLine),
+            RemoveStatus(StatusId.ThirdInLine),
+            RemoveStatus(StatusId.FourthInLine),
+        ],
+    };
+
+    public static readonly EnemyAction StorageViolationObliterationP1 = StorageViolationObliteration with
+    {
+        Effects = [Damage(MagicVulns), ApplyRuin(ComeRuin, 2, 10.96f)],
+    };
+
+    public static readonly EnemyAction BlasterP1 = new(ActionId.Blaster_7B0A)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.62f },
+        Effects =
+        [
+            Damage(MagicVulns),
+            ApplyRuin(ComeRuin, 2, 10.96f),
+            ApplyStatus(StatusId.HPPenalty, 9f, delayToEffectResult: true),
+        ],
+    };
+
     // -- Hyper Pulse --
     public static readonly EnemyAction HyperPulseSigma = new(ActionId.HyperPulseSigma)
     {

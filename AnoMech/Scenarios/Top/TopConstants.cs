@@ -75,6 +75,7 @@ public static class TopConstants
         public const uint RocketPunchYellow = 15709;  // 0x3D5D — RocketPunch1 (color 0)
         public const uint RocketPunchBlue = 15710;    // 0x3D5E — RocketPunch2 (color 1)
         public const uint AlphaOmega = 15725;         // 0x3D6D — P6 Alpha Omega boss
+        public const uint OmegaBeetle = 15708;        // 0x3D5C — P1 boss
     }
 
     public static class BNpcLayoutId
@@ -120,6 +121,7 @@ public static class TopConstants
         public const uint UnknownAugmentation = 35817;
         public const uint AmplificationInconsistent = 35818;
         public const uint BeginHypothesis = 35819;
+        public const uint InitiatingDirectAnalysis = 35800;
     }
 
     public static class EObjId
@@ -137,6 +139,10 @@ public static class TopConstants
 
         // Sigma's tower spots on the 22.5°-offset ring each have their own layout, clockwise from NNE.
         public static readonly uint[] TowerRingLayoutIds = [0x945286, 0x945287, 0x945288, 0x945289, 0x94528A, 0x94528B, 0x94528C, 0x94528D];
+
+        // Program Loop's, by cardinal from N: the spot clockwise of it, then the one counter-clockwise.
+        public static readonly (uint Clockwise, uint CounterClockwise)[] LoopTowerLayoutIds =
+            [(0x91D93C, 0x91D93B), (0x91D93E, 0x91D93D), (0x91D941, 0x91D940), (0x91D943, 0x91D942)];
     }
 
     public static class ActionId
@@ -250,6 +256,12 @@ public static class TopConstants
         public const uint HwTetherBreak = 31587;                    // Helper->self, no cast, range 100 circle — raidwide hit on tether break
         public const uint HwTetherFail = 32505;                     // Helper->self, no cast, range 100 circle — wipe when a tether expires unbroken
 
+        // -- P1 Program Loop --
+        public const uint ProgramLoopP1 = 31491;
+        public const uint BlasterP1 = 31495;                        // 7.9s cast, the first set
+        public const uint BlasterP1Repeat = 31496;                  // no cast, the second and third
+        public const uint BlasterP1Last = 31497;                    // no cast, the fourth
+
         // -- P2 Party Synergy --
         public const uint Firewall = 31552;
         public const uint Firewall_7B41 = 31553;
@@ -306,6 +318,9 @@ public static class TopConstants
         public const ushort Superfluid = 1676;
         public const ushort FirstInLine = 3004;
         public const ushort SecondInLine = 3005;
+        public const ushort ThirdInLine = 3006;
+        public const ushort FourthInLine = 3451;
+        public const ushort MemoryLoss = 1626;
         public const ushort HPPenalty = 3401;
         public const ushort CodeMi = 3447;                          // 0xD77 — P6 Alpha Omega 'Code M/i' form
         public const ushort BrilliantDynamis = 3446;
@@ -399,6 +414,7 @@ public static class TopConstants
 
     public static class BgmId
     {
+        public const ushort TopP1 = 962;
         public const ushort TopP2 = 963;
         public const ushort TopP5 = 964; 
         public const ushort TopP6 = 951;
