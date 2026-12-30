@@ -320,6 +320,7 @@ internal static unsafe class JobActions
         [7535] = [BelowLevel(98, EnemyStatus(1193, 10f)), AtLevel(98, EnemyStatus(1193, 15f))], // Reprisal
         [Provoke] = [new ProvokeEffect()],
         [7542] = [Status(84, 20f)], // Bloodbath
+        [7546] = [Status(1250, 10f)], // True North
 
         // Cleanses
         [7568] = [Dispel()],   // Esuna
@@ -813,6 +814,11 @@ internal static unsafe class JobActions
         [3688] = [AnyGcd()],           // Hyperphantasia: one stack per pictomancy GCD
     };
 
+    // The statuses the player held when the action was pressed. The press spends them before its effects
+    // and the state handlers run, which still need to know what it was made under.
+    private static readonly HashSet<ushort> pressStatuses = [];
+    internal static bool HeldAtPress(ushort statusId) => pressStatuses.Contains(statusId);
+
     public static bool Knows(uint actionId) => Actions.ContainsKey(actionId);
 
     // What the action does, whoever used it.
@@ -914,6 +920,8 @@ internal static unsafe class JobActions
     // Meikyo…) loses one, a plain proc ends.
     public static void ClearStatuses(SimPlayer player, uint actionId)
     {
+        pressStatuses.Clear();
+        foreach (var status in player.ActiveStatuses) pressStatuses.Add(status.StatusId);
         var usesDivineMight = actionId is 7384 or 16458 && player.HasStatus(2673);
         var usesBarrage = actionId is 7409 or 16494 or 36974 && player.HasStatus(128);
         foreach (var (statusId, predicates) in StatusClearedOnAction)
