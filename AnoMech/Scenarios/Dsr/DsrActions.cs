@@ -683,4 +683,98 @@ public static class DsrActions
         Timing = new() { DamageDelay = 0.5f },
         DeathExplanation = "an Akh Morn's Edge tower was left empty",
     };
+
+    // UNVERIFIED: every animation lock and damage delay of P2's actions.
+    public static readonly EnemyAction SpiralThrust = new(ActionId.SpiralThrust)
+    {
+        Cast = new() { OmenDelay = 5.0f, AnimationLock = 2.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = "in a Spiral Thrust line; go to an end of the one line without a knight",
+    };
+
+    public static readonly EnemyAction AscalonsMercyConcealed = new(ActionId.AscalonsMercyConcealed)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+    };
+
+    // UNVERIFIED: the half-angle; it may be up to 22.5°.
+    public static readonly EnemyAction AscalonsMercyConcealedHit = new(ActionId.AscalonsMercyConcealedHit)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Area = new() { Size = MathF.PI / 12f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.4f },
+        DeathExplanation = "in an Ascalon's Mercy Concealed cone; each goes where a player stood as Thordan's cast ended",
+    };
+
+    // A hit is Damage Down. The sheet's radius is a third of the real one.
+    public static readonly EnemyAction DimensionalCollapseHit = new(ActionId.DimensionalCollapseHit)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Area = new() { AdjustTargets = (ctx, _) => ctx.Party.Find.InsideCircle(ctx.Origin.Position, 9f) },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = "in a Dimensional Collapse puddle",
+    };
+
+    public static readonly EnemyAction SkywardLeapP2 = new(ActionId.SkywardLeapP2)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)),
+            ApplyStatus(StatusId.MagicVulnerabilityUp, 2.96f),
+            ApplyStatus(StatusId.PhysicalVulnerabilityUp, 5.96f),
+        ],
+        Timing = new() { DamageDelay = 0.5f },
+        DeathExplanation = "hit by two Skyward Leaps; each lands 24y around a blue marker",
+    };
+
+    // UNVERIFIED: the lethal range, crossing the tethers makes them about 28y long; and that both kill
+    // one tank.
+    public static readonly EnemyAction HolyShieldBash = new(ActionId.HolyShieldBash)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp).VulnerableTo(StatusId.SoulTetherVuln), TankBuster, Falloff(20f)),
+            ApplyStatus(StatusId.SoulTetherVuln, 1f),
+            ApplyStatus(StatusId.DownForTheCount, 5.96f),
+        ],
+        Timing = new() { DamageDelay = 0.4f },
+        DeathExplanation = "Holy Shield Bash; a tank takes each tether and stretches it",
+    };
+
+    public static readonly EnemyAction DragonsRageHit = new(ActionId.DragonsRageHit)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(5))],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = "Dragon's Rage takes the three without a blue marker and both tanks",
+    };
+
+    // UNVERIFIED: the half-angle.
+    public static readonly EnemyAction HolyBladedanceHit = new(ActionId.HolyBladedanceHit)
+    {
+        Cast = new() { AnimationLock = 0.6f },
+        Effects = [Damage(TankBuster)],
+        Timing = new() { DamageDelay = 0.3f },
+        DeathExplanation = "in Holy Bladedance with a stunned tank",
+    };
+
+    public static readonly EnemyAction ConvictionTower = new(ActionId.ConvictionTower)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [Damage()],
+        Timing = new() { DamageDelay = 0.8f },
+    };
+
+    public static readonly EnemyAction EternalConviction = new(ActionId.EternalConviction)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { DamageDelay = 0.6f },
+        DeathExplanation = "a Conviction tower was left empty",
+    };
 }

@@ -19,6 +19,7 @@ public static class DsrConstants
         public const float ArenaRadius = 21f;
         public const float ArenaHalfWidth = 22f;
         public const float P5EyeRadius = 40f;
+        public const float P2ArenaRadius = 21f;
     }
 
     // The twisters Twisting Dive leaves where each player stood.
@@ -50,6 +51,8 @@ public static class DsrConstants
         public const ushort AlternativeEnd = 925;
         public const ushort RevengeTwofold = 926;
         public const ushort Dragonsong = 907;
+        // UNVERIFIED.
+        public const ushort P2Thordan = 921;
     }
 
     public static class BNpcBaseId
@@ -73,6 +76,10 @@ public static class DsrConstants
         public const uint HraesvelgrP6 = 12613;
         public const uint ScarletPrice = 13238;
         public const uint DragonKingThordan = 12616;
+        public const uint KingThordanP2 = 12604;
+        public const uint SerAdelphel = 12601;
+        public const uint SerJanlenoux = 12632;
+        public const uint SerHermenost = 12636;
     }
 
     public static class BNpcNameId
@@ -96,6 +103,9 @@ public static class DsrConstants
         public const uint Hraesvelgr = 4954;
         public const uint ScarletPrice = 3459;
         public const uint DragonKingThordan = 11319;
+        public const uint SerAdelphel = 3634;
+        public const uint SerJanlenoux = 3635;
+        public const uint SerHermenost = 3640;
     }
 
     public static class LayoutId
@@ -133,6 +143,10 @@ public static class DsrConstants
         public static readonly NpcAppearance SerPaulecrain = new(MainHand: 0x8000501F5, Equipment: [0x20003, 0x20003, 0x0, 0x80001]);
         public static readonly NpcAppearance SerVellguine = new(MainHand: 0x4001401F5, Equipment: [0x10003, 0x10003, 0x0, 0x70001]);
         public static readonly NpcAppearance SerZephirin = new(MainHand: 0x3002305DD, Equipment: [0x10001, 0x10001, 0x0, 0x10001]);
+        public static readonly NpcAppearance KingThordanP2 = new(MainHand: 0x1002805DD, Equipment: [0x0, 0x10001]);
+        public static readonly NpcAppearance SerAdelphel = new(MainHand: 0x4003700C9, OffHand: 0x4001F0065, Equipment: [0x20001, 0x20001, 0x0, 0x20001]);
+        public static readonly NpcAppearance SerJanlenoux = new(MainHand: 0x4003900C9, OffHand: 0x4001F0065, Equipment: [0x30001, 0x30001, 0x0, 0x30001]);
+        public static readonly NpcAppearance SerHermenost = new(MainHand: 0x400150191, Equipment: [0x20002, 0x20002, 0x0, 0x50001]);
     }
 
     public static class VoiceLineId
@@ -257,6 +271,22 @@ public static class DsrConstants
         public const uint AkhMornsEdgeFollowUp = 0x6D96;
         public const uint AkhMornsEdgeBackFollowUp = 0x6D97;
         public const uint AkhMornsEdgeFail = 0x6D98;
+        public const uint ThordanLeap = 0x63C4;
+        public const uint StrengthOfTheWard = 0x63D3;
+        public const uint SpiralThrust = 0x63D4;
+        public const uint AscalonsMercyConcealed = 0x63C8;
+        public const uint AscalonsMercyConcealedHit = 0x63C9;
+        public const uint DragonsRage = 0x63CE;
+        public const uint DragonsRageHit = 0x63CF;
+        public const uint DimensionalCollapse = 0x63DB;
+        public const uint DimensionalCollapseHit = 0x63DC;
+        public const uint SkywardLeapP2 = 0x63DD;
+        public const uint Conviction = 0x63DE;
+        public const uint ConvictionTower = 0x63DF;
+        public const uint EternalConviction = 0x63E0;
+        public const uint HolyShieldBash = 0x62D1;
+        public const uint HolyBladedance = 0x62D2;
+        public const uint HolyBladedanceHit = 0x62D3;
     }
 
     public static class StatusId
@@ -296,6 +326,7 @@ public static class DsrConstants
         public const ushort Pyretic = 960;
         public const ushort DeepFreeze = 3480;
         public const ushort IceResistanceDownII = 2903;
+        public const ushort DownForTheCount = 3165;
     }
 
     public static class LockonId
@@ -308,6 +339,7 @@ public static class DsrConstants
         public const uint SkywardLeap = 0xE;
         // Both dragons' Cauterize aim at whoever holds it.
         public const uint Cauterize = 0x14;
+        public const uint SkywardLeapP2 = 0x14A;
     }
 
     public static class TetherId
@@ -318,6 +350,7 @@ public static class DsrConstants
         public const ushort FlameBreath = 194;
         public const ushort IceBreath = 195;
         public const ushort ShortBreath = 196;
+        public const ushort HolyShieldBash = 84;
     }
 
     public static class KnockbackId
