@@ -84,6 +84,16 @@ public class DsrP5WrathOfTheHeavensTwAiTests
         });
     }
 
+    [Test]
+    public void AMarkOverrulesAPickOfNothing()
+        => Assert.That(Run(o =>
+        {
+            o.Vedrfolnir = Direction.N;
+            o.GrinnauxNearVedrfolnir = true;
+            o.Pick[MainTank] = WrathPick.Nothing;
+            o.Mark[MainTank] = ThunderstruckMark.Ignore1;
+        }, seed: 1, MainTank).Marks[MainTank], Is.EqualTo(Sign.Ignore1));
+
     // Two sources draw the puddle 6y wide, more than the scenario burns: the path has to stay out of that too.
     [Test]
     public void NobodyIsWithinSixYalmsOfALitPuddle([Values] bool grinnauxNorth, [Range(0, 3)] int spot, [Values] bool cauterizeFirst)

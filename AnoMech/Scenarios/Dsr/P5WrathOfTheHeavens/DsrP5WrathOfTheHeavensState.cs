@@ -42,7 +42,6 @@ public sealed class DsrP5WrathOfTheHeavensState
     public PartyRole AltarFlare { get; }
 
     private readonly IReadOnlyDictionary<PartyRole, WrathPick> forced;
-    private readonly IReadOnlyList<PartyRole> drawOrder;
 
     public DsrP5WrathOfTheHeavensState(Rng rng, PartyRole playerRole, DsrP5WrathOfTheHeavensStateOverrides overrides)
     {
@@ -50,28 +49,30 @@ public sealed class DsrP5WrathOfTheHeavensState
         GrinnauxNearVedrfolnir = overrides.GrinnauxNearVedrfolnir ?? rng.NextBool();
         var picks = overrides.Pick.Resolve(playerRole).ToDictionary(p => p.Role, p => p.Value);
         var marks = overrides.Mark.Resolve(playerRole);
-        foreach (var (role, _) in marks) picks.TryAdd(role, WrathPick.Thunderstruck);
+        // The Cauterize marker may fall on one of the two; any other pick gives way to the mark.
+        foreach (var (role, _) in marks)
+            if (picks.GetValueOrDefault(role, WrathPick.Nothing) != WrathPick.Cauterize) picks[role] = WrathPick.Thunderstruck;
         forced = picks;
-        drawOrder = rng.Shuffle(Enum.GetValues<PartyRole>()).OrderByDescending(role => marks.Any(m => m.Role == role)).ToList();
+        var drawOrder = rng.Shuffle(Enum.GetValues<PartyRole>()).OrderByDescending(role => marks.Any(m => m.Role == role)).ToList();
 
         var outers = new HashSet<PartyRole>();
-        IgnasseTether = Deal(WrathPick.IgnasseTether, outers);
+        IgnasseTether = Deal(drawOrder, WrathPick.IgnasseTether, outers);
         outers.Add(IgnasseTether);
-        VellguineTether = Deal(WrathPick.VellguineTether, outers);
+        VellguineTether = Deal(drawOrder, WrathPick.VellguineTether, outers);
         outers.Add(VellguineTether);
-        SkywardLeap = Deal(WrathPick.SkywardLeap, outers);
+        SkywardLeap = Deal(drawOrder, WrathPick.SkywardLeap, outers);
         outers.Add(SkywardLeap);
 
         var thunderstruck = new HashSet<PartyRole>(outers);
-        var first = Deal(WrathPick.Thunderstruck, thunderstruck, WrathPick.Cauterize);
+        var first = Deal(drawOrder, WrathPick.Thunderstruck, thunderstruck, WrathPick.Cauterize);
         thunderstruck.Add(first);
-        var second = Deal(WrathPick.Thunderstruck, thunderstruck, WrathPick.Cauterize);
+        var second = Deal(drawOrder, WrathPick.Thunderstruck, thunderstruck, WrathPick.Cauterize);
         Thunderstruck = [first, second];
         var byMark = Thunderstruck.Order().ToArray();
         ThunderstruckByMark = marks.Any(m => byMark.Contains(m.Role) && byMark[(int)m.Value] != m.Role) ? [byMark[1], byMark[0]] : byMark;
 
-        Cauterize = Deal(WrathPick.Cauterize, outers, WrathPick.Thunderstruck);
-        LiquidHeaven = Deal(WrathPick.LiquidHeaven, new HashSet<PartyRole>(outers) { first, second, Cauterize });
+        Cauterize = Deal(rng.Shuffle(Enum.GetValues<PartyRole>()), WrathPick.Cauterize, outers, WrathPick.Thunderstruck);
+        LiquidHeaven = Deal(drawOrder, WrathPick.LiquidHeaven, new HashSet<PartyRole>(outers) { first, second, Cauterize });
 
         AltarFlare = (overrides.AltarFlareOn ?? rng.NextObj(WrathPick.IgnasseTether, WrathPick.VellguineTether, WrathPick.SkywardLeap)) switch
         {
@@ -82,7 +83,7 @@ public sealed class DsrP5WrathOfTheHeavensState
     }
 
     // A role forced to `pick` first, else the first in draw order not forced to anything but `alsoFree`.
-    private PartyRole Deal(WrathPick pick, IReadOnlySet<PartyRole> taken, params WrathPick[] alsoFree)
+    private PartyRole Deal(IReadOnlyList<PartyRole> drawOrder, WrathPick pick, IReadOnlySet<PartyRole> taken, params WrathPick[] alsoFree)
     {
         foreach (var role in drawOrder)
             if (!taken.Contains(role) && forced.TryGetValue(role, out var wanted) && wanted == pick)

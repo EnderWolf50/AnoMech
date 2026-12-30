@@ -187,7 +187,7 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
     }
 
     // The knights as Guerrique north, the dragons as Darkscale north. UNVERIFIED: Noudenet turning
-    // with Guerrique; FFLogs shows only Guerrique, Charibert and Grinnaux doing so.
+    // with Guerrique, as Charibert and Grinnaux do.
     private void LandForDeathOfTheHeavens()
     {
         guerrique?.TeleportTo(state.Guerrique.Apply(new Placement(new Vector3(0f, 0f, -9f), 0f)));

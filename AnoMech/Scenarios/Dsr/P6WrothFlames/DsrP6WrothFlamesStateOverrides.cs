@@ -28,14 +28,14 @@ public sealed class DsrP6WrothFlamesStateOverrides
     public PartyRole? Atonement { get; set; }
 
     public PerRoleSetting<WrothFlame> Flame { get; set; } = new();
-    // The mark this seat takes. It brings its flame, unless Flame above says otherwise.
+    // The mark this seat takes. It brings its flame, whatever Flame above says.
     public PerRoleSetting<WrothMark> Mark { get; set; } = new();
 
     public IReadOnlyList<(PartyRole Role, WrothFlame Flame)> ResolveFlames(PartyRole localPlayerRole)
     {
         var flames = Flame.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
         foreach (var (role, mark) in Mark.Resolve(localPlayerRole))
-            flames.TryAdd(role, FlameOf(mark));
+            flames[role] = FlameOf(mark);
         return [.. flames.Select(x => (x.Key, x.Value))];
     }
 

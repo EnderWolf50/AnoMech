@@ -92,14 +92,16 @@ public class DsrP6WrothFlamesTwAiTests
     }
 
     [Test]
-    public void AFlameSettingOverrulesAMarkOfAnother()
+    public void AMarkOverrulesTheFlameSetting()
     {
         var at = Run(MainTank, o =>
         {
-            DsrP6WrothFlamesScenarioTests.Pin(o);
+            o.HotWing = true;
+            o.SecondWave = Direction.NW;
+            o.Flame[MainTank] = WrothFlame.Entangled;
             o.Mark[MainTank] = WrothMark.Attack1;
         });
-        AssertOnSpots(at, PinnedMarks, hotWing: false, thirdOrbsSouth: true);
+        Assert.That(Vector2.Distance(at[MainTank], Spots[WrothMark.Attack1].HotWing), Is.LessThan(0.5f), $"{at[MainTank]}");
     }
 
     [Test]
