@@ -472,8 +472,8 @@ public static class TopConstants
         public const float TowerRadius = 3f;
         
         public static readonly Placement SuperliminalSteelOmenPlacement =  new(new Vector3(0, 0.000f, 9.9f), MathF.PI);
-        public static readonly Vector3 SuperliminalSteelOmenTargetR = new(21.21f, 0f, 49.50f);        
-        public static readonly Vector3 SuperliminalSteelOmenTargetL = new(-21.21f, 0, 49.50f);
+        public static readonly Vector3 SuperliminalSteelOmenTargetR = new(22f, 0f, 49.50f);        
+        public static readonly Vector3 SuperliminalSteelOmenTargetL = new(-22f, 0, 49.50f);
         public static readonly Placement[] ArmUnitPlacements =
         [
             new(new Vector3(-17.3205f, 0f, -10f), MathF.PI / 3f),      // NW

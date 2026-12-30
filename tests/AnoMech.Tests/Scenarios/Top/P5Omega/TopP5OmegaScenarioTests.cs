@@ -117,7 +117,21 @@ public class TopP5OmegaScenarioTests
     public void DiesToSuperliminalSteel()
         => Omega(MainTank)
             .TeleportAt(27.5f, to: Around(Direction.SE, 6, 9.8f))
-            .ShouldKill(ActionId.SuperliminalSteelOmenL, MainTank);
+            .ShouldKill(ActionId.SuperliminalSteelOmenR, MainTank);
+
+    // Along F's line, inside M's Beyond Strength circle; whoever it spares walks off the edge right after.
+    [TestCase(3.7f, false)]
+    [TestCase(-3.7f, false)]
+    [TestCase(4.4f, true)]
+    [TestCase(-4.4f, true)]
+    public void SuperliminalSteelSparesALaneOfEightYalms(float x, bool dies)
+    {
+        var steel = x < 0 ? ActionId.SuperliminalSteelOmenL : ActionId.SuperliminalSteelOmenR;
+        Omega(MainTank)
+            .TeleportAt(27.5f, to: Around(Direction.SE, x, 7))
+            .TeleportAt(28.7f, to: OutsideArena)
+            .ShouldKill(dies ? steel : TheEnvironment, MainTank);
+    }
 
     // Near F's line, so Superliminal Steel misses, far from M, and between the east and west Diffuse Wave Cannons.
     [Test]
