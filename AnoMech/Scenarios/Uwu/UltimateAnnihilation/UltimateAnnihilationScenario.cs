@@ -16,7 +16,7 @@ public sealed class UltimateAnnihilationScenario : IScenario
 {
     public string Name => "Ultimate Annihilation";
     public IPhase Phase => UwuZone.Ultima;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateAnnihilationAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateAnnihilationAi(), new UltimateAnnihilationTwAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
 
@@ -31,7 +31,7 @@ public sealed class UltimateAnnihilationScenario : IScenario
     private const float OrbChaseSpeed = 1.9f;
     private const float OrbBurstAfter = 5.85f;
 
-    private static readonly PartyRole[] ThermalLowHolders = [PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.PhysRangedDps];
+    private static readonly PartyRole[] OtherThermalLowHolders = [PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.PhysRangedDps];
     private static readonly Vector3 OrbSpawn = new(2f, 0f, -4f);
     private static readonly Placement UltimaNorth = new(new Vector3(0f, 0f, -10f), 0f);
     private static readonly Placement GarudaSouth = new(new Vector3(0f, 0f, 19.5f), MathF.PI);
@@ -101,14 +101,14 @@ public sealed class UltimateAnnihilationScenario : IScenario
         world.Events.Add(18.93f, () => titan?.PlayActionTimeline(ActionTimelineId.WarpStart));
         world.Events.Add(19.34f, FlamingCrush);
         world.Events.Add(20.32f, () => WeightOfTheLand(snapshotAt: 23.02f));
-        world.Events.Add(20.80f, () => SpawnOrb(soakers: 2));
+        world.Events.Add(20.80f, () => SpawnOrb(state.OrbSoakers[0]));
         world.Events.Add(21.43f, InfernoHowl);
         world.Events.Add(22.50f, ResolveMesohigh);
         world.Events.Add(24.45f, UltimaSelf);
         world.Events.Add(24.60f, () => garuda?.PlayActionTimeline(ActionTimelineId.WarpStart2));
         world.Events.Add(25.57f, () => ifrit?.SetPosition(IfritCorner));
         utils.FeatherRain(() => garuda, 24.60f, 26.11f, onTargeted: at => AddPuddle(at, FeatherRainRadius, 26.81f));
-        world.Events.Add(26.78f, () => SpawnOrb(soakers: 2));
+        world.Events.Add(26.78f, () => SpawnOrb(state.OrbSoakers[1]));
         world.Events.Add(27.10f, () => titan?.PlayActionTimeline(ActionTimelineId.WarpEnd));
         world.Events.Add(28.65f, () => ifrit?.Cast(Actions.CrimsonCyclone));
         world.Events.Add(29.36f, SearingWind);
@@ -117,7 +117,7 @@ public sealed class UltimateAnnihilationScenario : IScenario
         world.Events.Add(30.53f, UltimaSelf);
         utils.LandslideLines(() => titan, 32.44f, LandslideType.Awaken);
         world.Events.Add(32.75f, () => garuda?.PlayActionTimeline(ActionTimelineId.WarpEnd));
-        world.Events.Add(32.82f, () => SpawnOrb(soakers: 1));
+        world.Events.Add(32.82f, () => SpawnOrb(state.OrbSoakers[2]));
         world.Events.Add(33.77f, CrimsonCycloneAwaken);
         world.Events.Add(34.48f, EyeOfTheStorm);
         world.Events.Add(34.84f, TetherMesohigh);
@@ -125,7 +125,7 @@ public sealed class UltimateAnnihilationScenario : IScenario
         world.Events.Add(36.57f, () => titan?.PlayActionTimeline(ActionTimelineId.WarpStart));
         world.Events.Add(36.67f, UltimaSelf);
         world.Events.Add(38.71f, () => ultima?.Cast(Actions.TankPurge));
-        world.Events.Add(38.83f, () => SpawnOrb(soakers: 1));
+        world.Events.Add(38.83f, () => SpawnOrb(state.OrbSoakers[3]));
         world.Events.Add(39.92f, ResolveMesohigh);
         world.Events.Add(41.39f, SearingWind);
         world.Events.Add(42.01f, () => garuda?.PlayActionTimeline(ActionTimelineId.WarpStart2));
@@ -202,7 +202,7 @@ public sealed class UltimateAnnihilationScenario : IScenario
 
     private void GiveThermalLow()
     {
-        foreach (var role in ThermalLowHolders)
+        foreach (var role in OtherThermalLowHolders.Prepend(state.ThermalLowTank))
             Get(role)?.AddStatus(StatusId.ThermalLow);
     }
 

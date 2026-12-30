@@ -22,6 +22,10 @@ public class UltimateAnnihilationState
     // Ifrit and Titan take the two south corners, either way round.
     public bool IfritSouthWest { get; }
 
+    // What the party plans for, so a strat may set it: how many soak each orb, and which tank has Thermal Low left.
+    public int[] OrbSoakers { get; set; } = [2, 2, 1, 1];
+    public PartyRole ThermalLowTank { get; set; } = PartyRole.MainTank;
+
     public SimTether? Mesohigh;
 
     public UltimateAnnihilationState(Rng rng, SimParty party, UltimateAnnihilationStateOverrides overrides)
