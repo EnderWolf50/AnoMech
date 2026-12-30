@@ -27,6 +27,8 @@ public sealed class LimitBreakGauge
         player()?.SetLimitBreakGauge(Bars, units, UnitsPerBar);
     }
 
+    public void Add(float bars) => Set((float)units / UnitsPerBar + bars);
+
     internal void Spend()
     {
         units = 0;

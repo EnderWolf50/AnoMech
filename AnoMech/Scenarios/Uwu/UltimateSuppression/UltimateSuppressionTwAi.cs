@@ -29,8 +29,8 @@ public sealed class UltimateSuppressionTwAi : IScenarioAi<UltimateSuppressionSta
 
         ai.Move(6.6f, TanksInFrontOfTheSisters, jitter: 0.15f);
         ai.Move(10.2f, OthersInTheMiddle);
-        world.Events.Add(14.9f, () => world.Party.UseTankLimitBreak3(MainTank));
-        world.Events.Add(20.95f, () => world.Party.UseTankLimitBreak3(MainTank));
+        world.Events.Add(14.9f, () => world.Party.UseLimitBreak3(MainTank));
+        world.Events.Add(20.95f, () => world.Party.UseLimitBreak3(MainTank));
         ai.Move(22.65f, () => FreeNonTanks(AMarker));
         ai.Move(24.65f, () => FreeNonTanks(new(-8.3f, -7.6f)));
         ai.Move(24.9f, () => AiMove.Single(MainTank, new(-3f, 2.2f)));

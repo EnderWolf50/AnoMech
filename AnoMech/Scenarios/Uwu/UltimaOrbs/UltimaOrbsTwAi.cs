@@ -17,7 +17,7 @@ public sealed class UltimaOrbsTwAi : IScenarioAi<UltimaOrbsState>
         var ai = new AiManager(world);
 
         ai.Move(1f, () => EachTowardsTheirOrbs(BeforeTheBoom), jitter: 0.1f);
-        world.Events.Add(8f, () => world.Party.UseTankLimitBreak3(OffTank));
+        world.Events.Add(8f, () => world.Party.UseLimitBreak3(OffTank));
         world.Events.Add(19f, () => world.Party.UseLimitBreak(OffTank));
         ai.Move(20.9f, StandBetweenTheOrbs, jitter: 0.15f);
         ai.Move(24.1f, () => AiMove.Single(MainTank, UltimaOrbsState.NorthWest.Midpoint), jitter: 0.15f);

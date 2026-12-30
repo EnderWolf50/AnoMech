@@ -14,6 +14,7 @@ public sealed class EventScheduler
 {
     private readonly List<Entry> entries = new();
     private float elapsed;
+    private float notBefore = float.MinValue;
 
     public float Elapsed => elapsed;
 
@@ -35,6 +36,25 @@ public sealed class EventScheduler
             elapsed = now;
         }
     }
+
+    // Add offsets inside `schedule` count from `seconds` before now, for a run that starts partway
+    // through its timeline. What would fire before now is left out, not fired late.
+    public void StartingAt(float seconds, Action schedule)
+    {
+        var now = elapsed;
+        elapsed = now - seconds;
+        notBefore = now;
+        try
+        {
+            schedule();
+        }
+        finally
+        {
+            elapsed = now;
+            notBefore = float.MinValue;
+        }
+    }
+
     // No more scheduled work. A scenario's whole timeline lives in this queue, so this
     // doubles as a generic "reached its declared end" signal for whoever's watching (Game
     // uses it to infer a clean run for the mechanic-streak counter) without needing scenarios
@@ -46,6 +66,7 @@ public sealed class EventScheduler
     public void Add(float offset, Action action, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
     {
         var time = elapsed + MathF.Max(0f, offset);
+        if (time < notBefore) return;
         var index = entries.FindIndex(e => e.Time > time);
         var entry = new Entry(time, action, $"{Path.GetFileName(file)}:{line}");
         if (index < 0) entries.Add(entry);

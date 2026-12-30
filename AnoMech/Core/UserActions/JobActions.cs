@@ -760,10 +760,10 @@ internal static unsafe class JobActions
     }
 
     // Whether or not the module is on: for a press the strat can't do without.
-    internal static void Resolve(SimCharacter caster, uint actionId, ulong targetId, System.Random rng)
+    internal static void Resolve(SimCharacter caster, uint actionId, ulong targetId, System.Random rng, System.Numerics.Vector3? ground = null)
     {
         if (LimitBreakHandler.IsLimitBreak(actionId) && Plugin.Game?.World.Party is { } party)
-            LimitBreakHandler.Resolve(party, caster, actionId);
+            LimitBreakHandler.Resolve(party, caster, actionId, targetId, ground);
         if (!Actions.TryGetValue(actionId, out var effects)) return;
         var ctx = new ActionContext(actionId, targetId, caster, rng);
         foreach (var effect in effects) effect.Apply(ctx);
