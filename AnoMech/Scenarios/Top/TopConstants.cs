@@ -361,6 +361,8 @@ public static class TopConstants
         public const ushort HWPrepRemoteTether = 3441;              // 'remote code smell'
         public const ushort HWLocalTether = 3529;                   // 'local regression'
         public const ushort HWRemoteTether = 3530;                  // 'remote regression'
+        public const ushort DeltaPrepLocalTether = 3440;            // 'local code smell'
+        public const ushort DeltaPrepRemoteTether = 3504;           // 'remote code smell'
         public const ushort PlayerMonitorRight = 3452;
         public const ushort PlayerMonitorLeft = 3453;
         public const ushort Looper = 3456;

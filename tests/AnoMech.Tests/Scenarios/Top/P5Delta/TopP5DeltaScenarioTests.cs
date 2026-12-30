@@ -209,6 +209,26 @@ public class TopP5DeltaScenarioTests
             .ShouldKill(ActionId.HwTetherBreak, AllBut(MainTank))
             .ShouldKill(ActionId.HelloWorldFail, MainTank);
 
+    // Local Code Smell on the green tethers and Remote Code Smell on the blue, not the ids of P3's Hello World.
+    [Test]
+    public void TethersCarryTheirOwnCodeSmells()
+    {
+        const float tethered = 15f;
+        Dictionary<PartyRole, ushort> smells = [];
+        ScenarioRun.Execute(typeof(TopP5DeltaScenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            Overrides = overrides => ((TopP5DeltaStateOverrides)overrides).TetherOrder = Order,
+            Probe = p =>
+            {
+                if (!p.Crossed(tethered)) return;
+                foreach (var role in Order)
+                    smells[role] = new ushort[] { 3440, 3504 }.FirstOrDefault(p.Member(role)!.HasStatus);
+            },
+        });
+        Assert.That(Order.Select(role => smells[role]), Is.EqualTo(new ushort[] { 3504, 3504, 3504, 3504, 3440, 3440, 3440, 3440 }));
+    }
+
     // The beetle, and its safe side with it, turns with the eye.
     [Test]
     public void DiesToSwivelCannon([Values(0, 2, 4, 6)] int eyeEighth, [Values] bool cannonLeft)

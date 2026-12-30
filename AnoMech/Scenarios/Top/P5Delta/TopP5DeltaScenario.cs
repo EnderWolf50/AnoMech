@@ -208,10 +208,10 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
         var targets = new SimCharacter[8];
         for (int i = 0; i < 8; i++) targets[i] = party.Get(state.TetherOrder[i])!;
 
-        world.Tether(targets[0], targets[1], TetherId.HWPrepRemote, 18f, StatusId.HWPrepRemoteTether);
-        world.Tether(targets[2], targets[3], TetherId.HWPrepRemote, 18f, StatusId.HWPrepRemoteTether);
-        world.Tether(targets[4], targets[5], TetherId.HWPrepLocal, 18f, StatusId.HWPrepLocalTether);
-        world.Tether(targets[6], targets[7], TetherId.HWPrepLocal, 18f, StatusId.HWPrepLocalTether);
+        world.Tether(targets[0], targets[1], TetherId.HWPrepRemote, 18f, StatusId.DeltaPrepRemoteTether);
+        world.Tether(targets[2], targets[3], TetherId.HWPrepRemote, 18f, StatusId.DeltaPrepRemoteTether);
+        world.Tether(targets[4], targets[5], TetherId.HWPrepLocal, 18f, StatusId.DeltaPrepLocalTether);
+        world.Tether(targets[6], targets[7], TetherId.HWPrepLocal, 18f, StatusId.DeltaPrepLocalTether);
 
         targets[state.NearWorldTetherIndex].AddStatus(StatusId.HelloNearWorld, Duration.HelloWorldDebuff);
         targets[state.FarWorldTetherIndex].AddStatus(StatusId.HelloDistantWorld, Duration.HelloWorldDebuff);
