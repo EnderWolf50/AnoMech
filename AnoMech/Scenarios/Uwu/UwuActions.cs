@@ -15,6 +15,12 @@ public static class UwuActions
     // TODO: find proper delay and knockbackId; a push until the row is known
     private static readonly IEnemyActionEffect LandslideKnockback = Push(distance: 30, speed: 50, pushDelay: 0.7f);
 
+    // What a party under tank limit break 3 (80% off, any tank's) lives through and dies to without it.
+    public static EnemyAction SurvivedUnderTankLimitBreak3(EnemyAction action) => action with { Effects = [Damage(UnderTankLimitBreak3, Lethal)] };
+
+    private static readonly VulnSpec UnderTankLimitBreak3 = ProtectedBy(StatusId.LastBastion)
+        .ProtectedBy(StatusId.LandWaker).ProtectedBy(StatusId.DarkForce).ProtectedBy(StatusId.GunmetalSoul);
+
     // -- Shared --
     public static readonly EnemyAction FeatherRain = new(ActionId.FeatherRain)
     {
@@ -119,6 +125,9 @@ public static class UwuActions
         Effects = [Damage(Lethal)],
         Timing = new() { ImpactDelay = 1.1f },
     };
+
+    // One takes around 40% of a full health bar.
+    public static readonly EnemyAction LightPillarCircleHealed = LightPillarCircle with { Effects = [Damage()] };
 
     public static readonly EnemyAction AetherochemicalLaserCenter = AetherochemicalLaser(ActionId.AetherochemicalLaserCenter, 0f);
     public static readonly EnemyAction AetherochemicalLaserRight = AetherochemicalLaser(ActionId.AetherochemicalLaserRight, -45f);
@@ -289,6 +298,9 @@ public static class UwuActions
         DeathExplanation = "Awaken",
     };
 
+    // Around 22,000 before mitigation: a party at full health that mitigates it lives.
+    public static readonly EnemyAction CrimsonCycloneAwakenMitigated = CrimsonCycloneAwaken with { Effects = [Damage()] };
+
     public static readonly EnemyAction FlamingCrush = new(ActionId.FlamingCrush)
     {
         Cast = new() { AnimationLock = 2.1f, FaceTarget = false },
@@ -380,6 +392,41 @@ public static class UwuActions
         Effects = [Damage(Lethal), DamageGaols],
         Timing = new() { ImpactDelay = 0.60f },
     };
+
+    // -- Ultima and Aetheric Boom --
+    // UNVERIFIED: the animation locks and damage delays of Ultima, Aetheric Boom and the orbs' bursts.
+    public static readonly EnemyAction Ultima = SurvivedUnderTankLimitBreak3(Raidwide(ActionId.Ultima, 2.1f, damage: 1f));
+
+    // UNVERIFIED: the Knockback row. It pushes 10y, shields or not.
+    public static readonly EnemyAction AethericBoom = new(ActionId.AethericBoom)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Push(distance: 10f, speed: 20f, pushDelay: 0.5f)],
+    };
+
+    // UNVERIFIED: the mitigation a tank alone needs (78,000 on around 30,000 health) and the fewest others who live through sharing one.
+    public static readonly EnemyAction UltimaplasmBurst = new(ActionId.UltimaplasmBurst)
+    {
+        Cast = new() { AnimationLock = 1.3f },
+        Effects = [Damage(split: Distribution.Stack(5, understacked: TankBuster.MinMit(0.6f).PiercingInvulnerability())), DefeatCaster()],
+        Timing = new() { ImpactDelay = 0.31f },
+    };
+
+    public static readonly EnemyAction FusionBurst = new(ActionId.FusionBurst)
+    {
+        Cast = new() { AnimationLock = 1.3f },
+        Effects = [Damage(Lethal), DefeatCaster()],
+        Timing = new() { ImpactDelay = 0.31f },
+    };
+
+    // -- Primal Roulette --
+    // UNVERIFIED: the animation locks and damage delays of the primals' raidwides.
+    public static readonly EnemyAction Hellfire = Raidwide(ActionId.Hellfire, 2.1f, damage: 1f);
+    public static readonly EnemyAction AerialBlast = Raidwide(ActionId.AerialBlast, 2.1f, damage: 1f);
+    public static readonly EnemyAction EarthenFury = Raidwide(ActionId.EarthenFury, 2.1f, damage: 1f);
+
+    // Its safe middle is a little smaller than Wicked Wheel's reach.
+    public static readonly EnemyAction WickedTornadoRoulette = WickedTornado with { Area = new() { Size = 7f } };
 
     private static EnemyAction Raidwide(uint actionId, float animationLock, float damage) => new(actionId)
     {

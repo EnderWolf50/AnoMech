@@ -22,7 +22,7 @@ public sealed class DsrP5WrathOfTheHeavensScenario : IScenario
     public IPhase Phase => DsrZone.P5;
     public float BgmSecondsAtStart => 24.1f;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathOfTheHeavensAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathOfTheHeavensAi(), new DsrP5WrathOfTheHeavensTwAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

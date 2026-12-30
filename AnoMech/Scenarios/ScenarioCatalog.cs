@@ -1,10 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
+using AnoMech.Scenarios.Dsr.P2StrengthOfTheWard;
+using AnoMech.Scenarios.Dsr.P2SanctityOfTheWard;
 using AnoMech.Scenarios.Dsr.P3Nidhogg;
 using AnoMech.Scenarios.Dsr.P5DeathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P5WrathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P6WrothFlames;
+using AnoMech.Scenarios.Dsr.P6Wyrmsbreath;
 using AnoMech.Scenarios.Dsr.P7ExaflaresEdge;
+using AnoMech.Scenarios.Dsr.P7AkhMornsEdge;
 using AnoMech.Scenarios.Fru.P1FallOfFaith;
 using AnoMech.Scenarios.Fru.P1TurnOfTheHeavens;
 using AnoMech.Scenarios.Fru.P1UtopianSky;
@@ -17,7 +21,13 @@ using AnoMech.Scenarios.Fru.P4CrystallizeTime;
 using AnoMech.Scenarios.Fru.P4DarklitDragonsong;
 using AnoMech.Scenarios.Fru.P5FulgentBlade;
 using AnoMech.Scenarios.Fru.P5ParadiseRegained;
+using AnoMech.Scenarios.Top.P1Pantokrator;
+using AnoMech.Scenarios.Top.P1ProgramLoop;
 using AnoMech.Scenarios.Top.P2PartySynergy;
+using AnoMech.Scenarios.Top.P3HelloWorld;
+using AnoMech.Scenarios.Top.P3Intermission;
+using AnoMech.Scenarios.Top.P3Monitors;
+using AnoMech.Scenarios.Top.P4BlueScreen;
 using AnoMech.Scenarios.Top.P5Delta;
 using AnoMech.Scenarios.Top.P5Omega;
 using AnoMech.Scenarios.Top.P5Sigma;
@@ -27,6 +37,7 @@ using AnoMech.Scenarios.Tea.P3Wormhole;
 using AnoMech.Scenarios.Tea.P4FateCalibrationAlpha;
 using AnoMech.Scenarios.Tea.P4FateCalibrationBeta;
 using AnoMech.Scenarios.Tea.P4FinalWord;
+using AnoMech.Scenarios.Top.P6AlphaOmega;
 using AnoMech.Scenarios.Top.P6WaveCannon2;
 using AnoMech.Scenarios.Ucob.P5Exaflares;
 using AnoMech.Scenarios.Umad;
@@ -39,6 +50,8 @@ using AnoMech.Scenarios.Umad.P5Celestriad;
 using AnoMech.Scenarios.Umad.P5Exaflares;
 using AnoMech.Scenarios.Umad.P5Flood;
 using AnoMech.Scenarios.Uwu.P3TitanGaols;
+using AnoMech.Scenarios.Uwu.PrimalRoulette;
+using AnoMech.Scenarios.Uwu.UltimaOrbs;
 using AnoMech.Scenarios.Uwu.UltimateAnnihilation;
 using AnoMech.Scenarios.Uwu.UltimatePredation;
 using AnoMech.Scenarios.Uwu.UltimateSuppression;
@@ -110,16 +123,28 @@ public sealed class ScenarioCatalog
         new FruP4CrystallizeTimeScenario(),
         new FruP5FulgentBladeScenario(),
         new FruP5ParadiseRegainedScenario(),
+        new TopP1ProgramLoopScenario(),
+        new TopP1PantokratorScenario(),
         new TopP2PartySynergyScenario(),
+        new TopP3IntermissionScenario(),
+        new TopP3HelloWorldScenario(),
+        new TopP3MonitorsScenario(),
+        new TopP4BlueScreenScenario(),
         new TopP5DeltaScenario(),
         new TopP5SigmaScenario(),
         new TopP5OmegaScenario(),
         new TopP6WaveCannon2Scenario(),
+        new TopP6AlphaOmegaScenario(),
+        new DsrP2StrengthOfTheWardScenario(),
+        new DsrP2SanctityOfTheWardScenario(),
         new DsrP3NidhoggScenario(),
         new DsrP5WrathOfTheHeavensScenario(),
         new DsrP5DeathOfTheHeavensScenario(),
+        new DsrP6Wyrmsbreath1Scenario(),
         new DsrP6WrothFlamesScenario(),
+        new DsrP6Wyrmsbreath2Scenario(),
         new DsrP7ExaflaresEdgeScenario(),
+        new DsrP7AkhMornsEdgeScenario(),
         new TeaI1LimitCutScenario(),
         new TeaI2TemporalStasisScenario(),
         new TeaP3WormholeScenario(),
@@ -130,6 +155,8 @@ public sealed class ScenarioCatalog
         new UltimatePredationScenario(),
         new UltimateAnnihilationScenario(),
         new UltimateSuppressionScenario(),
+        new UltimaOrbsScenario(),
+        new PrimalRouletteScenario(),
         new UcobP5ExaflaresScenario(),
     ]);
 }

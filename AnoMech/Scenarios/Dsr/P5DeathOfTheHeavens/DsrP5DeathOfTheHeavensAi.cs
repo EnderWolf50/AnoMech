@@ -8,11 +8,12 @@ using AnoMech.Core.SimObjects;
 
 namespace AnoMech.Scenarios.Dsr.P5DeathOfTheHeavens;
 
-public sealed class DsrP5DeathOfTheHeavensAi : IScenarioAi<DsrP5DeathOfTheHeavensState>
+public class DsrP5DeathOfTheHeavensAi : IScenarioAi<DsrP5DeathOfTheHeavensState>
 {
-    public string Name => "NAUR: HRMTTMRH lineup, Dooms north, Dooms plant";
+    public virtual string Name => "NAUR: HRMTTMRH lineup, Dooms north, Dooms plant";
+    public virtual string Group => "NA";
 
-    private static readonly PartyRole[] Lineup =
+    protected virtual IReadOnlyList<PartyRole> Lineup { get; } =
     [
         PartyRole.RegenHealer, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MainTank,
         PartyRole.OffTank, PartyRole.MeleeDpsB, PartyRole.CasterDps, PartyRole.ShieldHealer,
@@ -50,7 +51,7 @@ public sealed class DsrP5DeathOfTheHeavensAi : IScenarioAi<DsrP5DeathOfTheHeaven
         ai.Move(39.4f, () => ByRole(MeteorStackSpot));
     }
 
-    private Vector3 Rel(float east, float south)
+    protected Vector3 Rel(float east, float south)
     {
         return state.Guerrique.Apply(new Vector3(east, 0f, south));
     }
@@ -62,11 +63,11 @@ public sealed class DsrP5DeathOfTheHeavensAi : IScenarioAi<DsrP5DeathOfTheHeaven
     private SimEnemy? Enemy(uint bnpcBaseId) =>
         world.Children.OfType<SimEnemy>().FirstOrDefault(e => e.BNpcBaseId == bnpcBaseId);
 
-    private static int LineupIndex(PartyRole role) => Array.IndexOf(Lineup, role);
+    private int LineupIndex(PartyRole role) => Lineup.ToList().IndexOf(role);
 
-    private bool IsDoomed(PartyRole role) => state.IsDoomed(role);
+    protected bool IsDoomed(PartyRole role) => state.IsDoomed(role);
 
-    private int LineNumber(PartyRole role) =>
+    protected int LineNumber(PartyRole role) =>
         Lineup.Where(r => IsDoomed(r) == IsDoomed(role)).ToList().IndexOf(role);
 
     private static Vector3? TankInFrontPartyBehindThordan(PartyRole role) =>
@@ -90,7 +91,7 @@ public sealed class DsrP5DeathOfTheHeavensAi : IScenarioAi<DsrP5DeathOfTheHeaven
         (false, _) => Rel(19f, 0f),
     };
 
-    private Vector3? StepBehindTheSecondRing(PartyRole role) => (IsDoomed(role), LineNumber(role)) switch
+    protected virtual Vector3? StepBehindTheSecondRing(PartyRole role) => (IsDoomed(role), LineNumber(role)) switch
     {
         (true, 0) => Rel(-6f, 0f),
         (true, 1) => Rel(-6f, -9.5f),
@@ -102,7 +103,7 @@ public sealed class DsrP5DeathOfTheHeavensAi : IScenarioAi<DsrP5DeathOfTheHeaven
         (false, _) => Rel(15.5f, 6f),
     };
 
-    private Vector3? WaitForMarkersSpot(PartyRole role) => (IsDoomed(role), LineNumber(role)) switch
+    protected virtual Vector3? WaitForMarkersSpot(PartyRole role) => (IsDoomed(role), LineNumber(role)) switch
     {
         (true, 0) => Rel(-5f, 0f),
         (true, 1) => Rel(-1.5f, 1.5f),

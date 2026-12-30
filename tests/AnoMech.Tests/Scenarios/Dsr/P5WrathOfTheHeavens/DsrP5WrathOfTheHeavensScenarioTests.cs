@@ -52,6 +52,18 @@ public class DsrP5WrathOfTheHeavensScenarioTests
                 tweak?.Invoke(o);
             });
 
+    // One of the five at random, so a Thunderstruck player in two runs of five.
+    [TestCase(false)]
+    [TestCase(true)]
+    public void TheCauterizeMarkerFallsOnAnyOfTheFive(bool pickedThunderstruck)
+    {
+        var overrides = new DsrP5WrathOfTheHeavensStateOverrides();
+        if (pickedThunderstruck) overrides.Mark.Mine = ThunderstruckMark.Ignore2;
+        var states = Enumerable.Range(0, 1000).Select(seed => new DsrP5WrathOfTheHeavensState(new Rng(seed), MainTank, overrides)).ToList();
+        Assert.That(states.Count(s => s.IsThunderstruck(s.Cauterize)), Is.InRange(330, 470));
+        Assert.That(states.Count(s => s.Cauterize == s.Thunderstruck[0]), Is.InRange(140, 260));
+    }
+
     // Far enough south that both Spiral Pierce lines pass either side.
     [Test]
     public void StandingInTwistingDiveDies()

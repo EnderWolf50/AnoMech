@@ -13,7 +13,7 @@ public enum HelloWorldOption { Auto, Near, Far, No }
 public sealed class TopP5DeltaStateOverrides
 {
     // --- Fight-wide: one roll the whole sim shares -------------------------------------
-    public NorthSouth? EyeSpawn { get; set; }
+    public Direction? EyeSpawn { get; set; }
     public Side? SwivelCannonSide { get; set; }
 
     // --- Per player: everyone has their own ---------------------------------------------
@@ -76,6 +76,12 @@ public sealed class TopP5DeltaStateOverrides
             conflicts.Add(Loc.F("{0} asked to eat Beyond Defence on a close outer tether, and it is taken close inner.", SettingsConflicts.Seats(bdOutside)));
 
         var bands = PerRole.All.ToLookup(EffectiveTether);
+        foreach (var band in new[] { PlayerTetherAssignment.CloseInner, PlayerTetherAssignment.CloseOuter })
+        {
+            var worlds = bands[band].Where(r => HelloWorld[r] is HelloWorldOption.Near or HelloWorldOption.Far).ToList();
+            if (worlds.Select(r => HelloWorld[r]).Distinct().Count() > 1)
+                conflicts.Add(Loc.F("{0} asked for Near and Far on one close tether, but each close tether holds only one of them.", SettingsConflicts.Seats(worlds)));
+        }
         conflicts.AtMost(2, bands[PlayerTetherAssignment.CloseInner].ToList(), Loc.T("a close inner tether"));
         conflicts.AtMost(2, bands[PlayerTetherAssignment.CloseOuter].ToList(), Loc.T("a close outer tether"));
         conflicts.AtMost(2, bands[PlayerTetherAssignment.FarInner].ToList(), Loc.T("a far inner tether"));

@@ -39,6 +39,7 @@ public sealed class TopP5OmegaSettingsWindow
                 DrawExtraDynamis();
                 DrawHelloWorldOrder();
                 DrawHelloWorldType();
+                DrawMarks();
             }
             SettingsGrid.End();
         }
@@ -54,8 +55,11 @@ public sealed class TopP5OmegaSettingsWindow
             DrawExtraDynamis();
             DrawHelloWorldOrder();
             DrawHelloWorldType();
+            DrawMarks();
             SettingsGrid.ForcedRecapRow(Loc.T("Hello World set:"), Overrides.HelloWorldOrder);
             SettingsGrid.ForcedRecapRow(Loc.T("Extra dynamis set:"), Overrides.ExtraDynamis);
+            SettingsGrid.ForcedRecapRow(Loc.T("First marks set:"), Overrides.FirstMark);
+            SettingsGrid.ForcedRecapRow(Loc.T("Second marks set:"), Overrides.SecondMark);
             SettingsGrid.End();
         }
         SettingsGrid.ConflictRows(Overrides.Validate());
@@ -78,6 +82,8 @@ public sealed class TopP5OmegaSettingsWindow
         Overrides.ExtraDynamis.Clear();
         Overrides.HelloWorldOrder.Clear();
         Overrides.HelloWorldType.Clear();
+        Overrides.FirstMark.Clear();
+        Overrides.SecondMark.Clear();
     }
 
     // Solo's own picks only: a host's seat assignments are kept apart.
@@ -86,6 +92,8 @@ public sealed class TopP5OmegaSettingsWindow
         Overrides.ExtraDynamis.Mine = null;
         Overrides.HelloWorldOrder.Mine = null;
         Overrides.HelloWorldType.Mine = null;
+        Overrides.FirstMark.Mine = null;
+        Overrides.SecondMark.Mine = null;
     }
 
     private static void DrawAttack(string label, string suffix,
@@ -170,6 +178,29 @@ public sealed class TopP5OmegaSettingsWindow
         if (ImGui.RadioButton(Loc.T("Near##hwt"), v == HelloWorldTypeOption.Near))   Overrides.HelloWorldType.Set(editingSeat, HelloWorldTypeOption.Near);
         ImGui.SameLine();
         if (ImGui.RadioButton(Loc.T("Far##hwt"),  v == HelloWorldTypeOption.Far))    Overrides.HelloWorldType.Set(editingSeat, HelloWorldTypeOption.Far);
+    }
+
+    private void DrawMarks()
+    {
+        DrawMark(Loc.T("First mark (TW strat; sets Dynamis and line):"), "mark1", Overrides.FirstMark, OmegaMark.Bind3);
+        DrawMark(Loc.T("Second mark (TW strat; sets Dynamis and line):"), "mark2", Overrides.SecondMark, OmegaMark.Ignore2);
+    }
+
+    // A mark the seat's other one rules out clears that other one.
+    private void DrawMark(string label, string id, PerRoleSetting<OmegaMark> setting, OmegaMark last)
+    {
+        var chosen = setting.Effective(editingSeat);
+        SettingsGrid.PlayerRow(label);
+        if (ImGui.RadioButton($"{Loc.T("Auto")}##{id}", chosen == null)) setting.Set(editingSeat, null);
+        for (var mark = OmegaMark.Attack1; mark <= last; mark++)
+        {
+            if (mark != OmegaMark.Ignore1) ImGui.SameLine();
+            if (!ImGui.RadioButton($"{TopP5OmegaStateOverrides.Label(mark)}##{id}", chosen == mark)) continue;
+            setting.Set(editingSeat, mark);
+            if (Overrides.FirstMark.Effective(editingSeat) is not { } first || Overrides.SecondMark.Effective(editingSeat) is not { } second
+                || TopP5OmegaStateOverrides.CanFollow(first, second)) continue;
+            (setting == Overrides.FirstMark ? Overrides.SecondMark : Overrides.FirstMark).Set(editingSeat, null);
+        }
     }
 
     private void SetOrder(HelloWorldOrderOption? option) => Overrides.HelloWorldOrder.Set(editingSeat, option);

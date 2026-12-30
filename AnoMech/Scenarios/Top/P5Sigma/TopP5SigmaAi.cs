@@ -16,6 +16,7 @@ namespace AnoMech.Scenarios.Top.P5Sigma;
 public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
 {
     public virtual string Name => "Standard";
+    public virtual string Group => "NA";
 
     protected TopP5SigmaState state = null!;
     protected RoleList markingsOrder = null!;
@@ -107,7 +108,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
         ];
     }
 
-    private IAiMove KnockbackPrePosition()
+    protected virtual IAiMove KnockbackPrePosition()
     {
         return AiMove.Create(
             new(0f, -4f),     // N (absolute)
@@ -124,7 +125,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
     }
     
 
-    private IAiMove KnockbackPosition()
+    protected virtual IAiMove KnockbackPosition()
     {
         return (state.GlitchType == GlitchType.Mid
                     ? AiMove.Create(
@@ -153,7 +154,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
                .ApplyPositions(state.AdjustedNorthA.Apply);
     }
 
-    private IAiMove TowerPositions()
+    protected virtual IAiMove TowerPositions()
     {
         return (state.GlitchType == GlitchType.Mid
                     ? AiMove.Create(
@@ -232,7 +233,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
     }
 
 
-    private IAiMove HelloWorldPositions()
+    protected virtual IAiMove HelloWorldPositions()
     {
         return AiMove.Create(
             new(-13.5f, -14.2f),
@@ -261,7 +262,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
         }
     }
 
-    private void SpinnerRotation(IAiPositions move)
+    protected void SpinnerRotation(IAiPositions move)
     {
         move.MultiplyX(state.SpinnerRotation.Mul);
     }
