@@ -10,12 +10,12 @@ using static AnoMech.Scenarios.Fru.P3UltimateRelativity.FruP3UltimateRelativityS
 
 namespace AnoMech.Scenarios.Fru.P3UltimateRelativity;
 
-public sealed class FruP3UltimateRelativityJpAi : IScenarioAi<FruP3UltimateRelativityState>
+public class FruP3UltimateRelativityJpAi : IScenarioAi<FruP3UltimateRelativityState>
 {
-    public string Name => "JP · Mana";
-    public string Group => "JP";
+    public virtual string Name => "JP · Mana";
+    public virtual string Group => "JP";
 
-    private const float S = 1f / 2.358f;
+    protected const float S = 1f / 2.358f;
     private const float FirstPressEarliest = 1f;
     private const float FirstPressLatest = 2f;
     private const float GapBetweenPressesShortest = 0.3f;
@@ -121,10 +121,12 @@ public sealed class FruP3UltimateRelativityJpAi : IScenarioAi<FruP3UltimateRelat
         return direction * (23f * S) + tangent * (state.Clockwise(HourglassClock(role)) ? -1f : 1f) * (4.1f * S);
     }
 
+    protected virtual float IcedSupportFirstRadius => 20.5f * S;
+
     private Vector3? FireSpot(PartyRole role, int wave, bool intermediate = false)
     {
         var fireWave = FruP3UltimateRelativityState.FireWave(state.Debuff(role));
-        if (wave == 0 && state.Debuff(role) == RelativityDebuff.ShortSupport && !state.DpsIce) return At(role, 20.5f * S);
+        if (wave == 0 && state.Debuff(role) == RelativityDebuff.ShortSupport && !state.DpsIce) return At(role, IcedSupportFirstRadius);
         return At(role, fireWave == wave ? (intermediate ? 20.5f : 32.5f) * S : 3f * S);
     }
 
