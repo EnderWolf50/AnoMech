@@ -36,6 +36,32 @@ public static class FruActions
     private static IEnemyActionEffect ApplyFireResistanceDown(float duration, bool atImpact = false)
         => ApplyStatus(StatusId.FireResistanceDownII, duration, atImpact, amplitude: 72);
 
+    // -- P1 Utopian Sky --
+    // UNVERIFIED: every AnimationLock and DamageDelay of P1.
+
+    // UNVERIFIED: the magic vulnerability, which makes a player caught in both circles die.
+    public static readonly EnemyAction BurnMark = new(ActionId.BurnMark)
+    {
+        Effects = [Damage(VulnToMagic, TankBuster), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+        DeathExplanation = "caught in a Powder Mark Trail explosion",
+    };
+
+    public static readonly EnemyAction BlastingZone = new(ActionId.BlastingZone)
+    {
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction SinboundFire = new(ActionId.SinboundFire)
+    {
+        Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    // UNVERIFIED: the magic vulnerability, which makes two overlapping circles deadly.
+    public static readonly EnemyAction SinboundThunder = new(ActionId.SinboundThunder)
+    {
+        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
     // -- P2 Diamond Dust --
 
     public static readonly EnemyAction DiamondDust = new(ActionId.DiamondDust)
