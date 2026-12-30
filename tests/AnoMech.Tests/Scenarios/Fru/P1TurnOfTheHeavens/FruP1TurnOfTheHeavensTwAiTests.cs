@@ -1,5 +1,6 @@
 using System.Numerics;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.SimObjects;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Fru.P1TurnOfTheHeavens;
 using static AnoMech.Core.Game.Party.PartyRole;
@@ -73,6 +74,25 @@ public class FruP1TurnOfTheHeavensTwAiTests
     {
         var spots = Run([ShieldHealer, MainTank], pairs: true, safeEast: true, StacksAt - 0.1f);
         Assert.That(NorthToSouth.Where(role => spots[role].Z < 0f), Is.EquivalentTo(new[] { RegenHealer, ShieldHealer, OffTank, MeleeDpsA }));
+    }
+
+    // The client draws it on the caster.
+    [Test]
+    public void EachSpreadLightningIsCastFromItsPlayer()
+    {
+        var gaps = new List<float>();
+        ScenarioRun.Execute(typeof(FruP1TurnOfTheHeavensScenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            StopAt = ConesAt(1) + 0.5f,
+            Overrides = o => ((FruP1TurnOfTheHeavensStateOverrides)o).Pairs = false,
+            Probe = p =>
+            {
+                if (!p.Crossed(ConesAt(1) + 0.03f)) return;
+                var helpers = p.World.Children.OfType<SimEnemy>().Where(e => e.SpawnConfig.Visibility == SpawnVisibility.InvisibleHelper).ToList();
+                gaps.AddRange(PerRole.All.Select(role => helpers.Min(h => Vector3.Distance(h.Position, p.Member(role)!.Position))));
+            },
+        });
+        Assert.That(gaps, Has.Count.EqualTo(8).And.All.LessThan(1f));
     }
 
     private static float Degrees(Vector3 position, float from)

@@ -9,16 +9,7 @@ public sealed class FruP1UtopianSkyStateOverrides
     // An image that raises its hand, clockwise from north.
     public int? RaisedImage { get; set; }
 
-    // An image on the safe lane never raises its hand, so the later pick drops the other.
-    public void PickSafeLane(int? lane)
-    {
-        SafeLane = lane;
-        if (RaisedImage % FruP1UtopianSkyState.Lanes == lane) RaisedImage = null;
-    }
-
-    public void PickRaisedImage(int? image)
-    {
-        RaisedImage = image;
-        if (image % FruP1UtopianSkyState.Lanes == SafeLane) SafeLane = null;
-    }
+    // An image on the safe lane never raises its hand.
+    public bool AllowsSafeLane(int lane) => RaisedImage % FruP1UtopianSkyState.Lanes != lane;
+    public bool AllowsRaisedImage(int image) => SafeLane != image % FruP1UtopianSkyState.Lanes;
 }

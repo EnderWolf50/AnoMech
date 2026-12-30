@@ -64,6 +64,18 @@ public class FruP1UtopianSkyTwAiTests
         });
     }
 
+    [Test]
+    public void ARaisedImageAndItsOwnLaneCannotBothBePicked([Range(0, Lanes - 1)] int lane, [Range(0, Images - 1)] int image)
+    {
+        var clash = image % Lanes == lane;
+        Assert.Multiple(() =>
+        {
+            Assert.That(new FruP1UtopianSkyStateOverrides { SafeLane = lane }.AllowsRaisedImage(image), Is.EqualTo(!clash));
+            Assert.That(new FruP1UtopianSkyStateOverrides { RaisedImage = image }.AllowsSafeLane(lane), Is.EqualTo(!clash));
+            Assert.That(new FruP1UtopianSkyStateOverrides().AllowsRaisedImage(image) && new FruP1UtopianSkyStateOverrides().AllowsSafeLane(lane), Is.True);
+        });
+    }
+
     private static Dictionary<PartyRole, Vector3> Run(bool fire, int safeLane, int? raisedImage, float at)
     {
         var spots = new Dictionary<PartyRole, Vector3>();

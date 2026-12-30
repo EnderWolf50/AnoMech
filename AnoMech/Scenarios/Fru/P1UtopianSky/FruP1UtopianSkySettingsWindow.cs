@@ -40,12 +40,15 @@ public sealed class FruP1UtopianSkySettingsWindow
     private void DrawSafeLane()
     {
         SettingsGrid.Row(Loc.T("Safe lane:"));
-        if (ImGui.RadioButton(Loc.T("Auto##uslane"), Overrides.SafeLane == null)) Overrides.PickSafeLane(null);
+        if (ImGui.RadioButton(Loc.T("Auto##uslane"), Overrides.SafeLane == null)) Overrides.SafeLane = null;
         for (var lane = 0; lane < FruP1UtopianSkyState.Lanes; lane++)
         {
             ImGui.SameLine();
+            ImGui.BeginDisabled(!Overrides.AllowsSafeLane(lane));
             if (ImGui.RadioButton($"{Direction.All[lane].Name()} - {Direction.All[lane].Flip().Name()}##uslane", Overrides.SafeLane == lane))
-                Overrides.PickSafeLane(lane);
+                Overrides.SafeLane = lane;
+            ImGui.EndDisabled();
+            if (!Overrides.AllowsSafeLane(lane)) LaneTooltip();
         }
     }
 
@@ -54,12 +57,21 @@ public sealed class FruP1UtopianSkySettingsWindow
         SettingsGrid.Row(Loc.T("Image raising a hand:"));
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(Loc.T("Pick your own clock spot to see a raised hand behind you, or the one opposite to have your partner move first."));
-        if (ImGui.RadioButton(Loc.T("Auto##usraised"), Overrides.RaisedImage == null)) Overrides.PickRaisedImage(null);
+        if (ImGui.RadioButton(Loc.T("Auto##usraised"), Overrides.RaisedImage == null)) Overrides.RaisedImage = null;
         for (var image = 0; image < FruP1UtopianSkyState.Images; image++)
         {
             ImGui.SameLine();
+            ImGui.BeginDisabled(!Overrides.AllowsRaisedImage(image));
             if (ImGui.RadioButton($"{Direction.All[image].Name()}##usraised", Overrides.RaisedImage == image))
-                Overrides.PickRaisedImage(image);
+                Overrides.RaisedImage = image;
+            ImGui.EndDisabled();
+            if (!Overrides.AllowsRaisedImage(image)) LaneTooltip();
         }
+    }
+
+    private static void LaneTooltip()
+    {
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(Loc.T("An image on the safe lane never raises its hand. Set the other row to Auto to pick this."));
     }
 }

@@ -158,11 +158,12 @@ public sealed class FruP1TurnOfTheHeavensScenario : IScenario
             coneImage?.CastFromHelper(Actions.CyclonicBreakRest, at: new Placement(Vector3.Zero, heading - halfSteps * MathF.PI / 8f));
     }
 
+    // The spread's lightning strikes where its caster stands, not its target.
     private void PairsOrSpread()
     {
         foreach (var member in world.Party.ActiveMembers().ToList())
         {
-            if (!state.Pairs) coneImage?.CastFromHelper(Actions.SinsmiteSpread, member);
+            if (!state.Pairs) coneImage?.CastFromHelper(Actions.SinsmiteSpread, member, at: member.Placement());
             else if (member is ISimPartyMember p && p.Role.IsDps() != state.SupportPairs) coneImage?.CastFromHelper(Actions.SinsmokePair, member);
         }
     }
