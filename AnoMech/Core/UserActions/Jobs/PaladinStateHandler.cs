@@ -18,9 +18,6 @@ internal sealed class PaladinStateHandler : IUserActionHandler
     private ActionChannel? passage;
     private float untilArmsUpRefresh;
 
-    internal static bool IsConfiteorCombo(uint actionId)
-        => actionId is 16459 or 25748 or 25749 or 25750;
-
     internal static bool BreaksConfiteorCombo(uint actionId)
         => actionId is 9 or 15 or 21 or 3539 or 7381 or 16457;
 

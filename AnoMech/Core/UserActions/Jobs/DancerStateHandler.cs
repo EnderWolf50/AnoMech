@@ -412,9 +412,6 @@ internal sealed unsafe class DancerStateHandler : IUserActionHandler
     internal static bool IsDanceAction(uint id)
         => id is >= StandardStep and <= TechnicalFinish or >= 16191 and <= 16196;
 
-    internal static bool PreservesCombo(uint id)
-        => IsDanceAction(id) || id is 15991 or 15992 or 15995 or 15996 or SaberDance or 25790 or 25792 or 36983 or FinishingMove or 36985;
-
     internal static float DanceGcd(uint id) => id switch
     {
         >= FirstStep and <= LastStep => 1f,

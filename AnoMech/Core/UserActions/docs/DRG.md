@@ -2,7 +2,7 @@
 
 ## Now
 
-Life of the Dragon sits on the gauge (`LotdState` 2), which Stardiver and Starcross check; Ready statuses follow the synced level. Any melee weaponskill ends Draconian Fire; Starcross Ready ends with Life of the Dragon. Drakesbane is a combo after Wheeling Thrust as after Fang and Claw; the sheet names only the latter (`PlayerCombo.OtherPrerequisites`).
+Life of the Dragon sits on the gauge (`LotdState` 2), which Stardiver and Starcross check; Ready statuses follow the synced level. Any melee weaponskill ends Draconian Fire; Starcross Ready ends with Life of the Dragon. Raiden Thrust and Draconian Fury start a combo as True Thrust and Doom Spike do. Drakesbane is a combo after Wheeling Thrust as after Fang and Claw; the sheet names only the latter (`PlayerCombo.OtherPrerequisites`).
 
 The tables below are from before this and are not kept up; where they differ, this section is right.
 
