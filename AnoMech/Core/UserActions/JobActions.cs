@@ -619,17 +619,18 @@ internal static unsafe class JobActions
         [25746] = [Status(2674, 8f), Status(2675, 4f), Status(2676, 12f)],   // Holy Sheltron
 
         // MNK
+        [65]    = [new PartyBuffEffect(102, 15f, 30f)],      // Mantra
+        [16476] = [Status(2514, 5f)],                        // Six-sided Star
         [7395]  = [Status(1181, 20f), Unlocks(36950, Status(3843, 20f))],   // Riddle of Fire + Fire's Rumination
         [25766] = [Status(2687, 15f), Unlocks(36949, Status(3842, 15f))],   // Riddle of Wind + Wind's Rumination
-        [7396]  = [Status(1185, 20f), Status(1182, 20f)],   // Brotherhood + Meditative Brotherhood
+        [7396]  = [new PartyBuffEffect(1185, 20f, 30f), new PartyBuffEffect(Jobs.MonkStateHandler.MeditativeBrotherhood, 20f, 30f)],   // Brotherhood + Meditative Brotherhood
         [69]    = [Status(110, 20f, 3)],                    // Perfect Balance (3 stk)
         [4262]  = [Status(2513, 30f)],                      // Form Shift → Formless Fist
         [36950] = [Status(2513, 30f)],                      // Fire's Reply → Formless Fist
         [25764] = [Status(2513, 30f)],                      // Masterful Blitz → Formless Fist
         [25765] = [Status(2513, 30f)], [25768] = [Status(2513, 30f)], [25769] = [Status(2513, 30f)], [36948] = [Status(2513, 30f)], // resolved blitz finishers → Formless Fist
         [3545]  = [Status(2513, 30f)], [25882] = [Status(2513, 30f)], [3543] = [Status(2513, 30f)], // their lower-level forms (Elixir Field, Flint Strike, Tornado Kick)
-        [7394]  = [Status(3841, 30f)],   // Riddle of Earth → Earth's Rumination
-        [36940] = [Gauge(MnkChakra, 1)], [36941] = [Gauge(MnkChakra, 1)], [36942] = [Gauge(MnkChakra, 1)], [36943] = [Gauge(MnkChakra, 1)], // Meditation opens 1 Chakra
+        [7394]  = [Status(Jobs.MonkStateHandler.RiddleOfEarth, 10f), Status(3841, 30f)],   // Riddle of Earth + Earth's Rumination
         [56] = [Status(107, 30f)], [66] = [Status(107, 30f)], [36947] = [Status(107, 30f)], [70] = [Status(107, 30f)],       // Opo-opo Form
         [53] = [Status(108, 30f)], [74] = [Status(108, 30f)], [36945] = [Status(108, 30f)], [62] = [Status(108, 30f)], [25767] = [Status(108, 30f)], // Raptor Form
         [54] = [Status(109, 30f)], [61] = [Status(109, 30f)], [36946] = [Status(109, 30f)], [16473] = [Status(109, 30f)],    // Coeurl Form

@@ -14,6 +14,7 @@ internal sealed class HasteHandler : IUserActionHandler
         (JobId.BlackMage, BlackMageStateHandler.CircleOfPower, new(85, 85)),
         (JobId.WhiteMage, 157, new(80, 80)),      // Presence of Mind
         (JobId.Viper, 3669, new(85, 85)),        // Swiftscaled
+        (JobId.Monk, 2687, new(100, 50)),        // Riddle of Wind: auto-attacks only
     ];
 
     private const ushort Fuka = 1299;

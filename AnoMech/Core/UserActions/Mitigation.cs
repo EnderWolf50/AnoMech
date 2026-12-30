@@ -96,6 +96,9 @@ public readonly record struct Mitigation(
         [168] = new(ShieldHp: 0.30f), // Manaward
         [2596] = new(ShieldHp: 0.10f), // Crest of Time Borrowed
 
+        // MNK
+        [1179] = new(Damage: 0.20f),   // Riddle of Earth
+
         // SAM
         [1232] = new(Damage: 0.10f),   // Third Eye
         [3853] = new(Damage: 0.10f),   // Tengentsu
