@@ -34,7 +34,7 @@ public class TopP6AlphaOmegaAi : IScenarioAi<TopP6AlphaOmegaState>
     protected virtual PartyRole[] TankLimitBreaks => [MainTank, OffTank, MainTank];
     protected virtual PartyRole[] HealerLimitBreaks => [RegenHealer, ShieldHealer];
     protected virtual PartyRole[] WaveCannonInvulnerabilities => [OffTank, MainTank];
-    protected virtual (PartyRole Healer, float Time)[] HealersSteppingIn => [(RegenHealer, 184.5f), (ShieldHealer, 191.1f)];
+    protected virtual (PartyRole Healer, float Time, float Radius)[] HealersSteppingIn => [(RegenHealer, 184.5f, 5.6f), (ShieldHealer, 191.1f, 5.6f)];
 
     protected virtual float WalkStartsBehindFirstExaflare => 45f;
     protected virtual (float Radius, float Along)[] PuddleWalk => [(0f, 0f), (6.5f, 0f), (15.5f, 5f), (17f, 33f), (16f, 68f), (15f, 103f)];
@@ -206,7 +206,7 @@ public class TopP6AlphaOmegaAi : IScenarioAi<TopP6AlphaOmegaState>
         Go(174f, Everyone, role => Huddled(role, Vector2.Zero, 0.7f));
         Go(178.1f, Everyone, role => MeteorSpots[role]);
         LimitBreak(180.65f, CasterDps, () => Vector3.Zero);
-        foreach (var (healer, time) in HealersSteppingIn) Go(time, [healer], _ => Vector2.Normalize(MeteorSpots[healer]) * 5.6f);
+        foreach (var (healer, time, radius) in HealersSteppingIn) Go(time, [healer], _ => Vector2.Normalize(MeteorSpots[healer]) * radius);
         LimitBreak(190f, PhysRangedDps, AlphaOmega);
         SplitFlaresFromTheStack(193.8f);
         Go(201.8f, Everyone, UnderAlphaOmega);

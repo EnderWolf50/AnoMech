@@ -119,6 +119,34 @@ public class TopP6AlphaOmegaScenarioTests
         Assert.That(full, Is.EqualTo(limitBreaks));
     }
 
+    // From the press to the end of the animation.
+    [Test]
+    public void NobodyMovesDuringTheirOwnLimitBreak([Values(0, 1)] int strat, [Values(1, 2, 3)] int seed)
+    {
+        var (cosmoMemory, first, second) = strat == 0 ? (MainTank, OffTank, MainTank) : (MainTank, MainTank, OffTank);
+        (PartyRole Role, float From, float Lasts)[] limitBreaks =
+        [
+            (cosmoMemory, 8.73f, 3.8f), (MeleeDpsA, 156.38f, 8.1f), (MeleeDpsB, 165.74f, 8.1f), (CasterDps, 180.65f, 12.5f), (PhysRangedDps, 190f, 8.1f),
+            (first, 209.28f, 3.8f), (RegenHealer, 215.42f, 10f), (second, 225.09f, 3.8f), (ShieldHealer, 231.2f, 10f), (MeleeDpsA, 253.12f, 8.1f),
+        ];
+        var pressedAt = new Vector3[limitBreaks.Length];
+        var moved = new HashSet<string>();
+        var run = ScenarioRun.Execute(typeof(TopP6AlphaOmegaScenario), strat, seed, new ScenarioRunOptions
+        {
+            Probe = p =>
+            {
+                for (var i = 0; i < limitBreaks.Length; i++)
+                {
+                    var (role, from, lasts) = limitBreaks[i];
+                    if (p.Crossed(from)) pressedAt[i] = p.Member(role)!.Position;
+                    if (p.Time > from && p.Time < from + lasts && Vector3.Distance(p.Member(role)!.Position, pressedAt[i]) > 0.05f) moved.Add($"{role} after {from}");
+                }
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(moved, Is.Empty);
+    }
+
     [Test]
     public void TheCometsWipeThePartyWithoutTheCastersLimitBreak()
         => From(AlphaOmegaStart.CosmoMeteor, CasterDps).WithMitigationChecks().FreezeAt(180.4f - 169.5f)
