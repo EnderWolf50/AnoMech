@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using AnoMech.Core.Game;
 using AnoMech.Core.Native.Implementations.Pointers;
+using AnoMech.Core.Native.Interfaces;
 using AnoMech.Core.SimObjects;
 using AnoMech.Core.UserActions;
 using AnoMech.Core.UserActions.Jobs;
@@ -222,6 +223,19 @@ public unsafe class JobStatusTests
             Assert.That(player.HasStatus(RedMageStateHandler.Acceleration), Is.False);
             player.RemoveStatus(1234);
         }
+    }
+
+    // Stopped but not left, a press still lands; the player goes back to the inn without it.
+    [Test]
+    public void LeavingTakesStatusesAndSpentManaOffThePlayer()
+    {
+        var client = Natives.BattleCharas.LocalPlayer;
+        player.AddStatus(2604);   // Kardia, which never runs out
+        player.SetMana(1000);
+        Assert.That(client.Mana, Is.EqualTo(1000));
+        player.Despawn();
+        Assert.That(client.Mana, Is.EqualTo(client.MaxMana));
+        Assert.That(player.HasStatus(2604), Is.False);
     }
 
     [Test]

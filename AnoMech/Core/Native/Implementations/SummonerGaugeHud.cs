@@ -33,6 +33,18 @@ internal sealed unsafe class SummonerGaugeHud : IDisposable
     private void PopulateGauge(void* context, NumberArrayData* values)
     {
         hook!.Original(context, values);
+        try
+        {
+            ShowCountdown(values);
+        }
+        catch (Exception e)
+        {
+            Plugin.Log.Error($"[SummonerGaugeHud] {e.Message}");
+        }
+    }
+
+    private void ShowCountdown(NumberArrayData* values)
+    {
         if (phase == 0 || timeLeft <= 0 || values == null || values->Size <= TimeMaxIndex ||
             PlayerJob.Current != JobId.Summoner || Plugin.Game?.World.Map.IsInInstance != true) return;
 

@@ -146,15 +146,7 @@ public sealed unsafe class UserActions : IUserActions
     public void Disable()
     {
         Enabled = false;
-        handlers.OfType<HasteHandler>().Single().OnSessionEnd();
-        handlers.OfType<DarkKnightStateHandler>().Single().OnSessionEnd();
-        handlers.OfType<SamuraiStateHandler>().Single().OnSessionEnd();
-        handlers.OfType<BlackMageStateHandler>().Single().OnSessionEnd();
-        handlers.OfType<WhiteMageStateHandler>().Single().OnSessionEnd();
-        handlers.OfType<ScholarStateHandler>().Single().OnSessionEnd();
-        handlers.OfType<AstrologianStateHandler>().Single().OnSessionEnd();
-        handlers.OfType<SummonerStateHandler>().Single().OnSessionEnd();
-        handlers.OfType<DancerStateHandler>().Single().OnSessionEnd();
+        foreach (var handler in handlers) if (!handler.RunsWhenDisabled) End(handler);
     }
 
     // Called by Game at scenario start.
@@ -180,10 +172,23 @@ public sealed unsafe class UserActions : IUserActions
     // Called by Game when the player leaves the sim zone.
     public void OnSessionEnd()
     {
-        foreach (var handler in handlers) handler.OnSessionEnd();
+        foreach (var handler in handlers) End(handler);
         pendingResolve = false;
         if (gaugeSnapshot is { } snapshot) JobGaugeEdit.Restore(snapshot);
         gaugeSnapshot = null;
+    }
+
+    // One that throws must not keep the rest, or the way back to the inn, from running.
+    private static void End(IUserActionHandler handler)
+    {
+        try
+        {
+            handler.OnSessionEnd();
+        }
+        catch (Exception e)
+        {
+            Plugin.Log.Error(e, $"[UserActions] {handler.GetType().Name} failed to end.");
+        }
     }
 
     // Called each frame by Plugin.OnFrameworkUpdate.
