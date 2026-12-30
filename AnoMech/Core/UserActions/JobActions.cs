@@ -673,7 +673,7 @@ internal static unsafe class JobActions
         [37026] = [new OwnedFriendlyStatusEffect(3889, 15f)],
         [37027] = [new OwnedFriendlyStatusEffect(3890, 15f)],
         [37028] = [new OwnedFriendlyStatusEffect(3891, 15f)],
-        [3599] = [new DamageOverTimeEffect(838, 18f, 843, 1881)],
+        [3599] = [new DamageOverTimeEffect(838, 30f, 843, 1881)],
         [3608] = [new DamageOverTimeEffect(843, 30f, 838, 1881)],
         [16554] = [new DamageOverTimeEffect(1881, 30f, 838, 843)],
         [3595] = [new OwnedFriendlyStatusEffect(835, 15f)],

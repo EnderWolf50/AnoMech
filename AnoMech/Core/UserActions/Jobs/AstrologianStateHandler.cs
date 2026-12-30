@@ -24,7 +24,7 @@ internal sealed unsafe class AstrologianStateHandler : IUserActionHandler
     internal const uint CollectiveUnconscious = 3613, CollectiveAreaObject = 379;
     internal const ushort CollectiveMitigation = 849;
     private const ushort CollectiveChannel = 848, CollectiveLoopTimeline = 3898, WheelOfFortune = 956;
-    private const float CollectiveDuration = 18f, CollectiveMitigationDuration = 10f;
+    private const float CollectiveDuration = 18f, CollectiveMitigationDuration = 5f;
     private const float CollectivePulseInterval = 3f, CollectiveRegenDuration = 15f;
     internal const float CollectiveRingRadius = 8f;
     private const float CollectiveFlashVisualSeconds = 0.25f;
@@ -300,7 +300,10 @@ internal sealed unsafe class AstrologianStateHandler : IUserActionHandler
     private void PulseCollective(SimPlayer player)
     {
         foreach (var member in FriendlyAround(player, CollectiveRingRadius))
+        {
             RefreshCollectiveRegen(player, member);
+            member.AddStatus(CollectiveMitigation, CollectiveMitigationDuration, sourceObject: member == player ? default : player.GameObjectId);
+        }
         collectivePulse = CollectivePulseInterval;
     }
 
