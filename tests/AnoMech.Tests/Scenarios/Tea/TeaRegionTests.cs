@@ -2,7 +2,6 @@ using AnoMech.Scenarios;
 using AnoMech.Scenarios.Tea;
 using AnoMech.Scenarios.Tea.I1LimitCut;
 using AnoMech.Scenarios.Tea.I2TemporalStasis;
-using AnoMech.Scenarios.Tea.P2BjCc;
 using AnoMech.Scenarios.Tea.P3Wormhole;
 using AnoMech.Scenarios.Tea.P4FateCalibrationAlpha;
 using AnoMech.Scenarios.Tea.P4FateCalibrationBeta;
@@ -15,7 +14,6 @@ public class TeaRegionTests
     private static IEnumerable<TestCaseData> Strats()
     {
         yield return new TestCaseData(new TeaI1LimitCutScenario(), new[] { "NA: 1256", "TW: 1211" }).SetArgDisplayNames("I1");
-        yield return new TestCaseData(new TeaP2BjCcScenario(), new[] { "NA: NAUR", "TW: Caviar" }).SetArgDisplayNames("P2");
         yield return new TestCaseData(new TeaI2TemporalStasisScenario(), new[] { "NA: NAUR", "TW: Caviar" }).SetArgDisplayNames("I2");
         yield return new TestCaseData(new TeaP3WormholeScenario(), new[] { "NA: NAUR", "TW: 3 and 4 fixed (Nukemaru)" }).SetArgDisplayNames("P3");
         yield return new TestCaseData(new TeaP4FinalWordScenario(), new[] { "TW: Caviar" }).SetArgDisplayNames("P4 Final Word");

@@ -81,11 +81,6 @@ Eight commits, `e2147282` to `225b9853`; the first seven don't build one by one.
 - TEA `I2TemporalStasis`, written after Evernow's still open [PR 64](https://github.com/anomek/AnoMech/pull/64) (head `dce4254e`), used at the user's word of 2026-12-31, whose strat is `NA` (`NAUR`), solo only. `TW` has `Caviar` (時停腦死): a tank or healer with the Restraining Order goes west, a DPS east, wherever the robots are, after [Caviar's guide](https://www.bilibili.com/video/BV1hT411R7RF) at 1:44; every Taiwan clear or recruiting post collected that names a strat here names this one. The user's own logs (49 pulls, 2026-11-28 to 12-26) have the DPS east in 47 of 47 and the tank or healer west in 49 of 51.
   - Times, hit delays and the wall spots are those pulls' medians. Changed from the PR: a bystander hit by a sword or flame lives and takes its vulnerability (log), and Fire Resistance Down makes only flames lethal (log, one case). The flames go off at fixed times. UNVERIFIED: the Restraining Order's 30y limit (closest pair seen 31.0y), the 90 degree cones, that a dead partner kills the survivor.
   - `SimStatus.HoldingOtherTimers`, from the PR: while Temporal Displacement lasts, its holder's other statuses keep their time, as in the log.
-- TEA `P2BjCc` ("Judgment Nisi"), J Kick to Apocalyptic Ray, solo only, written after Evernow's still open [PR 64](https://github.com/anomek/AnoMech/pull/64) (head `dce4254e`), used at the user's word of 2026-12-31, whose strat is `NA` (`NAUR`) and not checked against a NAUR guide. `TW` has `Caviar` (SEP改, third pass by D找TH), after [the Caviar video](https://www.bilibili.com/video/BV1Hd4y1S7yg/) at 3:37-21:17 and the medians of the user's own ACT logs, 132 P2 pulls.
-  - Changed from the PR on those logs: Crashing Thunder spares three and kills four (one alone dies too, after BossMod's two-player stack), Drainage reaches 7y, a mine is an ordinary tank buster and goes off within 2.5y, the gaol appears 1.1s after the ice, the shield breaks from 60 degrees either side.
-  - Flarethrower takes a tank in front, as BossMod marks it, and Brute Justice turns to its bait first. A player's own nisi or first water beats the party-wide setting.
-  - Simplified: the shield falls by how many stand in front of it, and three seconds in a puddle kill anyone but a tank. UNVERIFIED: how soon Drainage takes a second player, how far the grown ice freezes. PR only: the wipes by Severe Contamination and Shrapnel.
-  - A few `TW` spots are 1 to 3y off the medians, where the bots would touch a wrong nisi or stand in a missile.
 - FRU P1, two scenarios upstream has none of, with only `TW` strats, after [Lily Doll's P1 video](https://youtu.be/0HDstP0aU_Y) and macro, which Taiwan's 「P123リリドP45ぬけまる」 parties play. [Tuufless's Mana page](https://ffxiv.tuufless.com/mana/fru/01_fatebreaker/) describes the same strats, so all of them are named `JP · Mana`, as upstream names that page's. Solo only. Times and layouts are [Simulant](https://github.com/lancepokaiwang/Simulant)'s figures (numbers only), checked against BossMod and cactbot where they have them; animation locks and damage delays are defaults, UNVERIFIED.
   - `P1UtopianSky`: clock MT N, ST NE, H2 E, D2 SE, D4 S, D1 SW, H1 W, D3 NW. For Burn Mark MT and ST each lean 4 degrees to the other, as the user, who plays this fight, asked; the macro moves MT alone, [弐式's page](https://nishi-ffxiv.notion.site/P1-3225013ee28f80668986c847069afc0a) and Simulant ST alone. UNVERIFIED: an image shows only within 9y, the stacks take both healers or both tanks, two overlapping Burn Mark circles kill.
   - `P1TurnOfTheHeavens`, from the image's Cyclonic Break on: tanks and healers north, DPS south; two tethered in one half are sorted by H1 H2 MT ST D1 D2 D3 D4 from the north. With both tanks tethered ST goes, by that order, [弐式's page](https://nishi-ffxiv.notion.site/P1-3225013ee28f80668986c847069afc0a) and the user (2026-12-30); the video does not show the case. Some parties read "MT/D1 swaps" as MT going, as both Simulant forks have it, so a second strat, `FruP1TurnOfTheHeavensTwAi(mainTankYields: true)`, does that; the two differ in nothing else. UNVERIFIED: the halos' layout id (none sent) and when the spent ones go, the 22.5 degree cones, that knockback immunity does not help. The spread's Sinsmite (40149) is cast from each player, since its effect is drawn on the caster. `EnemyActionContext.Knockback` now reads the sheet's Direction 4 and 5, to the caster's right and left, which no other scenario uses.
@@ -115,6 +110,7 @@ Eight commits, `e2147282` to `225b9853`; the first seven don't build one by one.
 Carried by the releases up to 0.5.2.11 or their branch, and not here:
 
 - Our own UCOB, UWU, DSR and TOP scenarios, `TW` strats and waymarks, and the shared code only they use, at the user's word of 2026-12-31. One commit takes them out, "Leave out the UCOB, UWU, DSR and TOP scenarios and strats of our own"; the branch `tw-rebuild` has them whole, with their notes in this file. Upstream's own scenarios of the four stay.
+- TEA P2 `P2BjCc` ("Judgment Nisi"), at the user's word of 2026-12-31: it is whole on the branch `tw-rebuild-tea`, and reverting "Take TEA P2 Judgment Nisi out" brings it back.
 - The string audit `docs/zh-TW-inventory.tsv`: its line numbers go stale with every commit. The catalog is checked against the source instead.
 
 ## Build and package
@@ -135,7 +131,7 @@ Verified 2026-12-31:
 
 - `DalamudApiLevel` 13, `AssemblyVersion` 0.5.3.0 in the DLL; the published manifest carries the one the home repo's `scripts/build_plugins.py` stamps from `twPatch`.
 - Package: `AnoMech/bin/Release/AnoMech/latest.zip`.
-- Tests: `AnoMech.Tests` 3082 passed, 0 failed, 78 skipped (Umad), 40 seeds per strat; `AnoMech.Relay.Tests` 67 passed.
+- Tests: `AnoMech.Tests` 3014 passed, 0 failed, 78 skipped (Umad), 40 seeds per strat; `AnoMech.Relay.Tests` 67 passed.
 - Signature scan (the home repo's `scripts/sigscan.py`): 49 patterns, 0 missing.
 - `.github/workflows` are upstream's, for API 15 and .NET 10: they fail on this branch.
 
@@ -148,7 +144,7 @@ Pending in the Taiwan client:
 - The port: AnoMech loads and unloads, also during a stay; in an inn, a scenario of each ultimate loads its zone, spawns party and boss, shows casts, VFX, tethers, head marks and HUD, and leaving restores the inn; a stay of five minutes or more without a disconnect; weather changes; boss lines (BattleTalk); Black Mage and Summoner gauges; multiplayer, if used.
 - FRU's `TW` strats not named above, and the marks over the player's own head in P3 Ultimate Relativity and P4 Crystallize Time.
 - FRU P2 Light Rampant with `JP` or `TW`: the ring stands in place well before the towers.
-- TEA `I2TemporalStasis` and `P2BjCc`, both strats.
+- TEA `I2TemporalStasis`, both strats.
 - The job actions of all 21 jobs, in an ultimate at each sync level (70, 80, 90, 100).
 - Dancing Mad is absent from the scenario list.
 - With Dalamud's language set to `tw`: the windows, tooltips, `/xlhelp` entries and chat lines are Chinese (the `MECHANIC FAILED` banner stays English by design); set to English, all revert, and the selected scenario survives a restart.
