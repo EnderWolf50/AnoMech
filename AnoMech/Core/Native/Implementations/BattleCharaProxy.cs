@@ -261,7 +261,7 @@ internal sealed unsafe class BattleCharaProxy : IBattleCharaProxy
             RotationInt = MathUtil.QuantizeRotation(effect.Rotation),
             SpellId = effect.SpellId,
             AnimationVariation = effect.AnimationVariation,
-            ActionType = (byte)effect.ActionType,
+            ActionType = effect.ActionType,
             Flags = effect.Flags,
             NumTargets = (byte)count,
         };
@@ -531,10 +531,9 @@ internal sealed unsafe class BattleCharaProxy : IBattleCharaProxy
                 if (slot == 0)
                 {
                     slots.Append($"({scheduler->ActionTimelineKey})");
-                    // Base-slot internals: load state, group, resolved resource name and the
-                    // sequencer's shadow id arrays.
+                    // Base-slot internals: load state and resolved resource name.
                     var state = *(int*)((byte*)scheduler + 0x78);
-                    slots.Append($"[state={state} group=0x{(nint)scheduler->OwningGroup:X}");
+                    slots.Append($"[state={state}");
                     var resource = scheduler->SchedulerResource;
                     if (resource == null) slots.Append(" res=none");
                     else
@@ -542,7 +541,7 @@ internal sealed unsafe class BattleCharaProxy : IBattleCharaProxy
                         var name = resource->Name.DataPointer != null ? ((CStringPointer)resource->Name.DataPointer).ToString() : "(inline)";
                         slots.Append($" res=\"{name}\" handle={(resource->Resource == null ? "none" : $"LoadState={resource->Resource->LoadState}")}");
                     }
-                    slots.Append($" ids2/3/4={obj->Timeline.TimelineSequencer.TimelineIds2[0]}/{obj->Timeline.TimelineSequencer.TimelineIds3[0]}/{obj->Timeline.TimelineSequencer.TimelineIds4[0]}]");
+                    slots.Append(']');
                 }
             }
             slots.Append(' ');
@@ -564,7 +563,7 @@ internal sealed unsafe class BattleCharaProxy : IBattleCharaProxy
     }
 
     // PerSlotStagingArea is the in-progress load record; its resource handle carries the file
-    // path and the engine's own load/read/IO state, which says where a stuck slot stopped.
+    // path and the engine's own load state, which says where a stuck slot stopped.
     public string DescribeModelSlots()
     {
         var obj = Ptr;
@@ -590,11 +589,11 @@ internal sealed unsafe class BattleCharaProxy : IBattleCharaProxy
             var staging = draw->PerSlotStagingArea[i];
             if (staging.ModelResourceHandle == null)
             {
-                text.Append($"staging.Flags={staging.Flags}, ModelResourceHandle=null, ResolveMdlPath={resolvedPath}");
+                text.Append($"ModelResourceHandle=null, ResolveMdlPath={resolvedPath}");
                 continue;
             }
             var rh = (ResourceHandle*)staging.ModelResourceHandle;
-            text.Append($"staging.Flags={staging.Flags}, handle.FileName=\"{rh->FileName}\", LoadState={rh->LoadState}, ReadState={rh->ReadState}, OtherState={rh->OtherState}, LastIOResult={rh->LastIOResult}, RefCount={rh->RefCount}, ResolveMdlPath={resolvedPath}");
+            text.Append($"handle.FileName=\"{rh->FileName}\", LoadState={rh->LoadState}, RefCount={rh->RefCount}, ResolveMdlPath={resolvedPath}");
         }
         return text.ToString();
     }

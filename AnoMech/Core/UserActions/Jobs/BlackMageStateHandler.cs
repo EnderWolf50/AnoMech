@@ -1,7 +1,7 @@
 using System;
 using AnoMech.Core.Native.Implementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
-using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
+using BlackMageGauge = AnoMech.Core.Native.Implementations.Client73.BlackMageGauge;
 
 namespace AnoMech.Core.UserActions.Jobs;
 
@@ -25,7 +25,7 @@ internal sealed unsafe class BlackMageStateHandler : IUserActionHandler
         using var edit = JobGaugeEdit.Begin();
         var jgm = edit.Gauge;
         if (jgm == null) return;
-        var g = &jgm->BlackMage;
+        var g = (BlackMageGauge*)&jgm->BlackMage;
 
         switch (actionId)
         {
@@ -111,7 +111,7 @@ internal sealed unsafe class BlackMageStateHandler : IUserActionHandler
         using var edit = JobGaugeEdit.Begin();
         var jgm = edit.Gauge;
         if (jgm == null) return;
-        var g = &jgm->BlackMage;
+        var g = (BlackMageGauge*)&jgm->BlackMage;
 
         if (g->EnochianTimer <= 0) return;
         // Approximate: hold the stance indefinitely under Umbral Ice (Umbral Soul is the in-game refresh);

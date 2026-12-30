@@ -1,6 +1,7 @@
 using AnoMech.Core.Native.Implementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
-using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
+using AetherFlags = AnoMech.Core.Native.Implementations.Client73.AetherFlags;
+using SummonerGauge = AnoMech.Core.Native.Implementations.Client73.SummonerGauge;
 
 namespace AnoMech.Core.UserActions.Jobs;
 
@@ -30,7 +31,7 @@ internal sealed unsafe class SummonerStateHandler : IUserActionHandler
         using var edit = JobGaugeEdit.Begin();
         var jgm = edit.Gauge;
         if (jgm == null) return;
-        var g = &jgm->Summoner;
+        var g = (SummonerGauge*)&jgm->Summoner;
 
         switch (actionId)
         {
@@ -75,7 +76,7 @@ internal sealed unsafe class SummonerStateHandler : IUserActionHandler
         using var edit = JobGaugeEdit.Begin();
         var jgm = edit.Gauge;
         if (jgm == null) return;
-        var g = &jgm->Summoner;
+        var g = (SummonerGauge*)&jgm->Summoner;
 
         var step = (int)(deltaSeconds * 1000f);
         if (g->SummonTimer > 0)

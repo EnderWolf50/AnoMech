@@ -273,7 +273,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         var mgr = WeatherManager.Instance();
         if (mgr == null) return;
         var slot = mgr->Weathers[ServerWeatherSlot];
-        originalWeather = (slot.CurrentWeatherId, slot.IsCurrentWeatherForced);
+        originalWeather = (slot.CurrentWeatherId, slot.IsCurrentWeatherForced());
     }
 
     private static void ReceiveWeatherChange(byte weatherId, bool forced, float transition)
@@ -347,7 +347,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         if (mgr != null && mgr->WeatherIndex < mgr->Weathers.Length)
         {
             var sw = mgr->Weathers[mgr->WeatherIndex];
-            slotInfo = $"slot[{mgr->WeatherIndex}] Current={sw.CurrentWeatherId} Next={sw.NextWeatherId} ForcedCurrent={sw.IsCurrentWeatherForced} ForcedNext={sw.IsNextWeatherForced}";
+            slotInfo = $"slot[{mgr->WeatherIndex}] Current={sw.CurrentWeatherId} Next={sw.NextWeatherId} ForcedCurrent={sw.IsCurrentWeatherForced()} ForcedNext={sw.IsNextWeatherForced()}";
         }
         // EnvScene._weatherIds (32 bytes): the zone's own per-EnvSpace weather table, a local
         // position-resolved source of the silent ActiveWeather reassert.
@@ -356,22 +356,20 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         if (env != null && env->EnvScene != null)
         {
             var ids = new byte[32];
-            var raw = (byte*)env->EnvScene + 0x30;
-            for (var i = 0; i < 32; i++) ids[i] = raw[i];
+            env->EnvScene->WeatherIds.CopyTo(ids);
             weatherIdsInfo = string.Join(",", ids);
         }
         // EnvManager.EnvSpace is the active trigger volume, resolved from the player's position
         // against the zone's layout; logged with the position so a revert can be tied to it.
         var envSpacePtr = (nint)(env != null ? env->EnvSpace : null);
         var envLocationPtr = (nint)(env != null && env->EnvSpace != null ? env->EnvSpace->EnvLocation : null);
-        var locationCount = env != null && env->EnvScene != null ? env->EnvScene->LocationCount : 0u;
         var playerPos = Plugin.ObjectTable.LocalPlayer?.Position;
         var posInfo = playerPos is { } p ? $"{p.X:F2},{p.Y:F2},{p.Z:F2}" : "n/a";
         AnoMech.Core.DiagnosticLog.Info(
             $"[ZoneControl] WeatherDiag +{checkpointMs,5}ms target={weatherDiagTarget} -- EnvManager(0x{envPtr:X}).ActiveWeather={envActive} "
             + $"WeatherManager.GetCurrentWeather={mgrCurrent} WeatherId={mgrWeatherId} WeatherOverride={mgrOverride} {slotInfo} "
             + $"EnvScene(0x{scenePtr:X})._weatherIds=[{weatherIdsInfo}] "
-            + $"EnvSpace=0x{envSpacePtr:X} EnvLocation=0x{envLocationPtr:X} LocationCount={locationCount} PlayerPos=({posInfo}).");
+            + $"EnvSpace=0x{envSpacePtr:X} EnvLocation=0x{envLocationPtr:X} PlayerPos=({posInfo}).");
 
         // EnvState/EnvSimulator are barely documented, so every byte is snapshotted at
         // checkpoint 0 and only the words that differ are logged afterwards.

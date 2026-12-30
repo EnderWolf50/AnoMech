@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using AnoMech.Core.Native.Implementations.Client73;
 using FFXIVClientStructs.FFXIV.Client.LayoutEngine;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.LayoutEngine.Group;
@@ -108,7 +109,7 @@ internal static unsafe class LayoutQuery
                 var inst = instKv.Item2.Value;
                 if (inst == null) continue;
                 total++;
-                if (inst->IsActive) active++;
+                if (inst->IsActive()) active++;
             }
             parts.Add($"0x{layerKv.Item1:X}:{active}/{total}");
         }

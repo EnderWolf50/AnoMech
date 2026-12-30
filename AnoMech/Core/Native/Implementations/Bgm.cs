@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using AnoMech.Core.Native.Implementations.Client73;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Sound;
 using Lumina.Excel.Sheets;
@@ -137,11 +138,11 @@ internal sealed unsafe class Bgm : IBgm
     private static float MusicVolume()
     {
         var manager = SoundManager.Instance();
-        if (manager == null || manager->Disabled || manager->IsSndMaster) return 0f;
+        if (manager == null || manager->Disabled || manager->IsSndMaster()) return 0f;
         var master = manager->MasterVolume * manager->ActiveVolume;
         try
         {
-            return manager->GetEffectiveVolume(SoundBus.Music) * master;
+            return manager->GetEffectiveVolume(SoundManager.SoundChannel.Bgm1) * master;
         }
         catch (InvalidOperationException e)
         {
