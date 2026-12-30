@@ -126,11 +126,13 @@ public sealed class SimEnemy : SimNpc
     {
         get
         {
-            if (Proxy is not { Exists: true } chara) return field;
+            if (Proxy is not { Exists: true } chara) return spawnName;
             var name = chara.Name;
-            return string.IsNullOrEmpty(name) ? field : name;
+            return string.IsNullOrEmpty(name) ? spawnName : name;
         }
     }
+
+    private readonly string spawnName;
 
     public EnemyListMode EnemyListMode { get; }
     private bool manualInEnemyList;
@@ -161,7 +163,7 @@ public sealed class SimEnemy : SimNpc
         motion = (SimulatedMotion)Motion;
         SpawnConfig = config;
         BNpcBaseId = config.BNpcBaseId;
-        DisplayName = displayName;
+        spawnName = displayName;
         EnemyListMode = config.EnemyList;
         actions = new EnemyActionHandler(this, Casting, world);
         events = world.Events;
