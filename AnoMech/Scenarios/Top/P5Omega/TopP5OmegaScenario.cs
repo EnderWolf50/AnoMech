@@ -270,12 +270,10 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
     {
         world.Events.Add(41.74f, () =>
         {
-            // Both picked before the first circle lands, so a death can't change the second pick.
-            var targets = party.Find.OnSideN(world.Rng, new Placement(new(0, 0, 0), MathF.PI), state.MonitorSide.Mul, 2);
-            if (targets.Count > 0)
-                finalOmega?.CastFromHelper(Actions.OversampledWaveCannon, targets[0], at: new Placement(Vector3.Zero, 0f));
-            if (targets.Count > 1)
-                finalOmega?.CastFromHelper(Actions.OversampledWaveCannon, targets[1], at: new Placement(Vector3.Zero, MathF.PI));
+            // Everyone on its side, topped up to two, all picked before the first circle lands.
+            var onSide = party.ActiveMembers().Count(member => member.Position.X * state.MonitorSide.Mul < 0f);
+            foreach (var target in party.Find.OnSideN(world.Rng, new Placement(new(0, 0, 0), MathF.PI), state.MonitorSide.Mul, Math.Max(2, onSide)))
+                finalOmega?.CastFromHelper(Actions.OversampledWaveCannon, target, at: new Placement(Vector3.Zero, 0f));
         });
     }
 

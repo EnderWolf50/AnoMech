@@ -196,12 +196,11 @@ public class TopP5OmegaScenarioTests
             .ShouldKill(ActionId.HelloDistantWorldJump, MeleeDpsB)
             .ShouldKill(ActionId.HelloWorldFail, AllBut(MeleeDpsB));
 
-    // M2 steps out of the west half, leaving OT, still vulnerable from its Near World, one of the two picks.
+    // Still vulnerable from its Near World, a third player in the west half.
     [Test]
     public void HelloWorldHolderDiesToMonitor()
         => Omega(OffTank)
             .TeleportAt(41.4f, to: new(-10, 0))
-            .MoveBotAt(41.4f, MeleeDpsB, to: new(5, 10))
             .ShouldKill(ActionId.OversampledWaveCannonAoe, OffTank);
 
     [Test]
