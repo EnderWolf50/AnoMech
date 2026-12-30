@@ -642,11 +642,11 @@ internal static unsafe class JobActions
         // BRD
         [7405] = [new Jobs.BardTroubadourEffect()],
         [7408] = [new PartyBuffEffect(1202, 15f, 30f)],
-        [97] = [Random(0.35f, Status(3861, 30f))], [106] = [Random(0.35f, Status(3861, 30f))],
+        [97] = [Random(0.2f, Status(3861, 30f))], [106] = [Random(0.2f, Status(3861, 30f))],   // Heavy Shot / Quick Nock (20%)
         [16495] = [Random(0.35f, Status(3861, 30f))],     // Burst Shot → Hawk's Eye (35%)
-        [3560]  = [Random(0.35f, Status(3861, 30f))],     // Iron Jaws → Hawk's Eye (35%)
-        [7406]  = [new DamageOverTimeEffect(1200, 45f), Random(0.35f, Status(3861, 30f))],   // Caustic Bite (+ Hawk's Eye 35%)
-        [7407]  = [new DamageOverTimeEffect(1201, 45f), Random(0.35f, Status(3861, 30f))],   // Stormbite (+ Hawk's Eye 35%)
+        [3560]  = [AtLevel(76, Random(0.35f, Status(3861, 30f)))],     // Iron Jaws → Hawk's Eye (35%)
+        [7406]  = [new DamageOverTimeEffect(1200, 45f), AtLevel(76, Random(0.35f, Status(3861, 30f)))],   // Caustic Bite (+ Hawk's Eye 35%)
+        [7407]  = [new DamageOverTimeEffect(1201, 45f), AtLevel(76, Random(0.35f, Status(3861, 30f)))],   // Stormbite (+ Hawk's Eye 35%)
         [100]   = [new DamageOverTimeEffect(124, 45f)], [113] = [new DamageOverTimeEffect(129, 45f)],      // Venomous Bite / Windbite
         [25783] = [Random(0.35f, Status(3861, 30f))],                            // Ladonsbite → Hawk's Eye (35%)
         [107]   = [Status(128, 10f), AtLevel(96, Status(3862, 30f))], // Barrage → Barrage + Resonant Arrow Ready

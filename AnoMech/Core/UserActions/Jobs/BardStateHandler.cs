@@ -17,7 +17,7 @@ internal sealed unsafe class BardStateHandler : IUserActionHandler
     private const uint IronJaws = 3560, ApexArrow = 16496, RadiantFinale = 25785;
     internal const uint RadiantEncore = 36977;
     internal const ushort EncoreReady = 3863, TroubadourBuff = 1934;
-    private const ushort BlastArrowReady = 2692, FinaleBuff = 2722;
+    private const ushort BlastArrowReady = 2692, FinaleBuff = 2964, FinaleOwn = 2722;
     private const ushort ArmysMuse = 1932, ArmysEthos = 1933;
     private const ushort MagesBalladStatus = 2217, ArmysPaeonStatus = 2218, WanderersMinuetStatus = 2216;
     private static readonly ushort[] Dots = [124, 129, 1200, 1201];   // Venomous Bite, Windbite, Caustic Bite, Stormbite
@@ -68,6 +68,7 @@ internal sealed unsafe class BardStateHandler : IUserActionHandler
                 if (codas == 0) break;
                 foreach (var member in ActionTargets.FriendlyWithin(player, 30f))
                     if (!member.Dead) member.AddStatus(FinaleBuff, 20f, (ushort)codas, sourceObject: ReferenceEquals(member, player) ? default : player.GameObjectId);
+                player.AddStatus(FinaleOwn, 20f, (ushort)codas);
                 if (PlayerJob.Level >= 100)
                 {
                     player.RemoveStatus(EncoreReady);
