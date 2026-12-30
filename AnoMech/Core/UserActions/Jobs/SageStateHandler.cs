@@ -9,7 +9,7 @@ namespace AnoMech.Core.UserActions.Jobs;
 internal sealed unsafe class SageStateHandler : IUserActionHandler
 {
     private const ushort Eukrasia = 2606, Kardia = 2604, Kardion = 2605, Soteria = 2610;
-    internal const ushort DiagnosisBarrier = 2607, PrognosisBarrier = 2609;
+    internal const ushort DiagnosisBarrier = 2607, PrognosisBarrier = 2609, Zoe = 2611, Philosophia = 3898;
     internal const int ToxikonLevel = 66, MaxAddersting = 3;
 
     internal static bool IsToxikon(uint actionId) => actionId is 24304 or 24316;

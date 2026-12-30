@@ -196,10 +196,13 @@ internal sealed class OnHostileHitEffect(IActionEffect inner) : IActionEffect
 }
 
 // DoT presentation only, keyed by its actual caster; no outgoing damage simulation.
-internal sealed class OwnedBarrierEffect(ushort statusId) : IActionEffect
+// Potency is the barrier's own; Zoe and Philosophia raise the heal it is a share of.
+internal sealed class OwnedBarrierEffect(ushort statusId, int potency) : IActionEffect
 {
     public void Apply(ActionContext ctx)
     {
+        var amount = potency * (JobActions.HeldAtPress(Jobs.SageStateHandler.Zoe) ? 1.5f : 1f)
+                             * (JobActions.HeldAtPress(Jobs.SageStateHandler.Philosophia) ? 1.2f : 1f);
         foreach (var target in ActionTargets.Friendly(ctx))
         {
             var owner = ctx.Caster.GameObjectId;
@@ -208,7 +211,7 @@ internal sealed class OwnedBarrierEffect(ushort statusId) : IActionEffect
             if (statusId == Jobs.SageStateHandler.DiagnosisBarrier)
                 target.RemoveStatus(Jobs.SageStateHandler.PrognosisBarrier, sourceObject: owner);
             target.RemoveStatus(statusId, sourceObject: owner);
-            target.AddStatus(statusId, 30f, sourceObject: owner);
+            target.AddStatus(statusId, 30f, (ushort)amount, owner);
         }
     }
 }

@@ -163,7 +163,7 @@ public readonly record struct Mitigation(
     internal static Mitigation ForStatus(ushort id, ushort param)
         => id switch
         {
-            297 or 1918 or 1917 or 3892 or 1889 or 1921 when param > 0 => new(ShieldPotency: param),
+            297 or 1918 or 1917 or 3892 or 1889 or 1921 or 2607 or 2609 when param > 0 => new(ShieldPotency: param),
             2697 when param is >= 5 and <= 10 => new(ShieldHp: param / 100f),
             1826 when param == 15 => new(Damage: 0.15f),
             1934 when param == 15 => new(Damage: 0.15f),
