@@ -231,9 +231,9 @@ public unsafe class JobStatusTests
         Press(7521);
         Press(7514);   // Vercure
         Press(7517);   // Fleche
-        Assert.That(player.FindStatus(RedMageStateHandler.Manafication)?.Stacks, Is.EqualTo(6));
+        Assert.That(player.FindStatus(RedMageStateHandler.Manafication)?.StatusParam, Is.EqualTo(6));
         Press(7527);   // how many are left is the client's sheet's to say: the suite's newer one has no stacks
-        Assert.That(player.FindStatus(RedMageStateHandler.Manafication)?.Stacks ?? 0, Is.LessThan(6));
+        Assert.That(player.FindStatus(RedMageStateHandler.Manafication)?.StatusParam ?? 0, Is.LessThan(6));
     }
 
     [Test]
