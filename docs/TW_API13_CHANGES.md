@@ -7,6 +7,7 @@
 - Upstream has no Dalamud API 13 revision: its first commit (`1632aea`, 2026-05-01) already declares `Dalamud.NET.Sdk/15.0.0` on `net10.0`. This branch is a backport of a current release, not a pin.
 - The API 13 port and everything after it is written here, from upstream's source, the official Dalamud and FFXIVClientStructs history, and the Taiwan client's own executable and sheets. It replaces the port of 0.5.2.0 that the releases up to 0.5.2.11 carry, and shares no commit with it. What comes from upstream's open pull requests is named where it is used.
 - Submodules: none.
+- Branches: `api13` is upstream's release and the port alone. This one, `tw`, builds on it and is the one published. `other-ultimates` builds on `tw`.
 
 ## API 13 port
 
@@ -212,4 +213,4 @@ Pending in the Taiwan client:
 
 ## Rebase policy
 
-Upstream stays on API 15, so no upstream revision is API 13. To move to a newer release, branch from its tag, cherry-pick the port commits and then the later ones, rebuild against the Taiwan Dalamud, rerun the tests and the signature scan, and fix what the newer upstream adds on the API 15 surface (new ClientStructs members, C# 14 syntax, new signatures). Commits between the port and "Adapt our scenarios to 0.5.3.0's engine" don't build one by one. Set `twPatch` back to 1 when the upstream version changes.
+Upstream stays on API 15, so no upstream revision is API 13. A newer release is merged into `api13` first, as the same section there says, and `api13` then into this branch; fixes to the port take the same way. Commits between the port and "Adapt our scenarios to 0.5.3.0's engine" don't build one by one. Set `twPatch` back to 1 when the upstream version changes.
