@@ -139,6 +139,16 @@ internal sealed class RandomEffect(float chance, IActionEffect[] inner) : IActio
     }
 }
 
+// Wrapper: a proc that a status makes sure when the action is pressed under it.
+internal sealed class ProcEffect(float chance, ushort sureUnder, IActionEffect[] inner) : IActionEffect
+{
+    public void Apply(ActionContext ctx)
+    {
+        if (!(ctx.CasterIsPlayer && JobActions.HeldAtPress(sureUnder)) && ctx.Rng.NextSingle() >= chance) return;
+        foreach (var e in inner) e.Apply(ctx);
+    }
+}
+
 internal sealed class LevelEffect(int level, IActionEffect[] inner) : IActionEffect
 {
     public void Apply(ActionContext ctx)

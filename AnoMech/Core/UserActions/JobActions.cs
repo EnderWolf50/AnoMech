@@ -151,14 +151,14 @@ internal static unsafe class JobActions
         Max = 100,
     };
 
-    private static readonly ResourceGauge RdmWhite = new()
+    private static readonly ResourceGauge RdmWhite = new RedMageMana(jgm => jgm->RedMage.BlackMana)
     {
         Read = jgm => jgm->RedMage.WhiteMana,
         Write = (jgm, v) => jgm->RedMage.WhiteMana = (byte)v,
         Max = 100,
     };
 
-    private static readonly ResourceGauge RdmBlack = new()
+    private static readonly ResourceGauge RdmBlack = new RedMageMana(jgm => jgm->RedMage.WhiteMana)
     {
         Read = jgm => jgm->RedMage.BlackMana,
         Write = (jgm, v) => jgm->RedMage.BlackMana = (byte)v,
@@ -507,24 +507,25 @@ internal static unsafe class JobActions
         [16526] = [Gauge(RdmWhite, 3), Gauge(RdmBlack, 3)],   // Impact
         [7511]  = [Gauge(RdmWhite, 5)],                       // Verstone
         [7510]  = [Gauge(RdmBlack, 5)],                       // Verfire
-        [25856] = [Gauge(RdmWhite, 6), Random(0.5f, Status(1235, 30f))],    // Veraero III (+ Verstone Ready, 50%; guaranteed under Acceleration not modelled)
-        [25855] = [Gauge(RdmBlack, 6), Random(0.5f, Status(1234, 30f))],    // Verthunder III (+ Verfire Ready, 50%; guaranteed under Acceleration not modelled)
+        [25856] = [Gauge(RdmWhite, 6), Proc(0.5f, Jobs.RedMageStateHandler.Acceleration, Status(1235, 30f))],    // Veraero III (+ Verstone Ready, 50%)
+        [25855] = [Gauge(RdmBlack, 6), Proc(0.5f, Jobs.RedMageStateHandler.Acceleration, Status(1234, 30f))],    // Verthunder III (+ Verfire Ready, 50%)
         [16525] = [Gauge(RdmWhite, 7)],                       // Veraero II
         [16524] = [Gauge(RdmBlack, 7)],                       // Verthunder II
-        [7526]  = [Gauge(RdmWhite, 11), Gauge(RdmManaStacks, -3), Random(0.2f, Status(1235, 30f))],   // Verholy (+11 W, -3 stacks, 20% Verstone Ready)
-        [7525]  = [Gauge(RdmBlack, 11), Gauge(RdmManaStacks, -3), Random(0.2f, Status(1234, 30f))],   // Verflare (+11 B, -3 stacks, 20% Verfire Ready)
+        [7526]  = [new VerFinisherProc(1235), Gauge(RdmWhite, 11), Gauge(RdmManaStacks, -3)],   // Verholy (+11 W, -3 stacks, 20% Verstone Ready)
+        [7525]  = [new VerFinisherProc(1234), Gauge(RdmBlack, 11), Gauge(RdmManaStacks, -3)],   // Verflare (+11 B, -3 stacks, 20% Verfire Ready)
         [16530] = [Gauge(RdmWhite, 4), Gauge(RdmBlack, 4)],   // Scorch
         [25858] = [Gauge(RdmWhite, 4), Gauge(RdmBlack, 4)],   // Resolution
-        [7505]  = [Gauge(RdmBlack, 6), Random(0.5f, Status(1234, 30f))],   // Verthunder, below level 62 (+ Verfire Ready, 50%)
-        [7507]  = [Gauge(RdmWhite, 6), Random(0.5f, Status(1235, 30f))],   // Veraero, below level 62 (+ Verstone Ready, 50%)
+        [7505]  = [Gauge(RdmBlack, 6), Proc(0.5f, Jobs.RedMageStateHandler.Acceleration, Status(1234, 30f))],   // Verthunder, below level 82 (+ Verfire Ready, 50%)
+        [7507]  = [Gauge(RdmWhite, 6), Proc(0.5f, Jobs.RedMageStateHandler.Acceleration, Status(1235, 30f))],   // Veraero, below level 82 (+ Verstone Ready, 50%)
         [7518]  = [Status(1238, 20f), Unlocks(37006, Status(3877, 30f))],  // Acceleration + Grand Impact Ready
         [7520]  = [Status(1239, 20f), Unlocks(37005, Status(3876, 30f))],  // Embolden + Thorned Flourish
-        [7521]  = [Status(1971, 30f), Status(3875, 30f, 3), Unlocks(37007, Status(3878, 30f))], // Manafication → range + Magicked Swordplay (3 stk) + Prefulgence Ready
+        // Manafication (its last stack readies Prefulgence: RedMageStateHandler) + Magicked Swordplay (3 stk)
+        [7521]  = [BelowLevel(90, AtLevel(78, Status(1971, 30f, 4))), AtLevel(90, Status(1971, 30f, 6)), Status(3875, 30f, 3)],
+        [25857] = [TargetStatus(2707, 10f)],   // Magick Barrier
         // Enchanted melee each grant 1 Mana Stack (at 3, Verthunder/Veraero → Verflare/Verholy):
         [7527] = [Gauge(RdmManaStacks, 1)], [7528] = [Gauge(RdmManaStacks, 1)], [7529] = [Gauge(RdmManaStacks, 1)], // Enchanted Riposte/Zwerchhau/Redoublement
         [45960] = [Gauge(RdmManaStacks, 1)], [45961] = [Gauge(RdmManaStacks, 1)], [45962] = [Gauge(RdmManaStacks, 1)], // the same under Manafication
         [7530] = [Gauge(RdmManaStacks, 1)], [37002] = [Gauge(RdmManaStacks, 1)], [37003] = [Gauge(RdmManaStacks, 1)], // Enchanted Moulinet/Deux/Trois
-        // TODO: unbalanced mana
 
         // SCH — Aetherflow only; the fairy gauge fills passively (not modelled)
         [166]  = [Gauge(SchAetherflow, 3)],   // Aetherflow
@@ -782,7 +783,7 @@ internal static unsafe class JobActions
         [2594] = [ActionId(24388)], [2845] = [ActionId(24386)], [Jobs.ReaperStateHandler.Threshold] = [ActionId(Jobs.ReaperStateHandler.Regress)], [3905] = [ActionId(24394)],
         [3859] = [ActionId(24398)], [3860] = [ActionId(36973), ActionId(24394)],
         // RDM
-        [1234] = [ActionId(7510)], [1235] = [ActionId(7511)], [1238] = [ActionId(25855), ActionId(25856), ActionId(16526)],
+        [1234] = [ActionId(7510)], [1235] = [ActionId(7511)], [1238] = [new AcceleratedPredicate()], [1971] = [new Jobs.RedMageStateHandler.MagicAttackPredicate()],
         [3877] = [ActionId(37006)], [3876] = [ActionId(37005)], [3878] = [ActionId(37007)],
         // MCH
         [851] = [new AnyWeaponskillPredicate(36982)], [2688] = [ActionId(7410), ActionId(36978), ActionId(16497)],
@@ -1043,6 +1044,24 @@ internal static unsafe class JobActions
     {
         public bool Matches(uint actionId) => actionId is 7487 or 7488 or 36965 or 36966;
     }
+    private sealed class RedMageMana(GaugeReader other) : ResourceGauge
+    {
+        public override void Add(JobGaugeManager* jgm, int amount)
+            => base.Add(jgm, Jobs.RedMageStateHandler.GainFor(amount, Read(jgm), other(jgm)));
+    }
+    private sealed class AcceleratedPredicate : IActionPredicate
+    {
+        public bool Matches(uint actionId) => Jobs.RedMageStateHandler.UsesAcceleration(actionId);
+    }
+    // Before the finisher's own mana goes in, which would change which colour is the lower.
+    private sealed class VerFinisherProc(ushort statusId) : IActionEffect
+    {
+        public void Apply(ActionContext ctx)
+        {
+            if (ctx.CasterIsPlayer && Jobs.RedMageStateHandler.FinisherProcIsSure(ctx.ActionId) || ctx.Rng.NextSingle() < 0.2f)
+                ctx.Caster.AddStatus(statusId, 30f);
+        }
+    }
     private static IActionEffect ViperFinisher(ushort venom) => Combo(AtLevel(90, Gauge(VprSerpentOffering, 10)), Status(venom, 60f));
     private sealed class BlmAmplifierEffect(ResourceGauge gauge) : IActionEffect
     {
@@ -1055,6 +1074,7 @@ internal static unsafe class JobActions
     }
     private static IActionEffect Combo(params IActionEffect[] inner) => new ComboEffect(inner);
     private static IActionEffect Random(float chance, params IActionEffect[] inner) => new RandomEffect(chance, inner);
+    private static IActionEffect Proc(float chance, ushort sureUnder, params IActionEffect[] inner) => new ProcEffect(chance, sureUnder, inner);
     private static IActionEffect AtLevel(int level, params IActionEffect[] inner) => new LevelEffect(level, inner);
     private static IActionEffect BelowLevel(int level, params IActionEffect[] inner) => new BelowLevelEffect(level, inner);
     private static IActionEffect Refund(float seconds, params uint[] actions) => new RecastReductionEffect(seconds, actions);
