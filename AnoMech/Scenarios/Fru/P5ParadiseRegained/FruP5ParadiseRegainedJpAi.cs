@@ -14,16 +14,17 @@ public class FruP5ParadiseRegainedJpAi : IScenarioAi<FruP5ParadiseRegainedState>
     public virtual string Group => "JP";
 
     protected const float MainTankNorth = 5.8f;
+    protected const float SecondWingMoveAt = 16.5f;
 
     protected FruP5ParadiseRegainedState state = null!;
 
-    public void Run(FruP5ParadiseRegainedState stateParam, SimWorld world)
+    public virtual void Run(FruP5ParadiseRegainedState stateParam, SimWorld world)
     {
         state = stateParam;
         var ai = new AiManager(world);
         ai.Move(2f, () => ByRole(StackUnderFirstTower), jitter: 0f, arrivalTime: 8.3f);
         ai.Move(10f, () => ByRole(role => state.Rotate(FirstWingSpot(role))), jitter: 0f, arrivalTime: TowerHitAt(0));
-        ai.Move(16.5f, () => ByRole(role => state.Rotate(SecondWingSpot(role))), jitter: 0f, arrivalTime: TowerHitAt(1));
+        ai.Move(SecondWingMoveAt, () => ByRole(role => SecondWingSpot(role) is { } spot ? state.Rotate(spot) : null), jitter: 0f, arrivalTime: TowerHitAt(1));
         ai.Move(25.5f, () => ByRole(PolarizingPreposition), jitter: 0f, arrivalTime: 30f);
         ai.Move(30f, () => ByRole(role => LineSpot(role, 0, dodged: false)), jitter: 0f, arrivalTime: LinesAimedAt(0));
         for (var round = 0; round < 4; round++)
@@ -52,7 +53,7 @@ public class FruP5ParadiseRegainedJpAi : IScenarioAi<FruP5ParadiseRegainedState>
         _ => new(-FirstCleavedSide * 7.7f, 0f, 2.3f),
     };
 
-    private Vector3 SecondWingSpot(PartyRole role) => role switch
+    protected virtual Vector3? SecondWingSpot(PartyRole role) => role switch
     {
         PartyRole.MainTank => new(0f, 0f, state.DarkFirst ? -14f : -1f),
         PartyRole.OffTank => new(state.DarkFirst ? -6.0622f : 6.0622f, 0f, 3.5f),
@@ -92,6 +93,6 @@ public class FruP5ParadiseRegainedJpAi : IScenarioAi<FruP5ParadiseRegainedState>
         return new Vector3(sign * (next ? 0.6f : 1.8f), 0f, next ? 6.2f : 8.5f);
     }
 
-    private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
+    protected static IAiMove ByRole(Func<PartyRole, Vector3?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
 }

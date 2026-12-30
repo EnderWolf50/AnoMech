@@ -7,7 +7,8 @@ using static AnoMech.Core.Game.Party.PartyRole;
 namespace AnoMech.Tests;
 
 // First tower south: MT straight north, the healers in the first tower and all four DPS in the
-// tower on the side the first wing spares; then the melee cross to the other one.
+// tower on the side the first wing spares; then the melee cross to the other one round the boss's front,
+// and the healers run out behind the safe one.
 public class FruP5ParadiseRegainedTwAiTests
 {
     private static readonly int Taiwan = new FruP5ParadiseRegainedScenario().AiStrats
@@ -20,6 +21,7 @@ public class FruP5ParadiseRegainedTwAiTests
     public void AllFourDpsWaitInTheSafeTowerThenTheMeleeCross(bool darkFirst)
     {
         var first = new Dictionary<PartyRole, Vector3>();
+        var crossing = new Dictionary<PartyRole, Vector3>();
         var second = new Dictionary<PartyRole, Vector3>();
         var run = ScenarioRun.Execute(typeof(FruP5ParadiseRegainedScenario), Taiwan, seed: 1, new ScenarioRunOptions
         {
@@ -34,6 +36,7 @@ public class FruP5ParadiseRegainedTwAiTests
             Probe = p =>
             {
                 if (p.Crossed(FruP5ParadiseRegainedState.TowerHitAt(0) - 0.1f)) Capture(p, first);
+                if (p.Crossed(17.8f)) Capture(p, crossing);
                 if (p.Crossed(FruP5ParadiseRegainedState.TowerHitAt(1) - 0.1f)) Capture(p, second);
             },
         });
@@ -52,6 +55,10 @@ public class FruP5ParadiseRegainedTwAiTests
                 Assert.That(first[role].X * safe.X, Is.GreaterThan(0f), $"{role} on the safe side");
             foreach (var role in new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps })
                 Assert.That(Vector3.Distance(first[role], safe), Is.LessThan(3f), $"{role} at {first[role]}");
+            foreach (var role in new[] { MeleeDpsA, MeleeDpsB })
+                Assert.That(Vector3.Distance(crossing[role], new(0, 0, -6.5f)), Is.LessThan(1f), $"{role} crosses at {crossing[role]}");
+            foreach (var role in new[] { RegenHealer, ShieldHealer })
+                Assert.That(second[role].Length() > 10f && second[role].X * safe.X > 0 && Vector3.Distance(second[role], safe) > 3.5f, Is.True, $"{role} behind the safe tower at {second[role]}");
             foreach (var role in new[] { MeleeDpsA, MeleeDpsB })
                 Assert.That(Vector3.Distance(second[role], cleaved), Is.LessThan(3f), $"{role} at {second[role]}");
             foreach (var role in new[] { PhysRangedDps, CasterDps })
