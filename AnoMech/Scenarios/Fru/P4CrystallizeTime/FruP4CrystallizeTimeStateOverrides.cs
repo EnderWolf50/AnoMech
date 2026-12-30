@@ -9,6 +9,10 @@ public sealed class FruP4CrystallizeTimeStateOverrides
     // The player gets one of these.
     public IReadOnlyList<CrystallizeDebuff>? PlayerDebuffs { get; set; }
 
+    // Whether the player, given red ice, is the one with no Eruption to the north, by WestToEast. It
+    // decides SlowNorthwest.
+    public bool? PlayerIsLoneIce { get; set; }
+
     public bool? SlowNorthwest { get; set; }
     public CrystallizeCorner? Corner { get; set; }
 

@@ -24,6 +24,10 @@ public sealed class FruP4DarklitDragonsongState
     private static readonly PartyRole[] LineupDps = [PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
     private static readonly PartyRole[] BaitDps = [PartyRole.CasterDps, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
 
+    // Who of the two free DPS has the south-west seat, which trades with the free healer's; the
+    // south-east one trades with the free tank's.
+    public static readonly PartyRole[] DpsWestToEast = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
+
     private readonly PartyRole[] links;
 
     public IReadOnlyList<PartyRole> LineupOrder { get; }
@@ -33,17 +37,25 @@ public sealed class FruP4DarklitDragonsongState
     public bool EastWing { get; }
     public bool UsurperNorth { get; }
 
-    public FruP4DarklitDragonsongState(Rng rng, FruP4DarklitDragonsongStateOverrides overrides)
+    public FruP4DarklitDragonsongState(Rng rng, PartyRole playerRole, FruP4DarklitDragonsongStateOverrides overrides)
     {
         var tank = overrides.ChainedTank ?? rng.NextTankRole();
         var healer = overrides.ChainedHealer ?? rng.NextHealerRole();
-        var dps = overrides.DpsOrder?.ToArray() ?? rng.Shuffle(LineupDps);
+        var dps = (overrides.DpsOrder ?? rng.Shuffle(LineupDps)).ToArray();
         var shape = overrides.Shape ?? rng.Next(3);
         TetherWaterIndex = overrides.TetherWaterIndex ?? rng.Next(4);
         FreeWaterIndex = overrides.FreeWaterIndex ?? rng.Next(4);
         SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
         EastWing = overrides.EastWing ?? rng.NextBool();
         UsurperNorth = overrides.UsurperNorth ?? rng.NextBool();
+
+        if (overrides.PlayerChained is { } chained)
+        {
+            if (playerRole.IsTank()) tank = chained ? playerRole : (PartyRole)(1 - (int)playerRole);
+            else if (!playerRole.IsDps()) healer = chained ? playerRole : (PartyRole)(5 - (int)playerRole);
+            else if (Array.IndexOf(dps, playerRole) is var at && at < 2 != chained)
+                (dps[at], dps[(at + 2) % 4]) = (dps[(at + 2) % 4], dps[at]);
+        }
 
         var pair = LineupDps.Where(r => r == dps[0] || r == dps[1]).ToArray();
         var free = BaitDps.Where(r => r != dps[0] && r != dps[1]).ToArray();
@@ -57,6 +69,23 @@ public sealed class FruP4DarklitDragonsongState
         if (shape == 1) (lineup[1], lineup[2]) = (lineup[2], lineup[1]);
         if (shape == 2) (lineup[1], lineup[3]) = (lineup[3], lineup[1]);
         LineupOrder = lineup;
+
+        if (overrides is { PlayerChained: false, PlayerSwaps: { } swaps })
+        {
+            var partner = SwapPartner(playerRole);
+            if (swaps && FreeWater != playerRole && FreeWater != partner)
+                FreeWaterIndex = Array.IndexOf(lineup, rng.NextBool() ? playerRole : partner) - 4;
+            var sharesASide = TetherWaterIndex < 2 == FreeWaterIndex < 2;
+            var playersPair = FreeWater == playerRole || FreeWater == partner;
+            if ((sharesASide && playersPair) != swaps) TetherWaterIndex = 3 - TetherWaterIndex;
+        }
+    }
+
+    private PartyRole SwapPartner(PartyRole role)
+    {
+        var freeDps = DpsWestToEast.Where(LineupOrder.Skip(4).Contains).ToArray();
+        PartyRole[] pairs = [LineupOrder[4], LineupOrder[5], freeDps[1], freeDps[0]];
+        return pairs[3 - Array.IndexOf(pairs, role)];
     }
 
     public PartyRole TetherWater => LineupOrder[TetherWaterIndex];

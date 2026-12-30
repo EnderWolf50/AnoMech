@@ -6,6 +6,12 @@ namespace AnoMech.Scenarios.Fru.P4DarklitDragonsong;
 // User-forced rolls for FruP4DarklitDragonsongState; null leaves a field randomized.
 public sealed class FruP4DarklitDragonsongStateOverrides
 {
+    // Whether the player is chained, or baits a Path of Light cone.
+    public bool? PlayerChained { get; set; }
+    // Only for a player who baits: whether they trade sides because both Dark Waters share one, by
+    // DpsWestToEast. NA seats its free DPS in another order.
+    public bool? PlayerSwaps { get; set; }
+
     public bool? EastWing { get; set; }
     public bool? UsurperNorth { get; set; }
     public PartyRole? ChainedTank { get; set; }

@@ -119,6 +119,54 @@ public class FruP4DarklitDragonsongTwAiTests
     }
 
     [Test]
+    public void ThePlayerIsChainedOrNotAsPicked([Values] PartyRole player, [Values] bool chained, [Range(1, 6)] int seed)
+    {
+        var isChained = false;
+        Pick(player, seed, o => o.PlayerChained = chained, p =>
+        {
+            if (p.Crossed(Start + 23f)) isChained = p.Member(player)!.HasStatus(StatusId.RefulgentChain);
+        });
+        Assert.That(isChained, Is.EqualTo(chained));
+    }
+
+    [Test]
+    public void ThePlayerTradesSidesOnlyWhenPicked([Values] PartyRole player, [Values] bool swaps, [Range(1, 6)] int seed)
+    {
+        var (towers, waters) = (new Dictionary<PartyRole, Vector3>(), new Dictionary<PartyRole, Vector3>());
+        Pick(player, seed, o => (o.PlayerChained, o.PlayerSwaps) = (false, swaps), p =>
+        {
+            if (p.Crossed(InTheTowers)) Capture(p, towers);
+            if (p.Crossed(Waters)) Capture(p, waters);
+        });
+        Assert.That(towers[player].Z < 0 != waters[player].Z < 0, Is.EqualTo(swaps), $"{towers[player]} to {waters[player]}");
+    }
+
+    [Test]
+    public void TheSwapRowForcesNothingWhereItIsNotShown()
+    {
+        var window = new FruP4DarklitDragonsongSettingsWindow { Overrides = { PlayerChained = false, PlayerSwaps = true } };
+        window.ShowRegion("TW");
+        Assert.That(window.Overrides.PlayerSwaps, Is.True);
+        window.ShowRegion("NA");
+        Assert.That((window.Overrides.PlayerChained, window.Overrides.PlayerSwaps), Is.EqualTo(((bool?)false, (bool?)null)));
+        window.Overrides.PlayerChained = true;
+        window.Overrides.PlayerSwaps = true;
+        window.ShowRegion("TW");
+        Assert.That(window.Overrides.PlayerSwaps, Is.Null);
+    }
+
+    private static void Pick(PartyRole player, int seed, Action<FruP4DarklitDragonsongStateOverrides> pick, Action<ScenarioProbe> probe)
+    {
+        var run = ScenarioRun.Execute(typeof(FruP4DarklitDragonsongScenario), Taiwan, seed, new ScenarioRunOptions
+        {
+            PlayerRole = player,
+            Overrides = o => pick((FruP4DarklitDragonsongStateOverrides)o),
+            Probe = probe,
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+    }
+
+    [Test]
     public void TheTankBaitsTheFarDanceOnTheHalfTheWingSpared([Values] bool eastWing, [Values] PartyRole spiritTaker)
     {
         var positions = new Dictionary<PartyRole, Vector3>();

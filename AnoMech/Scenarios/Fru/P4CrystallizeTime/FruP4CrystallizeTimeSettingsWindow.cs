@@ -14,6 +14,8 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
         (Loc.T("Blue + Ice / Water / Eruption"), [CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueWater, CrystallizeDebuff.BlueEruption]),
     ];
 
+    private const int RedIceChoice = 1;
+
     private int selected;
     private bool taiwan;
 
@@ -26,6 +28,8 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
         taiwan = region == "TW";
         if (taiwan) Overrides.Corner = null;
         else Overrides.PlayerMark = null;
+        if (!taiwan || selected != RedIceChoice) Overrides.PlayerIsLoneIce = null;
+        if (Overrides.PlayerIsLoneIce != null) Overrides.SlowNorthwest = null;
     }
 
     public void Draw()
@@ -39,19 +43,35 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
             var labels = Array.ConvertAll(PlayerChoices, c => c.Label);
             if (ImGui.Combo("##ctplayer", ref selected, labels, labels.Length)) Select(selected);
 
+            if (taiwan && selected == RedIceChoice) DrawRedIce();
             if (taiwan) DrawMark();
-
-            var slow = Overrides.SlowNorthwest;
-            SettingsGrid.Row(Loc.T("Slowed hourglasses:"));
-            if (ImGui.RadioButton(Loc.T("Auto##ctslow"), slow == null)) Overrides.SlowNorthwest = null;
-            ImGui.SameLine();
-            if (ImGui.RadioButton(Loc.T("NW + SE##ctslow"), slow == true)) Overrides.SlowNorthwest = true;
-            ImGui.SameLine();
-            if (ImGui.RadioButton(Loc.T("NE + SW##ctslow"), slow == false)) Overrides.SlowNorthwest = false;
-
+            if (Overrides.PlayerIsLoneIce == null) DrawSlow();
             if (!taiwan) DrawCorner();
             SettingsGrid.End();
         }
+    }
+
+    // The pick decides which hourglasses are slowed.
+    private void DrawRedIce()
+    {
+        var lone = Overrides.PlayerIsLoneIce;
+        SettingsGrid.Row(Loc.T("Your red ice:"));
+        if (ImGui.RadioButton(Loc.T("Auto##ctredice"), lone == null)) Overrides.PlayerIsLoneIce = null;
+        ImGui.SameLine();
+        if (ImGui.RadioButton(Loc.T("Sprints north##ctredice"), lone == true)) Overrides.PlayerIsLoneIce = true;
+        ImGui.SameLine();
+        if (ImGui.RadioButton(Loc.T("Walks to Eruption##ctredice"), lone == false)) Overrides.PlayerIsLoneIce = false;
+    }
+
+    private void DrawSlow()
+    {
+        var slow = Overrides.SlowNorthwest;
+        SettingsGrid.Row(Loc.T("Slowed hourglasses:"));
+        if (ImGui.RadioButton(Loc.T("Auto##ctslow"), slow == null)) Overrides.SlowNorthwest = null;
+        ImGui.SameLine();
+        if (ImGui.RadioButton(Loc.T("NW + SE##ctslow"), slow == true)) Overrides.SlowNorthwest = true;
+        ImGui.SameLine();
+        if (ImGui.RadioButton(Loc.T("NE + SW##ctslow"), slow == false)) Overrides.SlowNorthwest = false;
     }
 
     private void DrawMark()
@@ -95,6 +115,7 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
     private void Reset()
     {
         Select(0);
+        Overrides.PlayerIsLoneIce = null;
         Overrides.PlayerMark = null;
         Overrides.SlowNorthwest = null;
         Overrides.Corner = null;

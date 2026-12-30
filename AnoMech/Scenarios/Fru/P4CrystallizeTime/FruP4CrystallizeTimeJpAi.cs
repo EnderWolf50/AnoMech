@@ -25,10 +25,6 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
     private const float SpiritTakerLandsAt = 48.3f;
     private const float MarkerRadius = 10f;
 
-    private static readonly PartyRole[] WestToEast =
-        [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA,
-         PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.ShieldHealer];
-
     protected FruP4CrystallizeTimeState state = null!;
     protected SimWorld world = null!;
     private protected readonly Dictionary<PartyRole, CrystallizeTimeAssignment> assignments = new();
@@ -98,16 +94,14 @@ public class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeState>
         foreach (var role in Enum.GetValues<PartyRole>())
             assignments[role] = state.Debuff(role) switch
             {
-                CrystallizeDebuff.RedAero => IsWestOfPair(role) ? CrystallizeTimeAssignment.AeroWest : CrystallizeTimeAssignment.AeroEast,
-                CrystallizeDebuff.RedIce => IsWestOfPair(role) ? CrystallizeTimeAssignment.IceWest : CrystallizeTimeAssignment.IceEast,
+                CrystallizeDebuff.RedAero => state.IsWestOfPair(role) ? CrystallizeTimeAssignment.AeroWest : CrystallizeTimeAssignment.AeroEast,
+                CrystallizeDebuff.RedIce => state.IsWestOfPair(role) ? CrystallizeTimeAssignment.IceWest : CrystallizeTimeAssignment.IceEast,
                 CrystallizeDebuff.BlueEruption => CrystallizeTimeAssignment.Eruption,
                 CrystallizeDebuff.BlueIce => CrystallizeTimeAssignment.Ice,
                 CrystallizeDebuff.BlueDarkness => CrystallizeTimeAssignment.Darkness,
                 _ => CrystallizeTimeAssignment.Water,
             };
     }
-
-    private bool IsWestOfPair(PartyRole role) => WestToEast.First(r => state.Debuff(r) == state.Debuff(role)) == role;
 
     private protected virtual bool LeavesTheRoute(CrystallizeTimeAssignment assignment) => false;
 

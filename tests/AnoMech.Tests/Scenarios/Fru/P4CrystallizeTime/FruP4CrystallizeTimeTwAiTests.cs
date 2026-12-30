@@ -83,6 +83,41 @@ public class FruP4CrystallizeTimeTwAiTests
         Assert.That(at.Single().X > 0, Is.EqualTo(slowNorthwest), $"{at.Single()}");
     }
 
+    // H1 is always the west one of a pair, H2 always the east one.
+    [Test]
+    public void TheRedIceThePlayerPicksIsTheirs([Values] PartyRole player, [Values] bool lone, [Values(1, 2, 3)] int seed)
+    {
+        Vector3? before = null, second = null;
+        var statusSeen = false;
+        var run = ScenarioRun.Execute(typeof(FruP4CrystallizeTimeScenario), Y, seed, new ScenarioRunOptions
+        {
+            PlayerRole = player,
+            Overrides = o =>
+            {
+                ((FruP4CrystallizeTimeStateOverrides)o).PlayerDebuffs = [CrystallizeDebuff.RedIce];
+                ((FruP4CrystallizeTimeStateOverrides)o).PlayerIsLoneIce = lone;
+            },
+            Probe = p =>
+            {
+                if (p.Crossed(16f)) statusSeen = p.Member(player)!.HasStatus(AnoMech.Scenarios.Fru.FruConstants.StatusId.Wyrmclaw);
+                if (p.Crossed(25f)) before = p.Member(player)!.Position;
+                if (p.Crossed(28.2f)) second = p.Member(player)!.Position;
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        Assert.That(statusSeen, Is.True);
+        Assert.That(MathF.Abs(before!.Value.Z) < 3f && MathF.Abs(before.Value.X) > 11f, Is.True, $"{before}");
+        Assert.That(second!.Value.Z, lone ? Is.LessThan(-16f) : Is.InRange(-14.5f, -8f), $"{second}");
+    }
+
+    [Test]
+    public void TheRedIcePickDecidesTheHourglassesAndGoesWithItsRow()
+    {
+        var window = new FruP4CrystallizeTimeSettingsWindow { Overrides = { PlayerIsLoneIce = true } };
+        window.ShowRegion("TW");
+        Assert.That(window.Overrides.PlayerIsLoneIce, Is.Null, "without Red + Ice picked");
+    }
+
     // Attack 1 east, 2 south-east, 3 south-west, 4 west: the puddle beside the waymark of that number.
     [Test]
     public void ABluePlayerCleansesInThePuddleOfTheirMark([Range(1, 4)] int mark, [Values] CrystallizeCorner corner)

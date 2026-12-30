@@ -17,8 +17,6 @@ public class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragonsongStat
     private const float S = 1f / 2.358f;
     protected virtual float SafeHalfStackRadius => 10f;
 
-    private static readonly PartyRole[] DpsWestToEast = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
-
     protected FruP4DarklitDragonsongState state = null!;
     private SimWorld world = null!;
     private PartyRole[] seats = [];
