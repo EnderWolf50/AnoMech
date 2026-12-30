@@ -314,6 +314,18 @@ public static class TopConstants
         public const uint IonEfflux = 31560;                        // 10s cast, P3's enrage
         public const uint FinalOmegaMonitorRight = 31595;           // 10s cast, visual
         public const uint FinalOmegaMonitorLeft = 31596;
+        // -- P4 Blue Screen --
+        public const uint P4Begin = 31610;
+        public const uint BlueScreen = 31611;                       // 8s cast, visual
+        public const uint BlueScreenAoe = 31612;                    // Helper->self, 1s cast, raidwide
+        public const uint P4WaveCannonProtean = 31614;              // its lingering line is WaveCannon_7B80
+        public const uint P4WaveCannonStack = 31615;                // Helper->player, line stack from the centre
+        public const uint P4WaveCannonStackMarker = 22393;          // Helper->player
+        public const uint P4WaveCannonVisualStart = 31617;          // 5s cast
+        public const uint P4WaveCannonVisual1 = 31618;
+        public const uint P4WaveCannonVisual2 = 32534;
+        public const uint P4WaveCannonVisual3 = 31619;
+        public const uint P4WaveCannonVisual4 = 31620;
 
         // -- P6 Wave Cannon 2 / Cosmo (Alpha Omega) --
         public const uint CosmoMemory = 31649;                      // 0x7BA1
