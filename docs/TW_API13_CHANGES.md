@@ -109,8 +109,8 @@ Eight commits, `e2147282` to `225b9853`; the first seven don't build one by one.
 
 Carried by the releases up to 0.5.2.11 or their branch, and not here:
 
-- Our own UCOB, UWU, DSR and TOP scenarios, `TW` strats and waymarks, and the shared code only they use, at the user's word of 2026-12-31. One commit takes them out, "Leave out the UCOB, UWU, DSR and TOP scenarios and strats of our own"; the branch `tw-rebuild` has them whole, with their notes in this file. Upstream's own scenarios of the four stay.
-- TEA P2 `P2BjCc` ("Judgment Nisi"), at the user's word of 2026-12-31: it is whole on the branch `tw-rebuild-tea`, and reverting "Take TEA P2 Judgment Nisi out" brings it back.
+- Our own UCOB, UWU, DSR and TOP scenarios, `TW` strats and waymarks, and the shared code only they use, at the user's word of 2026-12-31. One commit takes them out, "Leave out the UCOB, UWU, DSR and TOP scenarios and strats of our own"; the branch `other-ultimates`, kept as a draft pull request on the fork, has them whole, with their notes in this file. Upstream's own scenarios of the four stay.
+- TEA P2 `P2BjCc` ("Judgment Nisi"), dropped at the user's word of 2026-12-31.
 - The string audit `docs/zh-TW-inventory.tsv`: its line numbers go stale with every commit. The catalog is checked against the source instead.
 
 ## Build and package
