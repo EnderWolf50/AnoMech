@@ -103,13 +103,15 @@ public sealed class TopP5DeltaSettingsWindow
 #if DEBUG
     private void DrawEyeSpawn()
     {
+        var mode = 0;
+        if (Overrides.EyeSpawn == NorthSouth.North) mode = 1;
+        if (Overrides.EyeSpawn == NorthSouth.South) mode = 2;
         SettingsGrid.Row("Eye spawn:");
-        if (ImGui.RadioButton("Auto##eye", Overrides.EyeSpawn == null)) Overrides.EyeSpawn = null;
-        foreach (var d in Direction.Cardinal)
-        {
-            ImGui.SameLine();
-            if (ImGui.RadioButton($"{d.Name()}##eye", Overrides.EyeSpawn == d)) Overrides.EyeSpawn = d;
-        }
+        if (ImGui.RadioButton("Auto##eye",  mode == 0)) Overrides.EyeSpawn = null;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("North##eye", mode == 1)) Overrides.EyeSpawn = NorthSouth.North;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("South##eye", mode == 2)) Overrides.EyeSpawn = NorthSouth.South;
     }
 
     private void DrawSwivelCannon()

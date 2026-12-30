@@ -16,15 +16,9 @@ public sealed class UwuP3TitanGaolsState
 
     public float FirstJumpBearing { get; }
     public int SafeSide { get; }
-    public IReadOnlyList<PartyRole> GaolTargets { get; private set; }
-    public PartyRole FirstLandslideBait { get; private set; }
-    public PartyRole SecondLandslideBait { get; private set; }
-
-    // A dead seat stands up where its raiser stood at CastAt.
-    public readonly record struct Raise(PartyRole Role, PartyRole Raiser, float CastAt, float AcceptedAt);
-
-    public Vector2 DownedAt { get; private set; }
-    public IReadOnlyList<Raise> Downed { get; private set; } = [];
+    public IReadOnlyList<PartyRole> GaolTargets { get; }
+    public PartyRole FirstLandslideBait { get; }
+    public PartyRole SecondLandslideBait { get; }
 
     public HashSet<PartyRole> Jailed { get; } = [];
 
@@ -45,16 +39,6 @@ public sealed class UwuP3TitanGaolsState
         var rolledSecondBait = landslideBaits[rng.Next(landslideBaits.Length)];
         FirstLandslideBait = overrides?.FirstLandslideBait ?? rolledFirstBait;
         SecondLandslideBait = overrides?.SecondLandslideBait ?? rolledSecondBait;
-    }
-
-    // For a strat whose seats let the Weight of the Land before this kill them: the gaols fall on whoever
-    // is left but the main tank. UNVERIFIED: that a raised seat can't draw the second Landslide.
-    public void StartDowned(Vector2 at, params Raise[] downed)
-    {
-        DownedAt = at;
-        Downed = downed;
-        GaolTargets = Enum.GetValues<PartyRole>().Except(downed.Select(d => d.Role)).Where(r => r != PartyRole.MainTank).ToList();
-        FirstLandslideBait = SecondLandslideBait = PartyRole.MainTank;
     }
 
     public IReadOnlyList<Vector3> UpheavalBombs =>

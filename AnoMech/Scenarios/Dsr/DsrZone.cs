@@ -11,8 +11,6 @@ public sealed class DsrZone : IZone
     public static readonly DsrZone Instance = new();
     // The weather picks the arena: every phase's floor is in the one layout, each in an OB set shown
     // only under its own weathers. 66 shows P3's square r1fz_e00 floor.
-    public static readonly Phase P2 = new(Instance, "P2", 45, DsrConstants.BgmId.P2Thordan,
-        init: world => world.EnforceArenaBoundary(new CircleArena(DsrConstants.Geometry.P2ArenaRadius), "Went past the arena's edge."));
     public static readonly Phase P3 = new(Instance, "P3", 66, DsrConstants.BgmId.Freefall,
         init: world => world.EnforceArenaBoundary(new SquareArena(DsrConstants.Geometry.ArenaHalfWidth), "Went past the arena's edge."));
     public static readonly Phase P5 = new(Instance, "P5", 46, DsrConstants.BgmId.AlternativeEnd, init: world =>
@@ -30,9 +28,7 @@ public sealed class DsrZone : IZone
     public Vector3 Origin => new(100f, 0f, 100f);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("NAUR", DsrConstants.NaurWaymarks), new WaymarkLayout("Tuufless", Core.Game.WaymarkPresets.Ring(13f))];
-
-    public IReadOnlyList<int> OfferedWaymarks(string? region) => region == "TW" ? [1] : [0, 1];
+        [new WaymarkLayout("NAUR", DsrConstants.NaurWaymarks)];
 
     public DutyInitData DutyInitData => DsrReplayData.DutyInitData;
 

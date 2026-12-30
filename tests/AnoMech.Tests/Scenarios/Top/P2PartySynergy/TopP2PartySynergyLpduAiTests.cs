@@ -20,7 +20,7 @@ public class TopP2PartySynergyLpduAiTests
 
     private static readonly int Lpdu = new TopP2PartySynergyScenario().AiStrats
         .Select((ai, index) => (ai, index))
-        .Single(s => s.ai.GetType() == typeof(TopP2PartySynergyLpduAi))
+        .Single(s => s.ai is TopP2PartySynergyLpduAi)
         .index;
 
     private static readonly Dictionary<PartyRole, PlaystationSymbol> ToolboxExample = new()

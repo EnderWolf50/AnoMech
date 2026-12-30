@@ -70,8 +70,7 @@ public class UwuUtils(SimWorld world)
 
     // Five rains, each dropped where its target stood at `targetOffset`; `onTargeted` learns each spot then.
     public void FeatherRain(Func<SimEnemy?> getCaster, float targetOffset, float castOffset,
-        IReadOnlyList<PartyRole>? targets = null, Func<SimCharacter?>? getExcluded = null, Action<Vector3>? onTargeted = null,
-        EnemyAction? action = null)
+        IReadOnlyList<PartyRole>? targets = null, Func<SimCharacter?>? getExcluded = null, Action<Vector3>? onTargeted = null)
     {
         const int rains = 5;
         var positions = new List<Vector3>();
@@ -89,12 +88,12 @@ public class UwuUtils(SimWorld world)
         {
             // Unlike the other location casts, retail teleports Feather Rain's helpers onto their spot, turned south.
             foreach (var position in positions.Take(rains))
-                getCaster()?.CastFromHelper(action ?? UwuActions.FeatherRain, position, at: new Placement(position, 0f));
+                getCaster()?.CastFromHelper(UwuActions.FeatherRain, position, at: new Placement(position, 0f));
         });
     }
 
-    public void EruptionPuddle(Func<SimEnemy?> getCaster, Func<SimCharacter?> getBait, float castOffset, EnemyAction? action = null)
-        => world.Events.Add(castOffset, () => CastOnLocation(getCaster(), action ?? UwuActions.EruptionPuddle, getBait()!.Position));
+    public void EruptionPuddle(Func<SimEnemy?> getCaster, Func<SimCharacter?> getBait, float castOffset)
+        => world.Events.Add(castOffset, () => CastOnLocation(getCaster(), UwuActions.EruptionPuddle, getBait()!.Position));
 
     // Retail's location casts carry a north rotation; their helpers cast from wherever they stand,
     // which the pool can't do, so it stands them on the location.

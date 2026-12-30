@@ -10,12 +10,9 @@ namespace AnoMech.Scenarios.Top.P5Omega;
 
 public class TopP5OmegaAi : IScenarioAi<TopP5OmegaState>
 {
-    public virtual string Name => "Standard";
-    public virtual string Group => "NA";
+    public string Name => "Standard";
 
-    protected virtual float FirstMarkersAt => 28f;
-
-    protected TopP5OmegaState state = null!;
+    private TopP5OmegaState state = null!;
 
     private RoleList? helloWorld1;
 
@@ -27,13 +24,13 @@ public class TopP5OmegaAi : IScenarioAi<TopP5OmegaState>
         ai.Move(0f, InitialPositions);
         ai.Move(20f, Dodge(0), arrivalTime: 24f);
         ai.Move(24f, Dodge(1), arrivalTime: 28f);
-        ai.Automarker(FirstMarkersAt, FirstMarkers);
+        ai.Automarker(28f, () => HelloWorldMarkers(helloWorld1?.List));
         ai.Move(32f, HelloWorld1Pos, jitter: 0.1f, arrivalTime: 41f);
         // state.HelloWorld2 is resolved host-only by TopP5OmegaScenario (see its own doc
         // comment) and broadcast, not rolled here -- this Ai runs identically for the host's
         // bots and a peer's own replay, and a live status read + shuffle would let the two
         // diverge on who stands where.
-        ai.Automarker(47f, SecondMarkers);
+        ai.Automarker(47f, () => HelloWorldMarkers(state.HelloWorld2));
         ai.Move(48f, GatherMiddle, jitter: 0f);
         ai.Move(53f, HelloWorld2Pos, arrivalTime: 57f);
         ai.Move(62f, InitialPositions);
@@ -63,10 +60,6 @@ public class TopP5OmegaAi : IScenarioAi<TopP5OmegaState>
                            );
     }
 
-    protected virtual Dictionary<PartyRole, Sign> FirstMarkers() => HelloWorldMarkers(helloWorld1?.List);
-
-    protected virtual Dictionary<PartyRole, Sign> SecondMarkers() => HelloWorldMarkers(state.HelloWorld2);
-
     private Dictionary<PartyRole, Sign> HelloWorldMarkers(IReadOnlyList<PartyRole>? list)
     {
         if (list == null) return [];
@@ -82,7 +75,7 @@ public class TopP5OmegaAi : IScenarioAi<TopP5OmegaState>
         };
     }
 
-    protected virtual IAiMove HelloWorld1Pos()
+    private IAiMove HelloWorld1Pos()
     {
         return AiMove.Create(
             new(10f, 0),
@@ -114,7 +107,7 @@ public class TopP5OmegaAi : IScenarioAi<TopP5OmegaState>
         .ApplyPositions(state.BettleSpawnDirection.Apply);
     }
 
-    protected virtual IAiMove HelloWorld2Pos()
+    private IAiMove HelloWorld2Pos()
     {
         return AiMove.Create(
             new (0, 10),

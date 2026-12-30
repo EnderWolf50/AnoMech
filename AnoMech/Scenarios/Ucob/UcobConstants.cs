@@ -28,18 +28,6 @@ public class UcobConstants
         new(WaymarkSlot.Four,  new Vector3(      0f, 0f,   0.000f)),
     ];
 
-    // 1, A and 2 across the north, 3 south, 4 on the centre, B and C on the rim; no D.
-    public static IReadOnlyList<Waymark> MintoWaymarks =>
-    [
-        new(WaymarkSlot.A, new Vector3(0f, 0f, -7.75f)),
-        new(WaymarkSlot.B, new Vector3(18.2f, 0f, -6.05f)),
-        new(WaymarkSlot.C, new Vector3(-6.85f, 0f, 17.9f)),
-        new(WaymarkSlot.One, new Vector3(-8.55f, 0f, -4.45f)),
-        new(WaymarkSlot.Two, new Vector3(8.7f, 0f, -4.4f)),
-        new(WaymarkSlot.Three, new Vector3(0f, 0f, 10f)),
-        new(WaymarkSlot.Four, new Vector3(0f, 0f, 0f)),
-    ];
-
     // The arena's SharedGroup EObjs (UcobZone), by the layout each binds to; the pieces are only
     // bound, never played.
     public class ArenaLayoutId

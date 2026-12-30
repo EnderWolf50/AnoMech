@@ -8,7 +8,7 @@ using AnoMech.Core.SimObjects;
 
 namespace AnoMech.Scenarios.Dsr.P3Nidhogg;
 
-public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioAi<DsrP3NidhoggState>
+public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioAi<DsrP3NidhoggState>
 {
     public enum ArrowFacing
     {
@@ -16,8 +16,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
         East,
     }
 
-    public virtual string Group => arrowFacing == ArrowFacing.West ? "NA" : "EU";
-    public virtual string Name => arrowFacing == ArrowFacing.West
+    public string Name => arrowFacing == ArrowFacing.West
         ? "Westhogg (NAUR): stack N; circle S, up E, down W, face west; towers H1-M1 NW, MT-R1 NE, OT-R2 SW, H2-M2 SE"
         : "Easthogg (LPDU): stack N; circle S, up W, down E, face east; towers H1-M1 NW, MT-R1 NE, OT-R2 SW, H2-M2 SE";
 
@@ -33,7 +32,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
     private const float SecondTowerSoakBeyond = 3f;
     private const float CounterBaitRadius = 16f;
     private const float CounterBaitBeyondTower = 1f;
-    protected const float TankSpotRadius = 3f;
+    private const float TankSpotRadius = 3f;
     private const float IdleRadius = 4f;
     private const float CleaveDodgeRadius = 6f;
     private const float InterceptDistance = 1.5f;
@@ -62,7 +61,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
     private static readonly float SouthEast = 3f * MathF.PI / 4f;
     private static readonly float SouthWest = 5f * MathF.PI / 4f;
 
-    protected virtual IReadOnlyDictionary<PartyRole, int> HomeCounterTower { get; } = new Dictionary<PartyRole, int>
+    private static readonly Dictionary<PartyRole, int> HomeCounterTower = new()
     {
         [PartyRole.MainTank] = 0, [PartyRole.PhysRangedDps] = 0,
         [PartyRole.ShieldHealer] = 1, [PartyRole.MeleeDpsB] = 1,
@@ -81,7 +80,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
     private Dictionary<SimEnemy, float> geirskogulLines = new();
     private HashSet<PartyRole> heldOutOfLines = new();
 
-    public virtual void Run(DsrP3NidhoggState stateParam, SimWorld worldParam)
+    public void Run(DsrP3NidhoggState stateParam, SimWorld worldParam)
     {
         state = stateParam;
         world = worldParam;
@@ -149,7 +148,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
 
     private static Vector3? Idle(PartyRole role) => role == PartyRole.MainTank ? TankSpot() : At(South, IdleRadius);
 
-    protected static Vector3 TankSpot() => At(North, TankSpotRadius);
+    private static Vector3 TankSpot() => At(North, TankSpotRadius);
 
     private Vector3 BehindNidhogg()
     {
@@ -340,7 +339,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
         return DsrP3NidhoggState.CounterTower(counterTower[role]);
     }
 
-    private Vector3? HomeCounterTowerSpot(PartyRole role) => DsrP3NidhoggState.CounterTower(HomeCounterTower[role]);
+    private static Vector3? HomeCounterTowerSpot(PartyRole role) => DsrP3NidhoggState.CounterTower(HomeCounterTower[role]);
 
     private static int NearestCounterTower(Vector3 position)
         => Enumerable.Range(0, 4).MinBy(i => Vector3.DistanceSquared(DsrP3NidhoggState.CounterTower(i), position));
@@ -363,9 +362,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
         }
     }
 
-    protected virtual bool LeavesTheBaitToOthers(PartyRole role) => false;
-
-    protected static bool IsMelee(PartyRole role) => role is PartyRole.MeleeDpsA or PartyRole.MeleeDpsB;
+    private static bool IsMelee(PartyRole role) => role is PartyRole.MeleeDpsA or PartyRole.MeleeDpsB;
 
     private static int FlexPreference(int clockwiseSteps) => clockwiseSteps switch { 1 => 0, 3 => 1, _ => 2 };
 
@@ -404,8 +401,7 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
             .Select(t => At(Compass.BearingOf(DsrP3NidhoggState.CounterTower(t)), DsrP3NidhoggState.CounterTowerRadius + CounterBaitBeyondTower)).ToList();
         var candidates = Enum.GetValues<PartyRole>().Where(r => !IsTank(r) && world.Party.Get(r) is { } m && m.IsAlive()).ToList();
         var pairs = spots.SelectMany(spot => candidates.Select(role => (spot, role, distance: Vector3.Distance(SoakingAt(role), spot))))
-            .OrderBy(p => Vector3.Distance(DsrP3NidhoggState.CounterTower(NearestCounterTower(SoakingAt(p.role))), p.spot)).ThenBy(p => LeavesTheBaitToOthers(p.role))
-            .ThenBy(p => p.distance).ThenBy(p => p.role);
+            .OrderBy(p => p.distance).ThenBy(p => p.role);
         foreach (var (spot, role, _) in pairs)
             if (!counterBait.ContainsKey(role) && !counterBait.ContainsValue(spot))
                 counterBait[role] = spot;
@@ -424,15 +420,11 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
         var (source, tether) = state.SoulTethers[index];
         var me = world.Party.Get(role);
         if (tether.B is { } holder && ReferenceEquals(holder, me))
-            return index == 0 ? TankSpot() : OffTankTetherSpot(source);
+            return index == 0 ? TankSpot() : At(Compass.BearingOf(source.Position), CounterBaitRadius);
         var toward = tether.B is { } current ? HeadingFor(current) - source.Position : Vector3.Zero;
         toward.Y = 0f;
-        return toward.Length() < HolderIsOnTheSourceWithin ? source.Position : source.Position + Vector3.Normalize(toward) * InterceptDistance;
+        return toward.LengthSquared() < 0.01f ? source.Position : source.Position + Vector3.Normalize(toward) * InterceptDistance;
     }
-
-    protected virtual float HolderIsOnTheSourceWithin => 0.1f;
-
-    protected virtual Vector3 OffTankTetherSpot(SimEnemy source) => At(Compass.BearingOf(source.Position), CounterBaitRadius);
 
     private Vector3 HeadingFor(SimCharacter member) =>
         member is ISimPartyMember { Role: var role } && sentTo.TryGetValue(role, out var spot) ? spot : member.Position;

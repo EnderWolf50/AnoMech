@@ -44,10 +44,6 @@ namespace AnoMech.Scenarios.Top.P5Sigma
         // same reason as HandBait.
         public RoleList HelloWorldJumpOrder { get; }
 
-        // The six without Hello World: those with Dynamis in the order they mark themselves, then
-        // those without.
-        public RoleList HelloWorldMarks { get; }
-
         public readonly Tower?[] Towers;
 
         public int FirstMissing;
@@ -91,8 +87,6 @@ namespace AnoMech.Scenarios.Top.P5Sigma
             Towers = (GlitchType == GlitchType.Mid ? MidGlitchTowers : FarGlitchTowers)
                      .Select(t => t == null ? t : t with { Position = AdjustedNorthA.Apply(t.Position) })
                      .ToArray();
-
-            HelloWorldMarks = RollMarks(party, overrides);
         }
 
         // Network-replay constructor: reconstructs the fields TopP5SigmaAi reads.
@@ -102,7 +96,7 @@ namespace AnoMech.Scenarios.Top.P5Sigma
         // chosen is carried as a bool.
         private TopP5SigmaState(
             SimParty party, PartyRole[] order, PartyRole[] dynamisTargets, PartyRole[] helloWorldTargets,
-            PartyRole[] handBait, PartyRole[] helloWorldJumpOrder, PartyRole[] helloWorldMarks, float newNorthARadians, float newNorthBRadians,
+            PartyRole[] handBait, PartyRole[] helloWorldJumpOrder, float newNorthARadians, float newNorthBRadians,
             bool towerNorthFlipped, bool glitchIsFar, bool spinnerIsClockwise, bool omegaFIsStaff, int firstMissing,
             int secondMissing)
         {
@@ -118,7 +112,6 @@ namespace AnoMech.Scenarios.Top.P5Sigma
             HelloWorldTargets = new RoleList(party, helloWorldTargets);
             HandBait = new RoleList(party, handBait);
             HelloWorldJumpOrder = new RoleList(party, helloWorldJumpOrder);
-            HelloWorldMarks = new RoleList(party, helloWorldMarks);
             Towers = [];
             FirstMissing = firstMissing;
             SecondMissing = secondMissing;
@@ -126,10 +119,10 @@ namespace AnoMech.Scenarios.Top.P5Sigma
 
         public static TopP5SigmaState FromNetworkReplay(
             SimParty party, PartyRole[] order, PartyRole[] dynamisTargets, PartyRole[] helloWorldTargets,
-            PartyRole[] handBait, PartyRole[] helloWorldJumpOrder, PartyRole[] helloWorldMarks, float newNorthARadians, float newNorthBRadians,
+            PartyRole[] handBait, PartyRole[] helloWorldJumpOrder, float newNorthARadians, float newNorthBRadians,
             bool towerNorthFlipped, bool glitchIsFar, bool spinnerIsClockwise, bool omegaFIsStaff, int firstMissing,
             int secondMissing)
-            => new(party, order, dynamisTargets, helloWorldTargets, handBait, helloWorldJumpOrder, helloWorldMarks, newNorthARadians,
+            => new(party, order, dynamisTargets, helloWorldTargets, handBait, helloWorldJumpOrder, newNorthARadians,
                    newNorthBRadians, towerNorthFlipped, glitchIsFar, spinnerIsClockwise, omegaFIsStaff, firstMissing,
                    secondMissing);
 
@@ -162,19 +155,6 @@ namespace AnoMech.Scenarios.Top.P5Sigma
             new(new Vector3(-17f, 0f, 0f), MinPlayers: 1),           // SOLO W (270°)
             null
         };
-
-        private RoleList RollMarks(SimParty party, TopP5SigmaStateOverrides overrides)
-        {
-            var free = PerRole.All.Where(r => !HelloWorldTargets.Contains(r)).ToList();
-            var withDynamis = rng.Shuffle(free.Where(DynamisTargets.Contains)).ToList();
-            foreach (var (role, mark) in overrides.Mark.Resolve(party.PlayerRole))
-            {
-                var from = withDynamis.IndexOf(role);
-                if (mark == SigmaMark.None || from < 0) continue;
-                (withDynamis[from], withDynamis[(int)mark]) = (withDynamis[(int)mark], withDynamis[from]);
-            }
-            return new RoleList(party, [.. withDynamis, .. rng.Shuffle(free.Except(withDynamis))]);
-        }
 
         private RoleList SelectWaveCannonTargets(RoleList tethers, (int First, int Second)? pinned)
         {

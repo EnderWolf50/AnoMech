@@ -31,10 +31,16 @@ public sealed record ArmRotation(int Mul, uint LockonId)
     public static readonly ArmRotation CounterClockwise = new(1, TopConstants.LockonId.RotateCcw);
 }
 
+public record NorthSouth(float Mul, byte EffectIndex)
+{
+    public static readonly NorthSouth North = new(1, 1);
+    public static readonly NorthSouth South = new(-1, 5);
+}
+
 public sealed class TopP5DeltaState
 {
     public IReadOnlyList<PartyRole> TetherOrder { get; }
-    public Direction EyeSpawn { get; }
+    public NorthSouth EyeSpawn { get; }
     public IReadOnlyList<ArmRotation> ArmRotations { get; } // length 6, one per arm, rolled independently
     public IReadOnlyList<uint> FistColors { get; }    // length 8, each half has two BNpcBaseId.RocketPunchYellow and two RocketPunchBlue
     public IReadOnlyList<Side> ArmHandedness { get; } // length 6, three Left and three Right
@@ -44,9 +50,8 @@ public sealed class TopP5DeltaState
     public int PlayerMonitorIndex { get; }   // 0..3
     
     public PartyRole PlayerMonitorRole => TetherOrder[PlayerMonitorIndex];
-    // One on each blue pair, 0..1 and 2..3.
-    public int NearWorldTetherIndex { get; }
-    public int FarWorldTetherIndex { get; }
+    public int NearWorldTetherIndex { get; } // 0..3, distinct from FarWorldTetherIndex
+    public int FarWorldTetherIndex { get; }  // 0..3, distinct from NearWorldTetherIndex
 
     // The seat that asked to eat Beyond Defence, and the seats that asked not to. Both are
     // resolved at run start; who actually gets hit is picked at t=35.7s from proximity.
@@ -78,7 +83,6 @@ public sealed class TopP5DeltaState
         var beyond = Requests(overrides.BeyondDefence, playerRole);
 
         SeatTethers(rng, roles, tethers, monitors, hellos, beyond);
-        SeparateHelloWorldPairs(roles, tethers, monitors, hellos, beyond);
         if (overrides.TetherOrder is { } order) roles = order.ToArray();
         TetherOrder = roles;
 
@@ -93,7 +97,7 @@ public sealed class TopP5DeltaState
                 case HelloWorldOption.No:   wantsNear[role] = false; wantsFar[role] = false; break;
             }
 
-        EyeSpawn = overrides.EyeSpawn ?? rng.NextCardinal();
+        EyeSpawn = overrides.EyeSpawn ?? (rng.Next(2) == 0 ? NorthSouth.North : NorthSouth.South);
         var rotations = Enumerable.Range(0, 6).Select(_ => rng.Next(2) == 0 ? ArmRotation.Clockwise : ArmRotation.CounterClockwise).ToArray();
         ArmRotations = overrides.ArmRotations ?? rotations;
         var arms = ShuffleSides(rng);
@@ -114,18 +118,8 @@ public sealed class TopP5DeltaState
 
         PlayerMonitorIndex = PickCloseSlot(rng, roles, monitors);
 
-        // The one asked for is placed first, so the other comes from the remaining pair.
-        int near, far;
-        if (wantsFar.ContainsValue(true) && !wantsNear.ContainsValue(true))
-        {
-            far = PickCloseSlot(rng, roles, wantsFar);
-            near = PickCloseSlot(rng, roles, wantsNear, far, far ^ 1);
-        }
-        else
-        {
-            near = PickCloseSlot(rng, roles, wantsNear);
-            far = PickCloseSlot(rng, roles, wantsFar, near, near ^ 1);
-        }
+        var near = PickCloseSlot(rng, roles, wantsNear);
+        var far  = PickCloseSlot(rng, roles, wantsFar, near);
         NearWorldTetherIndex = near;
         FarWorldTetherIndex  = far;
         NearWorldRole = TetherOrder[near];
@@ -140,8 +134,8 @@ public sealed class TopP5DeltaState
         => setting.Resolve(playerRole).ToDictionary(x => x.Role, x => x.Value);
 
     // Slots 0-1 = close inner, 2-3 = close outer, 4-5 = far inner, 6-7 = far outer. Every seat
-    // that asked for a band is swapped into it, the narrowest bands first and then in seat order; a
-    // seat arriving at a band whose slots are all claimed keeps whatever the shuffle gave it.
+    // that asked for a band is swapped into it in seat order; a seat arriving at a band whose
+    // slots are all claimed keeps whatever the shuffle gave it.
     private static void SeatTethers(
         Rng rng, PartyRole[] roles,
         Dictionary<PartyRole, PlayerTetherAssignment> tethers,
@@ -150,10 +144,9 @@ public sealed class TopP5DeltaState
         Dictionary<PartyRole, bool> beyond)
     {
         var claimed = new bool[8];
-        var requests = PerRole.All.Select(role => (Role: role, Valid: SlotsFor(EffectiveTether(role, tethers, monitors, hellos, beyond))));
-        foreach (var (role, valid) in requests.OrderBy(request => request.Valid?.Length))
+        foreach (var role in PerRole.All)
         {
-            if (valid is null) continue;
+            if (SlotsFor(EffectiveTether(role, tethers, monitors, hellos, beyond)) is not { } valid) continue;
             var current = Array.IndexOf(roles, role);
             if (Array.IndexOf(valid, current) >= 0) { claimed[current] = true; continue; }
             var free = valid.Where(s => !claimed[s]).ToArray();
@@ -166,33 +159,6 @@ public sealed class TopP5DeltaState
             (roles[current], roles[target]) = (roles[target], roles[current]);
             claimed[target] = true;
         }
-    }
-
-    // When the seats that asked for Near and Far share a blue pair, one not held to its band trades
-    // places with a seat of the other pair that isn't either.
-    private static void SeparateHelloWorldPairs(
-        PartyRole[] roles,
-        Dictionary<PartyRole, PlayerTetherAssignment> tethers,
-        Dictionary<PartyRole, bool> monitors,
-        Dictionary<PartyRole, HelloWorldOption> hellos,
-        Dictionary<PartyRole, bool> beyond)
-    {
-        var near = SlotOf(HelloWorldOption.Near);
-        var far = SlotOf(HelloWorldOption.Far);
-        if (near is < 0 or >= 4 || far is < 0 or >= 4 || near / 2 != far / 2) return;
-        var otherPair = near / 2 == 0 ? new[] { 2, 3 } : [0, 1];
-        foreach (var mover in new[] { far, near }.Where(slot => !IsHeld(slot)))
-            foreach (var slot in otherPair.Where(slot => !IsHeld(slot)))
-            {
-                (roles[mover], roles[slot]) = (roles[slot], roles[mover]);
-                return;
-            }
-        DiagnosticLog.Info("[TopP5Delta] The Near and Far seats are both held to one blue pair; the Far request goes unmet.");
-
-        int SlotOf(HelloWorldOption option)
-            => hellos.Where(h => h.Value == option).OrderBy(h => (int)h.Key).Select(h => Array.IndexOf(roles, h.Key)).DefaultIfEmpty(-1).First();
-        bool IsHeld(int slot) => EffectiveTether(roles[slot], tethers, monitors, hellos, beyond)
-            is PlayerTetherAssignment.CloseInner or PlayerTetherAssignment.CloseOuter;
     }
 
     // A seat's other choices constrain its band: Beyond Defence is taken close inner, and
@@ -239,17 +205,17 @@ public sealed class TopP5DeltaState
 
     // Network-replay constructor: reconstructs the fields TopP5DeltaAi reads. BeyondDefenseTarget
     // starts null -- not knowable at run start, set later via TopP5DeltaBeyondDefenseUpdateMessage
-    // (same pattern as Umad P2 Forsaken's P2LockonsUpdateMessage). Side/ArmRotation are
+    // (same pattern as Umad P2 Forsaken's P2LockonsUpdateMessage). Side/NorthSouth/ArmRotation are
     // carried as bools (two named static instances each, no delegate). ArmHandedness/
     // NearWorldTetherIndex/Beyond Defence requests are harmless placeholders -- only the scenario's own host-only resolution reads them.
     private TopP5DeltaState(
         PartyRole[] tetherOrder, uint[] fistColors, int playerMonitorIndex,
-        bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, float eyeSpawnRadians,
+        bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, bool eyeSpawnIsNorth,
         bool swivelCannonSideIsLeft, bool[] armRotatesClockwise, PartyRole farWorldRole,
         PartyRole nearWorldRole, int farWorldTetherIndex)
     {
         TetherOrder = tetherOrder;
-        EyeSpawn = new Direction(eyeSpawnRadians);
+        EyeSpawn = eyeSpawnIsNorth ? NorthSouth.North : NorthSouth.South;
         FistColors = fistColors;
         ArmHandedness = [];
         ArmRotations = armRotatesClockwise.Select(cw => cw ? ArmRotation.Clockwise : ArmRotation.CounterClockwise).ToList();
@@ -267,11 +233,11 @@ public sealed class TopP5DeltaState
 
     public static TopP5DeltaState FromNetworkReplay(
         PartyRole[] tetherOrder, uint[] fistColors, int playerMonitorIndex,
-        bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, float eyeSpawnRadians,
+        bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, bool eyeSpawnIsNorth,
         bool swivelCannonSideIsLeft, bool[] armRotatesClockwise, PartyRole farWorldRole,
         PartyRole nearWorldRole, int farWorldTetherIndex)
         => new(tetherOrder, fistColors, playerMonitorIndex, playerMonitorSideIsLeft, omegaMonitorSideIsLeft,
-               eyeSpawnRadians, swivelCannonSideIsLeft, armRotatesClockwise, farWorldRole, nearWorldRole,
+               eyeSpawnIsNorth, swivelCannonSideIsLeft, armRotatesClockwise, farWorldRole, nearWorldRole,
                farWorldTetherIndex);
 
     private static Side RandomSide(Rng rng) => rng.Next(2) == 0 ? Side.Left : Side.Right;

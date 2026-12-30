@@ -26,11 +26,6 @@ public class UltimateSuppressionState
     // Which spread spot each non-tank takes, resolved here so a peer's replay can't re-roll it.
     public int[] SuppressionSpotOrder { get; private init; } = [];
 
-    // What the party plans for, so a strat may set it: standing in the area hits under tank limit
-    // break 3, and which tank has Thermal Low left.
-    public bool LivesUnderTankLimitBreak3 { get; set; }
-    public PartyRole ThermalLowTank { get; set; } = PartyRole.MainTank;
-
     // The rest is the host's alone: no Ai reads it, so a replay leaves it at its default.
     public PartyRole ThermalLowHealer { get; }
     public uint[] AetherochemicalLasers { get; } = [];

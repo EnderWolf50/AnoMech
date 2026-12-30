@@ -11,7 +11,7 @@ public enum SeverityKind
 }
 
 // How big a hit is, coarsely: who can live through it, and on how much mitigation.
-public sealed record Severity(SeverityKind Kind, float MinMitigation = 0f, bool PiercesInvulnerability = false)
+public sealed record Severity(SeverityKind Kind, float MinMitigation = 0f)
 {
     public static readonly Severity Normal = new(SeverityKind.Normal);
     public static readonly Severity TankBuster = new(SeverityKind.TankBuster);
@@ -28,9 +28,6 @@ public sealed record Severity(SeverityKind Kind, float MinMitigation = 0f, bool 
 
     // Checked on the human player only: a bot always passes.
     public Severity MinMit(float required) => this with { MinMitigation = required };
-
-    // A tank's invulnerability counts for nothing against it.
-    public Severity PiercingInvulnerability() => this with { PiercesInvulnerability = true };
 
     // Out of NominalHealth: what the flytext shows and how far the HP bar drops, never whether it kills.
     public const uint NominalHealth = 100_000u;

@@ -66,7 +66,6 @@ public static class TopConstants
         public const uint OmegaF = 15713;         // P2 variant
         public const uint OmegaMClone = 15714;        // P2 Omega-M
         public const uint OmegaFClone = 15715;        // P2 Omega-F
-        public const uint OmegaFinal = 15717;         // P3 and P4 boss
         public const uint BeetleHelper = 15724;       // 0x3D6C — beetle / sigma helper visual
         public const uint FinalHelper = 14669;        // 0x394D — wave cannon spinner / ultimate visual
         public const uint RightArmUnit = 15719;       // 0x3D67 — Hyper Pulse caster
@@ -76,9 +75,6 @@ public static class TopConstants
         public const uint RocketPunchYellow = 15709;  // 0x3D5D — RocketPunch1 (color 0)
         public const uint RocketPunchBlue = 15710;    // 0x3D5E — RocketPunch2 (color 1)
         public const uint AlphaOmega = 15725;         // 0x3D6D — P6 Alpha Omega boss
-        public const uint CosmoMeteor = 15726;
-        public const uint CosmoComet = 15727;
-        public const uint OmegaBeetle = 15708;        // 0x3D5C — P1 boss
     }
 
     public static class BNpcLayoutId
@@ -99,7 +95,6 @@ public static class TopConstants
         public const uint RocketPunchYellow = 0x91D1E8;
         public const uint RocketPunchBlue = 0x91D1E9;
         public const uint AlphaOmega = 0x91E4E6;
-        public const uint OmegaFinal = 0x91E420;
     }
 
     public static class BNpcNameId
@@ -111,15 +106,12 @@ public static class TopConstants
         public const uint OmegaM_1DD3 = 7635;          // P2 Omega
         public const uint OmegaBeetle = 7695;
         public const uint OmegaFinal = 7636;
-        public const uint OmegaIntermission = 7666;   // speaks between P2 and P3
         public const uint RightArmUnit = 7638;        // 0x1DD6 — log name for BNpc 0x3D67
         public const uint LeftArmUnit = 7637;
         public const uint OpticalUnit = 7640;
         public const uint RocketPunch = 7696;
         public const uint RearPowerUnit = 7639;
         public const uint AlphaOmega = 12256;
-        public const uint CosmoMeteor = 12259;
-        public const uint CosmoComet = 12260;
     }
 
     public static class BattleTalkId
@@ -128,26 +120,6 @@ public static class TopConstants
         public const uint UnknownAugmentation = 35817;
         public const uint AmplificationInconsistent = 35818;
         public const uint BeginHypothesis = 35819;
-        public const uint InitiatingDirectAnalysis = 35800;
-        public const uint Pantokrator = 35801;
-        public const uint HelloWorld = 35809;
-        public const uint ImitationOfMortalForm = 35805;
-        public const uint ReconfigurationSequence = 35806;
-        public const uint BlipBloopBleep = 35807;
-        public const uint ExperimentConcluded = 35808;
-        public const uint CriticalDamageDetected = 35810;
-
-        public const uint IAmTheOmega = 35821;
-        public const uint PathThroughTheExpanse = 35828;
-        public const uint TenMillionSuns = 35829;
-        public const uint FlamesOfTheDragonstar = 35830;
-        public const uint VelocityOfAWyrm = 35831;
-        public const uint TestNearsItsConclusion = 35832;
-        public const uint ImpactInvitingExtinction = 35833;
-        public const uint MostFeebleOfSpecies = 35834;
-        public const uint IncomprehensibleStrength = 35835;
-        public const uint UnmeasurableMight = 35836;
-        public const uint ClaimingThisVictory = 35837;
     }
 
     public static class EObjId
@@ -156,7 +128,6 @@ public static class TopConstants
         public const uint TowerTimer = 2013244;
         public const uint TowerSolo = 2013245;
         public const uint TowerPair = 2013246;
-        public const uint IntermissionVoidzone = 2013217;
 
         // EObjSetState p2 for both towers.
         public const uint TowerStateUnk = 0x800503FE;
@@ -166,10 +137,6 @@ public static class TopConstants
 
         // Sigma's tower spots on the 22.5°-offset ring each have their own layout, clockwise from NNE.
         public static readonly uint[] TowerRingLayoutIds = [0x945286, 0x945287, 0x945288, 0x945289, 0x94528A, 0x94528B, 0x94528C, 0x94528D];
-
-        // Program Loop's, by cardinal from N: the spot clockwise of it, then the one counter-clockwise.
-        public static readonly (uint Clockwise, uint CounterClockwise)[] LoopTowerLayoutIds =
-            [(0x91D93C, 0x91D93B), (0x91D93E, 0x91D93D), (0x91D941, 0x91D940), (0x91D943, 0x91D942)];
     }
 
     public static class ActionId
@@ -283,27 +250,6 @@ public static class TopConstants
         public const uint HwTetherBreak = 31587;                    // Helper->self, no cast, range 100 circle — raidwide hit on tether break
         public const uint HwTetherFail = 32505;                     // Helper->self, no cast, range 100 circle — wipe when a tether expires unbroken
 
-        // -- P1 Program Loop --
-        public const uint ProgramLoopP1 = 31491;
-        public const uint BlasterP1 = 31495;                        // 7.9s cast, the first set
-        public const uint BlasterP1Repeat = 31496;                  // no cast, the second and third
-        public const uint BlasterP1Last = 31497;                    // no cast, the fourth
-        // -- P1 Pantokrator --
-        public const uint Pantokrator = 31499;
-        // -- P3 Hello World --
-        public const uint HelloWorld = 31573;
-        public const uint CriticalUnderflowBug = 31578;             // Helper->player, no cast, range 5 circle — red rot runs out
-        public const uint CriticalPerformanceBug = 31579;           // Helper->player, no cast, range 5 circle — blue rot runs out
-        public const uint CascadingLatentDefectExpired = 31581;     // red tower debuff runs out before its rot
-        public const uint LatentPerformanceDefectExpired = 31582;   // blue tower debuff runs out before its rot
-        public const uint CascadingLatentDefect = 31583;            // Helper->self, 10s cast, range 6 circle — red tower
-        public const uint LatentPerformanceDefect = 31584;          // Helper->self, 10s cast, range 6 circle — blue tower
-        public const uint CascadingLatentDefectUnsoaked = 31585;
-        public const uint LatentPerformanceDefectUnsoaked = 31586;
-        public const uint CriticalError = 31588;
-        public const uint LatentDefect = 31599;                     // Final Omega's own bar while the towers are up
-        public const uint AutoAttackP3 = 31744;
-
         // -- P2 Party Synergy --
         public const uint Firewall = 31552;
         public const uint Firewall_7B41 = 31553;
@@ -314,37 +260,6 @@ public static class TopConstants
         public const uint CondensedWaveCannonKyrios = 31503;
         public const uint DiffuseWaveCannonKyrios = 31504;
         public const uint GuidedMissileKyrios = 31502;
-
-        // -- P3 Intermission --
-        public const uint DieF = 31507;                             // Omega-M going down in its Omega-F form
-        public const uint IntermissionTeleportM = 31561;
-        public const uint IntermissionTeleportF = 31562;
-        public const uint IntermissionMergeStart = 31563;
-        public const uint IntermissionMergeEnd = 31564;
-        public const uint ColossalBlow = 31566;                     // arm unit->self, 2s cast, range 11 circle
-        public const uint WaveRepeater1 = 31567;                    // Helper->location, 5s cast, range 6 circle
-        public const uint WaveRepeater2 = 31568;                    // 6-12 donut
-        public const uint WaveRepeater3 = 31569;                    // 12-18 donut
-        public const uint WaveRepeater4 = 31570;                    // 18-24 donut
-
-        // -- P3 Monitors --
-        public const uint P4Teleport = 31558;                       // to the arena centre, in P3 too
-        public const uint P3End = 31559;                            // the boss's own exit as P3 ends
-        public const uint IonEfflux = 31560;                        // 10s cast, P3's enrage
-        public const uint FinalOmegaMonitorRight = 31595;           // 10s cast, visual
-        public const uint FinalOmegaMonitorLeft = 31596;
-        // -- P4 Blue Screen --
-        public const uint P4Begin = 31610;
-        public const uint BlueScreen = 31611;                       // 8s cast, visual
-        public const uint BlueScreenAoe = 31612;                    // Helper->self, 1s cast, raidwide
-        public const uint P4WaveCannonProtean = 31614;              // its lingering line is WaveCannon_7B80
-        public const uint P4WaveCannonStack = 31615;                // Helper->player, line stack from the centre
-        public const uint P4WaveCannonStackMarker = 22393;          // Helper->player
-        public const uint P4WaveCannonVisualStart = 31617;          // 5s cast
-        public const uint P4WaveCannonVisual1 = 31618;
-        public const uint P4WaveCannonVisual2 = 32534;
-        public const uint P4WaveCannonVisual3 = 31619;
-        public const uint P4WaveCannonVisual4 = 31620;
 
         // -- P6 Wave Cannon 2 / Cosmo (Alpha Omega) --
         public const uint CosmoMemory = 31649;                      // 0x7BA1
@@ -363,18 +278,6 @@ public static class TopConstants
         public const uint WaveCannon_7BAF = 31663;                  // 0x7BAF
         public const uint AlphaOmegaAutoAttack = 31747;            // 0x7C03
         public const uint Unknown7ddf = 32223;                      // 0x7DDF
-
-        // -- P6 Alpha Omega --
-        public const uint RunMi = 31648;                            // the enrage
-        public const uint CosmoMeteor = 31664;
-        public const uint CosmoMeteorEnd = 31665;
-        public const uint CosmoMeteorPuddle = 31666;
-        public const uint CosmoMeteorStack = 31667;
-        public const uint CosmoMeteorFlare = 31668;
-        public const uint CosmoMeteorEnrage = 31669;                // the comets' and meteors'
-        public const uint MagicNumber = 31670;
-        public const uint CosmoMeteorSpread = 32699;
-        public const uint FlashGale = Unknown7ddf;
         public const uint Inhale = 32337;                           // 0x7E51
     }
 
@@ -392,15 +295,9 @@ public static class TopConstants
         public const ushort HWPrepRemoteTether = 3441;              // 'remote code smell'
         public const ushort HWLocalTether = 3529;                   // 'local regression'
         public const ushort HWRemoteTether = 3530;                  // 'remote regression'
-        public const ushort DeltaPrepLocalTether = 3440;            // 'local code smell'
-        public const ushort DeltaPrepRemoteTether = 3504;           // 'remote code smell'
-        public const ushort DeltaLocalTether = 1672;                // 'local regression'
-        public const ushort DeltaRemoteTether = 1673;               // 'remote regression'
         public const ushort PlayerMonitorRight = 3452;
         public const ushort PlayerMonitorLeft = 3453;
         public const ushort Looper = 3456;
-        public const ushort SniperCannonFodder = 3425;
-        public const ushort HighPoweredSniperCannonFodder = 3426;
         public const ushort MidGlitch = 3427;
         public const ushort FarGlitch = 3428;
         public const ushort OmegaF = 1675;
@@ -409,40 +306,9 @@ public static class TopConstants
         public const ushort Superfluid = 1676;
         public const ushort FirstInLine = 3004;
         public const ushort SecondInLine = 3005;
-        public const ushort ThirdInLine = 3006;
-        public const ushort FourthInLine = 3451;
-        public const ushort DamageDown = 2911;
-        // P1 Pantokrator, by round: 12, 18, 24 and 30s.
-        public static readonly IReadOnlyList<ushort> GuidedMissileKyriosIncoming = [3424, 3495, 3496, 3497];
-        public static readonly IReadOnlyList<ushort> CondensedWaveCannonKyriosIncoming = [3507, 3508, 3509, 3510];
-        public const ushort MemoryLoss = 1626;
         public const ushort HPPenalty = 3401;
         public const ushort CodeMi = 3447;                          // 0xD77 — P6 Alpha Omega 'Code M/i' form
         public const ushort BrilliantDynamis = 3446;
-        public const ushort SparkOfDynamis = 3448;                  // a spent Brilliant Dynamis
-        public const ushort MagicNumber = 3532;
-        public const ushort CosmoMeteorForm = 2056;                 // on Alpha Omega
-        // Tank limit break 3, one per job.
-        public const ushort LastBastion = 196;
-        public const ushort LandWaker = 863;
-        public const ushort DarkForce = 864;
-        public const ushort GunmetalSoul = 1931;
-        public const ushort HWPrepStack = 3436;
-        public const ushort HWPrepDefamation = 3437;
-        public const ushort HWPrepRedRot = 3438;
-        public const ushort HWPrepBlueRot = 3439;
-        public const ushort HWStack = 3524;
-        public const ushort HWDefamation = 3525;
-        public const ushort HWRedRot = 3526;
-        public const ushort HWBlueRot = 3429;
-        public const ushort HWNeedStack = 3434;
-        public const ushort HWNeedDefamation = 3527;
-        public const ushort HWRedTower = 3528;
-        public const ushort HWBlueTower = 3435;
-        public const ushort HWImmuneStack = 3430;
-        public const ushort HWImmuneDefamation = 3431;
-        public const ushort HWImmuneRedRot = 3432;
-        public const ushort HWImmuneBlueRot = 3433;
     }
 
     // Transformation rows Omega's form statuses carry as their param.
@@ -481,8 +347,6 @@ public static class TopConstants
         public const uint PlaystationO = 416;
         public const uint PlaystationTr = 417;
         public const uint WaveCannon = 244;
-        public const uint WaveCannonKyrios = 23;
-        public const uint CosmoMeteorFlare = 346;
 
         public static readonly IReadOnlyList<uint> Playstation = [PlaystationX, PlaystationSq, PlaystationO, PlaystationTr];
     }
@@ -497,9 +361,7 @@ public static class TopConstants
         public const float ArenaRadius = 20f;                       // TOP arena ring
         public const float PunchBackDistance = 2f;
         public const float HyperPulseStep = MathF.PI / 9f;          // 20° in radians
-        public const float HwTetherBreakDistance = 10f;             // UNVERIFIED; remote (short) breaks above; local (long) breaks below
-        public const float DeltaTetherBreakDistance = 9f;           // UNVERIFIED; as above, for Delta's tethers
-        public const float HwRotPassRadius = 1.5f;                  // UNVERIFIED
+        public const float HwTetherBreakDistance = 10f;             // remote (short) breaks above; local (long) breaks below
         public const float RocketPunchAoeRadius = 3f;
         public const float BeyondDefenseAoeRadius = 5f;
         public const float BeyondStrengthSafeRadius = 10f;          // donut inner safe radius (ffxiv_bossmod: range 10-40)
@@ -522,8 +384,8 @@ public static class TopConstants
         public const float TowerRadius = 3f;
         
         public static readonly Placement SuperliminalSteelOmenPlacement =  new(new Vector3(0, 0.000f, 9.9f), MathF.PI);
-        public static readonly Vector3 SuperliminalSteelOmenTargetR = new(22f, 0f, 49.50f);        
-        public static readonly Vector3 SuperliminalSteelOmenTargetL = new(-22f, 0, 49.50f);
+        public static readonly Vector3 SuperliminalSteelOmenTargetR = new(21.21f, 0f, 49.50f);        
+        public static readonly Vector3 SuperliminalSteelOmenTargetL = new(-21.21f, 0, 49.50f);
         public static readonly Placement[] ArmUnitPlacements =
         [
             new(new Vector3(-17.3205f, 0f, -10f), MathF.PI / 3f),      // NW
@@ -537,9 +399,7 @@ public static class TopConstants
 
     public static class BgmId
     {
-        public const ushort TopP1 = 962;
         public const ushort TopP2 = 963;
-        public const ushort TopP3 = 950;
         public const ushort TopP5 = 964; 
         public const ushort TopP6 = 951;
     }

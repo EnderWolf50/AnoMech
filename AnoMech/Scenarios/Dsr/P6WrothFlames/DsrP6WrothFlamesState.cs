@@ -34,7 +34,6 @@ public sealed class DsrP6WrothFlamesState
     ];
 
     public IReadOnlyDictionary<PartyRole, WrothFlame> Flame { get; }
-    public IReadOnlyDictionary<PartyRole, WrothMark> PickedMarks { get; }
     public PartyRole Atonement { get; }
     public Direction SecondWave { get; }
     public Direction ThirdWave => SecondWave.Flip();
@@ -47,8 +46,7 @@ public sealed class DsrP6WrothFlamesState
 
     public DsrP6WrothFlamesState(Rng rng, PartyRole playerRole, DsrP6WrothFlamesStateOverrides overrides)
     {
-        Flame = DealFlames(rng, overrides.ResolveFlames(playerRole));
-        PickedMarks = overrides.Mark.Resolve(playerRole).ToDictionary(x => x.Role, x => x.Value);
+        Flame = DealFlames(rng, overrides.Flame.Resolve(playerRole));
         Atonement = overrides.Atonement ?? rng.NextDpsRole();
         SecondWave = overrides.SecondWave ?? rng.NextIntercardinal();
         orbPatterns = [rng.Next(OrbRows.Length), rng.Next(OrbRows.Length), rng.Next(OrbRows.Length)];

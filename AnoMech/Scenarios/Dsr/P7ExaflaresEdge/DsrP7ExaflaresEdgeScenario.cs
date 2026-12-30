@@ -18,7 +18,7 @@ public sealed class DsrP7ExaflaresEdgeScenario : IScenario
     public IPhase Phase => DsrZone.P7;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7ExaflaresEdgeAi(), new DsrP7ExaflaresEdgeTwAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7ExaflaresEdgeAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

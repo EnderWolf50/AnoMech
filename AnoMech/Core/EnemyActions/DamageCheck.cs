@@ -17,7 +17,7 @@ internal static class DamageCheck
         var vuln = CarriedVulnerability(target, spec);
         if (vuln is { RequiredMitigation: null }) return Loc.T("had vuln up debuff");
         if (severity.Kind == SeverityKind.TankBuster && !IsTank(target)) return Loc.T("tank buster");
-        if (Survives(target, party, MathF.Max(severity.MinMitigation, vuln?.RequiredMitigation ?? 0f), type, severity.PiercesInvulnerability)) return null;
+        if (Survives(target, party, MathF.Max(severity.MinMitigation, vuln?.RequiredMitigation ?? 0f), type)) return null;
         return vuln != null ? Loc.T("not enough mitigation for a hit with vuln up") : Loc.T("not enough mitigation");
     }
 
@@ -38,12 +38,10 @@ internal static class DamageCheck
     }
 
     // Only a human's own statuses are ever checked: a bot always passes. Spends the target's shields.
-    private static bool Survives(SimCharacter target, SimParty party, float requiredMitigation, DamageType type, bool piercesInvulnerability)
+    private static bool Survives(SimCharacter target, SimParty party, float requiredMitigation, DamageType type)
     {
         if (requiredMitigation <= 0f || !ChecksMitigation(target, party)) return true;
-        var statusIds = target.ActiveStatusSnapshot.Select(s => s.StatusId);
-        if (piercesInvulnerability) statusIds = statusIds.Where(id => !Mitigation.IsInvulnerability(id));
-        var effective = Mitigation.Effective(statusIds, type);
+        var effective = Mitigation.Effective(target.ActiveStatusSnapshot.Select(s => s.StatusId), type);
         Mitigation.SpendShields(target);
         var survives = effective >= requiredMitigation - 0.0005f;
         DiagnosticLog.Info($"[EnemyAction] Mitigation check: {(target as ISimPartyMember)?.Role} has {effective:P1} against {type}, needs {requiredMitigation:P1} -- {(survives ? "survives" : "dies")}.");

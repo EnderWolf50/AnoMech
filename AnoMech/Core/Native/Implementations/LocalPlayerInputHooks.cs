@@ -36,8 +36,6 @@ public sealed unsafe class LocalPlayerInputHooks : ILocalPlayerInput
 
     // Latched on a real action press; drained once per frame by SimPlayer.
     private bool actionUsedSincePoll;
-
-    public Vector3? LastActionLocation { get; private set; }
     public bool PollActionUsed()
     {
         var used = actionUsedSincePoll;
@@ -281,7 +279,6 @@ public sealed unsafe class LocalPlayerInputHooks : ILocalPlayerInput
         if (result)
         {
             actionUsedSincePoll = true;
-            LastActionLocation = location == null ? null : *location;
             ActionExecuted?.Invoke(actionType, ran, targetId);
         }
         return result;

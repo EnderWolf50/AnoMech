@@ -19,7 +19,7 @@ public class UltimatePredationScenario : IMultiplayerReplayable
     public string Name => "Ultimate Predation";
     public IPhase Phase => UwuZone.Ultima;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimatePredationAi(), new UltimatePredationTwAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimatePredationAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
 
@@ -524,8 +524,7 @@ public class UltimatePredationScenario : IMultiplayerReplayable
     }
 
     private void CrimsonCycloneAwaken(Placement placement)
-        => world.Events.Add(22.48f, () => ifrit?.CastFromHelper(
-            state.LivesThroughTheCross ? Actions.CrimsonCycloneAwakenMitigated : Actions.CrimsonCycloneAwaken, at: placement));
+        => world.Events.Add(22.48f, () => ifrit?.CastFromHelper(Actions.CrimsonCycloneAwaken, at: placement));
 
     private void BombBoulder(float spawnOffset, float buryOffset, float castOffset, float fadeOffset, Vector3 position)
     {

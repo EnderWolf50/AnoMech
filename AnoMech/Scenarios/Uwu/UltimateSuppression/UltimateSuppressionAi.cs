@@ -11,7 +11,6 @@ namespace AnoMech.Scenarios.Uwu.UltimateSuppression;
 public class UltimateSuppressionAi : IScenarioAi<UltimateSuppressionState>
 {
     public string Name => "NAUR";
-    public string Group => "NA";
 
     private static readonly Placement West = new(new(-18.5f, 0, 0), Geometry.LookAtCenterRotation[DirectionEnum.W]);
     private UltimateSuppressionState state = null!;

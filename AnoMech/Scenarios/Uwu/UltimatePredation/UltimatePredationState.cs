@@ -22,8 +22,6 @@ public class UltimatePredationState
     public PartyRole? UltimaLandslideBait { get; }
     public PartyRole? TitanLandslideBait { get; }
     public IReadOnlyList<PartyRole>? FeatherRainTargets { get; }
-    // Set by a strat that stacks mitigation for Crimson Cyclone's cross and stands in it.
-    public bool LivesThroughTheCross { get; set; }
 
     public readonly Rng Rng = Rng.Detached;
 

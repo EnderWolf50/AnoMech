@@ -1,6 +1,3 @@
-using System.Linq;
-using System.Numerics;
-using AnoMech.Core.Game;
 using AnoMech.Core.Game.Party;
 using AnoMech.Core.Native.Interfaces;
 using AnoMech.Core.SimObjects;
@@ -32,30 +29,18 @@ internal sealed class LimitBreakHandler : IUserActionHandler
         };
     }
 
-    internal static void StartCast(SimParty party, SimCharacter user, uint actionId)
+    private static void StartCast(SimParty party, SimCharacter user, uint actionId)
     {
         foreach (var member in party.AllMembers()) member.ActorControl.LimitBreakCast(actionId, member == user);
     }
 
     // The client's handler empties the HUD gauge; Spend only keeps FilledBars in step.
-    internal static void Resolve(SimParty party, SimCharacter user, uint actionId, ulong targetId, Vector3? ground)
+    internal static void Resolve(SimParty party, SimCharacter user, uint actionId)
     {
         var group = Group((user as ISimPartyMember)?.Role, party.LimitBreak.FilledBars);
         foreach (var member in party.AllMembers()) member.ActorControl.LimitBreakResolve(actionId, member == user, group);
         party.LimitBreak.Spend();
-        user.SimEvents?.Raise(new LimitBreakLanded(user, actionId, AimOf(user, actionId, targetId, ground)));
         DiagnosticLog.Info($"[LimitBreak] {(user as ISimPartyMember)?.Role} used {Natives.Data.ActionName(actionId)} ({actionId}) -- the gauge is spent.");
-    }
-
-    // `ground` null: the player's own press, whose spot the client knows.
-    private static Placement AimOf(SimCharacter user, uint actionId, ulong targetId, Vector3? ground)
-    {
-        if (Plugin.Game?.World is not { } world) return user.Placement();
-        if (Natives.Data.Action(actionId)?.TargetArea == true && Natives.PlayerInput.LastActionLocation is { } pressed)
-            ground ??= world.Coordinates.ToLocal(pressed);
-        if (ground is { } spot) return new Placement(spot, user.Rotation);
-        var target = world.Children.OfType<SimEnemy>().FirstOrDefault(e => (ulong)e.GameObjectId == targetId);
-        return target is null ? user.Placement() : user.Placement().Face(target.Position);
     }
 
     // The server's 0x48 p3. Only tank LB1-3, physical-DPS LB3 and magic LB3 were observed; the

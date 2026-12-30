@@ -37,7 +37,7 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP5OmegaSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP5OmegaAi(), new TopP5OmegaTwAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP5OmegaAi()];
 
     // Exposed so MultiplayerManager can read the AI-relevant subset after a host Start and
     // broadcast it -- see UmadP3BlackHoleScenario.LastState for the pattern.
@@ -124,19 +124,11 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
         // pool instead of assuming an exact 2/4 split.
         while (tethers.Count < 2) tethers.Add(Pop(freeAgents));
         while (freeAgents.Count < 4) freeAgents.Add(Pop(tethers));
-        foreach (var (role, mark) in state.SecondMarks)
-            Renumber(mark.Kind() == OmegaMarkKind.Ignore ? tethers : freeAgents, role, mark.Number());
         return
         [
             state.HelloWorldTargets[2], state.HelloWorldTargets[3], tethers[0], tethers[1],
             freeAgents[0], freeAgents[1], freeAgents[2], freeAgents[3]
         ];
-    }
-
-    private static void Renumber(List<PartyRole> list, PartyRole role, int number)
-    {
-        var from = list.IndexOf(role);
-        if (from >= 0) (list[from], list[number]) = (list[number], list[from]);
     }
 
     private static PartyRole Pop(List<PartyRole> list)
@@ -270,10 +262,12 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
     {
         world.Events.Add(41.74f, () =>
         {
-            // Everyone on its side, topped up to two, all picked before the first circle lands.
-            var onSide = party.ActiveMembers().Count(member => member.Position.X * state.MonitorSide.Mul < 0f);
-            foreach (var target in party.Find.OnSideN(world.Rng, new Placement(new(0, 0, 0), MathF.PI), state.MonitorSide.Mul, Math.Max(2, onSide)))
-                finalOmega?.CastFromHelper(Actions.OversampledWaveCannon, target, at: new Placement(Vector3.Zero, 0f));
+            // Both picked before the first circle lands, so a death can't change the second pick.
+            var targets = party.Find.OnSideN(world.Rng, new Placement(new(0, 0, 0), MathF.PI), state.MonitorSide.Mul, 2);
+            if (targets.Count > 0)
+                finalOmega?.CastFromHelper(Actions.OversampledWaveCannon, targets[0], at: new Placement(Vector3.Zero, 0f));
+            if (targets.Count > 1)
+                finalOmega?.CastFromHelper(Actions.OversampledWaveCannon, targets[1], at: new Placement(Vector3.Zero, MathF.PI));
         });
     }
 
@@ -289,7 +283,7 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
             null, null,
         ];
         Vector3[] superliminalTargets = [Geometry.SuperliminalSteelOmenTargetR, Geometry.SuperliminalSteelOmenTargetL, Geometry.SuperliminalSteelOmenTargetR, Geometry.SuperliminalSteelOmenTargetL, default, default];
-        Direction[] superliminalDirections = [state.AttackDirections[0], state.AttackDirections[0], state.AttackDirections[2], state.AttackDirections[2], Direction.N, Direction.N];
+        Direction[] superliminalDirections = [state.AttackDirections[0], state.AttackDirections[0], state.AttackDirections[3], state.AttackDirections[3], Direction.N, Direction.N];
         float[] superliminalOffset = [-4f, -4f, 0, 0, 0, 0];
         float[] dynamisOffsets = [0, 0, 1, 1, 2, 2, 3, 3];
         var near1 = helloWorldFailures.Chain(state.HelloWorldTargets[0], true);
@@ -321,8 +315,7 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
         => LastState is { } s ? new TopP5OmegaAiReplayStateMessage(
             s.HelloWorldTargets.List, s.DoubleDynamicTargets.List, s.MonitorTargets.List, s.HelloWorld1JumpOrder.List,
             s.AttackDirections.Select(d => d.RadiansFromNorth).ToArray(), s.OmegaAttacks.ToArray(),
-            s.BettleSpawnDirection.RadiansFromNorth, s.FirstWaveCannonFront, s.MonitorSide == MonitorSide.Left,
-            s.HelloWorldMarks.List)
+            s.BettleSpawnDirection.RadiansFromNorth, s.FirstWaveCannonFront, s.MonitorSide == MonitorSide.Left)
         : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
@@ -331,7 +324,7 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
         var shadowState = TopP5OmegaState.FromNetworkReplay(
             replayWorld.Party, msg.HelloWorldTargets, msg.DoubleDynamicTargets, msg.MonitorTargets, msg.HelloWorld1JumpOrder,
             msg.AttackDirectionsRadians,
-            msg.OmegaAttacks, msg.BettleSpawnDirectionRadians, msg.FirstWaveCannonFront, msg.MonitorIsLeft, msg.HelloWorldMarks);
+            msg.OmegaAttacks, msg.BettleSpawnDirectionRadians, msg.FirstWaveCannonFront, msg.MonitorIsLeft);
         ((IScenarioAi<TopP5OmegaState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
     }

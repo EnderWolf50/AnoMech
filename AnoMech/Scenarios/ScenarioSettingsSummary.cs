@@ -89,17 +89,6 @@ public static class ScenarioSettingsSummary
         ("HelloWorldTypeOption", "Near") => Loc.T("Near"),
         ("HelloWorldTypeOption", "Far") => Loc.T("Far"),
         ("RelativityMark", _) => Fru.P3UltimateRelativity.FruP3UltimateRelativitySettingsWindow.Label((Fru.P3UltimateRelativity.RelativityMark)e),
-        ("OmegaMark", _) => Top.P5Omega.TopP5OmegaStateOverrides.Label((Top.P5Omega.OmegaMark)e),
-        ("SigmaMark", _) => Top.P5Sigma.TopP5SigmaStateOverrides.Label((Top.P5Sigma.SigmaMark)e),
-        ("FirstHands", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.FirstHands)e),
-        ("SniperDebuff", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.SniperDebuff)e),
-        ("IntermissionMark", _) => Top.P3Intermission.TopP3IntermissionStateOverrides.Label((Top.P3Intermission.IntermissionMark)e),
-        ("MonitorSide", _) => Top.P3Monitors.TopP3MonitorsStateOverrides.Label((Top.P3Monitors.MonitorSide)e),
-        ("MonitorMark", _) => Top.P3Monitors.TopP3MonitorsStateOverrides.Label((Top.P3Monitors.MonitorMark)e),
-        ("SwordMark", _) => Loc.T(e.ToString()),
-        ("StrengthMarker", "Blue") => Loc.T("Blue marker"),
-        ("StrengthMarker", "None") => Loc.T("No marker"),
-        ("WrothMark", _) => Dsr.P6WrothFlames.DsrP6WrothFlamesStateOverrides.Label((Dsr.P6WrothFlames.WrothMark)e),
         _ => e.ToString(),
     };
 

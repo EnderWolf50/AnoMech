@@ -98,17 +98,6 @@ public sealed class AiManager
         }, file, line);
     }
 
-    // Each tank's own invulnerability, by job.
-    public void Invulnerability(float time, IReadOnlyCollection<PartyRole> tanks, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
-    {
-        world.Events.Add(time, () =>
-        {
-            foreach (var role in tanks)
-                if (world.Party.Get(role) is ISimPartyMember member && JobActions.InvulnerabilityOf(member.ClassJob) is { } action)
-                    member.UseAction(action);
-        }, file, line);
-    }
-
     // A human in the seat provokes for themselves. The enemy is looked up when it fires: adds
     // spawn mid-run.
     public void Provoke(float time, PartyRole role, Func<SimEnemy?> enemy, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
