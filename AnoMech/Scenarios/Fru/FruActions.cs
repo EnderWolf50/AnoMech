@@ -62,6 +62,26 @@ public static class FruActions
         Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
     };
 
+    // -- P1 Fall of Faith --
+
+    public static readonly EnemyAction Sinblaze = new(ActionId.Sinblaze)
+    {
+        Area = new() { Size = MathF.PI / 4f },
+        Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.96f)],
+    };
+
+    public static readonly EnemyAction Sinsmite = new(ActionId.Sinsmite)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.96f)],
+    };
+
+    public static readonly EnemyAction BowShock = new(ActionId.BowShock)
+    {
+        Area = new() { Size = MathF.PI / 3f, ExcludeCaster = true },
+        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.96f)],
+    };
+
     // -- P2 Diamond Dust --
 
     public static readonly EnemyAction DiamondDust = new(ActionId.DiamondDust)

@@ -1,5 +1,6 @@
 namespace AnoMech.Core.Native.Interfaces;
 
+// LockMovement: also on for a bind, which the sheet keeps in a column of its own.
 // ParamEffect: what the status's param does (MovementSpeed reads it). ExclusionGroup: a character
 // holds at most one status of a non-zero group. Transfiguration: the param is the Transformation row
 // its holder turns into.

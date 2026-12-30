@@ -210,6 +210,16 @@ public static class FruConstants
         public const uint SinboundThunder = 40160;
         public const uint BurnMark = 40169;
 
+        // -- P1 Fall of Faith --
+        public const uint FallOfFaithFire = 40137;
+        public const uint SolemnChargeFire = 40138;
+        public const uint FallOfFaithLightning = 40140;
+        public const uint SolemnChargeLightning = 40141;
+        public const uint Sinsmite = 40142;
+        public const uint BowShock = 40143;
+        public const uint Sinblaze = 40156;
+        public const uint FloatingFetters = 40171;
+
         // -- P2 Diamond Dust --
         public const uint MirrorImage = 40180;
         public const uint DiamondDust = 40197;
@@ -341,6 +351,9 @@ public static class FruConstants
     public static class StatusId
     {
         public const ushort PowderMarkTrail = 4166;
+        public const ushort Prey = 1051;
+        // Param 0xC8 on Fall of Faith's.
+        public const ushort FloatingFetters = 2304;
         public const ushort ThinIce = 911;
         public const ushort Levitation = 1390;
         public const ushort Incurable = 2398;
@@ -390,6 +403,8 @@ public static class FruConstants
 
     public static class TetherId
     {
+        public const ushort FallOfFaithFire = 249;
+        public const ushort FallOfFaithLightning = 287;
         public const ushort ChainsOfEverlastingLight = 110;
         public const ushort CurseOfEverlastingLight = 111;
         public const ushort Slow = 133;

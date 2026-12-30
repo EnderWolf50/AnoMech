@@ -1,0 +1,82 @@
+using System.Numerics;
+using AnoMech.Core.Game.Party;
+using AnoMech.Scenarios;
+using AnoMech.Scenarios.Fru.P1FallOfFaith;
+using static AnoMech.Core.Game.Party.PartyRole;
+using static AnoMech.Scenarios.Fru.P1FallOfFaith.FruP1FallOfFaithState;
+
+namespace AnoMech.Tests;
+
+// Odd tethers west, even east; of the rest the first two in the row go west. The tether about to hit
+// stands beside the boss with the other one behind; the rest stack between them for fire, or stand
+// north (the earlier in the row) and south of the front one for lightning.
+public class FruP1FallOfFaithTwAiTests
+{
+    private static readonly PartyRole[] WestToEast = [RegenHealer, ShieldHealer, MainTank, OffTank, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
+
+    // The guide's own example.
+    private static readonly PartyRole[] GuideTethered = [MeleeDpsA, OffTank, ShieldHealer, MeleeDpsB];
+
+    [Test]
+    public void TheRowRunsWestToEastSouthOfTheBoss()
+    {
+        var spots = Run(GuideTethered, [true, true, true, true], CastAt - 0.2f);
+        Assert.That(WestToEast.OrderBy(role => spots[role].X), Is.EqualTo(WestToEast));
+        Assert.That(spots.Values.Select(spot => spot.Z), Is.All.InRange(4.5f, 5.5f));
+    }
+
+    [Test]
+    public void GuideExampleStandsWhereItsPictureShows([Range(0, Tethers - 1)] int tether, [Values] bool fire)
+        => AssertSide(GuideTethered, tether, fire, untethered: tether % 2 == 0 ? (RegenHealer, MainTank) : (PhysRangedDps, CasterDps));
+
+    // Every pair is free once, with the last two of the others in the row.
+    [Test]
+    public void RestSplitByTheirPlaceInTheRow([Range(0, 27)] int pair, [Values] bool fire)
+    {
+        var pairs = (from a in Enumerable.Range(0, 8) from b in Enumerable.Range(a + 1, 7 - a) select (a, b)).ToList();
+        var (first, second) = pairs[pair];
+        var others = Enumerable.Range(0, 8).Where(i => i != first && i != second).ToList();
+        PartyRole[] free = [WestToEast[first], WestToEast[second], WestToEast[others[4]], WestToEast[others[5]]];
+        var inOrder = WestToEast.Where(free.Contains).ToList();
+        var tethered = others.Take(4).Select(i => WestToEast[i]).ToArray();
+        AssertSide(tethered, 0, fire, (inOrder[0], inOrder[1]));
+        AssertSide(tethered, 1, fire, (inOrder[2], inOrder[3]));
+    }
+
+    private static void AssertSide(PartyRole[] tethered, int tether, bool fire, (PartyRole North, PartyRole South) untethered)
+    {
+        var spots = Run(tethered, Enumerable.Repeat(fire, Tethers).ToArray(), HitAt(tether) - 0.1f);
+        var side = tether % 2 == 0 ? -1f : 1f;
+        Assert.Multiple(() =>
+        {
+            At(tethered[tether], new(side * 6.1f, 0f, 0f));
+            At(tethered[tether ^ 2], new(side * 12.6f, 0f, 0f));
+            At(untethered.North, fire ? new(side * 9.6f, 0f, -0.9f) : new(side * 6.1f, 0f, -3.7f));
+            At(untethered.South, fire ? new(side * 10.4f, 0f, 0.9f) : new(side * 6.1f, 0f, 3.7f));
+        });
+
+        void At(PartyRole role, Vector3 spot)
+            => Assert.That(Vector3.Distance(spots[role], spot), Is.LessThan(0.4f), $"{role} at {spots[role]}, not {spot}");
+    }
+
+    private static Dictionary<PartyRole, Vector3> Run(PartyRole[] tethered, bool[] fire, float at)
+    {
+        var spots = new Dictionary<PartyRole, Vector3>();
+        var run = ScenarioRun.Execute(typeof(FruP1FallOfFaithScenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            Overrides = o =>
+            {
+                var overrides = (FruP1FallOfFaithStateOverrides)o;
+                overrides.Tethered = tethered;
+                for (var i = 0; i < Tethers; i++) overrides.Fire[i] = fire[i];
+            },
+            Probe = p =>
+            {
+                if (!p.Crossed(at)) return;
+                foreach (var role in PerRole.All) spots[role] = p.Member(role)!.Position;
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        return spots;
+    }
+}
