@@ -1,4 +1,5 @@
 using System.Numerics;
+using AnoMech.Core.Game;
 using AnoMech.Core.Game.Party;
 using AnoMech.Core.SimObjects;
 using AnoMech.Scenarios;
@@ -105,18 +106,35 @@ public class TopP1PantokratorScenarioTests
         });
     }
 
-    [Test]
-    public void TheDeadGetNoMissileAndNoStack()
+    // Of the first round's two missiles (number 1) and two stacks (number 3), the dead one's stays away.
+    [TestCase(0, ActionId.GuidedMissileKyrios)]
+    [TestCase(4, ActionId.CondensedWaveCannonKyrios)]
+    public void TheDeadGetNoMissileAndNoStack(int seat, uint actionId)
     {
-        var run = ScenarioRun.Execute(typeof(TopP1PantokratorScenario), 0, seed: 1, new ScenarioRunOptions
+        var cast = 0;
+        void Count(AoeQuery query)
         {
-            PlayerRole = RegenHealer,
-            Overrides = o => Pin((TopP1PantokratorStateOverrides)o),
-            Takeovers = [new(20f, new Vector2(0, 20.5f))],
-            StopAt = 22.9f,
-            WriteArtifactsOnFailure = false,
-        });
-        Assert.That(run.Deaths.Select(death => death.Role), Is.EqualTo(new[] { RegenHealer }));
+            if (query.ActionId == actionId) cast++;
+        }
+
+        AoeQuery.Evaluated += Count;
+        try
+        {
+            var run = ScenarioRun.Execute(typeof(TopP1PantokratorScenario), 0, seed: 1, new ScenarioRunOptions
+            {
+                PlayerRole = Numbered[seat],
+                Overrides = o => Pin((TopP1PantokratorStateOverrides)o),
+                Takeovers = [new(20f, new Vector2(0, 20.5f))],
+                StopAt = 22.9f,
+                WriteArtifactsOnFailure = false,
+            });
+            Assert.That(run.Deaths[0].Role, Is.EqualTo(Numbered[seat]));
+        }
+        finally
+        {
+            AoeQuery.Evaluated -= Count;
+        }
+        Assert.That(cast, Is.EqualTo(1));
     }
 
     [Test]
@@ -126,7 +144,9 @@ public class TopP1PantokratorScenarioTests
         Assert.Multiple(() =>
         {
             Assert.That(states.Select(state => (state.FirstFlames, state.Clockwise)).Distinct().Count(), Is.EqualTo(12));
-            Assert.That(states.SelectMany(state => state.WaveCannonTargets).Distinct(), Is.EquivalentTo(AllBut(MainTank, OffTank)));
+            Assert.That(states.Select(state => state.WaveCannonTargets), Is.All.EquivalentTo(AllBut(MainTank, OffTank)));
+            Assert.That(states.SelectMany(state => state.WaveCannonTargets.Take(3)).Distinct(), Is.EquivalentTo(AllBut(MainTank, OffTank)));
+            Assert.That(states.SelectMany(state => state.WaveCannonTargets.Skip(3)).Distinct(), Is.EquivalentTo(AllBut(MainTank, OffTank)));
         });
     }
 
