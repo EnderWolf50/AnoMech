@@ -75,6 +75,18 @@ public class FruP2MirrorMirrorTwAiTests
         });
     }
 
+    // Tanks stay at the edge and healers come in; the DPS take what is left.
+    [Test]
+    public void BanishSpreadKeepsTanksOutAndHealersIn([Range(0, 5)] int reds)
+    {
+        var (spots, _) = Run(4, Reds[reds].FirstRed, pairs: false, BanishAt - 0.1f);
+        Assert.Multiple(() =>
+        {
+            foreach (var role in PerRole.All)
+                Assert.That(spots[role].Length(), role is MainTank or OffTank or PhysRangedDps or CasterDps ? Is.GreaterThan(17f) : Is.LessThan(14f), $"{role} at {spots[role]}");
+        });
+    }
+
     // Degrees clockwise from the way `outward` points, about 3y from the center.
     private static void AssertClockwise(Dictionary<PartyRole, Vector3> spots, PartyRole[] group, Vector3 center, float outward, float[] degrees)
     {

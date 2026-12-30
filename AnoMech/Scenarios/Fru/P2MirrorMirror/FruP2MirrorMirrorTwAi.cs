@@ -11,7 +11,7 @@ namespace AnoMech.Scenarios.Fru.P2MirrorMirror;
 
 public sealed class FruP2MirrorMirrorTwAi : IScenarioAi<FruP2MirrorMirrorState>
 {
-    public string Name => "Melee to the near red, clockwise if equal";
+    public string Name => "JP · Mana";
     public string Group => "TW";
 
     private const float Reaction = 1.5f;
@@ -81,10 +81,13 @@ public sealed class FruP2MirrorMirrorTwAi : IScenarioAi<FruP2MirrorMirrorState>
 
     private static int StepsBetween(int from, int to) => Math.Min(ClockwiseSteps(from, to), ClockwiseSteps(to, from));
 
-    private Vector3? PairSpot(PartyRole role) => InFrontOfMirror(RedOf(role), SideFacingOut(role) * 3.5f, 4f);
+    private static bool BanishesAtTheRim(PartyRole role)
+        => role is PartyRole.MainTank or PartyRole.OffTank or PartyRole.PhysRangedDps or PartyRole.CasterDps;
+
+    private Vector3? PairSpot(PartyRole role) => InFrontOfMirror(RedOf(role), SideFacingOut(role) * 3.5f, IsMeleeGroup(role) ? 4f : 8f);
 
     private Vector3? SpreadSpot(PartyRole role)
-        => IsOnTheRim(role) ? InFrontOfMirror(RedOf(role), SideFacingOut(role) * 5.5f, 2.2f)
+        => BanishesAtTheRim(role) ? InFrontOfMirror(RedOf(role), SideFacingOut(role) * 5.5f, 2.2f)
                             : InFrontOfMirror(RedOf(role), SideFacingOut(role) * 3.3f, 8f);
 
     private static Vector3 MirrorSpot(int mirror, float degreesFromInward)
