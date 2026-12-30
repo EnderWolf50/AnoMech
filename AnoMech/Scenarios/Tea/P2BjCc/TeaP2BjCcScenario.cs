@@ -306,7 +306,7 @@ public sealed class TeaP2BjCcScenario : IScenario
     {
         var element = Array.FindIndex(Elements, e => e.Status == lost.StatusId);
         if (element < 0) return;
-        if (lost.Reason == StatusLossReason.Expired) bruteJustice?.CastFromHelper(Elements[element].Crash, lost.Holder, at: lost.Holder.Placement());
+        if (lost.Reason == StatusLossReason.Expired) bruteJustice?.CastFromHelper(Elements[element].Crash, at: lost.Holder.Placement());
         if (lost.Reason == StatusLossReason.Died) bruteJustice?.CastFromHelper(Elements[element].Punish, at: lost.Holder.Placement());
     }
 
@@ -558,7 +558,9 @@ public sealed class TeaP2BjCcScenario : IScenario
 
     private void FlarethrowerAtNearest()
     {
-        if (bruteJustice is { } boss && party.Find.Closest(boss.Position) is { } nearest) boss.Cast(TeaActions.FlarethrowerCone, nearest);
+        if (bruteJustice is not { } boss || party.Find.Closest(boss.Position) is not { } nearest) return;
+        boss.SetRotation(boss.Placement().Face(nearest.Position).Rotation);
+        boss.Cast(TeaActions.FlarethrowerCone);
     }
 
     // -- Propeller Wind and after -----------------------------------------------------------

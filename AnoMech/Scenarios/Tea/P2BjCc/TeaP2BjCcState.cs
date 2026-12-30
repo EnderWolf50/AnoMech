@@ -44,13 +44,15 @@ public sealed class TeaP2BjCcState
         this.rng = rng;
         var player = party.PlayerRole;
         var askedNisi = overrides.Nisi.Resolve(player);
-        NisiOnDps = overrides.NisiOnDps ?? (askedNisi.Count > 0 ? askedNisi[0].Role.IsDps() : rng.NextBool());
+        NisiOnDps = askedNisi.Count > 0 ? askedNisi[0].Role.IsDps() : overrides.NisiOnDps ?? rng.NextBool();
         Nisi = DealLetters(NisiOnDps ? Dps : Supports, askedNisi);
         var askedJudgment = overrides.Judgment.Resolve(player);
         Judgment = DealLetters(Supports, askedJudgment).Concat(DealLetters(Dps, askedJudgment)).ToDictionary();
         compressedAsked = new[] { overrides.FirstCompressed, overrides.SecondCompressed, overrides.ThirdCompressed }
             .Select(asked => asked.Resolve(player).ToDictionary(a => a.Role, a => a.Value)).ToArray();
-        FirstWater = overrides.FirstWaterHealer ?? NextCompressed(Compressed.Water, 0, [PartyRole.RegenHealer, PartyRole.ShieldHealer]);
+        PartyRole[] healers = [PartyRole.RegenHealer, PartyRole.ShieldHealer];
+        var waterAsked = healers.Any(r => compressedAsked[0].GetValueOrDefault(r) == Compressed.Water);
+        FirstWater = !waterAsked && overrides.FirstWaterHealer is { } healer ? healer : NextCompressed(Compressed.Water, 0, healers);
         FirstLightning = NextCompressed(Compressed.Lightning, 0, Dps);
         ChakramBearing = 45f * (overrides.ChakramAxis ?? rng.NextInt(4));
         var askedEnumeration = overrides.Enumeration.Resolve(player).ToDictionary(a => a.Role, a => a.Value);

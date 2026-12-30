@@ -99,20 +99,20 @@ public static class TeaActions
         Effects =
         [
             Damage(VulnerableTo(StatusId.WaterResistanceDownII), split: Distribution.Stack(3)),
-            On(OnlyCastTarget, ApplyStatus(StatusId.WaterResistanceDownII, ResistanceDownSeconds, atImpact: true)),
+            On(Front(1), ApplyStatus(StatusId.WaterResistanceDownII, ResistanceDownSeconds, atImpact: true)),
         ],
         Timing = new() { ImpactDelay = 0.6f },
     };
 
-    // It hits harder with everyone it catches: three live, four don't.
+    // Two share it. It also hits harder with everyone it catches: three live, four don't.
     public static readonly EnemyAction CrashingThunder = new(ActionId.CrashingThunder)
     {
         Cast = new() { AnimationLock = 2.1f },
         Effects =
         [
             Damage(VulnerableTo(StatusId.LightningResistanceDownII)),
-            new FilteredEffect([Damage(Lethal)], (_, hits) => hits.Count > 3 ? hits : []),
-            On(OnlyCastTarget, ApplyStatus(StatusId.LightningResistanceDownII, ResistanceDownSeconds, atImpact: true)),
+            new FilteredEffect([Damage(Lethal)], (_, hits) => hits.Count is < 2 or > 3 ? hits : []),
+            On(Front(1), ApplyStatus(StatusId.LightningResistanceDownII, ResistanceDownSeconds, atImpact: true)),
         ],
         Timing = new() { ImpactDelay = 0.6f },
     };
@@ -176,7 +176,7 @@ public static class TeaActions
     {
         Cast = new() { AnimationLock = 2.1f },
         Area = new() { Size = MathF.PI / 4f },
-        Effects = [On(OnlyCastTarget, Damage(), ApplyStatus(StatusId.FireResistanceDownII, 6f)), On(ExceptCastTarget, Damage(Lethal))],
+        Effects = [On(Front(1), Damage(TankBuster), ApplyStatus(StatusId.FireResistanceDownII, 6f)), On(BehindFront(1), Damage(Lethal))],
         Timing = new() { ImpactDelay = 0.85f },
     };
 

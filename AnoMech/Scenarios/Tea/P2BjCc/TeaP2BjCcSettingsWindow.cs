@@ -49,7 +49,10 @@ public sealed class TeaP2BjCcSettingsWindow
         }
 
         if (!SettingsGrid.Begin("##teap2")) return;
+        // A player's own nisi decides which half starts with them.
+        ImGui.BeginDisabled(solo && Overrides.Nisi.Mine is not null);
         Overrides.NisiOnDps = Choice(Loc.T("Nisis on:"), "##teap2nisihalf", NisiHalfLabels, Overrides.NisiOnDps is { } dps ? dps ? 1 : 0 : null) is { } half ? half == 1 : null;
+        ImGui.EndDisabled();
         Overrides.FirstWaterHealer = RoleChoice(Loc.T("First Compressed Water:"), "##teap2water", Healers, Overrides.FirstWaterHealer);
         Overrides.ChakramAxis = Choice(Loc.T("Steam Chakrams:"), "##teap2chakrams", AxisLabels, Overrides.ChakramAxis);
         Overrides.IceTank = RoleChoice(Loc.T("Ice missile on:"), "##teap2ice", Tanks, Overrides.IceTank);

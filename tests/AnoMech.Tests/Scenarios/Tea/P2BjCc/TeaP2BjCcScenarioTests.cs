@@ -117,14 +117,55 @@ public class TeaP2BjCcScenarioTests
     private static float? Remaining(ScenarioProbe p, PartyRole role, NisiLetter letter)
         => p.Member(role)?.FindStatus(StatusId.FinalDecreeNisi[(int)letter])?.RemainingTime;
 
+    // -- The settings --
+
+    [Test]
+    public void AHalfOfThePartyGivesWayToTheNisiItsPlayerAsksFor()
+    {
+        PerRole.ForceSeats = true;
+        var overrides = new TeaP2BjCcStateOverrides { NisiOnDps = true, FirstWaterHealer = ShieldHealer };
+        overrides.Nisi[RegenHealer] = NisiLetter.Alpha;
+        overrides.FirstCompressed[RegenHealer] = Compressed.Water;
+        var state = new TeaP2BjCcState(new Rng(1), SimParty.Empty, overrides);
+        Assert.That(state.Nisi.GetValueOrDefault(RegenHealer, NisiLetter.Delta), Is.EqualTo(NisiLetter.Alpha));
+        Assert.That(state.FirstWater, Is.EqualTo(RegenHealer));
+    }
+
+    [Test]
+    public void ChoicesTheFightCannotMeetAreReported()
+    {
+        PerRole.ForceSeats = true;
+        Assert.Multiple(() =>
+        {
+            Assert.That(Problems(o => o.FirstCompressed[MainTank] = Compressed.Water), Is.EqualTo(1));
+            Assert.That(Problems(o => o.FirstCompressed[MainTank] = Compressed.Lightning), Is.EqualTo(1));
+            Assert.That(Problems(o => o.Enumeration[MainTank] = true), Is.EqualTo(1));
+            Assert.That(Problems(o => (o.FirstWaterHealer, o.FirstCompressed[RegenHealer]) = (ShieldHealer, Compressed.Water)), Is.EqualTo(1));
+            Assert.That(Problems(o => (o.FirstWaterHealer, o.FirstCompressed[RegenHealer]) = (RegenHealer, Compressed.Water)), Is.Zero);
+            Assert.That(Problems(o => o.FirstCompressed[CasterDps] = Compressed.Lightning), Is.Zero);
+        });
+
+        static int Problems(Action<TeaP2BjCcStateOverrides> set)
+        {
+            var overrides = new TeaP2BjCcStateOverrides();
+            set(overrides);
+            return overrides.Validate().Problems.Count;
+        }
+    }
+
     // -- Water and lightning --
 
     [Test]
     public void AWaterStackOfTwoKillsBoth()
         => BjCc(PhysRangedDps)
             .TeleportAt(52.5f, to: new(0f, 8f))
-            .MoveBotAt(52.5f, RegenHealer, new(0f, -8f))
-            .ShouldKill(ActionId.CrashingWave, ShieldHealer);
+            .ShouldKill(ActionId.CrashingWave, ShieldHealer, RegenHealer);
+
+    [Test]
+    public void LightningAloneKills()
+        => BjCc(CasterDps)
+            .TeleportAt(52.5f, to: new(18f, 0f))
+            .ShouldKill(ActionId.CrashingThunder, CasterDps);
 
     [Test]
     public void LightningOnThreeKillsNobody()
@@ -186,6 +227,12 @@ public class TeaP2BjCcScenarioTests
     }
 
     [Test]
+    public void OnlyATankLivesThroughBaitingTheFlarethrower()
+        => BjCc(PhysRangedDps)
+            .At(91.9f, p => Put(p, PhysRangedDps, InFrontOf(State(p).Objects.BruteJustice!, 0.5f)))
+            .ShouldKillSomeone(ActionId.FlarethrowerCone);
+
+    [Test]
     public void StandingInTheFlarethrowerKills()
         => BjCc(PhysRangedDps)
             .TeleportAt(91f, to: new(5f, -10.2f))
@@ -209,10 +256,16 @@ public class TeaP2BjCcScenarioTests
     // -- Missile Command --
 
     [Test]
-    public void StandingInAMissilePuddleKills()
+    public void StandingUnderAMissileKills()
         => BjCc(PhysRangedDps)
             .TeleportAt(61.4f, to: new(1.6f, 18.3f))
             .ShouldKill(ActionId.EarthMissile, PhysRangedDps);
+
+    [Test]
+    public void StayingInTheSludgeAMissileLeavesDies()
+        => BjCc(PhysRangedDps)
+            .TeleportAt(66f, to: new(1.6f, 18.3f))
+            .ShouldDieOfStatus(StatusId.Sludge, PhysRangedDps);
 
     [Test]
     public void StayingInTheIceDies()

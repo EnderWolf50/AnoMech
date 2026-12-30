@@ -37,7 +37,16 @@ public sealed class TeaP2BjCcStateOverrides
             conflicts.AtMost(1, judged[false].ToList(), Loc.F("Final Judgment {0} on a tank or healer", label));
             conflicts.AtMost(1, judged[true].ToList(), Loc.F("Final Judgment {0} on a DPS", label));
         }
-        conflicts.AtMost(1, PerRole.All.Where(r => FirstCompressed[r] == Compressed.Water).ToList(), Loc.T("the first Compressed Water"));
+        var water = PerRole.All.Where(r => FirstCompressed[r] == Compressed.Water).ToList();
+        conflicts.AtMost(1, water, Loc.T("the first Compressed Water"));
+        var notHealers = water.Where(r => r is not (PartyRole.RegenHealer or PartyRole.ShieldHealer)).ToList();
+        if (notHealers.Count > 0)
+            conflicts.Add(Loc.F("{0} asked for the first Compressed Water, but it starts on a healer.", SettingsConflicts.Seats(notHealers)));
+        if (FirstWaterHealer is { } healer && (water.Except(notHealers).Any(r => r != healer) || FirstCompressed[healer] is Compressed.Neither or Compressed.Lightning))
+            conflicts.Add(Loc.F("The first Compressed Water is set to start on {0}, but the players' own choices say otherwise.", SettingsConflicts.Seats([healer])));
+        var dpsOnly = PerRole.All.Where(r => !r.IsDps() && (FirstCompressed[r] == Compressed.Lightning || Enumeration[r] == true)).ToList();
+        if (dpsOnly.Count > 0)
+            conflicts.Add(Loc.F("{0} asked for a DPS-only marker.", SettingsConflicts.Seats(dpsOnly)));
         conflicts.AtMost(1, PerRole.All.Where(r => FirstCompressed[r] == Compressed.Lightning).ToList(), Loc.T("the first Compressed Lightning"));
         conflicts.AtMost(2, PerRole.All.Where(r => Enumeration[r] == true).ToList(), Loc.T("an Enumeration"));
         return conflicts;
