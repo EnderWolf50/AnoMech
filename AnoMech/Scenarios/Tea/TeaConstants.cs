@@ -43,6 +43,11 @@ public static class TeaConstants
         public const uint AlexanderPrime = 11347;
         public const uint PerfectAlexander = 11349;
         public const uint FateProjection = 11350;
+
+        // P2
+        public const uint LiquidRage = 11337;
+        public const uint PlasmaShield = 11343;
+        public const uint GelidGaol = 11393;
     }
 
     public static class BNpcNameId
@@ -52,6 +57,11 @@ public static class TeaConstants
         public const uint CruiseChaser = 9218;
         public const uint AlexanderPrime = 9220;
         public const uint PerfectAlexander = 9042;
+
+        // P2
+        public const uint PlasmaShield = 8658;
+        public const uint LiquidRage = 9213;
+        public const uint GelidGaol = 9219;
     }
 
     public static class BNpcLayoutId
@@ -72,6 +82,13 @@ public static class TeaConstants
         public const uint Wormhole2 = 0x1EA1E0;
         public const uint Wormhole3 = 0x1EA1E1;
         public const uint WormholesEntityId = 0x4000EC28u;
+
+        // P2's voidzones: the two missiles', and the ice before and after it grows.
+        public const uint EarthMissileVoidzone = 0x1E958C;
+        public const uint SmallIceVoidzone = 0x1E958D;
+        public const uint LargeIceVoidzone = 0x1E958E;
+        public const uint MissileVoidzonesEntityId = 0x4000EC10u;
+        public const uint IceVoidzonesEntityId = 0x4000EC12u;
     }
 
     public static class ActionId
@@ -81,6 +98,34 @@ public static class TeaConstants
         public const uint AlphaSword = 18484;
         public const uint SuperBlasstyCharge = 19279;
         public const uint JKick = 18516;
+
+        // P2
+        public const uint Whirlwind = 18882;
+        public const uint JudgmentNisi = 18494;
+        public const uint OpticalSight = 18479;
+        public const uint HawkBlasterP2 = 18481;
+        public const uint Photon = 18486;
+        public const uint PhotonHit = 18487;
+        public const uint SpinCrusher = 19058;
+        public const uint CrashingWave = 18496;
+        public const uint CrashingThunder = 18497;
+        public const uint PunishingWave = 18498;
+        public const uint PunishingThunder = 18499;
+        public const uint Drainage = 18500;
+        public const uint SevereContamination = 18891;
+        public const uint EarthMissile = 18510;
+        public const uint EarthMissileIce = 18511;
+        public const uint HiddenMinefield = 18513;
+        public const uint HiddenMine = 18514;
+        public const uint HiddenMineShrapnel = 18515;
+        public const uint Verdict = 18491;
+        public const uint LimitCutP2 = 18483;
+        public const uint Flarethrower = 18501;
+        public const uint FlarethrowerCone = 18502;
+        public const uint PropellerWind = 18482;
+        public const uint Gavel = 18492;
+        public const uint FinalSentence = 18493;
+        public const uint DoubleRocketPunch = 18503;
 
         // Temporal Stasis
         public const uint TemporalStasis = 18522;
@@ -187,6 +232,19 @@ public static class TeaConstants
         public const ushort EnigmaCodex = 2146;
         public const ushort VulnerabilityUp = 444;
 
+        // P2, the nisis and Final Judgments in the order α, β, γ, δ.
+        public static readonly ushort[] FinalDecreeNisi = [2222, 2223, 2137, 2138];
+        public static readonly ushort[] FinalJudgment = [2224, 2225, 2139, 2140];
+        public const ushort FinalJudgmentPenaltyIII = 1035;
+        public const ushort CompressedWater = 2142;
+        public const ushort CompressedLightning = 2143;
+        public const ushort WaterResistanceDownII = 2144;
+        public const ushort LightningResistanceDownII = 2145;
+        public const ushort Frostbite = 285;
+        public const ushort Sludge = 287;
+        public const ushort DamageUp = 290;
+        public const ushort Invincibility = 775;
+
         // Temporal Stasis
         public const ushort TemporalDisplacement = 1119;
         public const ushort AggravatedAssaultDecided = 1121;
@@ -219,6 +277,9 @@ public static class TeaConstants
         public const uint OpticalSightStack = 62;
         public const uint OpticalSightSpread = 139;
         public const uint IncineratingHeat = 93;
+        public const uint EarthMissileIce = 67;
+        public const uint CompressedWater = 68;
+        public const uint CompressedLightning = 69;
     }
 
     public static class KnockbackId
@@ -232,6 +293,9 @@ public static class TeaConstants
     {
         public const uint DesignationBlassty = 24000;
         public const uint BruteJusticeArrives = 24001;
+        public const uint FinalJudgmentProtocol = 24002;
+        public const uint GavelPasses = 24003;
+        public const uint GavelFails = 24004;
         public const uint AlexanderPrimeArrives = 24005;
     }
 

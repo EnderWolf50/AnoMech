@@ -13,6 +13,8 @@ public sealed class TeaZone : IZone
 
     public static readonly Phase I1 = new(Instance, "I1", Weather.FairSkies, Bgm.P1);
 
+    public static readonly Phase P2 = new(Instance, "P2", Weather.FairSkies, Bgm.P1);
+
     public static readonly Phase I2 = new(Instance, "I2", Weather.FairSkiesP2, Bgm.P2);
 
     // Arena slot 2 rests on Alexander Prime's floor from Temporal Stasis on.
