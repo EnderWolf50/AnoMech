@@ -26,8 +26,8 @@ public sealed class TopP5SigmaStateOverrides
     public PerRoleSetting<HelloWorldOption> HelloWorld { get; set; } = new();
     // Whether this seat starts in the six-player Dynamis group.
     public PerRoleSetting<bool> Dynamis { get; set; } = new();
-    // The Attack mark this seat takes for the second Hello World. It brings Dynamis and keeps the
-    // seat out of Hello World, except where the two settings above say otherwise.
+    // The Attack mark this seat takes for the second Hello World. It overrules the two settings above:
+    // the seat stays out of Hello World, and has Dynamis with an Attack and none without.
     public PerRoleSetting<SigmaMark> Mark { get; set; } = new();
 
     // Headless runs pin the rest of the roll. Internal, so settings sync and the summary skip them.
@@ -50,7 +50,10 @@ public sealed class TopP5SigmaStateOverrides
                 case HelloWorldOption.No: membership[role] = false; break;
             }
         foreach (var (role, _) in Mark.Resolve(localPlayerRole))
-            if (!slots.ContainsKey(role)) membership[role] = false;
+        {
+            slots.Remove(role);
+            membership[role] = false;
+        }
         return (slots, membership);
     }
 
@@ -58,7 +61,7 @@ public sealed class TopP5SigmaStateOverrides
     {
         var membership = Dynamis.Resolve(localPlayerRole).ToDictionary(x => x.Role, x => x.Value);
         foreach (var (role, mark) in Mark.Resolve(localPlayerRole))
-            membership.TryAdd(role, mark != SigmaMark.None);
+            membership[role] = mark != SigmaMark.None;
         return membership;
     }
 
@@ -68,15 +71,17 @@ public sealed class TopP5SigmaStateOverrides
         var conflicts = new SettingsConflicts();
         if (!PerRole.SeatsActive) return conflicts;
 
-        conflicts.AtMost(1, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.Near).ToList(), Loc.T("the Near tether"));
-        conflicts.AtMost(1, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.Far).ToList(), Loc.T("the Far tether"));
-        conflicts.AtLeast(2, PerRole.All.Where(r => HelloWorld[r] == HelloWorldOption.No).ToList(), 8, Loc.T("Hello World"));
-        conflicts.AtMost(6, PerRole.All.Where(r => Dynamis[r] == true).ToList(), Loc.T("to start with Dynamis"));
-        conflicts.AtLeast(6, PerRole.All.Where(r => Dynamis[r] == false).ToList(), 8, Loc.T("Dynamis"));
+        conflicts.AtMost(1, PerRole.All.Where(r => Mark[r] == null && HelloWorld[r] == HelloWorldOption.Near).ToList(), Loc.T("the Near tether"));
+        conflicts.AtMost(1, PerRole.All.Where(r => Mark[r] == null && HelloWorld[r] == HelloWorldOption.Far).ToList(), Loc.T("the Far tether"));
+        conflicts.AtLeast(2, PerRole.All.Where(r => Mark[r] != null || HelloWorld[r] == HelloWorldOption.No).ToList(), 8, Loc.T("Hello World"));
+        conflicts.AtMost(6, PerRole.All.Where(r => StartsWithDynamis(r) == true).ToList(), Loc.T("to start with Dynamis"));
+        conflicts.AtLeast(6, PerRole.All.Where(r => StartsWithDynamis(r) == false).ToList(), 8, Loc.T("Dynamis"));
         foreach (var mark in Enum.GetValues<SigmaMark>())
             conflicts.AtMost(mark == SigmaMark.None ? 2 : 1, PerRole.All.Where(r => Mark[r] == mark).ToList(), Label(mark));
         return conflicts;
     }
+
+    private bool? StartsWithDynamis(PartyRole seat) => Mark[seat] is { } mark ? mark != SigmaMark.None : Dynamis[seat];
 
     public static string Label(SigmaMark mark) => mark switch
     {

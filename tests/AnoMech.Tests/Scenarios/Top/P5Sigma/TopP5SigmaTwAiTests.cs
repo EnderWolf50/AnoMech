@@ -1,5 +1,6 @@
 using System.Numerics;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.Native.Interfaces;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Top;
 using AnoMech.Scenarios.Top.P5Sigma;
@@ -14,6 +15,8 @@ public class TopP5SigmaTwAiTests
     private const float HalfTurned = 35.5f;
     private const float TowersResolve = 43.6f;
     private const float SecondHelloWorld = 67.7f;
+    private const float LinedUp = 19f;
+    private static readonly int[] CircleCrossTriangleSquare = [2, 0, 3, 1];
 
     private static readonly int Taiwan = new TopP5SigmaScenario().AiStrats
         .Select((ai, index) => (ai, index))
@@ -71,6 +74,85 @@ public class TopP5SigmaTwAiTests
         }
     }
 
+    [Test]
+    public void AnAttackMarkOverrulesTheOtherTwoSettings([Values] SigmaMark mark)
+    {
+        var overrides = new TopP5SigmaStateOverrides();
+        overrides.Mark[CasterDps] = mark;
+        overrides.HelloWorld[CasterDps] = HelloWorldOption.Near;
+        overrides.Dynamis[CasterDps] = mark == SigmaMark.None;
+        PerRole.ForceSeats = true;
+        var (slots, membership) = overrides.ResolveHelloWorld(MainTank);
+        Assert.That(slots, Is.Empty);
+        Assert.That(membership, Is.EqualTo(new Dictionary<PartyRole, bool> { [CasterDps] = false }));
+        Assert.That(overrides.ResolveDynamis(MainTank)[CasterDps], Is.EqualTo(mark != SigmaMark.None));
+    }
+
+    [Test]
+    public void SeatsThatLeaveAMarkNoRoomAreReported()
+    {
+        PerRole.ForceSeats = true;
+        var overrides = new TopP5SigmaStateOverrides();
+        overrides.Mark[CasterDps] = SigmaMark.Attack1;
+        foreach (var role in PerRole.All.Where(r => r is not (CasterDps or PhysRangedDps))) overrides.Dynamis[role] = true;
+        Assert.That(overrides.Validate().Problems, Has.Count.EqualTo(1));
+
+        overrides = new TopP5SigmaStateOverrides();
+        overrides.Mark[CasterDps] = SigmaMark.Attack4;
+        foreach (var role in PerRole.All.Where(r => r is not (CasterDps or PhysRangedDps))) overrides.HelloWorld[role] = HelloWorldOption.No;
+        Assert.That(overrides.Validate().Problems, Has.Count.EqualTo(1));
+    }
+
+    // Left to right facing Omega-M: circle, cross, triangle, square.
+    [Test]
+    public void TheColumnsStandCircleCrossTriangleSquare()
+    {
+        PartyRole[] order = [MainTank, OffTank, RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
+        var at = Run(MainTank, o =>
+        {
+            o.Order = order;
+            o.NewNorthA = Direction.N;
+        });
+        var fromTheLeft = order.Chunk(2).OrderBy(pair => at[LinedUp][pair[0]].X).ToArray();
+        Assert.Multiple(() =>
+        {
+            Assert.That(fromTheLeft.Select(pair => pair[0]), Is.EqualTo(CircleCrossTriangleSquare.Select(pair => order[pair * 2])));
+            foreach (var pair in fromTheLeft) Assert.That(at[LinedUp][pair[0]].X, Is.EqualTo(at[LinedUp][pair[1]].X).Within(0.6f));
+        });
+    }
+
+    [Test]
+    public void TheMarksNameHelloWorldThenDynamisThenTheRest([Range(1, 4)] int seed)
+    {
+        var marks = new MarksSent();
+        var run = ScenarioRun.Execute(typeof(TopP5SigmaScenario), Taiwan, seed, new ScenarioRunOptions
+        {
+            TimelinePath = marks.Path,
+            Overrides = o =>
+            {
+                var overrides = (TopP5SigmaStateOverrides)o;
+                overrides.HelloWorld[MainTank] = HelloWorldOption.Near;
+                overrides.HelloWorld[OffTank] = HelloWorldOption.Far;
+                overrides.Mark[RegenHealer] = SigmaMark.Attack2;
+                overrides.Mark[PhysRangedDps] = SigmaMark.Attack4;
+                overrides.Mark[MeleeDpsA] = SigmaMark.None;
+                overrides.Mark[MeleeDpsB] = SigmaMark.None;
+            },
+            Probe = marks.Watch,
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        var sent = marks.Read();
+        Assert.Multiple(() =>
+        {
+            Assert.That(sent[MainTank], Is.EqualTo(Sign.Bind1));
+            Assert.That(sent[OffTank], Is.EqualTo(Sign.Bind2));
+            Assert.That(sent[RegenHealer], Is.EqualTo(Sign.Attack2));
+            Assert.That(sent[PhysRangedDps], Is.EqualTo(Sign.Attack4));
+            Assert.That(new[] { sent[ShieldHealer], sent[CasterDps] }, Is.EquivalentTo(new[] { Sign.Attack1, Sign.Attack3 }));
+            Assert.That(new[] { sent[MeleeDpsA], sent[MeleeDpsB] }, Is.EquivalentTo(new[] { Sign.Ignore1, Sign.Ignore2 }));
+        });
+    }
+
     private static float Bearing(Vector3 p) => MathF.Atan2(p.X, -p.Z) * 180f / MathF.PI;
 
     private static float Apart(float a, float b) => MathF.Abs(((a - b) % 360f + 540f) % 360f - 180f);
@@ -84,7 +166,7 @@ public class TopP5SigmaTwAiTests
             Overrides = o => tweak((TopP5SigmaStateOverrides)o),
             Probe = p =>
             {
-                foreach (var time in new[] { HalfTurned, TowersResolve, SecondHelloWorld })
+                foreach (var time in new[] { LinedUp, HalfTurned, TowersResolve, SecondHelloWorld })
                     if (p.Crossed(time))
                         captured[time] = PerRole.All.ToDictionary(r => r, r => p.Member(r)!.Position);
             },

@@ -30,7 +30,7 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
             if (ImGui.Combo("##ctplayer", ref selected, labels, labels.Length)) Select(selected);
 
             var mark = Overrides.PlayerMark;
-            SettingsGrid.Row(Loc.T("Your Attack mark with blue (TW strat):"));
+            SettingsGrid.Row(Loc.T("Your Attack mark (TW strat; brings a blue debuff):"));
             if (ImGui.RadioButton(Loc.T("Auto##ctmark"), mark == null)) Overrides.PlayerMark = null;
             for (var number = 1; number <= 4; number++)
             {

@@ -173,7 +173,7 @@ public sealed class TopP5SigmaSettingsWindow
     private void DrawMark()
     {
         var m = Overrides.Mark.Effective(editingSeat);
-        SettingsGrid.PlayerRow(Loc.T("Mark (TW strat):"));
+        SettingsGrid.PlayerRow(Loc.T("Mark (TW strat; sets Dynamis, no Hello World):"));
         if (ImGui.RadioButton(Loc.T("Auto##mark"), m == null)) Overrides.Mark.Set(editingSeat, null);
         foreach (var mark in Enum.GetValues<SigmaMark>())
         {

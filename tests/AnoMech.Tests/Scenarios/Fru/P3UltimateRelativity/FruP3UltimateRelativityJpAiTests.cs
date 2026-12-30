@@ -1,5 +1,6 @@
 using System.Numerics;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.Native.Interfaces;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
 using static AnoMech.Core.Game.Party.PartyRole;
@@ -85,6 +86,26 @@ public class FruP3UltimateRelativityJpAiTests
             Assert.That(run.Passed, Is.True, run.ToString);
             Assert.That(Clock(at), Is.EqualTo(clock), $"seed {seed}: {at}");
         }
+    }
+
+    [TestCase(RelativityMark.Attack2, MeleeDpsB, Sign.Attack2)]
+    [TestCase(RelativityMark.Bind1, OffTank, Sign.Bind1)]
+    public void AHumanPlayerGetsTheirMarkToo(RelativityMark mark, PartyRole player, Sign sign)
+    {
+        var marks = new MarksSent();
+        ScenarioRun.Execute(typeof(FruP3UltimateRelativityScenario), Mana, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = player,
+            TimelinePath = marks.Path,
+            WriteArtifactsOnFailure = false,
+            StopAt = 20f,
+            Overrides = o => ((FruP3UltimateRelativityStateOverrides)o).PlayerMark = mark,
+            Takeovers = [new Takeover(5f, null)],
+            Probe = marks.Watch,
+        });
+        var sent = marks.Read();
+        Assert.That(sent, Has.Count.EqualTo(8));
+        Assert.That(sent[player], Is.EqualTo(sign));
     }
 
     private static void ExpectPairSplit(Dictionary<PartyRole, Vector3> positions, PartyRole a, PartyRole b, int clockA, int clockB)

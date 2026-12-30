@@ -1,5 +1,6 @@
 using System.Numerics;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.Native.Interfaces;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Fru.P4CrystallizeTime;
 using static AnoMech.Core.Game.Party.PartyRole;
@@ -70,6 +71,30 @@ public class FruP4CrystallizeTimeTwAiTests
         Assert.That(cleansedAt, Is.Not.Null);
         Assert.That(cleansedAt!.Value.X > 0, Is.EqualTo(mark <= 2), $"{cleansedAt}");
         Assert.That(cleansedAt.Value.Z > 5f, Is.EqualTo(mark is 2 or 3), $"{cleansedAt}");
+    }
+
+    [Test]
+    public void TheFourWithBlueAreMarkedThePlayerWithTheirPick([Range(1, 4)] int mark)
+    {
+        var marks = new MarksSent();
+        var blue = new List<PartyRole>();
+        var run = ScenarioRun.Execute(typeof(FruP4CrystallizeTimeScenario), Y, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsB,
+            TimelinePath = marks.Path,
+            StopAt = 25f,
+            Overrides = o => ((FruP4CrystallizeTimeStateOverrides)o).PlayerMark = mark,
+            Probe = p =>
+            {
+                marks.Watch(p);
+                if (p.Crossed(16f)) blue.AddRange(PerRole.All.Where(r => p.Member(r)!.HasStatus(AnoMech.Scenarios.Fru.FruConstants.StatusId.Wyrmfang)));
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        var sent = marks.Read();
+        Assert.That(sent.Keys, Is.EquivalentTo(blue));
+        Assert.That(sent.Values, Is.EquivalentTo(new[] { Sign.Attack1, Sign.Attack2, Sign.Attack3, Sign.Attack4 }));
+        Assert.That(sent[MeleeDpsB], Is.EqualTo(Sign.Attack1 + mark - 1));
     }
 
     [Test]

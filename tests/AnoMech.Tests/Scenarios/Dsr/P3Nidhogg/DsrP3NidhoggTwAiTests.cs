@@ -76,6 +76,28 @@ public class DsrP3NidhoggTwAiTests
             Assert.That(IsMelee(tower.MaxBy(r => Flat(at[r]))), Is.False, $"tower {tower.Key}: {string.Join(", ", tower.Select(r => $"{r} {at[r]}"))}");
     }
 
+    // D1 and H1 fill the south-west tower: H1 baits wherever in it the player stands.
+    [Test]
+    public void WhereAPlayerStandsInTheTowerDoesNotMoveTheBait([Values(MeleeDpsA, RegenHealer)] PartyRole player, [Values(-2f, -0.5f, 0.5f, 2f)] float beyondCentre)
+    {
+        var tower = new Vector2(-8.2f, 8.2f);
+        var spot = tower + Vector2.Normalize(tower) * beyondCentre;
+        var bot = player == MeleeDpsA ? RegenHealer : MeleeDpsA;
+        var at = Vector3.Zero;
+        ScenarioRun.Execute(typeof(DsrP3NidhoggScenario), Taiwan, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = player,
+            UserActionsEnabled = true,
+            WriteArtifactsOnFailure = false,
+            StopAt = 81.8f,
+            Overrides = o => { var pinned = (DsrP3NidhoggStateOverrides)o; DsrP3NidhoggScenarioTests.Pin(pinned); pinned.CounterTowerShape = 0; pinned.TetherTower = 0; },
+            Takeovers = [new Takeover(79.9f, spot)],
+            Probe = p => { if (p.Crossed(81.7f)) at = p.Member(bot)!.Position; },
+        });
+        var stayed = Flat(at - new Vector3(tower.X, 0, tower.Y)) < 3f;
+        Assert.That(stayed, Is.EqualTo(bot == RegenHealer), $"{bot} at {at}");
+    }
+
     private static bool IsMelee(PartyRole role) => role is MeleeDpsA or MeleeDpsB;
 
     [Test]

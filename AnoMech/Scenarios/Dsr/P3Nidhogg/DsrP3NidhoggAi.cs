@@ -404,7 +404,8 @@ public class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing) : IScenarioA
             .Select(t => At(Compass.BearingOf(DsrP3NidhoggState.CounterTower(t)), DsrP3NidhoggState.CounterTowerRadius + CounterBaitBeyondTower)).ToList();
         var candidates = Enum.GetValues<PartyRole>().Where(r => !IsTank(r) && world.Party.Get(r) is { } m && m.IsAlive()).ToList();
         var pairs = spots.SelectMany(spot => candidates.Select(role => (spot, role, distance: Vector3.Distance(SoakingAt(role), spot))))
-            .OrderBy(p => p.distance).ThenBy(p => LeavesTheBaitToOthers(p.role)).ThenBy(p => p.role);
+            .OrderBy(p => Vector3.Distance(DsrP3NidhoggState.CounterTower(NearestCounterTower(SoakingAt(p.role))), p.spot)).ThenBy(p => LeavesTheBaitToOthers(p.role))
+            .ThenBy(p => p.distance).ThenBy(p => p.role);
         foreach (var (spot, role, _) in pairs)
             if (!counterBait.ContainsKey(role) && !counterBait.ContainsValue(spot))
                 counterBait[role] = spot;
