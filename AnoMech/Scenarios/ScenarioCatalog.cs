@@ -37,7 +37,7 @@ using AnoMech.Scenarios.Uwu.UltimateSuppression;
 
 namespace AnoMech.Scenarios;
 
-// Every runnable scenario, in menu order, plus the zone -> phase -> scenario tree derived from it in
+// Every scenario, in menu order, plus the zone -> phase -> scenario tree derived from it in
 // first-appearance order. Fresh instances per Create: a scenario holds its run state.
 public sealed class ScenarioCatalog
 {
@@ -52,7 +52,8 @@ public sealed class ScenarioCatalog
         var zones = new List<IZone>();
         var phases = new Dictionary<IZone, List<IPhase>>();
         var byPhase = new Dictionary<IPhase, List<IScenario>>();
-        foreach (var scenario in scenarios)
+        // The 7.3 client has no data for Dancing Mad's duty, so the menu leaves it out.
+        foreach (var scenario in scenarios.Where(s => s.Phase.Zone is not UmadZone))
         {
             var phase = scenario.Phase;
             var zone = phase.Zone;

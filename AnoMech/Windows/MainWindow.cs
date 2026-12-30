@@ -409,7 +409,8 @@ public unsafe class MainWindow : Window, IDisposable
     private void RestoreSelectedScenario()
     {
         if (string.IsNullOrEmpty(Plugin.Config.LastSelectedScenario)) return;
-        foreach (var scenario in Plugin.Game.Catalog.Scenarios)
+        var catalog = Plugin.Game.Catalog;
+        foreach (var scenario in catalog.Zones.SelectMany(catalog.PhasesOf).SelectMany(catalog.ScenariosOf))
         {
             if (!string.Equals(
                     scenario.FullName(),
