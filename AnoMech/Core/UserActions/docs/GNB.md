@@ -1,5 +1,13 @@
 # Gunbreaker (GNB)
 
+## Now
+
+`AmmoComboStep` is 1 and 2 on the Gnashing Fang route, 3 for Noble Blood and 4 for Lion Heart, which the client checks. Two cartridges below 88, three from there. Nebula and Heart of Stone have their own statuses below their upgrades.
+
+Not simulated: the countdown ring of the cartridge combo; Brutal Shell's barrier copied to Heart of Stone's or Corundum's target.
+
+The tables below are from before this and are not kept up; where they differ, this section is right.
+
 _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pure damage/heal/mitigation, or a native game button-swap)._
 
 ## Actions
@@ -50,8 +58,3 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 
 ## Role actions
 Rampart, Low Blow, Provoke, Interject, Reprisal, Arm's Length, Shirk — all ➖.
-
-## Not simulated
-- **Bloodfest cartridge cap→6.** `GnbCartridge.Max` is fixed at 3; the 30s window that raises the cap to 6 isn't modelled. Bloodfest grants exactly +3, so only banking above 3 inside the window is lost.
-- **Gnashing route timer ring.** `GnbComboStep` auto-resets after 30s (TimedGauges) but never writes `GunbreakerGauge.MaxTimerDuration`, so the gauge's countdown ring doesn't animate; the step reset itself works.
-- **Gnashing route reset coverage.** Burst Strike, Double Down and Sonic Break don't reset `GnbComboStep`, so weaving one mid-route would leave the button swap advanced — unreachable in a normal back-to-back 3-GCD route.

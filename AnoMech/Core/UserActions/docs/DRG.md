@@ -1,5 +1,11 @@
 # Dragoon (DRG)
 
+## Now
+
+Life of the Dragon sits on the gauge (`LotdState` 2), which Stardiver and Starcross check; Ready statuses follow the synced level. Any melee weaponskill ends Draconian Fire; Starcross Ready ends with Life of the Dragon.
+
+The tables below are from before this and are not kept up; where they differ, this section is right.
+
 _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pure damage/heal/mitigation, or a native game button-swap)._
 
 ## Actions
@@ -44,6 +50,3 @@ All potency or native button-swaps → ➖.
 
 ## Role actions
 Second Wind, Leg Sweep, Bloodbath, Feint, Arm's Length, True North — all ➖.
-
-## Not simulated
-- Draconian Fire (1863) is cleared only by Raiden Thrust / Draconian Fury; the trait text is "any melee weaponskill." Outcomes coincide in normal play (the next melee WS is always the swapped starter), so this is not a functional gap.

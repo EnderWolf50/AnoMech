@@ -1,5 +1,13 @@
 # Pictomancer (PCT)
 
+## Now
+
+The fifth Hyperphantasia stack ends Inspiration and readies Rainbow Drip (from 92). Only the hue spells, Holy in White, Comet in Black and Star Prism spend a stack. Paint from 80, Monochrome Tones from 90, Star Prism at 100. Tempera barriers count against a hit, and one used up shortens Tempera Coat's recast.
+
+Not simulated: that Hyperphantasia needs the painter inside the landscape. The packing of `CreatureFlags` is not confirmed in game.
+
+The tables below are from before this and are not kept up; where they differ, this section is right.
+
 _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pure damage/heal/mitigation, or a native game button-swap)._
 
 ## Actions
@@ -57,8 +65,3 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 
 ## Role actions
 Addle, Sleep, Lucid Dreaming, Surecast — ➖. Swiftcast ✅ (167 → next spell instant).
-
-## Not simulated
-- **Rainbow Bright (3679) never granted** — it's a conditional grant when the 5th Hyperphantasia stack is consumed (Enhanced Pictomancy III), which the flat table can't express; Rainbow Drip's consume is wired but its instant-cast state is unreachable.
-- **CreatureFlags creature-cycle encoding unconfirmed** — the `PictomancerStateHandler` writes the Pom→Wings→Claw→Maw progression + portrait-ready bits, but the packing is inferred from action descriptions, not confirmed in-game.
-- **Hyperphantasia decrements on any GCD** — `StatusClearedOnAction[3688] = AnyGcd()`; strictly only aetherhue spells + Holy/Comet/Star Prism consume it, so motif GCDs also decrement it (minor).

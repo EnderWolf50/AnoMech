@@ -1,5 +1,13 @@
 # Red Mage (RDM)
 
+## Now
+
+Acceleration makes the next Verthunder's or Veraero's proc sure at every level; Verflare and Verholy are sure of theirs when their colour is the lower; a colour more than 30 behind gains half. Prefulgence follows Manafication's last stack.
+
+Not simulated: MP; Embolden's status on the party. How many stacks Manafication has below 90 (4 here) is from memory.
+
+The tables below are from before this and are not kept up; where they differ, this section is right.
+
 _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pure damage/heal/mitigation, or a native game button-swap)._
 
 ## Actions
@@ -57,7 +65,3 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 
 ## Role actions
 Addle, Sleep, Lucid Dreaming, Surecast — ➖. Swiftcast ✅ (167 → next spell instant; priority Acceleration → Dualcast → Swiftcast).
-
-## Not simulated
-- **Unbalanced mana** — White/Black clamp independently; the |White − Black| > 30 penalty (lower colour generates at half rate) and crystal recolour are unmodelled (`// TODO`).
-- **Conditional proc guarantees** — procs roll their flat chance (Verthunder III/Veraero III/Impact 50%, Verflare/Verholy 20%) even where the game guarantees 100%: while Acceleration is up, and (for Verflare/Verholy) when the opposite mana colour is higher.

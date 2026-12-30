@@ -13,7 +13,8 @@ barriers participate in the existing survival-threshold checks, not a numerical 
   channels, summon actors and timed transitions. Shared mana, timed gauges, recasts, haste,
   targeting and shield helpers avoid repeating the same mechanics in each job.
 - `CombatStartingRules` and `CombatStartingState` define job- and level-specific named
-  starting presets. Job Settings is available for the jobs below at levels 70, 80, 90 and 100.
+  starting presets for the jobs below at levels 70, 80, 90 and 100. Upstream's Job Settings window, which
+  edits them, is left out of this fork.
   Native action adjustment is preferred; bounded handler overrides are used for actions
   that demonstrably fail against simulated state.
 
@@ -46,28 +47,12 @@ barriers participate in the existing survival-threshold checks, not a numerical 
   Existing native pet hotbar availability is required for Scholar Place/Heel: summon Eos in the actual game first.
 - The small Army's Paeon GCD difference observed across sync levels was deferred.
   No additional BLM-specific tincture implementation or unsupported native highlight override is introduced.
-- The other jobs (DRG, DRK, GNB, MNK, NIN, PCT, RDM, SAM) retain their existing coverage; this change is not an overhaul of them.
-  Their per-job documents describe the earlier implementation and are not a new verification of every action.
+- DRG, DRK, GNB, MNK, NIN, PCT, RDM and SAM came later than the jobs above, each condition read off the 7.3 client; the `Now` section of each job's document says what it covers.
 - Older action-by-action tables for the expanded jobs are retained as a historical baseline, not current gap lists;
   this overview and the revised SMN/DNC notes supersede conflicting entries. Automated tests exercise headless
   mechanics and packets; native UI, movement, animations, and VFX require in-client validation.
 
-## Earlier coverage outside this change
-
-The following notes are retained from the pre-overhaul overview; these jobs were not
-re-assessed in this change.
-
-| Job | Previously recorded gaps |
-|---|---|
-| DRG | None listed. |
-| GNB | Bloodfest temporary cartridge capacity of six not modeled. |
-| PCT | Rainbow Bright not granted. |
-| RDM | Unbalanced-mana coupling. |
-| SAM | Channeled Meditate resource build; Hagakure Kenki. |
-| DRK | Blood Weapon Blood generation; Dark Arts gauge flag. |
-| MNK | Chakra from crits and party actions. |
-| NIN | Spent mudra highlighting in Ten Chi Jin. |
+## Other notes
 
 The existing Red Mage Dualcast cast-time fallback and Ninja mudra sequence/action-id
-fallback remain in place. The native gauge encodings for jobs outside this change have
-not been revalidated.
+fallback remain in place.
