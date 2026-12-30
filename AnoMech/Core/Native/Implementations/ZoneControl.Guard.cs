@@ -6,6 +6,7 @@ using System.Threading;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
+using AnoMech.Core.Native.Implementations.Pointers;
 using Dalamud.Game.ClientState.Conditions;
 using AnoMech.Core.Native.Interfaces;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -246,6 +247,7 @@ public sealed unsafe partial class ZoneControl
         settling = null;
         if (Current is { IsActive: true } active)
             return active.tripReason is { } tripped ? $"the session guard tripped ({tripped})" : null;
+        if (GameMainPointers.LoadZone == null) return "this game version's zone-load function wasn't found";
         // The previous stay's delayed lift is still pending; a new stay under it would lose its
         // firewall a second in.
         if (Current is { guardArmed: true }) return Settling("the previous run", out settling);

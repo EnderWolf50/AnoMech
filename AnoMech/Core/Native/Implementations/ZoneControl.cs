@@ -608,9 +608,9 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         var eventFramework = EventFramework.Instance();
         var gm = GameMain.Instance();
         Plugin.Log.Information($"[ZoneControl] LoadZone territory={territory} ef={((nint)eventFramework):X} gm={((nint)gm):X}");
-        if (eventFramework == null || gm == null)
+        if (eventFramework == null || gm == null || GameMainPointers.LoadZone is not { } loadZone)
         {
-            Plugin.Log.Error("[ZoneControl] Null singleton — aborting zone load");
+            Plugin.Log.Error("[ZoneControl] Null singleton or no LoadZone — aborting zone load");
             return;
         }
 
@@ -672,7 +672,7 @@ public sealed unsafe partial class ZoneControl : IZoneControl
         TerritoryResidentPointers.RequestTerritory(TerritoryResidentPointers.Preloader, territory);
 
         Plugin.Log.Information("[ZoneControl] Step 5: LoadZone (native)");
-        GameMainPointers.LoadZone(gm, territory, 0, 0, 1);
+        loadZone(gm, territory, 0, 0, 1);
 
         Plugin.Log.Information("[ZoneControl] Step 6: SetupTerritoryType");
         eventFramework->SetTerritoryTypeId((ushort)territory);

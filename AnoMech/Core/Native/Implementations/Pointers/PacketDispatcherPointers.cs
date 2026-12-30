@@ -224,7 +224,7 @@ public unsafe struct UpdatePartyPacketMember
 {
     public const int NameLength = 0x20;
     public const int StatusCount = 30;
-    public const int StatusesOffset = 0x60;
+    public const int StatusesOffset = 0x5C;
 
     [FieldOffset(0x00)] public fixed byte Name[NameLength];
     [FieldOffset(0x28)] public ulong AccountId;
@@ -404,7 +404,7 @@ internal unsafe class PacketDispatcherPointers
 
     // Also a body behind a thunk. The game has two byte-identical bodies, one per snapshot
     // opcode; the pattern matches both and either does the same.
-    [Signature("48 89 5C 24 ?? 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 89 58 01 00 00 48 85 C9 0F 84 ?? ?? ?? ?? 48 8B 01 FF 50 18 84 C0 0F 84 ?? ?? ?? ?? 4C 8B 9B 58 01 00 00 8B 07 49 8B 8B D8 02 00 00 39 01 0F 85 ?? ?? ?? ?? 49 8B 83 90 0C 00 00 48 85 C0 0F 84 ?? ?? ?? ?? 0F B6 57 04 45 32 D2", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 89 58 01 00 00 48 85 C9 0F 84 ?? ?? ?? ?? 48 8B 01 FF 50 18 84 C0 0F 84 ?? ?? ?? ?? 4C 8B 9B 58 01 00 00 8B 07 49 8B 8B 38 03 00 00 39 01 0F 85 ?? ?? ?? ?? 49 8B 83 E8 0C 00 00 48 85 C0 0F 84 ?? ?? ?? ?? 0F B6 57 04 45 32 D2", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
     public static HandleMapEffectSnapshotPacketDelegate HandleMapEffectSnapshotPacket { get; private set; } = null!;
 
     // A packet for another job than ClassJobId rebuilds the gauge for that job instead.
@@ -438,7 +438,7 @@ internal unsafe class PacketDispatcherPointers
     // Where the BattleTalk packet lands: shows the line in the BattleTalk box and plays its voice.
     // speakerKind is the speaker's ObjectKind, which picks the sheet speakerNameId is read from
     // (BattleNpc: BNpcName). Nullable so a patch that moves it costs the lines, not the plugin.
-    [Signature("40 53 55 56 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 00 00 00 F7 05 ?? ?? ?? ?? FD FF FF FF", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
+    [Signature("48 89 5C 24 ?? 55 56 57 48 81 EC C0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 00 00 00 8B B4 24 00 01 00 00 48 8B AC 24 28 01 00 00", UseFlags = SignatureUseFlags.Pointer, ScanType = ScanType.Text)]
     public static HandleBattleTalkPacketDelegate? HandleBattleTalkPacket { get; private set; }
 
     public delegate void HandleBattleTalkPacketDelegate(
