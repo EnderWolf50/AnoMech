@@ -454,7 +454,8 @@ public abstract class SimCharacter : ISimObject, IPositioned
         SendStatusList(0, 0);
     }
 
-    protected void Revive()
+    // Back up at full HP, on a wipe reset or raised mid-run.
+    public void Revive()
     {
         if (!Dead) return;
         Dead = false;

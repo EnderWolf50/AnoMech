@@ -12,6 +12,7 @@ namespace AnoMech.Scenarios.Uwu.P3TitanGaols;
 public sealed class UwuP3TitanGaolsAi : IScenarioAi<UwuP3TitanGaolsState>
 {
     public string Name => "Zeal / The Balance";
+    string IScenarioAi.Group => "NA";
 
     private const float GroupSpread = 0.5f;
     private const float UpheavalStandOff = 3.8f;

@@ -21,7 +21,7 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
     public string Name => "Titan Gaols";
     public IPhase Phase => UwuZone.Titan;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP3TitanGaolsAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP3TitanGaolsAi(), new UwuP3TitanGaolsTwAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
 
@@ -41,6 +41,7 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
     private const float SludgeAvoidRadius = SludgeRadius + 1f;
     private const float TitanChargeTick = 3f;
     private const int ChargesToAwaken = 3;
+    private const float WeaknessSeconds = 100f;
     private const string ShrunkenFloorDeath = "Fell off the shrunken floor";
     private SimWorld world = null!;
     private SimParty party = null!;
@@ -79,6 +80,7 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
 
         world.Events.Add(0f, () => utils.SpawnArenaFloor());
         world.Events.Add(0f, SpawnTitan);
+        foreach (var raise in state.Downed) StartDownedAndRaise(raise);
 
         world.Events.Add(3.24f, FaceJump); // timing UNVERIFIED
         world.Events.Add(3.44f, () => TitanTargetable(false));
@@ -140,6 +142,30 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
     private SimCharacter? Get(PartyRole role) => party.Get(role);
 
     private static bool IsJailed(SimCharacter member) => member.HasStatus(StatusId.Fetters);
+
+    private void StartDownedAndRaise(Raise raise)
+    {
+        if (Get(raise.Role) is not { } member) return;
+        Vector3 raisedAt = default;
+        world.Events.Add(0f, () =>
+        {
+            member.SetPosition(new Vector3(state.DownedAt.X, 0f, state.DownedAt.Y));
+            (member as ISimPartyMember)?.OnKilled(byEnvironment: false);
+            if (member == party.Player) world.Announce(Loc.T("You start dead: you are raised on your own"));
+        });
+        world.Events.Add(raise.CastAt, () =>
+        {
+            raisedAt = (Get(raise.Raiser) ?? member).Position;
+            member.AddStatus(StatusId.Raise);
+        });
+        world.Events.Add(raise.AcceptedAt, () =>
+        {
+            member.RemoveStatus(StatusId.Raise);
+            member.SetPosition(raisedAt);
+            member.Revive();
+            member.AddStatus(StatusId.Weakness, WeaknessSeconds);
+        });
+    }
 
     private void SpawnTitan() =>
         titan = world.SpawnEnemy(new EnemySpawnConfig(
