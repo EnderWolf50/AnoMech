@@ -25,13 +25,15 @@ public class DsrP2StrengthOfTheWardScenarioTests
 {
     private static NegativeRun<DsrP2StrengthOfTheWardScenario> Strength(PartyRole player)
         => Negative<DsrP2StrengthOfTheWardScenario>(player)
-            .Overrides<DsrP2StrengthOfTheWardStateOverrides>(o =>
-            {
-                o.SafeLine = Direction.N;
-                o.Guerrique = Direction.N;
-                o.Thordan = Direction.N;
-                foreach (var role in new[] { RegenHealer, MeleeDpsA, PhysRangedDps }) o.Marker[role] = StrengthMarker.Blue;
-            });
+            .Overrides<DsrP2StrengthOfTheWardStateOverrides>(Pin);
+
+    private static void Pin(DsrP2StrengthOfTheWardStateOverrides o)
+    {
+        o.SafeLine = Direction.N;
+        o.Guerrique = Direction.N;
+        o.Thordan = Direction.N;
+        foreach (var role in new[] { RegenHealer, MeleeDpsA, PhysRangedDps }) o.Marker[role] = StrengthMarker.Blue;
+    }
 
     [Test]
     public void StandingInSpiralThrustDies()
@@ -105,6 +107,30 @@ public class DsrP2StrengthOfTheWardScenarioTests
         => Strength(ShieldHealer)
             .TeleportAt(37.8f, to: new(4.3f, -18))
             .ShouldKill(ActionId.HolyBladedanceHit, ShieldHealer);
+
+    // 38 degrees off the knight's line, 6y out.
+    [Test]
+    public void TheEdgeOfHolyBladedanceKills()
+        => Strength(ShieldHealer)
+            .TeleportAt(37.8f, to: new(1.45f, -20.47f))
+            .ShouldKill(ActionId.HolyBladedanceHit, ShieldHealer);
+
+    [Test]
+    public void ShieldBashStopsAtTheTank()
+    {
+        var run = ScenarioRun.Execute(typeof(DsrP2StrengthOfTheWardScenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            Overrides = o => Pin((DsrP2StrengthOfTheWardStateOverrides)o),
+            Probe = p =>
+            {
+                if (!p.Crossed(35f)) return;
+                p.Member(MainTank)!.SetPosition(new System.Numerics.Vector3(3f, 0f, -14f));
+                p.Member(CasterDps)!.SetPosition(new System.Numerics.Vector3(4.97f, 0f, -17.5f));
+            },
+        });
+        Assert.That(run.Deaths.Where(d => d.ActionId == ActionId.HolyShieldBash), Is.Empty, run.ToString);
+    }
 
     [Test]
     public void EmptyTowerKillsEveryone()

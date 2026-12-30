@@ -15,7 +15,9 @@ public sealed class DsrP2SanctityOfTheWardTwAi : IScenarioAi<DsrP2SanctityOfTheW
 
     private const float Degrees = MathF.PI / 180f;
     private const float WallRadius = 20.1f;
-    private const float KnockbackStartRadius = 2.5f;
+    private const float PairRadius = 10.5f;
+    private const float KnockbackStartRadiusTowardIce = 2.5f;
+    private const float KnockbackStartRadiusTowardFire = 3.9f;
     private const float InnerTowerSpotRadius = 4f;
     private const float TowardTheCentreLine = 5f * Degrees;
     private const float WidestCometSpacing = 24f * Degrees;
@@ -66,7 +68,7 @@ public sealed class DsrP2SanctityOfTheWardTwAi : IScenarioAi<DsrP2SanctityOfTheW
             var next = comet;
             ai.Move(start + CometDrops[comet - 1] + 0.05f, () => ByRole(role => IsMeteor(role) ? CometSpot(role, next) : null), jitter: 0f);
         }
-        ai.Move(start + 17.2f, () => ByRole(role => IsInside(role) ? Compass.AtBearing(SecondTowerBearing(role), KnockbackStartRadius) : null));
+        ai.Move(start + 17.2f, () => ByRole(role => IsInside(role) ? KnockbackSpot(role) : null));
         for (var step = 0; step < 6; step++)
         {
             ai.Move(start + 17.2f + 0.7f * step, () => ByRole(role => IsInside(role) || IsMeteor(role) ? null : AlongTheWallToTheSecondTower(role)), jitter: 0f);
@@ -144,7 +146,7 @@ public sealed class DsrP2SanctityOfTheWardTwAi : IScenarioAi<DsrP2SanctityOfTheW
     }
 
     private Vector3? PairSpot(PartyRole role, IReadOnlyDictionary<PartyRole, int> at) =>
-        Compass.Point(at[role], IsMeteorRole(role) ? 12.9f : 10.8f);
+        Compass.Point(at[role], PairRadius);
 
     private static readonly int[] CentreThenCounterclockwiseThenClockwise = [0, -1, 1];
 
@@ -204,6 +206,9 @@ public sealed class DsrP2SanctityOfTheWardTwAi : IScenarioAi<DsrP2SanctityOfTheW
         if (IsMeteor(role)) return Compass.Bearing(cardinals[role]) + MathF.PI;
         return Compass.Bearing(cardinals[role] + (IsMeteorRole(role) ? 0 : 1));
     }
+
+    private Vector3? KnockbackSpot(PartyRole role) =>
+        Compass.AtBearing(SecondTowerBearing(role), IsMeteorRole(role) ? KnockbackStartRadiusTowardIce : KnockbackStartRadiusTowardFire);
 
     private Vector3? CometSpot(PartyRole role, int comet)
     {

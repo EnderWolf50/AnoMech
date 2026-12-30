@@ -17,7 +17,7 @@ namespace AnoMech.Tests;
 //
 // The meteors-only runs start 25s later into it, meteors on MT and OT. From their start:
 //   12.27  Heavens' Stake, 7y circles 12y out on the intercardinals and everything past 15y.
-//   12.70  Hiemal Storm on MT (0,-12.9), H1 (-12.9,0), OT (0,12.9) and H2 (12.9,0).
+//   12.70  Hiemal Storm on the pairs at (0,-10.5), (-10.5,0), (0,10.5) and (10.5,0).
 //   16.68  The first towers. 17.33 to 25.89 seven comets each from MT and OT.
 //   27.06  Faith Unmoving. 30.05 the second towers.
 //
@@ -57,6 +57,16 @@ public class DsrP2SanctityOfTheWardScenarioTests
         => Swords(OffTank)
             .TeleportAt(21.0f, to: new(-10.1f, -17.4f))
             .ShouldKillSomeone(ActionId.SacredSever);
+
+    // Everyone changes sides, so Zephirin leaps 7y to sword 1.
+    [Test]
+    public void SwordOneOnZephirinsSideDies()
+    {
+        var run = Swords(MainTank).TeleportAt(19.4f, to: new(10.1f, 17.4f), facing: MathF.PI / 2f);
+        foreach (var role in PerRole.All.Where(r => r != MainTank))
+            run = run.MoveBotAt(19.4f, role, role is RegenHealer or MeleeDpsA or PhysRangedDps ? new(10.1f, 17.4f) : new(-10.1f, -17.4f));
+        run.ShouldKillSomeone(ActionId.SacredSever);
+    }
 
     [Test]
     public void SwordAloneDies()
@@ -99,13 +109,13 @@ public class DsrP2SanctityOfTheWardScenarioTests
     public void HiemalStormAloneDies()
         => Meteors(MeleeDpsA)
             .TeleportAt(12.4f, to: new(0, 0))
-            .ShouldKill(ActionId.HiemalStormHit, RegenHealer);
+            .ShouldKillSomeone(ActionId.HiemalStormHit);
 
     [Test]
     public void TwoHiemalStormsDie()
         => Meteors(RegenHealer)
             .TeleportAt(12.4f, to: new(0, -9))
-            .ShouldKill(ActionId.HiemalStormHit, MainTank, RegenHealer, PhysRangedDps);
+            .ShouldKillSomeone(ActionId.HiemalStormHit);
 
     [TestCase(StatusId.Burns, 8.5f, 8.5f)]
     [TestCase(StatusId.Frostbite, 0f, -12f)]
@@ -113,6 +123,13 @@ public class DsrP2SanctityOfTheWardScenarioTests
         => Meteors(MeleeDpsA)
             .TeleportAt(15.0f, to: new(x, z))
             .ShouldDieOfStatus(status, MeleeDpsA);
+
+    // Only whoever is being thrown crosses them unharmed.
+    [Test]
+    public void SteppingIntoAFireDuringTheKnockbackKills()
+        => Meteors(MainTank)
+            .TeleportAt(27.15f, to: new(8.5f, 8.5f))
+            .ShouldDieOfStatus(StatusId.Burns, MainTank);
 
     [Test]
     public void EmptyFirstTowerKillsEveryone()
@@ -139,6 +156,7 @@ public class DsrP2SanctityOfTheWardScenarioTests
     [Test]
     public void KnockedBackFromTooFarOutHitsTheWall()
         => Meteors(MeleeDpsA)
-            .TeleportAt(24.0f, to: new(2.07f, -4.99f))
+            .TeleportAt(24.0f, to: new(0.19f, 0.46f))
+            .TeleportAt(27.2f, to: new(2.07f, -4.99f))
             .ShouldKill(TheEnvironment, MeleeDpsA);
 }

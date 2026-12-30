@@ -26,6 +26,8 @@ public sealed class DsrP2SanctityOfTheWardState
     public PartyRole OneSword { get; }
     public PartyRole TwoSwords { get; }
     public IReadOnlyList<PartyRole> Meteors { get; }
+    // Hiemal Storm drops on the four DPS or on the tanks and healers.
+    public bool HiemalStormOnDps { get; }
     // Hours on a clock face, 0 north.
     public IReadOnlyList<int> OuterTowers { get; }
     public IReadOnlyList<Direction> InnerTowers { get; }
@@ -52,6 +54,7 @@ public sealed class DsrP2SanctityOfTheWardState
         var layouts = OuterTowerLayouts.Where(hours => overrides.BothMeteorsOnOneSide != true || BothOnOneSide(hours)).ToList();
         OuterTowers = layouts[rng.Next(layouts.Count)];
         InnerTowers = rng.Shuffle(Direction.Intercardinal).Take(8 - OuterTowers.Count).ToList();
+        HiemalStormOnDps = rng.NextBool();
     }
 
     public static bool IsSupport(PartyRole role) => role < PartyRole.MeleeDpsA;

@@ -92,9 +92,9 @@ public sealed class DsrP2StrengthOfTheWardScenario : IScenario
         world.Events.Add(35.16f, DragonsRage);
         world.Events.Add(36.81f, () => Leave(grinnaux));
         world.Events.Add(36.81f, () => Array.ForEach(DashKnights(), Leave));
-        world.Events.Add(37.21f, () => HolyBladedance(new EnemyAction(ActionId.HolyBladedance)));
+        world.Events.Add(37.21f, () => HolyBladedance(knight => knight.Cast(ActionId.HolyBladedance, animationLock: 0.6f)));
         foreach (var hit in new[] { 38.16f, 38.62f, 39.07f, 39.51f, 39.97f, 40.41f })
-            world.Events.Add(hit, () => HolyBladedance(Actions.HolyBladedanceHit));
+            world.Events.Add(hit, () => HolyBladedance(knight => knight.CastFromHelper(Actions.HolyBladedanceHit, at: knight.Placement())));
         world.Events.Add(38.19f, () => ThordanLeaps(new Placement(Vector3.Zero, 0f)));
         world.Events.Add(40.11f, () => thordan?.SetTargetable(true));
         world.Events.Add(40.24f, () => thordan?.Cast(Actions.AncientQuaga));
@@ -291,13 +291,13 @@ public sealed class DsrP2StrengthOfTheWardScenario : IScenario
 
     private void DragonsRage()
     {
-        if (Living(state.DragonsRage) is { } target) thordan?.Cast(Actions.DragonsRageHit, target);
+        if (Living(state.DragonsRage) is { } target) thordan?.CastFromHelper(Actions.DragonsRageHit, target);
     }
 
-    private void HolyBladedance(EnemyAction action)
+    private void HolyBladedance(Action<SimEnemy> cast)
     {
         foreach (var bash in state.ShieldBashes)
             if (bash.Tether.B is { } holder && holder.IsAlive())
-                bash.Knight.Cast(action, holder);
+                cast(bash.Knight);
     }
 }

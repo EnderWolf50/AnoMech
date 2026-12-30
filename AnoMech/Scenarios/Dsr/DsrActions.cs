@@ -737,6 +737,11 @@ public static class DsrActions
     public static readonly EnemyAction HolyShieldBash = new(ActionId.HolyShieldBash)
     {
         Cast = new() { AnimationLock = 2.1f },
+        Area = new()
+        {
+            AdjustTargets = (ctx, _) => ctx.Target is not { } holder ? [] : ctx.Party.Find.InsideRect(
+                ctx.Caster.Placement().Face(holder.Position), 4f, Vector3.Distance(ctx.Caster.Position, holder.Position) + 0.1f),
+        },
         Effects =
         [
             Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp).VulnerableTo(StatusId.SoulTetherVuln), TankBuster, Falloff(20f)),
@@ -755,10 +760,10 @@ public static class DsrActions
         DeathExplanation = "Dragon's Rage takes the three without a blue marker and both tanks",
     };
 
-    // UNVERIFIED: the half-angle.
     public static readonly EnemyAction HolyBladedanceHit = new(ActionId.HolyBladedanceHit)
     {
         Cast = new() { AnimationLock = 0.6f },
+        Area = new() { Size = MathF.PI / 4f },
         Effects = [Damage(TankBuster)],
         Timing = new() { DamageDelay = 0.3f },
         DeathExplanation = "in Holy Bladedance with a stunned tank",
@@ -790,6 +795,12 @@ public static class DsrActions
         ],
         Timing = new() { DamageDelay = 0.6f },
         DeathExplanation = "Sacred Sever; four share each leap, and no group takes two in a row",
+    };
+
+    public static readonly EnemyAction SacredSeverTooClose = SacredSever with
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Sacred Sever hits harder the less Zephirin leaps; take it far from him",
     };
 
     // The knight flies from where they stand to the cast's location.

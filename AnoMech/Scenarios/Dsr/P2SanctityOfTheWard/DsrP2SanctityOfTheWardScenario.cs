@@ -36,14 +36,15 @@ public sealed class DsrP2SanctityOfTheWardScenario : IScenario
     public const float EyeRadius = 40f;
     private const float StakeRadius = 12f;
     private const float CometReach = 5f;
-    // UNVERIFIED: a yalm inside the circles that leave them.
-    private const float PuddleReach = 6f;
+    private const float PuddleReach = 7f;
+    // UNVERIFIED: a leap to the near side is at most 15y or so, one across the arena 30y and more.
+    private const float SeverSafeFrom = 20f;
 
     private SimWorld world = null!;
     private DsrP2SanctityOfTheWardState state = null!;
     private readonly List<(Vector3 Spot, ushort StatusId)> puddles = new();
     private readonly List<Vector3> comets = new();
-    private bool beingKnockedBack;
+    private readonly HashSet<SimCharacter> beingKnockedBack = new();
     private SimEnemy? thordan, hermenost, grinnaux, noudenet, janlenoux, adelphel, charibert, zephirin, haumeric;
 
     public void Run(SimWorld worldParam, int? selectedAi)
@@ -52,7 +53,7 @@ public sealed class DsrP2SanctityOfTheWardScenario : IScenario
         state = new DsrP2SanctityOfTheWardState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
         puddles.Clear();
         comets.Clear();
-        beingKnockedBack = false;
+        beingKnockedBack.Clear();
         thordan = null;
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<DsrP2SanctityOfTheWardState>)AiStrats[idx]).Run(state, world);
@@ -114,8 +115,8 @@ public sealed class DsrP2SanctityOfTheWardScenario : IScenario
         world.Events.Add(start + 19.35f, () => hermenost?.Cast(ActionId.SecondSanctityConviction, animationLock: 2.1f));
         world.Events.Add(start + 19.35f, SecondTowers);
         world.Events.Add(start + 23.36f, () => grinnaux?.Cast(Actions.FaithUnmovingP2));
-        world.Events.Add(start + 27.06f, () => beingKnockedBack = true);
-        world.Events.Add(start + 28.60f, () => beingKnockedBack = false);
+        world.Events.Add(start + 27.06f, () => beingKnockedBack.UnionWith(world.Party.ActiveMembers().Where(m => !EnemyActionContext.IsKnockbackImmune(m))));
+        world.Events.Add(start + 28.60f, beingKnockedBack.Clear);
         world.Events.Add(start + 29.52f, () => Leave(grinnaux));
         world.Events.Add(start + 33.57f, () => Leave(hermenost));
     }
@@ -202,8 +203,9 @@ public sealed class DsrP2SanctityOfTheWardScenario : IScenario
     private void SacredSever(PartyRole marked)
     {
         if (Living(marked) is not { } target || zephirin is not { } knight) return;
+        var leap = Vector3.Distance(knight.Position, target.Position);
         knight.TeleportTo(new Placement(target.Position with { Y = 0f }, knight.Rotation));
-        knight.Cast(Actions.SacredSever, target);
+        knight.Cast(leap < SeverSafeFrom ? Actions.SacredSeverTooClose : Actions.SacredSever, target);
     }
 
     // Three Brightspheres from `firstOrb` of the way to the end, each appearing and bursting so long
@@ -291,10 +293,9 @@ public sealed class DsrP2SanctityOfTheWardScenario : IScenario
         foreach (var spot in StakeSpots()) SpawnPuddle(EObjId.HeavensStakeFire, spot, StatusId.Burns, 2.62f, 16.56f);
     }
 
-    // UNVERIFIED: that it always drops on the tanks and healers.
     private void HiemalStorm()
     {
-        foreach (var role in Enum.GetValues<PartyRole>().Where(DsrP2SanctityOfTheWardState.IsSupport))
+        foreach (var role in Enum.GetValues<PartyRole>().Where(role => DsrP2SanctityOfTheWardState.IsSupport(role) != state.HiemalStormOnDps))
             if (Living(role) is { } target)
                 haumeric?.CastFromHelper(Actions.HiemalStormHit, target);
     }
@@ -331,8 +332,7 @@ public sealed class DsrP2SanctityOfTheWardScenario : IScenario
     // Faith Unmoving throws players across the fires unharmed.
     private void HurtWhoeverStandsInAPuddle()
     {
-        if (beingKnockedBack) return;
-        foreach (var member in world.Party.ActiveMembers().Where(m => m.IsAlive()).ToList())
+        foreach (var member in world.Party.ActiveMembers().Where(m => m.IsAlive() && !beingKnockedBack.Contains(m)).ToList())
             if (puddles.Where(p => Vector3.Distance(p.Spot, member.Position) <= PuddleReach).Select(p => (ushort?)p.StatusId).FirstOrDefault() is { } statusId)
             {
                 member.AddStatus(statusId, 60f);
