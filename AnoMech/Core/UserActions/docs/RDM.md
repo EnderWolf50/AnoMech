@@ -4,7 +4,7 @@
 
 Acceleration makes the next Verthunder's or Veraero's proc sure at every level; Verflare and Verholy are sure of theirs when their colour is the lower; a colour more than 30 behind gains half. Prefulgence follows Manafication's last stack.
 
-Not simulated: MP; Embolden's status on the party. How many stacks Manafication has below 90 (4 here) is from memory.
+Not simulated: MP; Embolden's status on the party. Manafication has five stacks below 90, six from there (the 7.3 sheet).
 
 The tables below are from before this and are not kept up; where they differ, this section is right.
 
